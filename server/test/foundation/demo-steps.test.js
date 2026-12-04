@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
 import jwt from 'jsonwebtoken';
 import { createApp } from '../../src/app.js';
@@ -78,7 +79,7 @@ async function startFixture(t) {
   assert.equal(before.can_begin, true);
   assert.equal(before.next_application_number, 4);
   assert.deepEqual(before.applications, ['A01', 'A02', 'A03']);
-  return { origin, pool, config, before };
+  return { origin, pool, config, before, seed };
 }
 
 test('S4 demo steps require a verified token and the current Executive role before changing state', async (t) => {
@@ -253,4 +254,36 @@ test('Demo beginCreation clears the direct seed once under concurrent requests a
     setup_dates: [],
     interviews: [],
   });
+});
+
+test('S5 demo creation removes only retired seed CVs after the reset commits', async (t) => {
+  const { origin, pool, config, before, seed } = await startFixture(t);
+  const { uploadDir } = config;
+  const [executive, applicant] = await Promise.all([signIn(origin, 'U-E'), signIn(origin, 'U-A')]);
+  const unrelated = '11111111-1111-4111-8111-111111111111.pdf';
+  const pdf = await readFile(join(uploadDir, before.cv_keys[0]));
+  await writeFile(join(uploadDir, unrelated), pdf, { flag: 'wx' });
+  const expectedBefore = [...before.cv_keys, unrelated].sort();
+  assert.deepEqual((await readdir(uploadDir)).sort(), expectedBefore);
+  assert.deepEqual(outcome(await step(origin, 'beginCreation', applicant)), [403, 'FORBIDDEN']);
+  assert.deepEqual(await readDemoState(pool), before);
+  assert.deepEqual((await readdir(uploadDir)).sort(), expectedBefore);
+
+  const reset = await step(origin, 'beginCreation', executive);
+  assert.deepEqual(outcome(reset), [200, null]);
+  assert.equal(reset.body.canBegin, false);
+  assert.deepEqual((await readDemoState(pool)).cv_keys, []);
+  assert.deepEqual(await readdir(uploadDir), [unrelated]);
+
+  const restarted = await startHttpServer(t, createApp({ pool, config }));
+  assert.deepEqual(outcome(await step(restarted, 'beginCreation', executive)), [409, 'CREATION_UNAVAILABLE']);
+  assert.deepEqual(await readFile(join(uploadDir, unrelated)), pdf);
+
+  await seed();
+  const restored = await readDemoState(pool);
+  assert.equal(restored.can_begin, true);
+  assert.equal(restored.cv_keys.length, before.cv_keys.length);
+  assert.ok(restored.cv_keys.every((key) => !before.cv_keys.includes(key)));
+  assert.deepEqual((await readdir(uploadDir)).sort(), [...restored.cv_keys, unrelated].sort());
+  for (const key of restored.cv_keys) assert.deepEqual(await readFile(join(uploadDir, key)), pdf);
 });
