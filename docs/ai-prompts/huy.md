@@ -1668,3 +1668,30 @@ Do the actual workspace and GitHub setup. Do not merely describe what you intend
 #### 4 December 2026 — Huy, setup PR authorization
 
 <pre>Tôi duyệt tạo nhánh `feat/pa4-huy` ngay trong thư mục ClubFlow hiện tại. Kiểm tra lại diff, commit đúng 9 tệp setup PA4, push nhánh và mở PR vào `main` để tôi review. Dừng trước merge và trước khi sửa hợp đồng trong issue #8.  </pre>
+
+#### 4 December 2026 — Huy, issue 8 contract reconciliation
+
+Codex on `feat/pa4-huy` at `23882cce5ae4642e6929472e82f93127ee30e00b`. The request included the following literal Markdown escapes. The current slice is issue #8.
+
+~~~~text
+For Thái Quang Huy (24127177), team lead. Execute the next open, authorized slice of your PA4 work on feat/pa4-huy. Use main as the integration branch. Read these assigned issues in order:\
+https\://github.com/ThaiQuangHuy2906/clubflow/issues/8 — contract reconciliation\
+https\://github.com/ThaiQuangHuy2906/clubflow/issues/9 — shared Express/PostgreSQL foundation\
+https\://github.com/ThaiQuangHuy2906/clubflow/issues/10 — campaign backend and browser integration\
+\
+For #8, begin from the reviewed, committed setup. Own docs/api/\*.md, PA4_Todo.md, brief.md, AI-LOG.md, FRONTEND.md migration note and your personal evidence. Compare all 94 historical executable examples and the 27 indexed methods with the rubric decisions in PA4_Todo.md. Resolve duplicate 409 with the owned ID, valid PDF with untrusted name, A01 private note, persistent seed/clock, verified tokens and per-file versus full replay. Keep the workflow's original positive, negative and stateful HTTP checks in a self-contained final transcript. Document actual amendments in Changes, obtain review and a separate integrated contract commit before implementation. Record differences expected on the PA3 mock. Do not edit the historical mock in this task.\
+\
+For #9, own server/package\*.json, server/.env.example, server/src/{app,index,config}.js, server/src/{db,middleware,auth,demo}/\*\*, server/test/{foundation,helpers}/\*\*, server/{eslint.config.js,.prettierrc.json,.prettierignore}, .github/workflows/pa4.yml, .gitignore, checks/pa4-foundation.\*, client/package\*.json, client/vite.config.js and client/src/{api.js,auth.jsx,router.jsx,main.jsx,ui.jsx,styles.css}. Establish the agreed empty router exports once, then transfer them. Own POST /api/auth/login and POST /api/demo/steps. Establish schema/seed, test infrastructure, C2, S1–S3, shared S4 and R7 support. Wire the real format/lint/HTTP test CI, real JWTs/roles, private storage, UTC+7 business clock and shared same-client transaction and locking rules. Test startup/refusals on the actual server, seed twice and prove isolated fixture helpers. Obtain review and merge authorization. Give Học and Phúc the integrated SHA, commands, column names, router/service exports, fixture entry points and verification before they begin.\
+\
+After #9, run #10 concurrently with their #11/#12. Own server/src/campaign/\*\*, server/test/campaign/\*\* and client/src/features/campaign/\*\* except Phúc's InterviewSetupPage.jsx, InterviewSetupFields.jsx, interviewSetupForm.js, interviewSetupForm.test.js, interview-setup.css and checks/verify_interview_setup.py. Own GET /api/campaign, GET and PUT /api/campaign/draft, POST /api/campaign/publication. Prove C1/C3, R1, R7 and safe role projections against the real API. Your evidence files are docs/ai-prompts/huy.md and docs/ai-logs/huy.md. Use the Contract and seed decisions, Shared foundation checkpoint and Campaign checklist sections. Return the actual contract/feature handoffs; #13 has a separate prompt.\
+\
+Use only the current project checkout. Check AGENTS.md, PA4_Todo.md, docs/api/, the current callers/tests and the issue on GitHub. Verify your own Git identity and a reviewed clean checkpoint. Obtain permission for any new directories and for every commit, push, merge, destructive DB operation or release. Do not advance into dependent work on an unmerged foundation. Do not alter another owner's files, the checker, contract, seeds or test expectations to get a pass. Escalate a shared defect to Huy with the affected caller and a failing check; continue independent work.\
+\
+For each implementation slice, append the actual request and follow-ups verbatim to your own prompt file in order. Establish the real HTTP harness first. Write an English test named with the applicable R/S ID first, with a successful authorized control and an observable state assertion. Run it RED for the intended behavior, inspect the diff and obtain human approval to commit only the test and its genuine evidence. Ask for the implementation only after the RED checkpoint. Implement the smallest complete change, run the unchanged tests GREEN, then relevant regressions, permission, race and rollback checks. Inspect the whole diff, git diff -- server/test, git diff -- docs/api mock and git diff --cached against the starting commit. Keep feature/resource commits distinct from the test commits; no squash or history rewrite.\
+\
+Append an English entry to your own log with actual date, tool, Asked for, Kept, Changed, Rejected, commands, results, human decisions, SHAs and limitations. Never manufacture an incident. Hand off exact paths, accepted criteria, commands/results, unresolved blockers, RED/GREEN commits and the PA4_Todo.md boxes the evidence supports. Reference the issue in your PR; Huy alone reviews/integrates, updates the shared checklist and closes after verification.
+~~~~
+
+#### 4 December 2026 — Huy, local contract commit approval
+
+<pre>Tôi đã review hợp đồng #8. Duyệt commit local đúng 17 tệp tài liệu trên `feat/pa4-huy`. Báo SHA và kết quả kiểm tra sau commit. Dừng trước push.  </pre>
