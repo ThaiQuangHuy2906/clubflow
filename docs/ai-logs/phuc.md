@@ -141,3 +141,8 @@ Asked for: The four refusals with reasons and affected IDs, one atomic confirmat
 RED: `server/test/scheduling/confirmation.test.js`, six R7 tests, all failing with `404 NOT_FOUND` at the confirmation route.
 GREEN: `confirmation.js` and the route. `npm test` 47/47, format and lint passed, tests unchanged since `794e388`.
 Kept: All four gates are collected into one refusal; the interviews, the revision and the lock are written in one transaction under the campaign lock. Changed: Nothing. Rejected: Nothing.
+
+## PA4-8 — S4 assigned interviews and R8 assessment (C10)
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Interview list and detail for the assigned interviewer only, and one assessment after the interview ends.
+RED: `server/test/scheduling/interviews.test.js`, one S4 and three R8 tests, all failing because the three routes are missing.
