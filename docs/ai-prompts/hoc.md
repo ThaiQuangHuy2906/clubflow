@@ -394,3 +394,9 @@ Thực hiện cho tới ki đủ để bàn giao cho Huy đi
 ```text
 Duyệt commit R2 GREEN, chưa push
 ```
+
+### Issue #11 · CV RED commit and GREEN implementation approval · 2026-12-04
+
+```text
+Mình duyệt commit riêng CV RED. Commit xong thì triển khai tối thiểu quyền tải CV, chạy lại nguyên trạng cả bài CV và R2, ghi evidence rồi dừng ở GREEN để mình review. Chưa push.
+```
