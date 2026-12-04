@@ -56,7 +56,11 @@ export function screeningWrite({ config, withTransaction, lockCampaign }, publis
       if (!current) throw new ApiError(404, 'NOT_FOUND', 'Application not found.');
       if (publish) {
         if (input !== current.screening_revision) {
-          throw new ApiError(409, 'STALE_REVISION', 'Reload and review the current screening decision.');
+          throw new ApiError(
+            409,
+            'STALE_REVISION',
+            'Reload and review the current decisions before publishing.',
+          );
         }
         if (!['Shortlisted', 'Rejected'].includes(current.status)) {
           throw new ApiError(409, 'SCREENING_PENDING', 'Review the application first.');

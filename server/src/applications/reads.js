@@ -218,11 +218,10 @@ export async function applicationDetail(database, id, user) {
 
 export function readApplication({ pool }) {
   return async (request, response) => {
+    const detail = await applicationDetail(pool, request.params.id, request.user);
     const fields = readErrors(request);
     if (Object.keys(fields).length) throw validationError(fields);
-    response
-      .set('Cache-Control', 'no-store')
-      .json(await applicationDetail(pool, request.params.id, request.user));
+    response.set('Cache-Control', 'no-store').json(detail);
   };
 }
 

@@ -17,7 +17,6 @@ function validateDownload(request) {
 
 export function downloadCv({ config, pool }) {
   return async (request, response) => {
-    validateDownload(request);
     const { id } = request.params;
     if (id.includes('\0')) throw new ApiError(404, 'NOT_FOUND', 'Application not found.');
 
@@ -41,6 +40,7 @@ export function downloadCv({ config, pool }) {
     );
     if (!cv) throw new ApiError(404, 'NOT_FOUND', 'Application not found.');
     if (!cv.permitted) throw new ApiError(403, 'FORBIDDEN', 'Access denied.');
+    validateDownload(request);
 
     if (!cvKey.test(cv.cv_storage_key)) throw new Error('Invalid stored CV key.');
     const path = join(config.uploadDir, cv.cv_storage_key);

@@ -66,7 +66,7 @@ async function insertApplication(client, runtime, applicantId, form, key) {
     [campaign.id, applicantId, form.positionId],
   );
   if (duplicate.rowCount > 0) {
-    throw new ApiError(409, 'DUPLICATE_APPLICATION', 'An application already exists for this position.', {
+    throw new ApiError(409, 'DUPLICATE_APPLICATION', 'You have already applied for this position.', {
       applicationId: duplicate.rows[0].id,
     });
   }
