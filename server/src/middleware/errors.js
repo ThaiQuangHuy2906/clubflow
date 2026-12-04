@@ -25,9 +25,13 @@ export function sendApiError(error, _request, response, next) {
 
   let reply = error;
   if (!(error instanceof ApiError)) {
-    reply = invalidBodyErrors.has(error?.type)
-      ? validationError({ body: 'Send a valid JSON object within the request size limit.' })
-      : new ApiError(500, 'INTERNAL_ERROR', 'The server could not complete the request.');
+    if (error instanceof URIError && error.status === 400) {
+      reply = validationError({ path: 'Send a valid URL-encoded path.' });
+    } else if (invalidBodyErrors.has(error?.type)) {
+      reply = validationError({ body: 'Send a valid JSON object within the request size limit.' });
+    } else {
+      reply = new ApiError(500, 'INTERNAL_ERROR', 'The server could not complete the request.');
+    }
   }
   return response.status(reply.status).json({
     error: { code: reply.code, message: reply.message, fields: reply.fields },
