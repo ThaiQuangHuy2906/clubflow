@@ -119,3 +119,8 @@ RED: `server/test/scheduling/setup.test.js` (three R5 tests, one R7 test), all f
 GREEN: `setup.js`, `input.js` and the two routes. The tests passed unchanged; `npm test` 34/34, format and lint passed, `git diff -- server/test docs/api mock` empty.
 Kept: Window rows with unchanged IDs are not deleted, because applications reference them. A refused request is compared with the frozen values before field validation, so removing a window answers `AVAILABILITY_LOCKED`.
 Changed: Nothing. Rejected: Nothing.
+
+## PA4-5 — R5 unassigned reasons and the slot grids
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Deterministic reasons for unassigned rows; 15 and 30 minute grids, qualifications and both availabilities.
+RED: `server/test/scheduling/generation.test.js`. The reasons test fails because `issues` is empty. The grid test passed on its first run, because the first-fit slice already covers it, so it is a regression test and not RED evidence.
