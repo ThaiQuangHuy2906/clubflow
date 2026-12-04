@@ -134,3 +134,8 @@ RED: `server/test/scheduling/draft.test.js`, five R6 tests, all failing: preview
 Correction to the RED test, made before the implementation existed: its last read expected `window: null` after the setup was deleted. The assistant wrote that wrong: a saved draft still exists there, and [05-schedule](../api/05-schedule.md) returns the saved window first. The expectation is now the saved window, in its own commit after `83e23c4`.
 GREEN: `schedule.js`, `describe.js`, eligibility and overlap checks in `evaluate.js`, and the `GET`/`PUT /api/schedule`, preview and export routes. `npm test` 41/41, format and lint passed; the tests are unchanged since `3b850f2`.
 Kept: A saved draft may keep conflicts and unassigned rows; rows are rechecked on every read. CSV values that a spreadsheet would run as formulas are prefixed with an apostrophe. Changed: Nothing. Rejected: Nothing.
+
+## PA4-7 — R7 confirmation and lock
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: The four refusals with reasons and affected IDs, one atomic confirmation of the saved revision, and the lock.
+RED: `server/test/scheduling/confirmation.test.js`, six R7 tests, all failing with `404 NOT_FOUND` at the confirmation route.
