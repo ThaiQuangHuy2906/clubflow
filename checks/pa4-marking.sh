@@ -37,9 +37,10 @@ docker exec "$database" pg_isready -h 127.0.0.1 -U postgres -d pa4_tests
 docker exec "$database" psql -v ON_ERROR_STOP=1 -U postgres -d pa4_tests \
   -c 'CREATE DATABASE pa4_seed' -c "SELECT current_setting('server_version') AS postgres_version"
 
+mkdir -p "$repository/server/uploads"
 docker run --rm -i --init --cpus 1 --memory 1g --memory-swap 1g --pids-limit 256 \
   --network "$network" --tmpfs /clubflow/server/uploads:rw,size=96m \
-  --mount "type=bind,src=$repository/server,dst=/clubflow/server,readonly" \
+  --mount "type=bind,src=$repository,dst=/clubflow,readonly" \
   --workdir /clubflow/server --env "JWT_SECRET=$signing_secret" \
   --env "DATABASE_URL=postgresql://postgres:$database_password@database:5432/pa4_tests" \
   --env "PA4_SEED_URL=postgresql://postgres:$database_password@database:5432/pa4_seed" \
