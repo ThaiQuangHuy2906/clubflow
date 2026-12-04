@@ -368,3 +368,16 @@ Trần Hoàng Phúc · `pa3/phuc-scheduling` · `f057d1f`. [Recorded request and
 - **Tool and request.** Codex, Git, Node tests, Vite preview, Chrome through Playwright, the course contract checker and local W3C Nu. Audit the workspace, record confirmed defects and fix them.
 - **Kept and changed.** Reproduced a lost scheduling edit, a stale creation control, ambiguous retry names, validator warnings, missing course link targets and a stale PA2 assessment. Added a browser regression for generation, retained form focus and list semantics, and drafted the PA3 grade evidence with the team claim pending. The submitted prompt and the earlier test counts stay in their original records.
 - **Rejected and checks.** No rejected user-facing output was recorded. The first retry harness expected 503 and was corrected to the mock's documented 500. The regression fails on the baseline and passes with the repair. The production build, 18 functional groups, 78 layout observations, 54 direct-route observations with browser requests restricted to localhost, 14 Node tests, 94 contract examples and four mock modes passed their stated checks. Local W3C Nu reported zero errors and zero warnings in 26 rendered states. Archive verification remains pending.
+
+## PA#4
+
+### 2026-12-04 — PA4 repository and GitHub setup
+
+Thái Quang Huy (24127177). **Tool:** Codex, Git, GitHub CLI, Poppler, Node and the lecturer's unmodified checker. **Asked for:** Prepare PA4 only, including actual GitHub assignments, an execution checklist and member prompts. [Verbatim request](brief.md#pa4-actual-requests) · [Huy's evidence](docs/ai-logs/huy.md#pa4-setup).
+
+**Kept:** PA3 main at `505bf94`, the existing wire index, 27 operation boundaries and each member's historical evidence. **Changed:** Assigned C4's six existing frontend files to Phúc together with scheduling. Specified a contract-first amendment for duplicate status, untrusted CV filenames, durable state and independent example replay. The fresh mock reproduced mismatches in seven contract files. **Rejected:** Counting the passing ordered PA3 mock run as PA4 real-server evidence, or shifting A03/A04 again. An initial Windows source search used literal wildcard paths and failed; the corrected directory/glob search found the actual files.
+
+**Verification:** 14 existing Node tests passed. The ordered mock run answered 94/94 examples; the four notes came from binary/CSV answers. Native GitHub readback verified milestone 1, open issues #8–#13, one verified owner per issue, reused labels and seven dependency links. The date field stores 7 December; the milestone description gives 22:00 ICT. `git diff -- server/test docs/api mock` and the staged diff were empty. This is setup work on the PA3 baseline. No PA4 runtime tests, feature commit, human review or submission are claimed. The PA3 archive points to the same source SHA, but all three local dist assets differ from the archive. Huy recorded a fresh-build and archive comparison in #13.
+
+
+**Follow-up authorization.** Huy approved the nine-file setup commit, branch push and opening a PR for his review. Merge approval and the issue #8 contract amendment remain separate. [Actual follow-up](brief.md#4-december-2026--huy-setup-pr-authorization)

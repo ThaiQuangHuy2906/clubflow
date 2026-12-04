@@ -1,3 +1,35 @@
+# ClubFlow PA4 self-assessment — working copy
+
+For the ClubFlow team and CSC13008 marker. **Active milestone: PA4. Total claimed: pending / 100.** The team has completed planning and GitHub setup. Score each row only after checking the integrated candidate. No PA4 archive total has been approved.
+
+Submitted by: Lê Nguyễn Quốc Học (24127044), Thái Quang Huy (24127177), Trần Hoàng Phúc (24127505).
+
+| PA4 criterion | Max | Claimed | Current evidence or evidence still required |
+|---|---:|---|---|
+| Contract served | 15 | Pending | [Baseline and planned amendments](PA4_Todo.md#contract-and-seed-decisions). Both replay modes on Express are pending. |
+| Rules R1–R8 | 15 | Pending | Integrated direct HTTP proofs and BACKEND.md rows pending. |
+| Whole flow on real API | 10 | Pending | Rebuilt browser flow C1–C11, restart and rotation pending. |
+| Structure, database and seed | 5 | Pending | Committed schema/lock and empty/repeated PostgreSQL 17 seed evidence pending. |
+| Sign-in, JWT and roles | 10 | Pending | Hashes, lifetime, role matrix and browser sign-out pending. |
+| Security flaws S1–S5 | 15 | Pending | [Initial history scan](PA4_Todo.md#baseline-audit-and-setup). Production security checks and final history audit pending. |
+| Tests | 10 | Pending | Original RED/GREEN HTTP tests on the integrated server pending. |
+| Brief and rules | 5 | Pending | [PA4 prompts and actual requests](brief.md#pa4-execution-brief), [PA4 rules](AGENTS.md#pa4-backend-work). Final history review pending. |
+| AI-LOG.md | 10 | Pending | [Setup entry](AI-LOG.md#pa4). Feature records and incremental consolidation pending. |
+| Commit history | 5 | Pending | Existing PA3 history preserved at `505bf94`. PA4 approved checkpoints and original-test replay pending. |
+| **Total** | **100** | **Pending** | Match the approved, verified total to the actual submission filename. |
+
+### What we did not manage
+
+This setup has no PA4 backend implementation, marking run or verified submission ZIP. Replace this paragraph with actual residual gaps when the team scores its submission.
+
+### What we would do differently
+
+Record the team's retrospective after the integrated checks and before submission.
+
+---
+
+**Historical PA3 assessment.** The complete prior report follows as recorded at `505bf94c372967fe60ed6b47e32f91694024dd18`.
+
 # ClubFlow PA3 self-assessment
 
 ## Team and basis

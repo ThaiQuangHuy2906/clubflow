@@ -582,3 +582,30 @@ Prepared review text in chat with reproduction steps, ownership of the UI and AP
 #### Local evidence commit approval
 
 25 November 2026. Huy authorized a separate local documentation commit for each branch. Codex reviewed the campaign handoff and PR review records on `pa3/huy-campaign` and the shared API records on `pa3/huy-publication-revision`. Each diff was limited to Huy's prompt and log files. [Commit instruction](../ai-prompts/huy.md#local-evidence-commit-approval)
+
+## PA4 setup
+
+4 December 2026 · Thái Quang Huy (24127177) · Codex. Starting SHA `505bf94c372967fe60ed6b47e32f91694024dd18`. [Actual attachment](../ai-prompts/huy.md#pa4-setup) · [Checklist](../../PA4_Todo.md) · [Milestone](https://github.com/ThaiQuangHuy2906/clubflow/milestone/1).
+
+**Asked for:** Perform PA4 setup, check the sources, assign live GitHub work, preserve historical artifacts and prepare executable prompts. Huy explicitly authorized issue/milestone writes and retained the commit, push, merge, destructive operation, tag and submission gates. No feature prompt was invoked.
+
+**Kept:** Reviewed local final brief, both rubrics, the private original checker/README and the official templates in the course's Template folder. Kept PA2/PA3 content, PA3's 27 methods, actual account aliases, two product rulings and branch histories. The direct seed already has Student B's A03 and the next ID is A04.
+
+**Changed:** Planned the PA4 duplicate 409 contract and matching navigation after observing the PA3 200/created:false example and the success-only branch in ApplyPage.jsx. The PA3 filename suffix rule and empty A01 note also conflict with the PA4 marking fixtures. Documented a private A01 marker, generated CV storage name, persistent clock/creation guard and a final self-contained executable transcript retaining all original stateful cases. Specified C4's full files for Phúc, foundation handoff, per-owner contracts and integration duties. This changes the setup documents only; #8 owns the actual pre-code contract amendment.
+
+**Rejected:** Treating PA3's ordered mock result as PA4 marking evidence, weakening a comparison for isolated files, or claiming incidents on behalf of Học/Phúc. An initial PowerShell search gave ripgrep error 123 for literal wildcard paths; the directory plus -g search succeeded. Reading a presumed root .gitignore also failed: the old exclusions were in .git/info/exclude and client/.gitignore. The new shared .gitignore covers all course files. A nested shell issue-creation command was blocked after #10. Re-reading GitHub showed exactly #8–#10; using a plain Markdown body file and the authorized GitHub CLI created the remaining issues without duplicates. No subsequent human correction or approval was supplied.
+
+**Verification performed:**
+
+- `git status --short --branch`, `git rev-parse HEAD`, `git ls-remote --heads origin`, GitHub repository/collaborator and merged PR queries. Clean main equalled the remote SHA above. Examined the 8 remote heads plus local refs: 60 unique reachable commits, 261 distinct blobs, zero matching tracked .env/course files and no text matches for the checked private-key/token, connection-password URL or literal JWT secret/fallback patterns.
+- `node --test mock/publication-revision.test.mjs client/src/features/campaign/campaignForm.test.js client/src/features/campaign/campaignDeadline.test.js client/src/features/campaign/interviewSetupForm.test.js` — 14 passed, zero failed or skipped.
+- Official `course-materials/contract-check.mjs` and the private `tools/contract-check.mjs` had identical SHA-256. Against fresh normal mocks the full checker returned exit 0, 94/94, all 27 operations. Inspected all four notes: application CSV, Executive CV, schedule CSV, interviewer CV. With a fresh process per file, seven files had at least one mismatch; see the [counts](../../PA4_Todo.md#contract-and-seed-decisions). On Windows Node 24.14.1 files 01 and 09 twice printed a summary then terminated with a libuv `UV_HANDLE_CLOSING` assertion. File 01 printed 2/2 and file 09 printed 0/1. The Linux Docker engine was unavailable when checked. Linux Node 22 remains the release verification environment.
+- `gh api` readback of milestone, all issues and each native `dependencies/blocked_by` matched owners, labels and predecessors. #8, #9, #10 and #13 belong to Huy; #11 to KoKoNutKing and #12 to thphuc06. Scope stayed inside PA4. No paid service, database or deployment was used.
+- Checked local ignores, unchanged PA2/PA3 records and the original attachment (SHA-256 `4545453710b920ded179b2d6da5c8673c6b446cbc79189549d2d1c409e25111f`). Review gates include `git diff -- server/test`, `git diff -- docs/api mock` and staged diff. The setup is a working-tree change pending Huy's review and Git approval. The first real product assertions, RED/GREEN SHAs and actual PA4 score will be recorded when available.
+
+- The PA3 ZIP check initially assumed a loose refs/heads/main file. Reading .git/HEAD and .git/packed-refs resolved 505bf94. The archived client source and manifests matched that revision after line-ending normalization. Comparing file sets and SHA-256 values found that the local ignored dist differs in HTML, JS and CSS. Neither copy was modified. The checklist, frontend guide and live #13 record which artifact to use and what to recheck.
+
+
+### Setup PR authorization
+
+4 December 2026 · Thái Quang Huy · Codex. Huy authorized a single nine-file setup commit on `feat/pa4-huy`, a push and a PR into `main` for his review. Verified the starting SHA `505bf94` against GitHub and created the branch in the existing checkout. Huy retained the merge decision and the separate contract amendment in issue #8. [Exact follow-up](../ai-prompts/huy.md#4-december-2026--huy-setup-pr-authorization)

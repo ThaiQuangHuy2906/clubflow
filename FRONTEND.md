@@ -107,3 +107,9 @@ The follow-up audit used the working tree based on `a9b9893`. Chrome passed the 
 
 - **No unsaved-change prompt on the schedule screen.** Leaving `/executive/schedule` drops edits that were not saved. The screen says so while a preview is shown.
 - **Final packaged-build verification is pending.** The creation-to-release run and rendered HTML checks above used a local production build. The submission archive still needs creation and extraction verification.
+
+## PA4 backend integration
+
+The ignored dist in Huy's working folder differs from the preserved PA3 ZIP in all three generated files. The ZIP and Git resolve to the same PA3 source commit. Use the archive for the historical build and rebuild from the PA4 candidate for marking. [Artifact comparison](PA4_Todo.md#baseline-audit-and-setup)
+
+The guide above documents the historical PA3 mock and its demo accounts. PA4 keeps these account aliases and relative /api routes. The integrated build and real Express startup, upload, database and rule checks will be documented in BACKEND.md after implementation. Current ownership, the duplicate-application 409 migration, byte-based PDF checks, persistent demo clock and marking commands are in [the PA4 checklist](PA4_Todo.md#contract-and-seed-decisions). The API proxy already forwards to localhost:3001. A PA4 walkthrough must use rebuilt client/dist and the real server; the PA3 results above apply to the mock.
