@@ -2488,3 +2488,11 @@ Codex on `feat/pa4-huy` at brief revision `ed8a200854b6796ed1584e2a10954ffac8ba2
 <pre>Duyệt stage và commit local đúng 4 tệp nền HTTP đã liệt kê. Kiểm tra diff đã stage trước khi commit và danh sách tệp từ SHA sau commit. Giữ bài 404 và 5 tệp hồ sơ ngoài commit. Dừng trước commit RED, sửa handler và push.  </pre>
 
 <pre>Duyệt chạy lại nguyên bài 404 trên Node 22. Nếu status 404 đạt và assertion `Content-Type` vẫn nhận `text/html` thay vì `application/json`, cập nhật hồ sơ rồi stage và commit local đúng bài test cùng 5 tệp hồ sơ. Báo SHA và kết quả kiểm tra. Dừng trước sửa handler và push.  </pre>
+
+#### 4 December 2026 — Huy, implement the API 404 fallback
+
+<pre>Duyệt sửa tối thiểu handler cho đường dẫn API không tồn tại theo hợp đồng `404 NOT_FOUND`. Giữ nguyên bài test ở `61947c7`, chạy lại trên Node 22, báo kết quả và phản hồi JSON thực tế. Dừng trước commit và push.  </pre>
+
+#### 4 December 2026 — Huy, local API 404 implementation commit approval
+
+<pre>Duyệt kiểm tra diff và commit local đúng `server/src/app.js` cùng 5 tệp hồ sơ #9. Xác minh bài test giữ nguyên từ `61947c7`, chạy lại trên Node 22 và báo SHA. Dừng trước push và phần tiếp theo của #9.  </pre>

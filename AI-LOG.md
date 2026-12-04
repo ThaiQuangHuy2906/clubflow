@@ -399,3 +399,5 @@ Huy authorized five directories and preparation of one 404 HTTP test from `ed8a2
 The unchanged 404 test reached Express under Node 22.23.5 after the approved locked installation. Status 404 passed. The Content-Type assertion failed against Express's HTML response. The handler and test remain at the observed baseline. [Commands and response](docs/ai-logs/huy.md#approved-install-and-first-behavioral-404-failure)
 
 **Local RED checkpoint.** On the committed foundation (`d665d98`), the unchanged 404 test passed its status assertion and failed on the HTML Content-Type under Node 22.23.5. Huy authorized the separate test and evidence commit after this replay. [Verification](docs/ai-logs/huy.md#404-red-checkpoint-on-the-committed-http-foundation)
+
+**API 404 implementation.** From RED commit `61947c7`, the original test passed on Node 22.23.5 after adding the /api fallback. The direct HTTP checks and exact JSON are in [Huy’s verification](docs/ai-logs/huy.md#api-404-fallback-verification).

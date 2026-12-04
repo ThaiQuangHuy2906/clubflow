@@ -666,3 +666,9 @@ In `server/`, `npm ci --ignore-scripts` exited 0, added 65 packages and reported
 #### 404 RED checkpoint on the committed HTTP foundation
 
 4 December 2026 · Huy · Codex, Node 22.23.5 and npm. The foundation commit is `d665d98f44c5cce437e89b9a9510eac075f8c6a7`. Replayed the original test with `npm test` from server/. One test ran, one failed, zero skipped, exit 1. The status assertion at line 10 passed with 404. At line 11 the content-type assertion expected application/json and received text/html; charset=utf-8. The body assertions did not execute. The observed failure met Huy’s condition for a separate local test-and-evidence commit. The Express handler is unchanged. [Actual requests](../ai-prompts/huy.md#4-december-2026--http-foundation-and-404-red-checkpoints)
+
+#### API 404 fallback verification
+
+4 December 2026 · Huy · Codex and Node 22.23.5. Huy authorized the smallest API fallback on the clean RED commit `61947c7af715e4b726f4022924a683353e8bb0f7`. Before the edit, `npm test` in server/ exited 1 at the Content-Type assertion. Kept the original test, helper, dependencies and contract. Added one Express middleware mounted at /api in src/app.js. After the edit the same command passed 1 test, skipped 0 and exited 0. Independent HTTP requests to GET /api/no-such-route and POST /api/missing/nested both returned 404, application/json; charset=utf-8 and `{"error":{"code":"NOT_FOUND","message":"Route not found.","fields":{}}}`. GET /apiary retained the default HTML 404. Only unknown routes are covered. Commit and push require separate authorization. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-implement-the-api-404-fallback)
+
+Huy subsequently authorized a local commit of the handler and five evidence files. The replay on Node 22.23.5 passed one test with zero skips. The test blob matched the RED commit. [Approval](../ai-prompts/huy.md#4-december-2026--huy-local-api-404-implementation-commit-approval)
