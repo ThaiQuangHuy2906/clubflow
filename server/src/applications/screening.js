@@ -106,6 +106,9 @@ export function screeningWrite({ config, withTransaction, lockCampaign }, publis
           );
         }
       }
+      if (campaign.can_begin) {
+        await client.query('UPDATE campaigns SET can_begin = false WHERE id = $1', [campaign.id]);
+      }
       return applicationDetail(client, id, request.user);
     });
     response.set('Cache-Control', 'no-store').json(detail);
