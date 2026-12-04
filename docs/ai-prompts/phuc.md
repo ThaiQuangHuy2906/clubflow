@@ -173,3 +173,40 @@ Sửa thêm FRONTEND.md
 ```
 
 See [the log](../ai-logs/phuc.md#p5--c9-fix-unapplied-edits-block-confirmation).
+
+## PA#4
+
+### PA4-1 · Start issue #12 up to the first RED test
+
+Tool: Claude Code (desktop app, Code tab), model Claude Sonnet 5.5 (`claude-sonnet-5-5`). Date: 2026-12-04. Checkout at the time of the request: clean `pa2/phuc-schedule`; work started on `feat/pa4-phuc` from `main` at `60b3f73`. The prepared "PA4 Phuc" prompt in [brief.md](../../brief.md#pa4-phuc) was not sent; the message below is what was sent.
+
+```text
+pull bản mới nhất về, Huy gửi tin nhắn cho tôi với Học "Hai bạn có thể bắt đầu song song từ nền #9 đã tích hợp. Mốc bàn giao là 7430f41, xem checks/pa4-foundation.md để lấy lệnh chạy và fixture PostgreSQL. Học làm #11 trên feat/pa4-hoc, Phúc làm #12 trên feat/pa4-phuc. Mỗi bạn gửi SHA và kết quả bài kiểm thử HTTP RED đầu tiên để mình review trước khi triển khai." Bạn xem xét các phần công việc của mình triển khai đầy đủ giúp tôi, đảm bảo xong hết việc nha, phần nào cần tôi quyết định thì hỏi lại tôi
+```
+
+Gloss: pull the latest version; Huy's message says to start #12 on `feat/pa4-phuc` from the integrated foundation and to send the SHA and result of the first HTTP RED test for review before implementing. My instruction: implement my part completely and ask me when a decision is mine.
+
+The assistant asked four questions before creating the branch (question texts written by the assistant). Answers in order: test environment, base SHA, review gate, Git identity.
+
+```text
+Docker (Recommended)
+```
+
+```text
+Bạn tôi nhắn "Viết cho: Học và Phúc
+
+Hai bạn bắt đầu PA4 được rồi nhé. Mình chốt dùng chung bản main mới nhất trên GitHub, SHA 60b3f73. Cả hai chạy git switch main rồi git pull --ff-only origin main.
+- Học tạo feat/pa4-hoc từ bản vừa pull và làm #11 về hồ sơ ứng tuyển, duyệt hồ sơ và công bố kết quả.
+- Phúc tạo feat/pa4-phuc từ bản vừa pull và làm #12 về thiết lập phỏng vấn, xếp lịch và đánh giá.
+Hai bạn làm song song. Bắt đầu bằng bài kiểm thử HTTP đầu tiên, rồi gửi mình tên bài, lỗi thực tế và SHA đã chạy để mình review."
+```
+
+```text
+Dừng ở RED (Recommended)
+```
+
+```text
+Giống PA3
+```
+
+Gloss: use Docker; Huy's newer message fixes the base at `60b3f73` and asks for the test name, the actual error and the tested SHA; stop at RED; use the PA3 Git identity. See [the log](../ai-logs/phuc.md#pa4-1--first-red-test-r5-first-fit).
