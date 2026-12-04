@@ -407,3 +407,5 @@ The unchanged 404 test reached Express under Node 22.23.5 after the approved loc
 **S2 startup RED.** Four isolated process cases exercised the real startup path on Node 22.23.5. The valid-secret control passed. Missing, empty and whitespace-only secrets each allowed HTTP 404, failing all three refusal assertions. [Results and scope](docs/ai-logs/huy.md#s2-startup-red-checkpoint)
 
 **S2 startup GREEN.** After Huy approved implementation, the unchanged Node 22 suite moved from two passes and three failures to five passes. The entry point now validates JWT_SECRET before opening its listener. [Evidence](docs/ai-logs/huy.md#s2-startup-green)
+
+**Shared startup settings RED.** PR #19 integrated S2 startup at `1056762`. The next Node 22 run passed the valid-configuration HTTP control and five existing tests. Five new refusal assertions failed after the real app served HTTP 404. A targeted S2 history scan found zero candidates in its scoped rules and paths. [Commands, counts and limits](docs/ai-logs/huy.md#s2-integration-and-startup-configuration-red)
