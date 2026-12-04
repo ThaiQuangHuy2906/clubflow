@@ -111,3 +111,8 @@ Kept: `POST /api/schedule/draft` generation in `server/src/scheduling/` (grid, i
 Changed: Nothing.
 Rejected: Nothing.
 Checks: format, lint and `npm test` 30/30 on Node 22.23.5 and PostgreSQL 17.12; `git diff -- server/test` empty.
+
+## PA4-4 — Interview setup (C4)
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: `GET` and `PUT /api/campaign/setup` with the intake freeze and the C9 lock.
+RED: `server/test/scheduling/setup.test.js` (three R5 tests, one R7 test), all four failing with `404 NOT_FOUND` where `200` is expected.
