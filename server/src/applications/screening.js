@@ -25,12 +25,13 @@ export function publicationRevision(request) {
   return revision;
 }
 
-function validText(value, minimum) {
+function trimText(value) {
+  return typeof value === 'string' ? value.replace(/^[\s\u0085]+|[\s\u0085]+$/gu, '') : value;
+}
+
+function validText(value) {
   return (
-    typeof value === 'string' &&
-    !value.includes('\0') &&
-    [...value].length <= 2000 &&
-    (minimum === 0 || value.replace(/[\s\u0085]/gu, '').length > 0)
+    typeof value === 'string' && value.isWellFormed() && !value.includes('\0') && [...value].length <= 2000
   );
 }
 
@@ -76,18 +77,18 @@ export function screeningWrite({ config, withTransaction, lockCampaign }, publis
       } else {
         const fields = {};
         const status = Object.hasOwn(input, 'status') ? input.status : current.status;
-        const note = Object.hasOwn(input, 'privateNote') ? input.privateNote : current.private_note;
+        const note = Object.hasOwn(input, 'privateNote') ? trimText(input.privateNote) : current.private_note;
         const reason = Object.hasOwn(input, 'applicantReason')
-          ? input.applicantReason
+          ? trimText(input.applicantReason)
           : current.applicant_reason;
         if (Object.hasOwn(input, 'status') && !['Shortlisted', 'Rejected'].includes(status)) {
           fields.status = 'Choose Shortlisted or Rejected.';
         }
-        if (!validText(note, 0)) fields.privateNote = 'Enter up to 2,000 characters.';
+        if (!validText(note)) fields.privateNote = 'Enter up to 2,000 characters.';
         if (
           Object.hasOwn(input, 'applicantReason') &&
           reason !== null &&
-          (status !== 'Rejected' || !validText(reason, 1))
+          (status !== 'Rejected' || !validText(reason) || reason === '')
         ) {
           fields.applicantReason = 'Enter a reason of 1 to 2,000 characters for a rejected application.';
         }
