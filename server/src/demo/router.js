@@ -1,5 +1,6 @@
 import express from 'express';
 import { clearCampaignRecords } from '../db/campaign.js';
+import { removeSeedFiles } from '../db/seed-cvs.js';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
 import { ApiError, validationError } from '../middleware/errors.js';
 
@@ -48,13 +49,14 @@ async function beginCreation(client, campaign) {
   if (!campaign.can_begin) {
     throw new ApiError(409, 'CREATION_UNAVAILABLE', 'Creation is available only on a pristine demo.');
   }
-  await clearCampaignRecords(client, campaign.id);
+  const retiredKeys = await clearCampaignRecords(client, campaign.id);
   await client.query(
     `UPDATE campaigns SET can_begin = false, next_application_number = 1, availability_locked = false,
        schedule_locked = false, results_revision = 0, results_published_at = NULL
      WHERE id = $1`,
     [campaign.id],
   );
+  return retiredKeys;
 }
 
 async function advanceClock(client, campaignId, action) {
@@ -106,13 +108,18 @@ export function createRouter(services) {
     express.json({ limit: '8kb' }),
     async (request, response) => {
       const action = readAction(request);
-      const result = await withTransaction(async (client) => {
+      const { result, retiredKeys } = await withTransaction(async (client) => {
         const campaign = await lockCampaign(client);
         // A request may have waited for the campaign lock while the account changed.
         await requireCurrentRole(client, request.get('Authorization'), config.jwtSecret, 'Executive');
-        if (action === 'beginCreation') await beginCreation(client, campaign);
+        let retiredKeys = [];
+        if (action === 'beginCreation') retiredKeys = await beginCreation(client, campaign);
         else await advanceClock(client, campaign.id, action);
-        return readStepResult(client, campaign.id, action);
+        return { result: await readStepResult(client, campaign.id, action), retiredKeys };
+      });
+      // A failed transaction must leave the CVs available to the original applications.
+      await removeSeedFiles(config.uploadDir, retiredKeys).catch(() => {
+        console.error('Could not remove retired demo CVs.');
       });
       response.json(result);
     },

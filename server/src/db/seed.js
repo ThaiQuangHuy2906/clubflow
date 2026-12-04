@@ -1,15 +1,15 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, open, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, open, readFile, realpath } from 'node:fs/promises';
 import { isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { hashPassword } from '../auth/password.js';
 import { readConfig } from '../config.js';
+import { removeSeedFiles } from './seed-cvs.js';
 import { replaceDemoRecords } from './seed-records.js';
 import { withTransaction } from './transaction.js';
 
 const checkout = fileURLToPath(new URL('../../../', import.meta.url));
-const seedKeyPattern = /^seed-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.pdf$/;
 
 async function prepareUploadDirectory(directory) {
   const fromClient = relative(join(checkout, 'client'), directory);
@@ -20,11 +20,6 @@ async function prepareUploadDirectory(directory) {
   if (relative(directory, await realpath(directory)) !== '') {
     throw new Error('UPLOAD_DIR must be a physical directory.');
   }
-}
-
-async function removeSeedFiles(directory, keys) {
-  const seedKeys = keys.filter((key) => seedKeyPattern.test(key));
-  await Promise.all(seedKeys.map((key) => rm(join(directory, key), { force: true })));
 }
 
 async function seedDemo(pool, { appToday, uploadDir }) {
