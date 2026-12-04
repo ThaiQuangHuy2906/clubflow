@@ -2496,3 +2496,11 @@ Codex on `feat/pa4-huy` at brief revision `ed8a200854b6796ed1584e2a10954ffac8ba2
 #### 4 December 2026 — Huy, local API 404 implementation commit approval
 
 <pre>Duyệt kiểm tra diff và commit local đúng `server/src/app.js` cùng 5 tệp hồ sơ #9. Xác minh bài test giữ nguyên từ `61947c7`, chạy lại trên Node 22 và báo SHA. Dừng trước push và phần tiếp theo của #9.  </pre>
+
+#### 4 December 2026 — Huy, startup positive control
+
+<pre>Duyệt fast-forward `feat/pa4-huy` tới `2956402` và chuẩn bị entry point `npm start` tối thiểu dùng `createApp()` hiện có. Kiểm chứng ca cấu hình hợp lệ bằng HTTP thật trên Node 22, báo cổng và địa chỉ bind. Dừng trước triển khai kiểm tra `JWT_SECRET`, thao tác DB, commit và push.  </pre>
+
+#### 4 December 2026 — Huy, local startup commit approval
+
+<pre>Duyệt kiểm tra diff và commit local phần `npm start` cùng hồ sơ kiểm chứng. Chạy lại ca HTTP hợp lệ trên Node 22 và báo SHA. Dừng trước test hoặc triển khai kiểm tra `JWT_SECRET`, thao tác DB và push.  </pre>
