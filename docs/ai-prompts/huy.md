@@ -1845,3 +1845,7 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, protected draft read RED request
 
 <pre>Từ `main@c9a3600`, viết và chạy bài RED cho `GET /api/campaign/draft`. Dùng `PUT` để lưu form chưa hoàn chỉnh, rồi kiểm tra Executive đọc lại đúng bản nháp và Applicant nhận `403`. Ghi kết quả rồi chờ tôi duyệt triển khai.  </pre>
+
+### 4 December 2026 — Huy, protected draft read implementation approval
+
+<pre>Duyệt triển khai `GET /api/campaign/draft` từ RED `443b525`. Trả đúng bản nháp đã lưu cho Executive và `403 FORBIDDEN` cho Applicant theo hợp đồng. Giữ nguyên bài test, chạy GREEN và hồi quy, rồi commit, push và mở PR với `Refs #10`.  </pre>

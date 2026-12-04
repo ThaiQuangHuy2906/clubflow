@@ -1,6 +1,47 @@
 import { ApiError, validationError } from '../middleware/errors.js';
 import { compareInstants } from './validation.js';
 
+const formatServerTime = `rtrim(rtrim(to_char(server_time AT TIME ZONE INTERVAL '7 hours',
+                                'YYYY-MM-DD"T"HH24:MI:SS.US'), '0'), '.') || '+07:00'`;
+
+export async function readCampaignDraft(pool) {
+  const {
+    rows: [state],
+  } = await pool.query(
+    `SELECT draft.campaign_id AS "campaignId",
+            CASE WHEN draft.campaign_id IS NOT NULL THEN jsonb_build_object(
+              'name', draft.name, 'hostClub', draft.host_club, 'description', draft.description,
+              'instructions', draft.instructions, 'opensAt', draft.opens_at, 'closesAt', draft.closes_at,
+              'departments', COALESCE((
+                SELECT jsonb_agg(jsonb_build_object(
+                  'id', department.id, 'name', department.name,
+                  'positions', COALESCE((
+                    SELECT jsonb_agg(jsonb_build_object(
+                      'id', position.position_id, 'name', position.name, 'quota', position.quota,
+                      'description', position.description, 'requirements', position.requirements
+                    ) ORDER BY position.sort_order)
+                    FROM snapshot_positions position
+                    WHERE position.campaign_id = department.campaign_id
+                      AND position.kind = department.kind AND position.department_id = department.id
+                  ), '[]'::jsonb)
+                ) ORDER BY department.sort_order)
+                FROM departments department
+                WHERE department.campaign_id = draft.campaign_id AND department.kind = draft.kind
+              ), '[]'::jsonb)
+            ) END AS draft,
+            EXISTS (SELECT 1 FROM campaign_snapshots
+                    WHERE campaign_id = campaign.id AND kind = 'published') AS published,
+            campaign.schedule_locked AS locked, ${formatServerTime} AS "serverTime",
+            campaign.can_begin AS "canBegin"
+     FROM campaigns campaign
+     LEFT JOIN campaign_snapshots draft ON draft.campaign_id = campaign.id AND draft.kind = 'draft'
+     WHERE campaign.id = $1`,
+    ['CF-2026-01'],
+  );
+  if (!state) throw new Error('The campaign runtime row is missing.');
+  return state;
+}
+
 async function checkCampaignDates(client, campaignId, closesAt) {
   if (!closesAt) return;
   const {
@@ -91,8 +132,7 @@ export async function saveCampaign(client, campaignId, draft, publish) {
     rows: [state],
   } = await client.query(
     `UPDATE campaigns SET can_begin = false WHERE id = $1
-     RETURNING rtrim(rtrim(to_char(server_time AT TIME ZONE INTERVAL '7 hours',
-               'YYYY-MM-DD"T"HH24:MI:SS.US'), '0'), '.') || '+07:00' AS "serverTime",
+     RETURNING ${formatServerTime} AS "serverTime",
        EXISTS (SELECT 1 FROM campaign_snapshots WHERE campaign_id = $1 AND kind = 'published') AS published`,
     [campaignId],
   );

@@ -1026,3 +1026,19 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Commands and actual results.** In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft-read.test.js` exited 1 with one failure and zero skips. The database comparison passed. The response matrix expected 200 for the Executive and 403 FORBIDDEN for the Applicant. Both requests returned JSON 404 NOT_FOUND from the Express fallback. `npm test` reproduced the same failure with 24 passes, one failure and zero skips, TODOs or cancellations. The integrated draft-save and publication tests passed. Format and lint exited 0. Verified removal of the test schemas, isolated PostgreSQL instance and temporary drive alias.
 
 **Human decision and limits.** This checkpoint establishes the missing GET behavior. The saved-envelope and exact refusal assertions are ready for the GREEN run after implementation approval. The comparison at RED applies to the two 404 responses. The reviewed route and previous test blobs are the baseline.
+
+### S4 protected draft read GREEN
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5, Express 5.3.0 and PostgreSQL 17.12. Started from clean RED `443b525fc1f157ad5050b9bcb442ca7c51cb0fe7` on `feat/pa4-huy`, based on main `c9a3600`. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-protected-draft-read-implementation-approval)
+
+**Asked for and approved.** Implement GET /api/campaign/draft so the Executive can reload the saved draft and the Applicant receives 403. Run the unchanged RED and regressions, then commit, push and open a PR with `Refs #10`.
+
+**Kept and changed.** Reused the same database-backed Executive guard as the draft and publication writes. The GET rejects query parameters and request bodies after authorization. One PostgreSQL statement selects the stored draft, ordered departments and positions, and campaign flags from the same committed view. The response is private with `Cache-Control: no-store`. Read and write envelopes use the same UTC+7 clock expression. The test and prior publication and draft-save tests exactly match the RED baseline.
+
+**Commands and actual results.**
+
+- In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft-read.test.js` exited 0 on PostgreSQL 17.12. The PUT control returned 200. The Executive then received the saved draft and complete envelope with 200. The Applicant received the contracted 403 FORBIDDEN reply. Comparing both snapshots and the campaign runtime after the reads showed the same values.
+- `npm test` passed 25 of 25 with zero failures, skips, TODOs or cancellations, including draft-save and publication regressions. `npm run format:check` and `npm run lint` exited 0.
+- Three extra real HTTP probes passed. They checked 401 for omitted and invalid credentials, 403 for disallowed roles, field-specific 400 for a query or GET body, no-store caching, and both demo booleans false outside demo mode. After a real demo reset the Executive received a null draft and ID, then read back the first saved draft. A confirmed draft remained readable with `locked: true` while PUT returned 409 LOCKED. With a writer waiting on the PostgreSQL campaign lock, GET returned the previously committed envelope. After the draft write committed, GET returned the new saved envelope. Verified cleanup of the isolated test instances and drive aliases.
+
+**Human decision and limits.** This checkpoint covers the protected draft read and both campaign-write regressions. The public projection and full browser acceptance have separate #10 checkpoints. Merge requires review of the exact PR head.
