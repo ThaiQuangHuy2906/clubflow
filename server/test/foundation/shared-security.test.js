@@ -3,7 +3,9 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { createAppFixture } from '../helpers/app-fixture.js';
 
-const { accounts } = JSON.parse(await readFile(new URL('../../../mock/data/seed.json', import.meta.url), 'utf8'));
+const { accounts } = JSON.parse(
+  await readFile(new URL('../../../mock/data/seed.json', import.meta.url), 'utf8'),
+);
 
 test('S1 login accepts a bound email containing an apostrophe and denies a different address', async (t) => {
   const fixture = await createAppFixture(t);

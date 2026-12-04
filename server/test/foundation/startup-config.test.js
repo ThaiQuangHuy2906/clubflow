@@ -34,9 +34,11 @@ async function startEntryPoint(t, overrides = {}) {
 
   let stdout = '';
   let stderr = '';
-  child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
-  const listening = new Promise(resolve => {
-    child.stdout.setEncoding('utf8').on('data', chunk => {
+  child.stderr.setEncoding('utf8').on('data', (chunk) => {
+    stderr += chunk;
+  });
+  const listening = new Promise((resolve) => {
+    child.stdout.setEncoding('utf8').on('data', (chunk) => {
       stdout += chunk;
       const match = /^ClubFlow API listening on 0\.0\.0\.0:(\d+)\r?\n/m.exec(stdout);
       if (match) resolve({ port: Number(match[1]) });
@@ -61,7 +63,7 @@ function readUnknownRoute(port) {
   return fetch(`http://127.0.0.1:${port}/api/no-such-route`, { signal: AbortSignal.timeout(5000) });
 }
 
-test('startup serves HTTP with valid marking settings', async t => {
+test('startup serves HTTP with valid marking settings', async (t) => {
   const result = await startEntryPoint(t);
   assert.ok(result.port > 0, 'Expected the configured server to listen');
   const response = await readUnknownRoute(result.port);
@@ -81,7 +83,7 @@ const invalidSettings = [
 ];
 
 for (const [setting, value, description] of invalidSettings) {
-  test(`startup rejects ${setting} when it ${description}`, async t => {
+  test(`startup rejects ${setting} when it ${description}`, async (t) => {
     const result = await startEntryPoint(t, { [setting]: value });
     if (result.port) {
       const response = await readUnknownRoute(result.port);

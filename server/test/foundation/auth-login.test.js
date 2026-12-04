@@ -23,7 +23,9 @@ async function readDemoState(pool) {
 async function startLoginFixture(t) {
   const { pool, seed, uploadDir } = await createSeedFixture(t);
   await seed();
-  const { rows } = await pool.query('SELECT id, name, role FROM accounts WHERE email = $1', [applicant.email]);
+  const { rows } = await pool.query('SELECT id, name, role FROM accounts WHERE email = $1', [
+    applicant.email,
+  ]);
   assert.deepEqual(rows, [expectedUser], 'The isolated seed must contain the authorized account');
   const before = await readDemoState(pool);
   assert.equal(before.can_begin, true);
@@ -54,18 +56,27 @@ async function postLogin(origin, body) {
 test('C2 signs in a seeded account with its current identity and an expiring HS256 token', async (t) => {
   const { origin, pool, before, jwtSecret } = await startLoginFixture(t);
   const startedAt = Math.floor(Date.now() / 1000);
-  const response = await postLogin(origin, JSON.stringify({ ...credentials, email: applicant.email.toUpperCase() }));
+  const response = await postLogin(
+    origin,
+    JSON.stringify({ ...credentials, email: applicant.email.toUpperCase() }),
+  );
   const finishedAt = Math.floor(Date.now() / 1000);
 
   assert.deepEqual(await readDemoState(pool), before);
-  assert.equal(response.status, 200, 'Valid seeded credentials must sign in (received ' + response.body.error?.code + ')');
+  assert.equal(
+    response.status,
+    200,
+    'Valid seeded credentials must sign in (received ' + response.body.error?.code + ')',
+  );
   assert.deepEqual(response.body.user, expectedUser);
   const { token } = response.body;
   assert.ok(typeof token === 'string' && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(token), 'Expected a signed JWT');
   const [header, payload, signature] = token.split('.');
   assert.equal(JSON.parse(Buffer.from(header, 'base64url')).alg, 'HS256');
 
-  const expectedSignature = createHmac('sha256', jwtSecret).update(header + '.' + payload).digest('base64url');
+  const expectedSignature = createHmac('sha256', jwtSecret)
+    .update(header + '.' + payload)
+    .digest('base64url');
   assert.ok(signature === expectedSignature, 'The configured secret must verify the JWT signature');
   const claims = JSON.parse(Buffer.from(payload, 'base64url'));
   assert.equal(claims.sub, applicant.id);
@@ -87,14 +98,19 @@ test('C2 rejects bad credentials and invalid login input without changing the de
   }
 
   assert.deepEqual(await readDemoState(pool), before);
-  assert.deepEqual(responses.map(({ status, body }) => [status, body.error?.code ?? null]), [
-    [200, null],
-    [401, 'UNAUTHENTICATED'],
-    [401, 'UNAUTHENTICATED'],
-    [400, 'VALIDATION'],
-    [400, 'VALIDATION'],
-  ]);
-  const rejectedCredentials = { error: { code: 'UNAUTHENTICATED', message: 'Invalid email or password.', fields: {} } };
+  assert.deepEqual(
+    responses.map(({ status, body }) => [status, body.error?.code ?? null]),
+    [
+      [200, null],
+      [401, 'UNAUTHENTICATED'],
+      [401, 'UNAUTHENTICATED'],
+      [400, 'VALIDATION'],
+      [400, 'VALIDATION'],
+    ],
+  );
+  const rejectedCredentials = {
+    error: { code: 'UNAUTHENTICATED', message: 'Invalid email or password.', fields: {} },
+  };
   assert.deepEqual(responses[1].body, rejectedCredentials);
   assert.deepEqual(responses[2].body, rejectedCredentials);
   assert.equal(typeof responses[3].body.error.fields.role, 'string');

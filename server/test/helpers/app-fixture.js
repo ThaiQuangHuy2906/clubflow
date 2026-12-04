@@ -8,7 +8,9 @@ import { withTransaction } from '../../src/db/transaction.js';
 import { startHttpServer } from './http.js';
 import { createSeedFixture } from './seed-fixture.js';
 
-const { accounts } = JSON.parse(await readFile(new URL('../../../mock/data/seed.json', import.meta.url), 'utf8'));
+const { accounts } = JSON.parse(
+  await readFile(new URL('../../../mock/data/seed.json', import.meta.url), 'utf8'),
+);
 const stages = new Set(['direct', 'reviewed', 'confirmed', 'past-interviews']);
 const interviewDate = '2026-11-24';
 const afterClose = '2026-11-21T00:00:00+07:00';
@@ -29,8 +31,8 @@ async function prepareConfirmedSchedule(client, id) {
       [id, application, slot, interviewer, room],
     );
     await client.query(
-      'INSERT INTO interviews (campaign_id, id, application_id, interviewer_id, room_id, interview_date, start_time, end_time) '
-        + 'VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
+      'INSERT INTO interviews (campaign_id, id, application_id, interviewer_id, room_id, interview_date, start_time, end_time) ' +
+        'VALUES ($1, $2, $3, $4, $5, $6, $7, $8)',
       [id, 'IV-' + application, application, interviewer, room, interviewDate, start, end],
     );
   }
@@ -56,7 +58,13 @@ export async function createAppFixture(t, { stage = 'direct' } = {}) {
     });
   }
 
-  const config = { ...readConfig(), databaseUrl, uploadDir, demoEnabled: true, jwtSecret: randomBytes(32).toString('hex') };
+  const config = {
+    ...readConfig(),
+    databaseUrl,
+    uploadDir,
+    demoEnabled: true,
+    jwtSecret: randomBytes(32).toString('hex'),
+  };
   const baseUrl = await startHttpServer(t, createApp({ pool, config }));
 
   async function login(alias) {
@@ -86,7 +94,9 @@ export async function createAppFixture(t, { stage = 'direct' } = {}) {
     });
     assert.equal(response.status, 200, 'The confirmed fixture must advance through the live API');
     assert.deepEqual(await response.json(), {
-      action: 'pastInterviews', serverTime: '2026-11-24T12:01:00+07:00', canBegin: false,
+      action: 'pastInterviews',
+      serverTime: '2026-11-24T12:01:00+07:00',
+      canBegin: false,
     });
   }
 

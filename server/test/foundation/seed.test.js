@@ -14,23 +14,35 @@ async function readDemoState(pool, uploadDir) {
     `SELECT to_regclass('accounts') IS NOT NULL AS accounts,
             to_regclass('applications') IS NOT NULL AS applications`,
   );
-  assert.deepEqual(existence.rows[0], { accounts: true, applications: true }, 'Seed must create the demo relations');
+  assert.deepEqual(
+    existence.rows[0],
+    { accounts: true, applications: true },
+    'Seed must create the demo relations',
+  );
 
-  const { rows: accounts } = await pool.query('SELECT id, email, role, password_hash FROM accounts ORDER BY id');
+  const { rows: accounts } = await pool.query(
+    'SELECT id, email, role, password_hash FROM accounts ORDER BY id',
+  );
   assert.equal(accounts.length, 5);
   for (const expected of fixtures.accounts) {
     const account = accounts.find((item) => item.id === expected.id);
     assert.ok(account, `Missing expected demo account ${expected.id}`);
     assert.equal(account.email, expected.email);
     assert.equal(account.role, expected.role);
-    assert.ok(typeof account.password_hash === 'string' && account.password_hash.length > 32, 'Expected a password hash');
+    assert.ok(
+      typeof account.password_hash === 'string' && account.password_hash.length > 32,
+      'Expected a password hash',
+    );
     assert.ok(account.password_hash !== expected.password, 'Demo password must be hashed');
   }
 
   const { rows: applications } = await pool.query(
     'SELECT id, campaign_id, applicant_id, position_id, private_note, cv_file_name, cv_storage_key FROM applications ORDER BY id',
   );
-  assert.deepEqual(applications.map((item) => item.id), ['A01', 'A02', 'A03']);
+  assert.deepEqual(
+    applications.map((item) => item.id),
+    ['A01', 'A02', 'A03'],
+  );
   assert.equal(applications[0].private_note, 'PA4 internal: verify the Content writing sample.');
 
   const fileDigests = [];
@@ -52,9 +64,12 @@ async function readDemoState(pool, uploadDir) {
 
   return {
     accounts: accounts.map(({ id, email, role }) => ({ id, email, role })),
-    applications: applications.map(({ id, applicant_id, position_id, private_note }) => (
-      { id, applicantId: applicant_id, positionId: position_id, privateNote: private_note }
-    )),
+    applications: applications.map(({ id, applicant_id, position_id, private_note }) => ({
+      id,
+      applicantId: applicant_id,
+      positionId: position_id,
+      privateNote: private_note,
+    })),
     fileDigests,
   };
 }
@@ -79,11 +94,17 @@ test('seed restores the business clock, creation eligibility and A04 counter', a
   );
   await seed();
 
-  const { rows: [campaign] } = await pool.query(
+  const {
+    rows: [campaign],
+  } = await pool.query(
     'SELECT server_time, can_begin, next_application_number FROM campaigns WHERE id = $1',
     ['CF-2026-01'],
   );
   assert.equal(campaign.server_time.toISOString(), '2026-11-16T01:00:00.000Z');
   assert.equal(campaign.can_begin, true);
-  assert.equal(campaign.next_application_number, 4, 'A03 is already seeded, so the next application must be A04');
+  assert.equal(
+    campaign.next_application_number,
+    4,
+    'A03 is already seeded, so the next application must be A04',
+  );
 });

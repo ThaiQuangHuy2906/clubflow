@@ -1,5 +1,7 @@
 export async function lockCampaign(client) {
-  const { rows: [campaign] } = await client.query('SELECT * FROM campaigns WHERE id = $1 FOR UPDATE', ['CF-2026-01']);
+  const {
+    rows: [campaign],
+  } = await client.query('SELECT * FROM campaigns WHERE id = $1 FOR UPDATE', ['CF-2026-01']);
   if (!campaign) throw new Error('The campaign runtime row is missing.');
   return campaign;
 }

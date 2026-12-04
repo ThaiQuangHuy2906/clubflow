@@ -4,18 +4,24 @@ import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth
 import { ApiError, validationError } from '../middleware/errors.js';
 
 const clockSteps = new Map([
-  ['pastClose', {
-    select: `SELECT (closes_at::timestamptz + INTERVAL '1 minute')::text AS target
+  [
+    'pastClose',
+    {
+      select: `SELECT (closes_at::timestamptz + INTERVAL '1 minute')::text AS target
              FROM campaign_snapshots WHERE campaign_id = $1 AND kind = 'published'`,
-    missingCode: 'CAMPAIGN_REQUIRED',
-    missingMessage: 'Publish the campaign first.',
-  }],
-  ['pastInterviews', {
-    select: `SELECT (((interview_date + end_time) AT TIME ZONE INTERVAL '7 hours') + INTERVAL '1 minute')::text AS target
+      missingCode: 'CAMPAIGN_REQUIRED',
+      missingMessage: 'Publish the campaign first.',
+    },
+  ],
+  [
+    'pastInterviews',
+    {
+      select: `SELECT (((interview_date + end_time) AT TIME ZONE INTERVAL '7 hours') + INTERVAL '1 minute')::text AS target
              FROM interview_setups WHERE campaign_id = $1`,
-    missingCode: 'SETUP_REQUIRED',
-    missingMessage: 'Save interview setup first.',
-  }],
+      missingCode: 'SETUP_REQUIRED',
+      missingMessage: 'Save interview setup first.',
+    },
+  ],
 ]);
 
 function readAction(request) {
@@ -53,7 +59,9 @@ async function beginCreation(client, campaign) {
 
 async function advanceClock(client, campaignId, action) {
   const step = clockSteps.get(action);
-  const { rows: [clock] } = await client.query(step.select, [campaignId]);
+  const {
+    rows: [clock],
+  } = await client.query(step.select, [campaignId]);
   if (!clock) throw new ApiError(409, step.missingCode, step.missingMessage);
 
   const { rowCount } = await client.query(
@@ -74,7 +82,9 @@ async function advanceClock(client, campaignId, action) {
 }
 
 async function readStepResult(client, campaignId, action) {
-  const { rows: [result] } = await client.query(
+  const {
+    rows: [result],
+  } = await client.query(
     `SELECT rtrim(rtrim(to_char(server_time AT TIME ZONE INTERVAL '7 hours',
                'YYYY-MM-DD"T"HH24:MI:SS.US'), '0'), '.') || '+07:00' AS "serverTime",
             can_begin AS "canBegin"

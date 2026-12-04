@@ -19,9 +19,14 @@ function verifiedSubject(authorization, secret) {
     throw unauthenticated();
   }
   if (
-    typeof claims?.sub !== 'string' || !claims.sub || claims.sub.includes('\0') ||
-    !Number.isSafeInteger(claims.iat) || claims.iat > now ||
-    !Number.isSafeInteger(claims.exp) || claims.exp <= claims.iat || claims.exp - claims.iat > 86_400
+    typeof claims?.sub !== 'string' ||
+    !claims.sub ||
+    claims.sub.includes('\0') ||
+    !Number.isSafeInteger(claims.iat) ||
+    claims.iat > now ||
+    !Number.isSafeInteger(claims.exp) ||
+    claims.exp <= claims.iat ||
+    claims.exp - claims.iat > 86_400
   ) {
     throw unauthenticated();
   }
@@ -31,7 +36,9 @@ function verifiedSubject(authorization, secret) {
 async function readUser(database, authorization, secret, lock = false) {
   const subject = verifiedSubject(authorization, secret);
   const statement = lock ? selectAccount + ' FOR SHARE' : selectAccount;
-  const { rows: [user] } = await database.query(statement, [subject]);
+  const {
+    rows: [user],
+  } = await database.query(statement, [subject]);
   if (!user) throw unauthenticated();
   return user;
 }

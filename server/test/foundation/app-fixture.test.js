@@ -9,7 +9,9 @@ async function schemaFromEachConnection(pool) {
   try {
     second = await pool.connect();
     const rows = await Promise.all(
-      [first, second].map((client) => client.query('SELECT current_schema() AS name, pg_backend_pid() AS backend')),
+      [first, second].map((client) =>
+        client.query('SELECT current_schema() AS name, pg_backend_pid() AS backend'),
+      ),
     );
     assert.notEqual(rows[0].rows[0].backend, rows[1].rows[0].backend);
     return rows.map(({ rows: [row] }) => row.name);
@@ -53,7 +55,9 @@ test('foundation isolates direct and reviewed fixtures on separate SQL schemas a
   });
   assert.equal(response.status, 200);
   assert.equal((await response.json()).serverTime, '2026-11-21T00:00:00+07:00');
-  const { rows: [control] } = await reviewed.pool.query('SELECT server_time, schedule_locked FROM campaigns');
+  const {
+    rows: [control],
+  } = await reviewed.pool.query('SELECT server_time, schedule_locked FROM campaigns');
   assert.equal(control.server_time.toISOString(), '2026-11-16T01:00:00.000Z');
   assert.equal(control.schedule_locked, false);
 });

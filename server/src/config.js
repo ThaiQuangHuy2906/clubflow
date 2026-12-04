@@ -22,7 +22,8 @@ function readPort(value = '3001') {
 function readDatabaseUrl(value) {
   const parsed = URL.parse(value ?? '');
   if (
-    !parsed || !/^postgres(?:ql)?:\/\//i.test(value) ||
+    !parsed ||
+    !/^postgres(?:ql)?:\/\//i.test(value) ||
     !(parsed.hostname || parsed.searchParams.get('host')) ||
     parsed.pathname.length <= 1
   ) {
@@ -49,7 +50,11 @@ function readAppToday(value = '2026-11-16T08:00:00+07:00') {
   const isoInstant = /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
   const day = instant.slice(0, 10);
   const utcMidnight = new Date(day + 'T00:00:00Z').toJSON();
-  if (!isoInstant.test(instant) || !Number.isFinite(Date.parse(instant)) || utcMidnight?.slice(0, 10) !== day) {
+  if (
+    !isoInstant.test(instant) ||
+    !Number.isFinite(Date.parse(instant)) ||
+    utcMidnight?.slice(0, 10) !== day
+  ) {
     throw new Error('APP_TODAY must be an ISO date or timestamp with an explicit UTC offset.');
   }
   return instant;
