@@ -19,7 +19,10 @@ async function seedAccounts(client, accounts) {
 async function seedCampaign(client, campaignId, campaign) {
   for (const department of campaign.departments) {
     for (const position of department.positions) {
-      await client.query('INSERT INTO positions (campaign_id, id) VALUES ($1, $2)', [campaignId, position.id]);
+      await client.query('INSERT INTO positions (campaign_id, id) VALUES ($1, $2)', [
+        campaignId,
+        position.id,
+      ]);
     }
   }
 
@@ -28,8 +31,16 @@ async function seedCampaign(client, campaignId, campaign) {
       `INSERT INTO campaign_snapshots
          (campaign_id, kind, name, host_club, description, instructions, opens_at, closes_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-      [campaignId, kind, campaign.name, campaign.hostClub, campaign.description,
-        campaign.instructions, campaign.opensAt, campaign.closesAt],
+      [
+        campaignId,
+        kind,
+        campaign.name,
+        campaign.hostClub,
+        campaign.description,
+        campaign.instructions,
+        campaign.opensAt,
+        campaign.closesAt,
+      ],
     );
     for (const [departmentOrder, department] of campaign.departments.entries()) {
       await client.query(
@@ -41,8 +52,17 @@ async function seedCampaign(client, campaignId, campaign) {
           `INSERT INTO snapshot_positions
              (campaign_id, kind, position_id, department_id, name, quota, description, requirements, sort_order)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-          [campaignId, kind, position.id, department.id, position.name, position.quota,
-            position.description, position.requirements, positionOrder],
+          [
+            campaignId,
+            kind,
+            position.id,
+            department.id,
+            position.name,
+            position.quota,
+            position.description,
+            position.requirements,
+            positionOrder,
+          ],
         );
       }
     }
@@ -59,10 +79,11 @@ async function seedInterviewSetup(client, campaignId, rooms, settings) {
     [campaignId, settings.date, settings.start, settings.end, settings.durationMinutes],
   );
   for (const [order, roomId] of settings.roomIds.entries()) {
-    await client.query(
-      'INSERT INTO campaign_rooms (campaign_id, room_id, sort_order) VALUES ($1, $2, $3)',
-      [campaignId, roomId, order],
-    );
+    await client.query('INSERT INTO campaign_rooms (campaign_id, room_id, sort_order) VALUES ($1, $2, $3)', [
+      campaignId,
+      roomId,
+      order,
+    ]);
   }
   for (const [order, person] of settings.interviewers.entries()) {
     await client.query(
@@ -103,9 +124,22 @@ async function seedApplications(client, { campaignId, applications, accounts }, 
          campaign_id, id, applicant_id, position_id, student_name, student_number, faculty,
          email, phone, motivation, submitted_at, private_note, cv_storage_key, cv_size_bytes
        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
-      [campaignId, app.id, app.applicantId, app.positionId, studentName, studentNumber, faculty,
-        email, phone, app.motivation, app.submittedAt,
-        app.id === 'A01' ? 'PA4 internal: verify the Content writing sample.' : '', key, size],
+      [
+        campaignId,
+        app.id,
+        app.applicantId,
+        app.positionId,
+        studentName,
+        studentNumber,
+        faculty,
+        email,
+        phone,
+        app.motivation,
+        app.submittedAt,
+        app.id === 'A01' ? 'PA4 internal: verify the Content writing sample.' : '',
+        key,
+        size,
+      ],
     );
     for (const [order, windowId] of app.availabilityWindowIds.entries()) {
       await client.query(

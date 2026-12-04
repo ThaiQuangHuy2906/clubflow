@@ -44,10 +44,9 @@ export function createRouter({ pool, config }) {
 
   router.post('/auth/login', express.json({ limit: '8kb' }), async (request, response) => {
     const { email, password } = readCredentials(request);
-    const { rows: [account] } = await pool.query(
-      'SELECT id, name, role, password_hash FROM accounts WHERE email = $1',
-      [email],
-    );
+    const {
+      rows: [account],
+    } = await pool.query('SELECT id, name, role, password_hash FROM accounts WHERE email = $1', [email]);
     if (!(await verifyPassword(password, account?.password_hash))) {
       throw new ApiError(401, 'UNAUTHENTICATED', 'Invalid email or password.');
     }

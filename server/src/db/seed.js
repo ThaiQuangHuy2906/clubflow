@@ -65,7 +65,9 @@ async function seedDemo(pool, { appToday, uploadDir }) {
   try {
     previousKeys = await withTransaction(pool, async (client) => {
       // Serialize seed invocations that target the same schema.
-      await client.query("SELECT pg_advisory_xact_lock(hashtext('clubflow.seed'), hashtext(current_schema()))");
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtext('clubflow.seed'), hashtext(current_schema()))",
+      );
       await client.query(schema);
       const retiredKeys = await replaceDemoRecords(client, seed, appToday, writeDemoCv);
       readyToCommit = true;

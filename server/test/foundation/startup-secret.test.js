@@ -29,9 +29,11 @@ async function observeStartup(t, secret) {
 
   let stdout = '';
   let stderr = '';
-  child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
-  const listening = new Promise(resolve => {
-    child.stdout.setEncoding('utf8').on('data', chunk => {
+  child.stderr.setEncoding('utf8').on('data', (chunk) => {
+    stderr += chunk;
+  });
+  const listening = new Promise((resolve) => {
+    child.stdout.setEncoding('utf8').on('data', (chunk) => {
       stdout += chunk;
       const match = /^ClubFlow API listening on 0\.0\.0\.0:(\d+)\r?\n/m.exec(stdout);
       if (match) resolve(Number(match[1]));
@@ -40,7 +42,7 @@ async function observeStartup(t, secret) {
   let timer;
   try {
     return await Promise.race([
-      listening.then(port => ({ port })),
+      listening.then((port) => ({ port })),
       closed.then(([code, signal]) => ({ code, signal, output: stdout + stderr })),
       new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('No startup decision within 10 seconds')), 10_000);
@@ -55,7 +57,7 @@ async function readUnknownRoute(port) {
   return fetch(`http://127.0.0.1:${port}/api/no-such-route`, { signal: AbortSignal.timeout(5000) });
 }
 
-test('S2 a valid JWT_SECRET starts the real HTTP server', async t => {
+test('S2 a valid JWT_SECRET starts the real HTTP server', async (t) => {
   const result = await observeStartup(t, randomBytes(32).toString('hex'));
   assert.ok(result.port > 0, 'Expected a listening server');
   const response = await readUnknownRoute(result.port);
@@ -66,13 +68,19 @@ test('S2 a valid JWT_SECRET starts the real HTTP server', async t => {
   });
 });
 
-for (const [label, secret] of [['missing', undefined], ['empty', ''], ['whitespace-only', ' \t ']]) {
-  test(`S2 startup refuses JWT_SECRET when ${label}`, async t => {
+for (const [label, secret] of [
+  ['missing', undefined],
+  ['empty', ''],
+  ['whitespace-only', ' \t '],
+]) {
+  test(`S2 startup refuses JWT_SECRET when ${label}`, async (t) => {
     const result = await observeStartup(t, secret);
     if (result.port) {
       const response = await readUnknownRoute(result.port);
       await response.arrayBuffer();
-      assert.fail(`Expected startup refusal for ${label} JWT_SECRET; server answered HTTP ${response.status}`);
+      assert.fail(
+        `Expected startup refusal for ${label} JWT_SECRET; server answered HTTP ${response.status}`,
+      );
     }
     assert.equal(result.signal, null);
     assert.ok(Number.isInteger(result.code) && result.code !== 0, 'Expected nonzero startup exit');

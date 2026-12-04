@@ -1,0 +1,56 @@
+name: PA4
+
+'on': [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: clubflow_ci
+          POSTGRES_DB: clubflow_ci
+          POSTGRES_PASSWORD: ${{ github.run_id }}
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U clubflow_ci -d clubflow_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+      - name: Check server dependency lock
+        run: node checks/pa4-foundation.mjs
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci --ignore-scripts
+      - name: Check formatting
+        working-directory: server
+        run: npm run format:check
+      - name: Lint server
+        working-directory: server
+        run: npm run lint
+      - name: Test real HTTP with PostgreSQL
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://clubflow_ci:${{ github.run_id }}@127.0.0.1:${{ job.services.postgres.ports[5432] }}/clubflow_ci
+        run: |
+          PA4_SIGNING_SECRET="$(openssl rand -hex 32)"
+          printf '::add-mask::%s\n' "$PA4_SIGNING_SECRET"
+          export JWT_SECRET="$PA4_SIGNING_SECRET"
+          npm test
+      - name: Test client logic and mock regressions
+        run: node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs
+      - name: Build Vite client
+        working-directory: client
+        run: |
+          npm ci --ignore-scripts
+          npm run build

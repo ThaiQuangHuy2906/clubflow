@@ -136,6 +136,10 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **S4 and demo steps GREEN.** Huy approved implementation from `d1b74ba`. All 18 unchanged tests passed on Node 22.23.5 and PostgreSQL 17.12. The demo router verifies HS256 and expiry, checks the current role again after locking the campaign, and performs clock and reset operations on one PostgreSQL client. The real entry point refused an Executive demoted while waiting, preserved the clock on restart, and rolled back the reset when PostgreSQL denied the last delete. Four concurrent reset requests returned one 200 and three 409s. Router handoff, feature authorization coverage and CI remain open. [Commands and results](docs/ai-logs/huy.md#s4-and-demo-steps-green)
 
+**Shared router and fixture candidate.** Huy reviewed [PR #24](https://github.com/ThaiQuangHuy2906/clubflow/pull/24) at `d2d8d30`. Its verified merge commit is `acede1038da0ff6514b14dbcba65745e9f0f64a1`. The candidate mounts the three empty feature routers and supplies direct, reviewed, confirmed and past-interviews fixtures. All 22 local tests passed on Node 22.23.5 and PostgreSQL 17.12. S1 and S3 regressions of the existing routes ran GREEN. [Handoff draft](checks/pa4-foundation.md) · [Verification](docs/ai-logs/huy.md#router-mounts-and-fixtures)
+
+**Foundation quality gates candidate.** Format and lint passed locally. The real server suite passed 22 of 22 with zero skips on PostgreSQL 17.12. A controlled format defect, lint violation and failed assertion each returned exit 1. The reporter also rejects empty files, skips and TODOs. The client and mock regressions passed 14 of 14, and all five real C2 browser sign-ins reached their role homes. The workflow and fixtures await exact-head review and integration before release to the feature owners. [Checks and limits](docs/ai-logs/huy.md#foundation-quality-gates)
+
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
 | PORT | 3001. Listen on all interfaces. The test harness can request a free port. |
