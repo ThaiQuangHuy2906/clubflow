@@ -1,3 +1,5 @@
+import { clearCampaignRecords } from './campaign.js';
+
 async function seedAccounts(client, accounts) {
   for (const { id, email, name, role, profile, passwordHash } of accounts) {
     await client.query(
@@ -133,14 +135,7 @@ export async function replaceDemoRecords(client, seed, appToday, writeCv) {
        results_published_at = EXCLUDED.results_published_at`,
     [campaignId, appToday, applications.length + 1],
   );
-  const { rows: previousFiles } = await client.query(
-    'DELETE FROM applications WHERE campaign_id = $1 RETURNING cv_storage_key',
-    [campaignId],
-  );
-  await client.query('DELETE FROM schedules WHERE campaign_id = $1', [campaignId]);
-  await client.query('DELETE FROM interview_setups WHERE campaign_id = $1', [campaignId]);
-  await client.query('DELETE FROM campaign_snapshots WHERE campaign_id = $1', [campaignId]);
-  await client.query('DELETE FROM positions WHERE campaign_id = $1', [campaignId]);
+  const previousFiles = await clearCampaignRecords(client, campaignId);
   await client.query('DELETE FROM accounts');
   await client.query('DELETE FROM rooms');
 
@@ -148,5 +143,5 @@ export async function replaceDemoRecords(client, seed, appToday, writeCv) {
   await seedCampaign(client, campaignId, campaign);
   await seedInterviewSetup(client, campaignId, rooms, settings);
   await seedApplications(client, seed, writeCv);
-  return previousFiles.map(({ cv_storage_key: key }) => key);
+  return previousFiles;
 }
