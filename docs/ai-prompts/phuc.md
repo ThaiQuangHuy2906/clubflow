@@ -210,3 +210,39 @@ Giống PA3
 ```
 
 Gloss: use Docker; Huy's newer message fixes the base at `60b3f73` and asks for the test name, the actual error and the tested SHA; stop at RED; use the PA3 Git identity. See [the log](../ai-logs/phuc.md#pa4-1--first-red-test-r5-first-fit).
+
+### PA4-2 · Approve the RED commit and push
+
+Date: 2026-12-04. Same session. The assistant had asked whether to commit the test and the two evidence files and push `feat/pa4-phuc`.
+
+```text
+Duyệt, commit và push
+```
+
+Gloss: approved. The RED commit is `d7a93408b53f507bd1b0f66aed682c187020ba10`.
+
+### PA4-3 · Remaining work
+
+```text
+tôi còn nhiều việc chưa làm không
+```
+
+Gloss: asks how much of my work is left.
+
+### PA4-4 · Implement without waiting for the review
+
+Date: 2026-12-04. Clean checkpoint `d7a93408b53f507bd1b0f66aed682c187020ba10`.
+
+```text
+thôi giờ bạn tự kiểm tra rồi tiếp tục viết tiếp đi, xong toàn bộ rồi Huy kiểm 1 lượt luôn. Làm full luôn
+```
+
+Gloss: check it yourself and keep writing; finish everything, then Huy reviews it all at once.
+
+Sent while the assistant was reading the contract:
+
+```text
+Có gì bỏ luôn cái quy trình đó cho đồng đội làm full toàn bộ luôn, Xong hết toàn bộ rồi Huy test 1 lượt sau
+```
+
+Gloss: drop that waiting process, do everything, Huy tests once afterwards. The assistant answered that it would stop waiting for approvals and for Huy's review, keep to my #12 scope, and still commit each test separately before its implementation. See [the log](../ai-logs/phuc.md#pa4-2--decision-implement-before-huys-review).

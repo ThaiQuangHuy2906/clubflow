@@ -95,3 +95,11 @@ Changed: Base moved from `7430f41` in the first message to `60b3f73`, following 
 Rejected: Nothing.
 Checks (Node 22.23.5, PostgreSQL 17.12, base `60b3f73`): baseline before the new file: `npm ci --ignore-scripts`, `format:check` and `lint` passed, `npm test` 29/29 with no skips. With the new file: format and lint passed; the new test fails at "The Executive must receive a generated preview", actual `404 NOT_FOUND`, expected `200`; full suite 29 passed, 1 failed (the new test). The expected rows were also compared with a replay of the same scenario on `mock/server.mjs`, which returned the same preview; the first replay failed because the assistant's scratch script sent a `revision` field that the mock rejects.
 Not done: No implementation. The test passes its response assertions only once the route exists, so its later assertions have not run against Express. Huy has not reviewed it. CI is expected to fail on this commit.
+
+## PA4-2 — Decision: implement before Huy's review
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Implement all of issue #12 without waiting; Huy reviews and tests the whole result afterwards.
+Kept: Separate test commit before each implementation commit; no push, merge or change outside my write scope without a further decision.
+Changed: Huy asked to review the first RED test (`d7a9340`) before implementation. I chose to continue without that review. The step-by-step approvals before each commit are replaced by this one instruction, so I have not inspected each diff before it was committed.
+Rejected: Dropping the test-first commit split.
+Checks: CI on `d7a9340` failed only on the new R5 test (29 passed, 1 failed).
