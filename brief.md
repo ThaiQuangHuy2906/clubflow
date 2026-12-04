@@ -2531,3 +2531,7 @@ CÁCH LÀM LIÊN TỤC\
 \- Nếu bị chặn bởi việc của Học/Phúc, tiếp tục phần độc lập của Huy. Khi hết việc có thể làm, báo đúng blocker, ai xử lý và bằng chứng cần để tiếp tục. Không làm thay dưới danh tính đồng đội. Không báo hoàn thành khi chỉ mới có code, mock hoặc kế hoạch.\
 \- Log nguyên văn yêu cầu thực tế theo thứ tự; ghi rõ lệnh, kết quả, SHA, giới hạn và quyết định của con người. Sau mỗi mốc chỉ báo ngắn: đã xong gì, bằng chứng ở đâu, đang làm tiếp gì, tôi có cần hành động không. Không dừng chỉ để đề xuất một bước đã được duyệt trong prompt này.
 ~~~~
+
+#### 4 December 2026 — Huy, S2 startup implementation approval
+
+<pre>Duyệt triển khai S2 từ RED `c8fa337`: từ chối khởi động trước khi mở cổng nếu `JWT_SECRET` thiếu, rỗng hoặc toàn khoảng trắng. Giữ nguyên test, chạy GREEN và regression, rồi tiếp tục commit, push và mở PR theo quy trình đã duyệt.  </pre>

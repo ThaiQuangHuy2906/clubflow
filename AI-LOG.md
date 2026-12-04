@@ -405,3 +405,5 @@ The unchanged 404 test reached Express under Node 22.23.5 after the approved loc
 **Startup positive control.** The npm start process on Node 22.23.5 bound 0.0.0.0:64100 and served the existing JSON 404 over loopback. The original regression passed. [Startup evidence](docs/ai-logs/huy.md#startup-positive-control)
 
 **S2 startup RED.** Four isolated process cases exercised the real startup path on Node 22.23.5. The valid-secret control passed. Missing, empty and whitespace-only secrets each allowed HTTP 404, failing all three refusal assertions. [Results and scope](docs/ai-logs/huy.md#s2-startup-red-checkpoint)
+
+**S2 startup GREEN.** After Huy approved implementation, the unchanged Node 22 suite moved from two passes and three failures to five passes. The entry point now validates JWT_SECRET before opening its listener. [Evidence](docs/ai-logs/huy.md#s2-startup-green)
