@@ -2464,3 +2464,9 @@ Append an English entry to your own log with actual date, tool, Asked for, Kept,
 #### 4 December 2026 — Huy, local contract commit approval
 
 <pre>Tôi đã review hợp đồng #8. Duyệt commit local đúng 17 tệp tài liệu trên `feat/pa4-huy`. Báo SHA và kết quả kiểm tra sau commit. Dừng trước push.  </pre>
+
+#### 4 December 2026 — Huy, contract publication and merge approvals
+
+<pre>Duyệt push `feat/pa4-huy` tại `2373f9b` và mở PR vào `main` với `Refs #8`. Xác minh SHA trên GitHub, ghi kết quả checker và dừng trước merge.  </pre>
+
+<pre>Tôi duyệt merge PR #15 tại `2373f9b` vào `main` bằng merge commit. Kiểm tra lại SHA và trạng thái CI ngay trước khi merge, rồi báo SHA tích hợp. Dừng trước issue #9.  </pre>
