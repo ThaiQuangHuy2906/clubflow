@@ -57,6 +57,7 @@ export async function createSeedFixture(t) {
   });
 
   return {
+    databaseUrl: scopedUrl.href,
     pool,
     uploadDir,
     async seed() {

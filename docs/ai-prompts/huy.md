@@ -1807,3 +1807,7 @@ CÁCH LÀM LIÊN TỤC
 #### 4 December 2026 — Huy, shared S4 and demo steps implementation approval
 
 <pre>Duyệt triển khai xác thực S4 dùng chung và `POST /api/demo/steps` từ RED `d1b74ba`. Giữ nguyên ba bài test. Xác minh JWT HS256 và hạn dùng, tra vai trò hiện tại trong PostgreSQL, rồi triển khai `beginCreation`, `pastClose` và `pastInterviews` theo hợp đồng. Dùng cùng một kết nối PostgreSQL cho giao dịch và khóa hàng chiến dịch. Chạy GREEN, hồi quy, kiểm tra yêu cầu đồng thời và rollback, rồi commit, push và mở PR với `Refs #9`.  </pre>
+
+#### 4 December 2026 — Huy, PR 24 merge and foundation continuation
+
+<pre>Tôi đã review PR #24 tại `d2d8d30` và duyệt merge bằng merge commit nếu SHA, phạm vi 11 tệp và trạng thái CI vẫn phù hợp. Xác minh SHA tích hợp rồi tiếp tục #9 theo quy trình đã duyệt.  </pre>
