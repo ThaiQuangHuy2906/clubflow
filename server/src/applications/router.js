@@ -8,6 +8,7 @@ import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth
 import { ApiError, validationError } from '../middleware/errors.js';
 import { downloadCv } from './cv-download.js';
 import { exportApplications, readApplication, readApplications } from './reads.js';
+import { publishResults, readNotifications, readResults, saveResult } from './results.js';
 import { screeningWrite } from './screening.js';
 import { parseSubmission, readSubmission } from './submission-form.js';
 
@@ -108,6 +109,10 @@ export function createRouter(services) {
   router.get('/applications/:id', applicationReaders, readApplication(services));
   router.patch('/applications/:id/screening', executiveJson, screeningWrite(services, false));
   router.post('/applications/:id/screening/publication', executiveJson, screeningWrite(services, true));
+  router.get('/results', executive, readResults(services));
+  router.put('/applications/:id/result', executiveJson, saveResult(services));
+  router.post('/results/publication', executiveJson, publishResults(services));
+  router.get('/notifications', authenticate, requireRole('Applicant'), readNotifications(services));
 
   router.post(
     '/applications',

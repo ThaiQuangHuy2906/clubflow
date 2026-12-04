@@ -737,3 +737,8 @@ Those harness attempts did not count as passing checks.
 ### Issue #11 · Results and owner notifications HTTP RED · 2026-12-04
 
 - Started from screening/CSV GREEN `66c6b2aaf0fa919d330ddce0cbec34f5a9706af7`. Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/results.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. The post-interview owner detail control passed. Executive board, owner inbox and Applicant board returned 404/404/404 instead of 200/200/403. Exit 1, one failure, zero skips and no remaining fixture schemas.
+
+### Issue #11 · Results and owner notifications HTTP GREEN · 2026-12-04
+
+- From RED `5f42c0fc16b42d85f20d0573e3f0f80447975b7e`, added the Executive board, result save, atomic campaign release and Applicant inbox. The write transaction holds the shared campaign lock, checks the current role/revision and stores notifications with the same publication instant.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/applications/*.test.js"` in `server/` on Node 22.23.1 and PostgreSQL 17.12. Exit 0, five passes and zero skips. Board/inbox/Applicant role returned 200/200/403. Verified assessment/absence conflict, rejected applicant exclusion, missing-decision blocker, stale revision, private pre-release state and concurrent/idempotent release of exactly two notices. Used the real Express API with foundation interview fixtures and a test-owned assessment row. Zero fixture schemas remained.
