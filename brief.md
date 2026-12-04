@@ -2543,3 +2543,7 @@ CÁCH LÀM LIÊN TỤC\
 #### 4 December 2026 — Huy, continue foundation verification
 
 <pre>Tiếp tục đi.</pre>
+
+#### 4 December 2026 — Huy, shared startup configuration implementation approval
+
+<pre>Duyệt triển khai kiểm tra cấu hình khởi động từ RED `f958d72`. Từ chối trước khi mở cổng ở cả 5 ca đã tái hiện, giữ nguyên bài test, bổ sung `server/.env.example` theo checklist, rồi chạy GREEN và hồi quy trước khi commit, push và mở PR.  </pre>
