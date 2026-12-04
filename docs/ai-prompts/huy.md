@@ -1825,3 +1825,11 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, R1 publication implementation approval
 
 <pre>Duyệt triển khai `POST /api/campaign/publication` từ RED `eab51b9`. Trả lỗi đúng từng trường và lưu hai bản trong cùng giao dịch khi form hợp lệ. Giữ nguyên bài test, chạy GREEN và hồi quy, rồi commit, push và mở PR với `Refs #10` theo quy trình đã duyệt.</pre>
+
+### 4 December 2026 — Huy, PR 27 merge and integrated verification
+
+<pre>Tôi đã review PR #27 tại `8a80c8c` và duyệt merge bằng merge commit nếu SHA, phạm vi 6 tệp và cả hai lượt CI vẫn khớp. Sau merge, xác minh trên SHA tích hợp.</pre>
+
+### 4 December 2026 — Huy, R1 incomplete draft RED request
+
+<pre>Từ `main@1986832`, viết và chạy bài RED cho `PUT /api/campaign/draft`. Chứng minh form chưa hoàn chỉnh vẫn lưu được và bản công khai giữ nguyên. Ghi kết quả rồi chờ tôi duyệt triển khai.  </pre>
