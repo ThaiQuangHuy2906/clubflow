@@ -116,3 +116,6 @@ Checks: format, lint and `npm test` 30/30 on Node 22.23.5 and PostgreSQL 17.12; 
 Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
 Asked for: `GET` and `PUT /api/campaign/setup` with the intake freeze and the C9 lock.
 RED: `server/test/scheduling/setup.test.js` (three R5 tests, one R7 test), all four failing with `404 NOT_FOUND` where `200` is expected.
+GREEN: `setup.js`, `input.js` and the two routes. The tests passed unchanged; `npm test` 34/34, format and lint passed, `git diff -- server/test docs/api mock` empty.
+Kept: Window rows with unchanged IDs are not deleted, because applications reference them. A refused request is compared with the frozen values before field validation, so removing a window answers `AVAILABILITY_LOCKED`.
+Changed: Nothing. Rejected: Nothing.
