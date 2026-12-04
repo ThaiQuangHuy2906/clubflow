@@ -742,3 +742,7 @@ Those harness attempts did not count as passing checks.
 
 - From RED `5f42c0fc16b42d85f20d0573e3f0f80447975b7e`, added the Executive board, result save, atomic campaign release and Applicant inbox. The write transaction holds the shared campaign lock, checks the current role/revision and stores notifications with the same publication instant.
 - Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/applications/*.test.js"` in `server/` on Node 22.23.1 and PostgreSQL 17.12. Exit 0, five passes and zero skips. Board/inbox/Applicant role returned 200/200/403. Verified assessment/absence conflict, rejected applicant exclusion, missing-decision blocker, stale revision, private pre-release state and concurrent/idempotent release of exactly two notices. Used the real Express API with foundation interview fixtures and a test-owned assessment row. Zero fixture schemas remained.
+
+### Issue #11 · Intake recovery HTTP RED · 2026-12-04
+
+- Started from results GREEN `f30f9cf7b321f098cc592f0a8f8a32b56336a199`. Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/storage.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. The duplicate, invalid upload and window refusal controls passed. Concurrent valid uploads returned 201 and 409 as expected. The interrupted file remained on disk, failing line 72. Exit 1 with one failure and no remaining fixture schemas.
