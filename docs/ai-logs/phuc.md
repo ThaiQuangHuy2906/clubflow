@@ -103,3 +103,11 @@ Kept: Separate test commit before each implementation commit; no push, merge or 
 Changed: Huy asked to review the first RED test (`d7a9340`) before implementation. I chose to continue without that review. The step-by-step approvals before each commit are replaced by this one instruction, so I have not inspected each diff before it was committed.
 Rejected: Dropping the test-first commit split.
 Checks: CI on `d7a9340` failed only on the new R5 test (29 passed, 1 failed).
+
+## PA4-3 — R5 first-fit GREEN
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Implement against the RED test `d7a9340`.
+Kept: `POST /api/schedule/draft` generation in `server/src/scheduling/` (grid, interval helpers, parameterized reads, first-fit in submission order).
+Changed: Nothing.
+Rejected: Nothing.
+Checks: format, lint and `npm test` 30/30 on Node 22.23.5 and PostgreSQL 17.12; `git diff -- server/test` empty.
