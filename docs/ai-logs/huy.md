@@ -962,3 +962,43 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Rejected and corrected.** The first extra probe assumed the seeded Events position was referenced by interview setup. The seed has no Events reference, so removal returned 200. Added an Events qualification in the disposable test schema to verify the actual conflict. The first fault probe also lost a dollar sign because its JavaScript launcher treated the SQL delimiters as replacement syntax. Passed the script through a literal replacement callback and repeated all three probes. The GREEN implementation also matches the walkthrough's exact campaign-name error text. No product seed or committed test was changed for the probes.
 
 **Human decision and limits.** The approval covers publication. Draft-save, draft reads, the public view, the full C3 browser flow and cross-resource acceptance remain separate #10–#13 checkpoints. The temporary fault and race probes exercise this endpoint on the agreed campaign lock. PR merge requires review of its actual head.
+
+### R1 publication integration
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5 and PostgreSQL 17.12. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-27-merge-and-integrated-verification)
+
+**Asked for and approved.** Huy reviewed PR #27 at `8a80c8c` and authorized a merge commit after verification of the exact head, six changed files and both CI runs. Huy requested rechecking the integrated SHA.
+
+**Kept and changed.** Immediately before merge, `gh pr view 27` reported CLEAN, MERGEABLE, the six expected paths and two completed successful PA4 checks. The SHA-pinned GitHub merge returned `1986832f7f296e75b820f97e0a1ab7f24391fc40` with parents `35ccf17` and `8a80c8c`. `git ls-remote` confirmed the remote main ref. Verified the merge tree against the reviewed tree, then fast-forwarded local main and feat/pa4-huy. The original RED test blob matched the integrated copy. [PR #27](https://github.com/ThaiQuangHuy2906/clubflow/pull/27) · [Pre-merge push run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47311142077) · [Pre-merge PR run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47311212454)
+
+**Commands and actual results.** From the clean integrated SHA, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/publication.test.js` passed the original R1 test. `npm test` passed 23 of 23 with zero failures, skips, TODOs or cancellations. Replayed the three additional HTTP probes on the dedicated PostgreSQL 17.12 instance. All passed, including rejection after a role change during a campaign lock wait, serialization of concurrent publications and rollback of a PostgreSQL fault during published position insertion. Verified removal of the local test instance and drive alias. On the same main SHA, GitHub Actions passed the locked install, format, lint, all 23 server tests and all 14 client and mock tests with zero skips, and built the Vite client. [Integrated main run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47311596025)
+
+**Human decision and limits.** This verification covers the publication checkpoint integrated by PR #27. The remaining campaign routes and browser acceptance are part of #10.
+
+### R1 incomplete draft RED
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Express 5.3.0, Node 22.23.5 and PostgreSQL 17.12. GitHub main and the checked-out `feat/pa4-huy` base both resolved to `1986832f7f296e75b820f97e0a1ab7f24391fc40`. The two existing local changes recorded the preceding publication merge. The reviewed Campaign checklist, brief at that SHA, [campaign contract](../api/02-campaign.md) and [issue #10](https://github.com/ThaiQuangHuy2906/clubflow/issues/10) apply. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-r1-incomplete-draft-red-request)
+
+**Asked for.** Write and run the draft-save RED from integrated main. Exercise the allowed incomplete form and preservation of the public snapshot. Report the observed result for a separate implementation decision.
+
+**Kept and changed.** Used the real Express fixture and isolated PostgreSQL schema. An Executive signed in with HTTP 200. Both seeded snapshots matched the fixture. Added one R1 test for a full form with blank text and dates, a null quota, an empty position list and an omitted previously published position. The test reads the published form before and after the PUT. It requires HTTP 200, the original campaign ID and publication flag, and exact agreement between the returned draft, the submitted form and the persisted draft.
+
+**Commands and actual results.** In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft.test.js` exited 1 with one failure and zero skips. The published snapshot comparison passed. The subsequent HTTP assertion expected 200 and received JSON `404 NOT_FOUND` from the live Express fallback. `npm test` reproduced that failure with 23 passes, one failure and zero skips, TODOs or cancellations. The integrated publication test passed in the suite. `npm run format:check` and `npm run lint` both exited 0. Verified removal of the test schemas, isolated cluster and drive alias.
+
+**Human decision and limits.** The observed state comparison follows the 404 response. The stored-draft assertion will exercise a successful save at GREEN. This checkpoint keeps the earlier publication test, campaign code, contract and historical mock intact. Draft implementation requires Huy's next approval.
+
+### R1 incomplete draft GREEN
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5, Express 5.3.0 and PostgreSQL 17.12. Started from the clean RED checkpoint `1cde895ce24c3ebb990394e34c4e2e98931f0bd9` on `feat/pa4-huy`, based on main `1986832`. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-r1-incomplete-draft-implementation-approval)
+
+**Asked for and approved.** Implement PUT /api/campaign/draft. Accept the documented incomplete form and update its draft snapshot only. Run the unchanged test and regressions before committing, pushing and opening a PR with `Refs #10`.
+
+**Kept and changed.** Reused the existing Executive guard, campaign lock, transaction and whole-form validation. Draft mode accepts blank text and dates, empty row lists and null quota while enforcing field presence, types, row IDs, bounds and nonblank date rules. The shared snapshot writer selects the snapshot kinds allowed for each operation. It retains stable position identities and leaves the published snapshot intact on draft saves. Publication still writes both versions and checks references. The Executive envelope derives the publication flag from stored state. A successful save consumes creation eligibility without advancing the clock. The prior test files exactly match their RED and integrated blobs.
+
+**Commands and actual results.**
+
+- In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft.test.js` exited 0 on PostgreSQL 17.12. The same request that had returned 404 now returned 200, the returned and persisted drafts matched the incomplete input, and the published snapshot matched its prior state. `npm test` and the integrated publication regression passed with 24 of 24 and zero failures, skips, TODOs or cancellations. `npm run format:check` and `npm run lint` exited 0.
+- All three additional HTTP probes passed. They covered missing credentials (401), Applicant and Interviewer refusals (403), field and date errors (400), confirmed state and retained publication references (409), draft saves with no department rows, and the first save after the real demo reset. The first save created only a draft and returned `published: false`.
+- PostgreSQL showed draft and publication requests waiting on the same campaign row. After release both returned 200, and the final published values matched the publication request. A role change while a draft request waited produced 403 and preserved the stored state. A test-only trigger raised a PostgreSQL fault during draft-position insertion. The API returned the shared 500 response, and the draft, published snapshot and stable position identities matched their pre-request state. A retry after removing the trigger returned 200. Verified cleanup of the disposable PostgreSQL instances and drive aliases.
+
+**Human decision and limits.** This checkpoint covers the draft write and its publication regressions. The read endpoints and full browser acceptance have separate #10 checkpoints. Merge requires review of the exact PR head.
