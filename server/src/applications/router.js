@@ -7,7 +7,8 @@ import { readPublishedCampaign } from '../campaign/snapshots.js';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
 import { ApiError, validationError } from '../middleware/errors.js';
 import { downloadCv } from './cv-download.js';
-import { readApplication, readApplications } from './reads.js';
+import { exportApplications, readApplication, readApplications } from './reads.js';
+import { screeningWrite } from './screening.js';
 import { parseSubmission, readSubmission } from './submission-form.js';
 
 const frontend = fileURLToPath(new URL('../../../client/', import.meta.url));
@@ -98,10 +99,15 @@ export function createRouter(services) {
   const { config, lockCampaign, withTransaction } = services;
   const authenticate = requireAuth(services);
   const applicationReaders = [authenticate, requireRole('Applicant', 'Executive')];
+  const executive = [authenticate, requireRole('Executive')];
+  const executiveJson = [...executive, express.json({ limit: '48kb' })];
 
   router.get('/applications/:id/cv', authenticate, downloadCv(services));
   router.get('/applications', applicationReaders, readApplications(services));
+  router.get('/applications/export', executive, exportApplications(services));
   router.get('/applications/:id', applicationReaders, readApplication(services));
+  router.patch('/applications/:id/screening', executiveJson, screeningWrite(services, false));
+  router.post('/applications/:id/screening/publication', executiveJson, screeningWrite(services, true));
 
   router.post(
     '/applications',
