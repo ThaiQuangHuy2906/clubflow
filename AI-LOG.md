@@ -389,3 +389,13 @@ Thái Quang Huy (24127177) · Codex. Huy merged setup in PR #14 at `23882cc`. Th
 **Kept.** All 94 historic executable pairs and all 27 indexed operations have mapped destinations. **Changed.** Consolidated 89 lifecycle pairs, retained five login/seed pairs, added 25 independent direct-seed examples and specified the PA4 duplicate, CV, privacy, JWT, clock and lock behavior. **Rejected.** The extra duplicate probe in the direct prefix consumed the PA3 creation action. Its independent scenario and the original lifecycle 409 assertion remain in the contract.
 
 **Evidence.** The original full checker answered 94/94 on the historical mock. Its final ordered run against the amended documents answered 118/119 with 27/27 methods. The isolated walkthrough answered 88/89. Both reported the same PA3 duplicate 200. The private note and filename also have intentional value differences. Isolated login printed 2/2 and hit a Windows runtime shutdown assertion. Huy subsequently reviewed the amendment and approved the separate local commit of these 17 documentation files. Huy later authorized publication and merge of that head. GitHub recorded [PR #15](https://github.com/ThaiQuangHuy2906/clubflow/pull/15) on `main` at [a2ae5f2b186c65396f22d55083a555910ea33fe9](https://github.com/ThaiQuangHuy2906/clubflow/commit/a2ae5f2b186c65396f22d55083a555910ea33fe9). [Approval](brief.md#4-december-2026--huy-local-contract-commit-approval). [Coverage and handoff](PA4_Todo.md#historical-example-inventory)
+
+### 2026-12-04 — Issue #9 HTTP harness preparation
+
+Huy authorized five directories and preparation of one 404 HTTP test from `ed8a200`. The loopback transport and cleanup control passed. The resolved Express graph has 65 packages and zero identified install hooks. Installation awaits approval. The 404 test stopped at the missing Express import before sending a request. [Request](brief.md#4-december-2026--huy-issue-9-http-harness-preparation) · [Commands, lock digest and limits](docs/ai-logs/huy.md#issue-9-http-harness-preparation)
+
+#### Issue #9 — Authorized Node 22 replay
+
+The unchanged 404 test reached Express under Node 22.23.5 after the approved locked installation. Status 404 passed. The Content-Type assertion failed against Express's HTML response. The handler and test remain at the observed baseline. [Commands and response](docs/ai-logs/huy.md#approved-install-and-first-behavioral-404-failure)
+
+**Local RED checkpoint.** On the committed foundation (`d665d98`), the unchanged 404 test passed its status assertion and failed on the HTML Content-Type under Node 22.23.5. Huy authorized the separate test and evidence commit after this replay. [Verification](docs/ai-logs/huy.md#404-red-checkpoint-on-the-committed-http-foundation)
