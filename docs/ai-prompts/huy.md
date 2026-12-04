@@ -1815,3 +1815,9 @@ CÁCH LÀM LIÊN TỤC
 #### 4 December 2026 — Huy, PR 25 merge and foundation handoff
 
 <pre>Tôi đã review PR #25 tại `7a3a08e` và duyệt merge bằng merge commit nếu SHA, phạm vi 34 tệp và cả hai lượt CI vẫn phù hợp. Sau merge, xác minh trên SHA tích hợp và hoàn tất hồ sơ bàn giao #9 cho Học và Phúc.  </pre>
+
+## PA4 campaign (#10)
+
+### 4 December 2026 — Huy, PR 26 merge and first R1 RED request
+
+<pre>Tôi đã review PR #26 tại `2a2ced5` và duyệt merge bằng merge commit nếu SHA, phạm vi 6 tệp tài liệu và cả hai lượt CI vẫn khớp. Sau merge, xác minh `main` rồi thực hiện bài RED R1 đầu tiên của #10 theo quy trình đã duyệt.  </pre>

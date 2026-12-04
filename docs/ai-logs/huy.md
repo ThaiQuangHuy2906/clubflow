@@ -923,3 +923,22 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Rejected and corrected.** The first install guard compared raw Windows checkout bytes with the audited LF lock digest and stopped before npm ran. `git ls-files --eol` showed LF in Git and CRLF in the checkout. A byte comparison after line-ending conversion matched the Git blob exactly, and the blob retained the audited SHA-256. Rechecked installation against the verified Git blob. The lockfile and checkout settings needed no edits.
 
 **Human decision and limits.** Huy approved the exact PR #25 head and the #9 handoff. Issue #9 remains open for owner verification and closure. C2 browser evidence covers the identical reviewed tree. The 25 resource methods, assignment and ownership policies, cross-resource writes and official checker replays belong to #10–#13.
+
+## PA4 campaign (#10)
+
+### R1 publication RED
+
+4 December 2026 · Huy · Codex, GitHub CLI, Git, Express 5.3.0, Node 22.23.5 and PostgreSQL 17.12. Started on the clean integrated `feat/pa4-huy` at `35ccf17a0528b642abed197cad8b967101003529` under Huy's Git identity. Read the PA4 Huy brief at that SHA, the Campaign checklist, rubric R1, the [campaign contract](../api/02-campaign.md), the browser publication caller and [issue #10](https://github.com/ThaiQuangHuy2906/clubflow/issues/10).
+
+**Asked for and approved.** Huy approved a merge commit for PR #26 at `2a2ced5` if the six documentation paths and the two CI runs still matched. Immediately before merge, GitHub showed the exact head, CLEAN, the approved six paths and two successful completed runs. The SHA-pinned merge produced `35ccf17a0528b642abed197cad8b967101003529` with parents `7430f41` and `2a2ced5` and the same tree as the reviewed head. Verified and fast-forwarded local main and feat/pa4-huy. The Linux main run passed. The same request calls for the first R1 RED on that baseline. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-pr-26-merge-and-first-r1-red-request) · [PR #26](https://github.com/ThaiQuangHuy2906/clubflow/pull/26) · [Integrated main run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47308894225)
+
+**Kept.** Used the shared `createAppFixture` with its direct seed, real Express loopback and scoped PostgreSQL pool. Executive login returned HTTP 200. The seed supplied unlocked draft and published snapshots with creation eligibility available. The source router, API contract, historical mock, seed and existing test expectations were preserved.
+
+**Changed.** Added one HTTP test in `server/test/campaign/publication.test.js`. It submits a form missing the campaign name, a form closing before opening, a form without the Content quota and a complete authorized form. After each invalid form it compares the stored draft, published snapshot, departments, positions and runtime state with the before state. The complete form must return HTTP 200, store the submitted name and quota in both snapshots and consume creation eligibility while preserving the clock.
+
+**Commands and actual results.**
+
+- In `server/`, ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/publication.test.js` on the dedicated PostgreSQL 17.12 instance. It exited 1 with one test, one failure and zero skips. The Executive login and the persisted state comparisons passed before the response matrix assertion. The route returned JSON `404 NOT_FOUND` with empty error fields for all four forms. The invalid forms expected `400 VALIDATION` with a message on `name`, `closesAt` and `departments.media.positions.content.quota` respectively. The complete form expected 200. Reaching the real Express fallback established that the publication operation is absent on this baseline.
+- `npm test` exited 1 at the same business assertion. It ran 23 tests with 22 passes, one failure and zero skips, TODOs or cancellations. `npm run format:check` and `npm run lint` both exited 0. Verified cleanup of the test schemas and removed the dedicated PostgreSQL instance and drive alias.
+
+**Rejected and limits.** Changing the expected status to 404 would hide the missing feature. The direct seed exercises invalid replacement of an existing publication and protection of both retained snapshots. An initial unpublished campaign, incomplete draft saves, position references, intake boundaries, R7 and browser projection are later checkpoints. The recorded human approval covers the RED checkpoint. Publication implementation requires the next actual request.
