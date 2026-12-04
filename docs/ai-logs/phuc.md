@@ -150,3 +150,9 @@ GREEN: the four tests pass unchanged; the full server suite passed 51 of 51 with
 Kept: One locked transaction for each read and write; 404 for an unknown interview and 403 for another interviewer's, both before the body is parsed.
 Changed: The first lint run reported three unused names in the row projection; they are now passed to the `canAssess` check.
 Rejected: Accepting an interviewer ID or a decision from the request body.
+
+## PA4-9 — R5 and R6 object values in comparisons
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Part of the same implementation request; the assistant probed the finished routes with unusual JSON values.
+Found: A `durationMinutes` or window `start` sent as `{"toString":1}` reached a `<` or `>` comparison and returned 500 instead of a field error. Both defects were in code the assistant had written.
+RED: `server/test/scheduling/input.test.js`, one R5 and one R6 test, both receiving 500 `INTERNAL_ERROR` after a passing positive control.
