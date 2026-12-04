@@ -82,9 +82,16 @@ export function createRouter(services) {
 
   const readOwn = (request) =>
     consistently((client, state) => readInterview(client, state, request.params.id, request.user.id));
-  router.get('/interviews/:id', interviewer, read, async (request, response) => {
-    send(response, await readOwn(request));
-  });
+  router.get(
+    '/interviews/:id',
+    interviewer,
+    async (request, response, next) => {
+      response.locals.interview = await readOwn(request);
+      next();
+    },
+    read,
+    (_request, response) => send(response, response.locals.interview),
+  );
 
   router.post(
     '/interviews/:id/assessment',
