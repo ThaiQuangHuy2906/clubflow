@@ -400,3 +400,9 @@ Duyệt commit R2 GREEN, chưa push
 ```text
 Mình duyệt commit riêng CV RED. Commit xong thì triển khai tối thiểu quyền tải CV, chạy lại nguyên trạng cả bài CV và R2, ghi evidence rồi dừng ở GREEN để mình review. Chưa push.
 ```
+
+### Issue #11 · CV GREEN commit and application reads RED approval · 2026-12-04
+
+```text
+Mình duyệt commit riêng CV GREEN. Commit xong thì chuẩn bị và chạy HTTP RED cho danh sách và chi tiết hồ sơ theo quyền Applicant/Executive, ghi evidence rồi dừng để mình review. Chưa push.
+```

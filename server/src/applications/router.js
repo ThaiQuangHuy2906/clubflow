@@ -6,6 +6,7 @@ import express from 'express';
 import { readPublishedCampaign } from '../campaign/snapshots.js';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
 import { ApiError, validationError } from '../middleware/errors.js';
+import { downloadCv } from './cv-download.js';
 import { parseSubmission, readSubmission } from './submission-form.js';
 
 const frontend = fileURLToPath(new URL('../../../client/', import.meta.url));
@@ -94,6 +95,8 @@ async function insertApplication(client, runtime, applicantId, form, key) {
 export function createRouter(services) {
   const router = express.Router();
   const { config, lockCampaign, withTransaction } = services;
+
+  router.get('/applications/:id/cv', requireAuth(services), downloadCv(services));
 
   router.post(
     '/applications',
