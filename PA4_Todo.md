@@ -120,7 +120,9 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Seed execution checkpoint.** PR #21 integrated at `0694f4c`. The executable seed command applies the campaign runtime row in a PostgreSQL transaction. Two runs and a rollback probe passed locally on PostgreSQL 17.12. [Verification](docs/ai-logs/huy.md#seed-execution-checkpoint)
 
-**Demo seed RED.** On Node 22.23.5 and PostgreSQL 17.12, the seed CLI persisted the campaign row and restored the clock and creation eligibility. The direct seed still lacks the accounts and applications relations, and the reset counter is 1 instead of 4. The suite reported 11 passes, 2 intended failures and zero skips. Implementation approval and GREEN are pending for the schema/seed checkbox. [Commands and assertions](docs/ai-logs/huy.md#demo-seed-red)
+**Demo seed RED.** At `a47ab69`, the seed CLI persisted the campaign runtime row and restored the clock and creation eligibility on Node 22.23.5 and PostgreSQL 17.12. The accounts and applications relations were absent, and the reset counter was 1 instead of 4. The suite reported 11 passes, 2 intended failures and zero skips. [Commands and assertions](docs/ai-logs/huy.md#demo-seed-red)
+
+**Demo seed GREEN.** Huy approved implementation from `a47ab69`. The 23-table schema and seed passed all 13 unchanged server tests on Node 22.23.5 and PostgreSQL 17.12. Verified the five scrypt hashes, A01–A03, the A01 private note, PDF bytes, A04 counter and durable clock. Independent checks covered empty and previously seeded schemas, concurrent reseed, isolation, key constraints and rollback after a PostgreSQL write refusal. The schema/seed checkbox awaits review and verification on integrated main. [Commands and results](docs/ai-logs/huy.md#schema-and-demo-seed-green)
 
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|

@@ -766,3 +766,25 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Rejected.** The initial missing-script result was a setup gap. The two observed RED assertions are the evidence for the requested demo dataset.
 
 **Human decision and limits.** Huy authorized the separate local RED checkpoint in the PA4 execution instructions. The complete schema and demo dataset require Huy's implementation approval from this checkpoint. The five accounts, A01 note and CV hashes are assertions awaiting GREEN.
+
+#### Schema and demo seed GREEN
+
+4 December 2026 · Huy · Codex, Node 22.23.5, npm, pg 8.23.1, PostgreSQL 17.12, Poppler and GitHub CLI. Started with the clean reviewed RED checkpoint `a47ab692a2e2a53b1b4508f3874f4611cbeb8eab` on `feat/pa4-huy`, based on integrated `main@0694f4c` and seed entry point `0b8d8fc`.
+
+**Asked for and approved.** Huy approved implementing the schema and direct seed from RED, rerunning the original tests, verifying repeatability, isolation and rollback on a dedicated PostgreSQL 17 database, and committing, pushing and opening a PR with `Refs #9`. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-schema-and-demo-seed-implementation-approval)
+
+**Kept.** The two seed RED files and the 11 existing HTTP tests are byte-identical to the checkpoint. The contract, historical mock and dependency lock are unmodified. The seed uses the tracked synthetic fixture data and sample PDF and does not start with the HTTP server.
+
+**Changed.** `server/src/db/schema.sql` adds the profiles, campaign snapshots and position catalogue, interview setup and windows, applications and CV metadata, screening, schedules and confirmed interviews, assessments, decisions and owner notices. It extends the campaign runtime row in place. The seed delivers both campaign snapshots, five accounts with distinct random 16-byte scrypt salts, the two Applicant profiles, three Submitted applications with selected windows and the A01 note, and three private copies of the sample CV. It restores the UTC+07:00 clock, eligibility and A04 counter in one transaction on one client. The seed serializes by active schema, locks the campaign row before replacing related data, stages generated CV keys before commit and cleans retired seed keys after commit. [Node 22 crypto.scrypt](https://nodejs.org/docs/latest-v22.x/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback) · [PostgreSQL 17 constraints](https://www.postgresql.org/docs/17/ddl-constraints.html)
+
+**Commands and results.**
+
+- `npm test` in `server/` exited 0 on PostgreSQL 17.12 with 13 passes, zero failures and zero skips. This includes both unchanged seed RED tests. `node --test mock/publication-revision.test.mjs` exited 0 with both historical regression tests passing on Node 22.23.5.
+- Repeated `npm run seed` in dedicated PostgreSQL 17.12 clusters and inspected rows and files using Node and pg. Compared logical dumps of all 23 tables while independently checking salts and CV bytes. Re-derived all five hashes from the synthetic inputs and verified five distinct salts per run. Poppler read a one-page seeded PDF. The three 2,243-byte CVs matched SHA-256 `f322fc5ff4ea6187e526f57475905549abe388e0bb89e8cbad2ce91588bc8aec`. Submission order was A03, A01, A02, and the next number was 4.
+- Two concurrent seed invocations both succeeded and produced the original logical dump after resetting altered campaign and application state. A second schema in the same database and its three PDFs remained intact in the shared probe upload directory. The prior runtime-only schema from `0b8d8fc` upgraded and produced the same logical dump.
+- In the isolated rollback probe, a test-only PostgreSQL role lacked INSERT on applications. The CLI exited 1 with SQLSTATE 42501. The database log confirmed the refusal at the application INSERT. The persisted rows and three committed CVs matched their pre-attempt state, and the storage directory contained exactly the same file names after rollback. Removed the owned test clusters, fixture directories and temporary drive aliases after verification.
+- Direct SQL controls verified selected-window and owner foreign keys, duplicate application refusal, persistence of obsolete draft choices, confirmed interviewer/room/interval constraints and uniqueness for a confirmed interview, assessment and notice. The next explicit seed cleared the synthetic later-stage records and left three current PDFs.
+
+**Rejected.** A deterministic shared CV key would couple independent schemas during replacement and rollback. Each application receives a generated key. Cleanup operates on the generated seed keys retired by the transaction.
+
+**Limits and next decision.** The rollback probe covers a definite refusal before commit. A lost commit acknowledgement requires reconciliation and can leave unreferenced files while protecting files that may be committed. The seed is administrative. Live authorization, the demo HTTP mutations and PA4 Actions checks are future parts of #9. Huy's PR review and verification on integrated main remain the schema/seed checklist gate.

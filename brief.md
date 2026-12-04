@@ -2556,3 +2556,7 @@ CÁCH LÀM LIÊN TỤC
 #### 4 December 2026 — Huy, PR 21 merge and schema and seed request
 
 <pre>Tôi đã review PR #21 tại `17fa2d7` và duyệt merge bằng merge commit nếu SHA, phạm vi 8 tệp và CI vẫn phù hợp. Sau khi xác minh SHA tích hợp, tiếp tục phần schema và seed của #9 theo quy trình đã duyệt.  </pre>
+
+#### 4 December 2026 — Huy, schema and demo seed implementation approval
+
+<pre>Duyệt triển khai schema và seed demo của #9 từ RED `a47ab69` theo checklist. Giữ nguyên bài test. Hoàn thiện 5 tài khoản băm bằng scrypt, hồ sơ A01–A03, ghi chú riêng A01, CV riêng và bộ đếm A04. Chạy GREEN, kiểm tra seed lặp, cách ly và rollback trên PostgreSQL 17 riêng, rồi commit, push và mở PR với `Refs #9` theo quy trình đã duyệt.  </pre>
