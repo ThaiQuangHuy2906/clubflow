@@ -165,3 +165,47 @@ Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-p
 Asked for: Issue #12 also requires the release and absence races, which the earlier tests had only checked one after the other.
 Regression, not RED evidence: `server/test/scheduling/assessment-race.test.js` passed on its first run. It holds the campaign lock, records an absence or a release, observes the submission waiting for that lock, then commits and expects 409. The full server suite passed 54 of 54 with format and lint clean.
 Kept: The existing campaign lock. Changed: Nothing. Rejected: Claiming this as test-first evidence.
+
+## PA4 handoff for #12
+For Huy's single review. Branch `feat/pa4-phuc`, base `60b3f73`, last test commit `264c1fb`, last production commit `b46b79c`. Prepared by the assistant at Phúc's request ([PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review)); no approval or review by Huy has taken place.
+
+### Run
+From `server/`, with a dedicated PostgreSQL 17 `DATABASE_URL` and a random `JWT_SECRET`: `npm ci --ignore-scripts`, `npm run format:check`, `npm run lint`, `npm test`. Last local result on Node 22.23.5: 54 of 54 passed, zero skipped, format and lint clean. The unchanged client passed 12 of 12 `node --test "client/src/features/**/*.test.js"` tests and built with Vite. `git diff 60b3f73 -- docs/api mock` is empty and no dependency changed.
+
+### Rules and tests
+| Rule | Enforced in `server/src/scheduling/` | Tests in `server/test/scheduling/` (names start with the ID) |
+|---|---|---|
+| R5 | `evaluate.js`, `setup.js` | `first-fit.test.js`, `generation.test.js`, `setup.test.js`, `input.test.js` |
+| R6 | `evaluate.js`, `schedule.js` | `draft.test.js`, `input.test.js` |
+| R7 | `confirmation.js`, `schedule.js`, `setup.js` | `confirmation.test.js`, `setup.test.js` |
+| R8 (assessment) | `interviews.js` | `interviews.test.js`, `assessment-race.test.js` |
+| S4 (assignment) | `interviews.js` | `interviews.test.js` |
+
+### API-only setup for BACKEND.md
+Each rule starts from a fresh `npm run seed`. Sign in with `POST /api/auth/login`; screening uses the `PATCH /api/applications/:id/screening` route from #11, which this branch does not have. `window` is `{"date":"2026-11-24","start":"09:00","end":"12:00"}`; "A01 09:00 I01 R-A" means one `assignments` row with slot `2026-11-24_0900_0920`.
+
+- R5: shortlist A01, A02, A03. `POST /api/schedule/draft {"action":"generate","revision":0,window}` returns 200 with A03 09:00 I01 R-A (submitted first), A01 09:00 I02 R-B, A02 09:20 I01 R-A.
+- R6, R7, R8 and S4 share one setup: shortlist A01 and A02, reject A03. Then, in order:
+  1. `POST /api/schedule/draft` preview with A01 09:00 I01 R-A and A02 09:00 I02 R-B: 200, both Conflict `APPLICANT_OVERLAP`.
+  2. `PUT /api/schedule` revision 0 with A02 moved to 09:20: 200, revision 1.
+  3. `POST /api/schedule/confirmation {"revision":1}`: 409 `CONFIRMATION_BLOCKED`, `fields.deadline`.
+  4. `int-content` `GET /api/interviews/IV-A01`: 404.
+  5. `POST /api/demo/steps {"action":"pastClose"}`, then confirmation revision 1 again: 200 Confirmed, revision 2.
+  6. `PUT /api/schedule` revision 2: 409 `LOCKED`.
+  7. `int-content`: `GET /api/interviews/IV-A01` 200; `IV-A02` 403.
+  8. `int-content` `POST /api/interviews/IV-A01/assessment {"feedback":"Clear writing."}`: 409 `INTERVIEW_NOT_ENDED`.
+  9. `POST /api/demo/steps {"action":"pastInterviews"}`. `int-comms` posting to IV-A01: 403. `int-content`: 201, then 409 `ALREADY_ASSESSED`.
+
+These requests and statuses were run against the real server on 2026-12-04, with the screening outcomes written directly to the disposable database.
+
+### C4 and C8–C10 check
+Built client against the real server and PostgreSQL, in the desktop app's browser, no client change needed:
+- C4: read, change the duration to 30 minutes, save, reload (6 slots), restore 20.
+- C8/C9: generate, save, confirmation refused with "Applications are still open", advance past close, confirm, read-only.
+- C10: list and detail for `int-content`, assessment after the interviews ended, recorded and not editable.
+
+### Open items
+- Shared defect for Huy: a malformed percent-encoding in a record path (for example `GET /api/interviews/%`) returns 500, because `server/src/middleware/errors.js` does not map the router's decoding error. Other `:id` routes are likely affected; not changed here.
+- Not verified until #11 is integrated: screening and withdrawal through the API, the interviewer's CV download (C10 shows "Route not found" with Retry today), results after an assessment, and intake racing a setup or confirmation write.
+- Not run: the official contract checker, the CI workflow on this head, a new 360/768/1280 px pass (client unchanged since PA3), and `checks/verify_interview_setup.py`.
+- The walkthrough replay was a scratch script, not committed: 39 of 39 setup, schedule and interview requests matched, with intake and screening arranged in the database.
