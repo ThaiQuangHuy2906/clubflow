@@ -2580,3 +2580,7 @@ CÁCH LÀM LIÊN TỤC
 #### 4 December 2026 — Huy, PR 24 merge and foundation continuation
 
 <pre>Tôi đã review PR #24 tại `d2d8d30` và duyệt merge bằng merge commit nếu SHA, phạm vi 11 tệp và trạng thái CI vẫn phù hợp. Xác minh SHA tích hợp rồi tiếp tục #9 theo quy trình đã duyệt.  </pre>
+
+#### 4 December 2026 — Huy, PR 25 merge and foundation handoff
+
+<pre>Tôi đã review PR #25 tại `7a3a08e` và duyệt merge bằng merge commit nếu SHA, phạm vi 34 tệp và cả hai lượt CI vẫn phù hợp. Sau merge, xác minh trên SHA tích hợp và hoàn tất hồ sơ bàn giao #9 cho Học và Phúc.  </pre>
