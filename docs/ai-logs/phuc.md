@@ -126,3 +126,8 @@ Asked for: Deterministic reasons for unassigned rows; 15 and 30 minute grids, qu
 RED: `server/test/scheduling/generation.test.js`. The reasons test fails because `issues` is empty. The grid test passed on its first run, because the first-fit slice already covers it, so it is a regression test and not RED evidence.
 GREEN: reasons in `evaluate.js`, in the contract order. `npm test` 36/36, format and lint passed, tests unchanged.
 Kept: A row without a choice is checked against the choices of the other rows. Changed: Nothing. Rejected: Nothing.
+
+## PA4-6 — R6 preview, save, read and CSV export
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Recheck every edit, mark both rows of each conflict, persist drafts with revisions, refuse invalid and out-of-state requests, export CSV.
+RED: `server/test/scheduling/draft.test.js`, five R6 tests, all failing: preview ignores the submitted rows, and `GET`/`PUT /api/schedule` and the export are missing.
