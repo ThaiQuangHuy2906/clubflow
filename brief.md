@@ -2535,3 +2535,15 @@ CÁCH LÀM LIÊN TỤC\
 #### 4 December 2026 — Huy, S2 startup implementation approval
 
 <pre>Duyệt triển khai S2 từ RED `c8fa337`: từ chối khởi động trước khi mở cổng nếu `JWT_SECRET` thiếu, rỗng hoặc toàn khoảng trắng. Giữ nguyên test, chạy GREEN và regression, rồi tiếp tục commit, push và mở PR theo quy trình đã duyệt.  </pre>
+
+#### 4 December 2026 — Huy, PR 19 review and foundation continuation
+
+<pre>Tôi đã review PR #19 tại `2b326da` và duyệt merge bằng merge commit nếu SHA, phạm vi 8 tệp và trạng thái CI vẫn phù hợp. Xác minh SHA tích hợp rồi tiếp tục #9 theo quy trình đã duyệt.  </pre>
+
+#### 4 December 2026 — Huy, continue foundation verification
+
+<pre>Tiếp tục đi.</pre>
+
+#### 4 December 2026 — Huy, shared startup configuration implementation approval
+
+<pre>Duyệt triển khai kiểm tra cấu hình khởi động từ RED `f958d72`. Từ chối trước khi mở cổng ở cả 5 ca đã tái hiện, giữ nguyên bài test, bổ sung `server/.env.example` theo checklist, rồi chạy GREEN và hồi quy trước khi commit, push và mở PR.  </pre>
