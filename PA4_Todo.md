@@ -116,6 +116,8 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Shared startup configuration RED.** Under Node 22.23.5, the marking-settings control served the contracted HTTP reply. Missing or malformed database configuration, a source-tree upload path, an invalid date and an invalid demo flag each unexpectedly allowed startup. Huy then approved implementation from RED commit `f958d72`. The six-setting reader and example environment are in place. All 11 unchanged tests passed and the npm start HTTP control succeeded. [PR #20](https://github.com/ThaiQuangHuy2906/clubflow/pull/20) integrated the reviewed head `7b54570` into main at `4d1bb7273c50f0c40cce686a6485a0ea71f78297`. [GREEN evidence](docs/ai-logs/huy.md#shared-startup-configuration-green). [Results](docs/ai-logs/huy.md#s2-integration-and-startup-configuration-red)
 
+**PostgreSQL driver checkpoint.** The resolved lockfile adds pg 8.23.1 with zero detected install hooks across 79 packages. An isolated Windows PostgreSQL 17.12 cluster accepted a bound query through the driver and was removed after verification. The schema and seed checks are pending. [Run evidence](docs/ai-logs/huy.md#postgresql-driver-and-isolated-connection-check)
+
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
 | PORT | 3001. Listen on all interfaces. The test harness can request a free port. |
