@@ -1002,3 +1002,43 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 - PostgreSQL showed draft and publication requests waiting on the same campaign row. After release both returned 200, and the final published values matched the publication request. A role change while a draft request waited produced 403 and preserved the stored state. A test-only trigger raised a PostgreSQL fault during draft-position insertion. The API returned the shared 500 response, and the draft, published snapshot and stable position identities matched their pre-request state. A retry after removing the trigger returned 200. Verified cleanup of the disposable PostgreSQL instances and drive aliases.
 
 **Human decision and limits.** This checkpoint covers the draft write and its publication regressions. The read endpoints and full browser acceptance have separate #10 checkpoints. Merge requires review of the exact PR head.
+
+### R1 incomplete draft integration
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5, Express 5.3.0 and PostgreSQL 17.12. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-28-merge-and-integrated-verification)
+
+**Asked for and approved.** Huy reviewed PR #28 at `9e1ce6c` and authorized a merge commit once the exact head, six paths and both CI runs were confirmed. Huy requested verification on the integrated SHA.
+
+**Kept and changed.** Immediately before merge, `gh pr view 28` reported CLEAN, MERGEABLE, exactly the six reviewed paths and two successful completed PA4 checks. The SHA-pinned GitHub merge returned `c9a36006b87aac5d181c0daeb2f382be3897c00a` with parents `1986832` and `9e1ce6c`. `git ls-remote` confirmed GitHub main at that SHA. Verified the merged tree matched the reviewed head, and fast-forwarded local main and feat/pa4-huy. Verified the tests, API contract and mock matched checkpoint `1cde895`. [PR #28](https://github.com/ThaiQuangHuy2906/clubflow/pull/28) · [Pre-merge push run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47330044728) · [Pre-merge PR run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47330090836)
+
+**Commands and actual results.** From the clean integrated SHA, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft.test.js` passed the original R1 draft test. `npm test` passed 24 of 24, including the publication regression, with zero failures, skips, TODOs or cancellations. Format and lint passed. The three extra HTTP probes passed on the same SHA in isolated PostgreSQL 17.12, including draft and publication lock waits, role rechecking, and rollback after a controlled error during draft-position insertion. Verified cleanup of the test database and drive alias. On GitHub, the integrated main run passed the locked install, format, lint, all 24 server tests and all 14 client and mock tests with zero skips, and built the Vite client. [Integrated main run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47330587113)
+
+**Human decision and limits.** This verification covers the draft write integrated by PR #28 and the publication regression. Campaign reads and full browser acceptance remain under #10.
+
+### S4 protected draft read RED
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Express 5.3.0, Node 22.23.5 and PostgreSQL 17.12. GitHub main and the checked-out `feat/pa4-huy` base resolved to `c9a36006b87aac5d181c0daeb2f382be3897c00a`. The two existing local changes recorded the PR #28 integration. Reviewed the Campaign checklist, PA4 brief at that SHA, [campaign contract](../api/02-campaign.md), the Executive browser caller and [issue #10](https://github.com/ThaiQuangHuy2906/clubflow/issues/10). [Actual request](../ai-prompts/huy.md#4-december-2026--huy-protected-draft-read-red-request)
+
+**Asked for.** Write and run a RED for GET /api/campaign/draft. Save an incomplete form through PUT, check Executive reload and Applicant denial, and record the result for a separate implementation decision.
+
+**Kept and changed.** Added one S4 HTTP test for the C3 reload path. The real Executive and Applicant logins passed. The real PUT returned 200, echoed the incomplete form, and PostgreSQL held the edited draft before either GET. The new test checks that the Executive receives the same envelope, the Applicant receives the contracted 403 FORBIDDEN envelope, and both reads leave the saved draft, published snapshot and campaign runtime intact.
+
+**Commands and actual results.** In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft-read.test.js` exited 1 with one failure and zero skips. The database comparison passed. The response matrix expected 200 for the Executive and 403 FORBIDDEN for the Applicant. Both requests returned JSON 404 NOT_FOUND from the Express fallback. `npm test` reproduced the same failure with 24 passes, one failure and zero skips, TODOs or cancellations. The integrated draft-save and publication tests passed. Format and lint exited 0. Verified removal of the test schemas, isolated PostgreSQL instance and temporary drive alias.
+
+**Human decision and limits.** This checkpoint establishes the missing GET behavior. The saved-envelope and exact refusal assertions are ready for the GREEN run after implementation approval. The comparison at RED applies to the two 404 responses. The reviewed route and previous test blobs are the baseline.
+
+### S4 protected draft read GREEN
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5, Express 5.3.0 and PostgreSQL 17.12. Started from clean RED `443b525fc1f157ad5050b9bcb442ca7c51cb0fe7` on `feat/pa4-huy`, based on main `c9a3600`. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-protected-draft-read-implementation-approval)
+
+**Asked for and approved.** Implement GET /api/campaign/draft so the Executive can reload the saved draft and the Applicant receives 403. Run the unchanged RED and regressions, then commit, push and open a PR with `Refs #10`.
+
+**Kept and changed.** Reused the same database-backed Executive guard as the draft and publication writes. The GET rejects query parameters and request bodies after authorization. One PostgreSQL statement selects the stored draft, ordered departments and positions, and campaign flags from the same committed view. The response is private with `Cache-Control: no-store`. Read and write envelopes use the same UTC+7 clock expression. The test and prior publication and draft-save tests exactly match the RED baseline.
+
+**Commands and actual results.**
+
+- In `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/campaign/draft-read.test.js` exited 0 on PostgreSQL 17.12. The PUT control returned 200. The Executive then received the saved draft and complete envelope with 200. The Applicant received the contracted 403 FORBIDDEN reply. Comparing both snapshots and the campaign runtime after the reads showed the same values.
+- `npm test` passed 25 of 25 with zero failures, skips, TODOs or cancellations, including draft-save and publication regressions. `npm run format:check` and `npm run lint` exited 0.
+- Three extra real HTTP probes passed. They checked 401 for omitted and invalid credentials, 403 for disallowed roles, field-specific 400 for a query or GET body, no-store caching, and both demo booleans false outside demo mode. After a real demo reset the Executive received a null draft and ID, then read back the first saved draft. A confirmed draft remained readable with `locked: true` while PUT returned 409 LOCKED. With a writer waiting on the PostgreSQL campaign lock, GET returned the previously committed envelope. After the draft write committed, GET returned the new saved envelope. Verified cleanup of the isolated test instances and drive aliases.
+
+**Human decision and limits.** This checkpoint covers the protected draft read and both campaign-write regressions. The public projection and full browser acceptance have separate #10 checkpoints. Merge requires review of the exact PR head.

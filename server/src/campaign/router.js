@@ -1,16 +1,16 @@
 import express from 'express';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
-import { ApiError } from '../middleware/errors.js';
-import { saveCampaign } from './snapshots.js';
+import { ApiError, validationError } from '../middleware/errors.js';
+import { readCampaignDraft, saveCampaign } from './snapshots.js';
 import { readCampaignForm } from './validation.js';
 
 export function createRouter(services) {
   const router = express.Router();
-  const { config, lockCampaign, withTransaction } = services;
+  const { config, pool, lockCampaign, withTransaction } = services;
 
+  const executive = [requireAuth(services), requireRole('Executive')];
   const executiveJson = [
-    requireAuth(services),
-    requireRole('Executive'),
+    ...executive,
     // Allow all 30 departments and 1,500 positions, including JSON.stringify escapes.
     express.json({ limit: '48mb' }),
   ];
@@ -35,6 +35,20 @@ export function createRouter(services) {
     response.set('Cache-Control', 'no-store').json(result);
   };
 
+  router.get('/campaign/draft', executive, async (request, response) => {
+    const fields = Object.create(null);
+    for (const key of Object.keys(request.query)) fields[key] = 'Unexpected query parameter.';
+    if (Number(request.get('Content-Length')) > 0 || request.get('Transfer-Encoding')) {
+      fields.body = 'This request does not accept a body.';
+    }
+    if (Object.keys(fields).length) throw validationError(fields);
+
+    const { canBegin, ...state } = await readCampaignDraft(pool);
+    response.set('Cache-Control', 'no-store').json({
+      ...state,
+      demo: { enabled: config.demoEnabled, canBegin: config.demoEnabled && canBegin },
+    });
+  });
   router.put('/campaign/draft', executiveJson, save(false));
   router.post('/campaign/publication', executiveJson, save(true));
   return router;
