@@ -750,3 +750,19 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Verification.** npm run seed exited 0 on the disposable PostgreSQL 17.12 instance twice. Both runs produced the same initial runtime row CF-2026-01 with UTC instant 2026-11-16T01:00:00Z, creation available and next application number 1. A control updated the counter inside the transaction, observed the same backend PID and raised a deliberate error. The rollback restored the original persisted row. Verified both the listener and the alias were removed after the probe. The unchanged npm test suite passed all 11 tests on Node 22.23.5 with zero skips. [node-postgres transaction API](https://node-postgres.com/features/transactions)
 
 **Remaining.** The production demo accounts, A01–A03 applications, CV storage and other domain relations belong to the full seed. The next test checkpoint must exercise the executable seed path and assert that logical state.
+
+#### Demo seed RED
+
+4 December 2026 · Huy · Codex, Node 22.23.5, npm, pg and PostgreSQL 17.12. Started from the clean seed execution checkpoint `0b8d8fc` on `feat/pa4-huy`. The first seed CLI and its transaction control are recorded above.
+
+**Asked for.** After the reviewed PR #21 merge, prepare and observe the schema and seed test failures under the authorized RED-first workflow. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-pr-21-merge-and-schema-and-seed-request)
+
+**Kept.** The approved demo IDs, ownership, A01 note, CV display name and UTC+07:00 initialization instant determine the assertions. The tests reference the checked-in synthetic accounts and sample PDF. Seed is an administrative CLI. The seed tests invoke its production entry point and inspect PostgreSQL and the private filesystem directly. HTTP rule coverage is tracked separately.
+
+**Changed.** Added two seed tests and a scoped fixture. Each test connects to the dedicated PostgreSQL 17 database, creates its own schema and private upload directory, sets the same explicit search path for its pool and the seed process, and validates the schema OID before teardown. The first test verifies the persisted campaign row as a control, then requires the five hashed accounts, A01–A03, the exact note and the CV bytes across two seed runs. The second test changes the clock, eligibility and counter, reseeds and requires the initial time, eligibility and next ID A04.
+
+**Commands and results.** Ran `npm test` from `server/` against a dedicated cluster with a generated loopback DATABASE_URL. It exited 1 with 11 passes, 2 failures and zero skips. Seed executed successfully and persisted the campaign row. `accounts` and `applications` both resolved false in the relation assertion. The clock and eligibility reset assertions passed before the counter assertion received 1 instead of 4. A repeat with `node --test test/foundation/seed.test.js` reproduced both failures. A live catalog query after teardown found zero fixture schemas and confirmed that `public.campaigns` was absent. The fixture upload directories, disposable cluster and temporary drive alias were removed.
+
+**Rejected.** The initial missing-script result was a setup gap. The two observed RED assertions are the evidence for the requested demo dataset.
+
+**Human decision and limits.** Huy authorized the separate local RED checkpoint in the PA4 execution instructions. The complete schema and demo dataset require Huy's implementation approval from this checkpoint. The five accounts, A01 note and CV hashes are assertions awaiting GREEN.

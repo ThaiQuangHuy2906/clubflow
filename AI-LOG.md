@@ -416,4 +416,6 @@ The unchanged 404 test reached Express under Node 22.23.5 after the approved loc
 
 **PostgreSQL driver checkpoint.** Added the approved pg pin after a 79-package lockfile audit. Resolved a native Windows path error in an isolated PostgreSQL 17.12 probe and verified an actual parameterized query. The temporary instance, alias and probe files were cleaned up. All 11 existing tests passed after installation. [Commands, cause and verification](docs/ai-logs/huy.md#postgresql-driver-and-isolated-connection-check)
 
-**Seed execution checkpoint.** PR #21 integrated at `0694f4c`. The new npm run seed path applied the base campaign runtime row twice on PostgreSQL 17.12. A deliberate write failure exercised rollback on the same checked-out client. The demo dataset is the next test checkpoint. [Verification](docs/ai-logs/huy.md#seed-execution-checkpoint)
+**Seed execution checkpoint.** PR #21 integrated at `0694f4c`. The new npm run seed path applied the base campaign runtime row twice on PostgreSQL 17.12. A deliberate write failure exercised rollback on the same checked-out client. [Verification](docs/ai-logs/huy.md#seed-execution-checkpoint)
+
+**Demo seed RED.** Two tests ran the seed CLI on PostgreSQL 17.12 with isolated schemas and private upload directories. The campaign row control passed, while the missing accounts and applications relations and the reset counter of 1 instead of 4 produced two intended failures. All 11 existing HTTP tests passed. [Commands, teardown and limits](docs/ai-logs/huy.md#demo-seed-red)
