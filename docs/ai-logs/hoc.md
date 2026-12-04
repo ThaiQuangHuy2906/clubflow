@@ -783,3 +783,15 @@ Those harness attempts did not count as passing checks.
 3. In the integrated build, use [setup and confirmation](../api/10-walkthrough.md#interview-setup-and-applicant-choices), [schedule confirmation](../api/10-walkthrough.md#schedule-editing-and-confirmation) and the [assigned interview and assessment calls](../api/10-walkthrough.md#assigned-interviews-and-assessment). Advance past interviews. Run the [decisions and release requests](../api/10-walkthrough.md#decisions-and-campaign-release). Re-read the board revision after each edit, verify a blocked release first, then publish and retry the same revision. Check [owner inboxes](../api/10-walkthrough.md#owner-notifications) and application results after release and restart.
 4. The scheduling module on this checkout is a stub. The local C11 and assignment checks used the foundation confirmed/past-interviews fixtures and the results test supplied an assessment row. Re-run confirmation, role checks, real assessment versus absence/publication races and full checker modes when Phúc's issue #12 joins the integration build. Huy owns that integration, PR review and issue closure.
 5. Shared issue for Huy to review. A separate direct-fixture HTTP probe confirmed `beginCreation` returned 200 and removed the three application rows while leaving their three seed-owned CV files. Học's recovery removes unreferenced application-generated files at the next valid intake write. Responsibility for seed-owned files stays with shared demo/seed infrastructure.
+
+#### Application test references
+
+Verified code commit `a1f0bde4e79b0896bded67365ab3e4596ad4bdad`.
+
+- [submission.test.js](../../server/test/applications/submission.test.js) — `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`
+- [storage.test.js](../../server/test/applications/storage.test.js) — `R3/S5 preserves committed CVs and reconciles an interrupted upload before creating a new application`
+- [reads.test.js](../../server/test/applications/reads.test.js) — `R4/S4 scopes application lists and details by role and keeps unpublished screening private`
+- [cv.test.js](../../server/test/applications/cv.test.js) — `R4/S4/S5 serves exact private CV bytes only to the owner, Executive or assigned Interviewer`
+- [read-scope.test.js](../../server/test/applications/read-scope.test.js) — `S4 refuses cross-owner detail and CV requests before query validation`
+- [screening.test.js](../../server/test/applications/screening.test.js) — `R4/R7/S4 isolates screening revisions, rejects stale release, and exports only public review columns`
+- [results.test.js](../../server/test/applications/results.test.js) — `R8 releases one reviewed results snapshot and one owner notice per eligible application`
