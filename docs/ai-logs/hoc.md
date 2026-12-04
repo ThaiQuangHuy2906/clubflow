@@ -657,3 +657,29 @@ Those harness attempts did not count as passing checks.
 
 - Học approved a separate RED commit for the test and two evidence files. [Actual approval](../ai-prompts/hoc.md#issue-11--r2-red-commit-approval--2026-12-04)
 - Verified the existing `feat/pa4-hoc` worktree, Git author and committer identity, and tested file blob `8430496a8ab96bcf5f2452e5b4531661ca027a91` against the recorded RED run at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+
+### Issue #11 · R2 HTTP GREEN · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Asked for: Implement the minimal R2 POST slice from the reviewed RED and stop at a GREEN checkpoint. [Actual approval](../ai-prompts/hoc.md#issue-11--r2-green-implementation-approval--2026-12-04)
+- Branch and start: clean `feat/pa4-hoc` at `5a1d0a26901cf6f221801c6bad686cec793c73e9`, based on `60b3f735b86f86eb9b3153f18655f951b6c421b0`. Reviewed the [PA4 Hoc brief](../../brief.md#pa4-hoc) at revision `2a2ced57d25afc25af50808250cbcbeab50ec17d`, the Applications and results checklist and the [submission contract](../api/04-applications.md#post-apiapplications).
+- Kept: The original RED test and fixtures. The submission test blob before and after implementation matched `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Changed: Registered the Applicant POST route. It authenticates before bounded multipart parsing, validates motivation with Unicode whitespace, checks the published campaign, offered windows and current role under the shared campaign lock, and writes the application, its windows and the counter/availability state in one transaction. A generated private PDF is written before commit. The parser caps each text part at 16 KiB and the PDF at 5,242,880 bytes.
+- Rejected: Review is pending. Exact upload-size and disguised-file regressions, CV download permissions and crash-time orphan reconciliation are outside this GREEN checkpoint. A CV is retained if the DB commit acknowledgement is lost, because the row may already reference it.
+
+#### Actual checks
+
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/submission.test.js` from `server/` with Node v22.23.1 and an isolated PostgreSQL 17.12 container. Exit 0, one pass, zero skips. Login and the open-campaign control returned 200. The 301-word request returned 400 `VALIDATION` on `motivation`, with unchanged application IDs, CV keys and private upload directory entries. The 300-word request returned 201 with `{id:"A04",created:true}`. PostgreSQL held the original motivation and `Submitted` status.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` on the same runtime. Exit 0, 30 passes, zero failures and skips. PostgreSQL reported zero remaining fixture schemas and the fixture upload root had no remaining entries.
+- A one-off live HTTP probe from `server/` with `node --input-type=module -` and the same kind of isolated fixture passed. Missing auth and Executive auth returned 401 and 403 respectively on malformed input with unchanged DB/files. Two simultaneous valid requests returned 201 and 409 `DUPLICATE_APPLICATION` for A04, adding one row and one generated file with exact PDF bytes. After the Executive advanced the clock, another request returned 409 `APPLICATIONS_CLOSED` with unchanged DB/files. Both containers were stopped and removed.
+- Ran `node node_modules/eslint/bin/eslint.js --max-warnings 0 src test eslint.config.js` and `node node_modules/prettier/bin/prettier.cjs --check src test eslint.config.js package.json .prettierrc.json`. Both exited 0.
+- Inspected the checkpoint diff, untracked submission parser, evidence diff, `git diff -- server/test`, `git diff -- docs/api mock` and `git diff --cached`. Test, contract/mock and staged diffs were empty. Tracked and staged whitespace checks passed. Stopped at the GREEN review checkpoint.
+
+### Issue #11 · Handoff readiness check · 2026-12-04
+
+- Học requested continuation toward handoff to Huy. [Actual request](../ai-prompts/hoc.md#issue-11--handoff-continuation-request--2026-12-04)
+- Verified `feat/pa4-hoc` at RED commit `5a1d0a26901cf6f221801c6bad686cec793c73e9` with the R2 GREEN production changes in the working tree. The original test, contract, mock and index were unchanged in this check.
+- Ran a one-off live HTTP probe with `node --input-type=module -` from `server/` on Node v22.23.1 and isolated PostgreSQL 17.12. Exit 0, one pass and zero skips. A PDF padded to 5,242,880 bytes, sent as `../../index.js` with `application/octet-stream`, returned 201 and persisted identical bytes under a generated PDF key. Adding one byte or sending HTML as a PDF returned 400 `VALIDATION` on `cv`. Two windows, repeated windows and an unknown window each returned 400 `VALIDATION` on `availabilityWindowIds`. Each refusal preserved the application rows, CV directory, next ID and campaign flags. Zero fixture schemas remained after the probe, and the disposable PostgreSQL container was stopped and removed.
+- R2 is ready for GREEN review. Full issue handoff still requires the application reads and authorized CV downloads, Executive screening and export, whole-campaign publication and notifications, and HTTP and browser evidence for those paths. Crash-time CV reconciliation and the integrated scheduling scenario are pending.
+- Học approved staging and committing the R2 GREEN checkpoint on its own. [Actual approval](../ai-prompts/hoc.md#r2-green-commit-approval)

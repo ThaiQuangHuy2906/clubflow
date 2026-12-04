@@ -376,3 +376,21 @@ Gửi mình tên bài test, đường dẫn, HTTP status thực tế và kỳ v�
 ```text
 Mình duyệt checkpoint RED. Stage bài test và hai file evidence, kiểm tra staged diff rồi commit riêng RED trên feat/pa4-hoc. Gửi mình SHA commit, chưa push hay viết mã triển khai.
 ```
+
+### Issue #11 · R2 GREEN implementation approval · 2026-12-04
+
+```text
+Mình duyệt triển khai tối thiểu R2 cho POST /api/applications từ commit RED 5a1d0a2 trên feat/pa4-hoc. Chạy lại bài test 300/301 từ nguyên trạng trên Node 22 và PostgreSQL 17. Ghi evidence rồi dừng ở GREEN để review, chưa commit hay push.
+```
+
+### Issue #11 · Handoff continuation request · 2026-12-04
+
+```text
+Thực hiện cho tới ki đủ để bàn giao cho Huy đi
+```
+
+#### R2 GREEN commit approval
+
+```text
+Duyệt commit R2 GREEN, chưa push
+```

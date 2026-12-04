@@ -1,5 +1,138 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, open, realpath, rm } from 'node:fs/promises';
+import { isAbsolute, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { readPublishedCampaign } from '../campaign/snapshots.js';
+import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
+import { ApiError, validationError } from '../middleware/errors.js';
+import { parseSubmission, readSubmission } from './submission-form.js';
 
-export function createRouter(_services) {
-  return express.Router();
+const frontend = fileURLToPath(new URL('../../../client/', import.meta.url));
+
+async function openPrivateCv(directory, key) {
+  const fromFrontend = relative(frontend, directory);
+  if (!isAbsolute(fromFrontend) && fromFrontend !== '..' && !fromFrontend.startsWith('..' + sep)) {
+    throw new Error('UPLOAD_DIR must be outside the frontend tree.');
+  }
+  await mkdir(directory, { recursive: true, mode: 0o700 });
+  if (relative(directory, await realpath(directory)) !== '') {
+    throw new Error('UPLOAD_DIR must be a physical directory.');
+  }
+  return open(join(directory, key), 'wx', 0o600);
+}
+
+async function insertApplication(client, runtime, applicantId, form, key) {
+  const { campaign, acceptingApplications, availabilityWindows, profile } = await readPublishedCampaign(
+    client,
+    applicantId,
+  );
+  if (runtime.schedule_locked) {
+    throw new ApiError(409, 'LOCKED', 'The confirmed campaign is read-only.');
+  }
+  if (!acceptingApplications) {
+    throw new ApiError(409, 'APPLICATIONS_CLOSED', 'Applications are closed.');
+  }
+  if (!profile) throw new ApiError(403, 'FORBIDDEN', 'Access denied.');
+
+  const fields = {};
+  if (!campaign.departments.some(({ positions }) => positions.some(({ id }) => id === form.positionId))) {
+    fields.positionId = 'Choose a published position.';
+  }
+  const offeredIds = new Set(availabilityWindows.map(({ id }) => id));
+  if (form.windowIds.some((id) => !offeredIds.has(id))) {
+    fields.availabilityWindowIds = 'Choose windows offered by this campaign.';
+  }
+  if (Object.keys(fields).length) throw validationError(fields);
+
+  const duplicate = await client.query(
+    'SELECT id FROM applications WHERE campaign_id = $1 AND applicant_id = $2 AND position_id = $3',
+    [campaign.id, applicantId, form.positionId],
+  );
+  if (duplicate.rowCount > 0) {
+    throw new ApiError(409, 'DUPLICATE_APPLICATION', 'An application already exists for this position.', {
+      applicationId: duplicate.rows[0].id,
+    });
+  }
+
+  const id = 'A' + String(runtime.next_application_number).padStart(2, '0');
+  await client.query(
+    `INSERT INTO applications (
+       campaign_id, id, applicant_id, position_id, student_name, student_number, faculty,
+       email, phone, motivation, submitted_at, cv_storage_key, cv_size_bytes
+     ) SELECT id, $2, $3, $4, $5, $6, $7, $8, $9, $10, server_time, $11, $12
+       FROM campaigns WHERE id = $1`,
+    [
+      campaign.id,
+      id,
+      applicantId,
+      form.positionId,
+      profile.studentName,
+      profile.studentNumber,
+      profile.faculty,
+      form.email,
+      form.phone,
+      form.motivation,
+      key,
+      form.cv.length,
+    ],
+  );
+  await client.query(
+    `INSERT INTO application_windows (campaign_id, application_id, window_id, sort_order)
+     SELECT $1, $2, choice.id, choice.ordinality - 1
+     FROM unnest($3::text[]) WITH ORDINALITY AS choice(id, ordinality)`,
+    [campaign.id, id, form.windowIds],
+  );
+  await client.query(
+    `UPDATE campaigns SET next_application_number = next_application_number + 1,
+       availability_locked = true, can_begin = false WHERE id = $1`,
+    [campaign.id],
+  );
+  return id;
+}
+
+export function createRouter(services) {
+  const router = express.Router();
+  const { config, lockCampaign, withTransaction } = services;
+
+  router.post(
+    '/applications',
+    requireAuth(services),
+    requireRole('Applicant'),
+    parseSubmission,
+    async (request, response) => {
+      const form = readSubmission(request);
+      const key = randomUUID() + '.pdf';
+      let createdFile = false;
+      let readyToCommit = false;
+      let id;
+      try {
+        id = await withTransaction(async (client) => {
+          const runtime = await lockCampaign(client);
+          await requireCurrentRole(client, request.get('Authorization'), config.jwtSecret, 'Applicant');
+          const applicationId = await insertApplication(client, runtime, request.user.id, form, key);
+          const file = await openPrivateCv(config.uploadDir, key);
+          createdFile = true;
+          try {
+            await file.writeFile(form.cv);
+            await file.sync();
+          } finally {
+            await file.close();
+          }
+          readyToCommit = true;
+          return applicationId;
+        });
+      } catch (error) {
+        // A missing COMMIT acknowledgement may still mean the row references this file.
+        if (createdFile && !readyToCommit) {
+          await rm(join(config.uploadDir, key), { force: true }).catch(() => {
+            console.error('Could not remove an uncommitted application CV.');
+          });
+        }
+        throw error;
+      }
+      response.set('Cache-Control', 'no-store').status(201).json({ id, created: true });
+    },
+  );
+  return router;
 }
