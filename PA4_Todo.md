@@ -110,6 +110,8 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Local HTTP harness preparation, 4 December.** From integrated main `ed8a200`, Huy prepared the loopback helper and unknown-route test. The 65 locked Express packages were checked for install hooks. Huy approved installation. On Node 22.23.5 the locked installation succeeded and the unchanged smoke test reached Express. It received 404 with text/html and failed the JSON Content-Type assertion. Commit `61947c7` captures that RED on foundation `d665d98`. With the local /api fallback, the unchanged test passed on Node 22.23.5 and the direct GET returned the contracted JSON. [404 verification](docs/ai-logs/huy.md#api-404-fallback-verification). [Verification evidence](docs/ai-logs/huy.md#issue-9-http-harness-preparation)
 
+**Startup positive control.** On 4 December, npm start on Node 22.23.5 served the contracted JSON 404 on requested port 64100, bound to 0.0.0.0. Secret refusal and the remaining foundation checks are pending. [Run evidence](docs/ai-logs/huy.md#startup-positive-control)
+
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
 | PORT | 3001. Listen on all interfaces. The test harness can request a free port. |
