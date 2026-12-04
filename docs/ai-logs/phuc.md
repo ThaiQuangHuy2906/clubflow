@@ -84,3 +84,128 @@ Rejected: Nothing.
 Checks (`npm run build`, `vite preview`, fresh mocks): the reproduction script now reports Approve, Save and Approve disabled in cases 1–3. A new script (29 checks) builds the reviewed state with on-screen controls and covers: no confirmation request while blocked; unchanged and reverted editors; an open summary; Cancel and Discard; failed Check and failed Generate; typed window and duration; Apply, then Save, then Confirm locking 09:40 on the server; inputs locked during a delayed confirmation; the blocked state at 360/768/1280px; W3C Nu with 0 messages on the blocked and confirmed states. Reruns: S2 36/36, S3 36/36, S4 45/45, C7–C11 walk 11/11, team Node tests 14/14. My old S1 script still expects the headings and columns that S2 replaced, so it was not counted; its CSV-content and `slow`-mode checks were rewritten for this build and passed (5/5). `git diff -- docs/api mock`: empty.
 Not done: Leaving the schedule page still drops unsaved edits without a prompt. `contract-check.mjs` was not run (not in my copy).
 Documents: at my choice the assistant also updated root `FRONTEND.md`, which Huy owns. Only the statements about C8–C10 changed (the introduction, three route rows, one sentence in the results row, a scheduling verification note and Not done). Huy should check them in the pull request. Root `AI-LOG.md` and `brief.md` were not edited.
+
+## PA#4
+
+## PA4-1 — First RED test: R5 first-fit
+Tool: Claude Code (Claude Sonnet 5.5); Docker Desktop with `node:22-slim` and `postgres:17`. Date: 2026-12-04. Prompt: [PA4-1](../ai-prompts/phuc.md#pa4-1--start-issue-12-up-to-the-first-red-test). Issue: [#12](https://github.com/ThaiQuangHuy2906/clubflow/issues/12).
+Asked for: Pull, start my PA4 part on `feat/pa4-phuc`, and send Huy the first HTTP RED test for review before implementation.
+Kept: `server/test/scheduling/first-fit.test.js`, one test: `R5 generates a first-fit preview in submission order with an ID tie-break and saves nothing`. It shortlists A01–A03 in the database as a precondition, checks a successful Executive read as the positive control, calls `POST /api/schedule/draft` and expects the exact preview from [05-schedule](../api/05-schedule.md#independent-checks-on-the-direct-seed) with the saved state unchanged. No production file changed.
+Changed: Base moved from `7430f41` in the first message to `60b3f73`, following Huy's newer message.
+Rejected: Nothing.
+Checks (Node 22.23.5, PostgreSQL 17.12, base `60b3f73`): baseline before the new file: `npm ci --ignore-scripts`, `format:check` and `lint` passed, `npm test` 29/29 with no skips. With the new file: format and lint passed; the new test fails at "The Executive must receive a generated preview", actual `404 NOT_FOUND`, expected `200`; full suite 29 passed, 1 failed (the new test). The expected rows were also compared with a replay of the same scenario on `mock/server.mjs`, which returned the same preview; the first replay failed because the assistant's scratch script sent a `revision` field that the mock rejects.
+Not done: No implementation. The test passes its response assertions only once the route exists, so its later assertions have not run against Express. Huy has not reviewed it. CI is expected to fail on this commit.
+
+## PA4-2 — Decision: implement before Huy's review
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Implement all of issue #12 without waiting; Huy reviews and tests the whole result afterwards.
+Kept: Separate test commit before each implementation commit; no push, merge or change outside my write scope without a further decision.
+Changed: Huy asked to review the first RED test (`d7a9340`) before implementation. I chose to continue without that review. The step-by-step approvals before each commit are replaced by this one instruction, so I have not inspected each diff before it was committed.
+Rejected: Dropping the test-first commit split.
+Checks: CI on `d7a9340` failed only on the new R5 test (29 passed, 1 failed).
+
+## PA4-3 — R5 first-fit GREEN
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Implement against the RED test `d7a9340`.
+Kept: `POST /api/schedule/draft` generation in `server/src/scheduling/` (grid, interval helpers, parameterized reads, first-fit in submission order).
+Changed: Nothing.
+Rejected: Nothing.
+Checks: format, lint and `npm test` 30/30 on Node 22.23.5 and PostgreSQL 17.12; `git diff -- server/test` empty.
+
+## PA4-4 — Interview setup (C4)
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: `GET` and `PUT /api/campaign/setup` with the intake freeze and the C9 lock.
+RED: `server/test/scheduling/setup.test.js` (three R5 tests, one R7 test), all four failing with `404 NOT_FOUND` where `200` is expected.
+GREEN: `setup.js`, `input.js` and the two routes. The tests passed unchanged; `npm test` 34/34, format and lint passed, `git diff -- server/test docs/api mock` empty.
+Kept: Window rows with unchanged IDs are not deleted, because applications reference them. A refused request is compared with the frozen values before field validation, so removing a window answers `AVAILABILITY_LOCKED`.
+Changed: Nothing. Rejected: Nothing.
+
+## PA4-5 — R5 unassigned reasons and the slot grids
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Deterministic reasons for unassigned rows; 15 and 30 minute grids, qualifications and both availabilities.
+RED: `server/test/scheduling/generation.test.js`. The reasons test fails because `issues` is empty. The grid test passed on its first run, because the first-fit slice already covers it, so it is a regression test and not RED evidence.
+GREEN: reasons in `evaluate.js`, in the contract order. `npm test` 36/36, format and lint passed, tests unchanged.
+Kept: A row without a choice is checked against the choices of the other rows. Changed: Nothing. Rejected: Nothing.
+
+## PA4-6 — R6 preview, save, read and CSV export
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Recheck every edit, mark both rows of each conflict, persist drafts with revisions, refuse invalid and out-of-state requests, export CSV.
+RED: `server/test/scheduling/draft.test.js`, five R6 tests, all failing: preview ignores the submitted rows, and `GET`/`PUT /api/schedule` and the export are missing.
+Correction to the RED test, made before the implementation existed: its last read expected `window: null` after the setup was deleted. The assistant wrote that wrong: a saved draft still exists there, and [05-schedule](../api/05-schedule.md) returns the saved window first. The expectation is now the saved window, in its own commit after `83e23c4`.
+GREEN: `schedule.js`, `describe.js`, eligibility and overlap checks in `evaluate.js`, and the `GET`/`PUT /api/schedule`, preview and export routes. `npm test` 41/41, format and lint passed; the tests are unchanged since `3b850f2`.
+Kept: A saved draft may keep conflicts and unassigned rows; rows are rechecked on every read. CSV values that a spreadsheet would run as formulas are prefixed with an apostrophe. Changed: Nothing. Rejected: Nothing.
+
+## PA4-7 — R7 confirmation and lock
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: The four refusals with reasons and affected IDs, one atomic confirmation of the saved revision, and the lock.
+RED: `server/test/scheduling/confirmation.test.js`, six R7 tests, all failing with `404 NOT_FOUND` at the confirmation route.
+GREEN: `confirmation.js` and the route. `npm test` 47/47, format and lint passed, tests unchanged since `794e388`.
+Kept: All four gates are collected into one refusal; the interviews, the revision and the lock are written in one transaction under the campaign lock. Changed: Nothing. Rejected: Nothing.
+
+## PA4-8 — S4 assigned interviews and R8 assessment (C10)
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Interview list and detail for the assigned interviewer only, and one assessment after the interview ends.
+RED: `server/test/scheduling/interviews.test.js`, one S4 and three R8 tests, all failing because the three routes are missing.
+GREEN: the four tests pass unchanged; the full server suite passed 51 of 51 with format and lint clean.
+Kept: One locked transaction for each read and write; 404 for an unknown interview and 403 for another interviewer's, both before the body is parsed.
+Changed: The first lint run reported three unused names in the row projection; they are now passed to the `canAssess` check.
+Rejected: Accepting an interviewer ID or a decision from the request body.
+
+## PA4-9 — R5 and R6 object values in comparisons
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Part of the same implementation request; the assistant probed the finished routes with unusual JSON values.
+Found: A `durationMinutes` or window `start` sent as `{"toString":1}` reached a `<` or `>` comparison and returned 500 instead of a field error. Both defects were in code the assistant had written.
+RED: `server/test/scheduling/input.test.js`, one R5 and one R6 test, both receiving 500 `INTERNAL_ERROR` after a passing positive control.
+GREEN: both tests pass unchanged; the full server suite passed 53 of 53 with format and lint clean.
+Checked: A scratch replay of the walkthrough's setup, schedule and interview examples matched the live server in 39 of 39 requests; intake and screening were arranged in the database because that module is not on this branch. The probe's other 500 responses come from malformed percent-encoding in a record path, handled by the shared error middleware, and are reported to Huy instead of changed here.
+Kept: Field validation before any write. Changed: The two comparisons now run only on values of the expected type. Rejected: Catching the error inside the scheduling router, which would also change the other modules' errors.
+
+## PA4-10 — R8 concurrent absence and release
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Issue #12 also requires the release and absence races, which the earlier tests had only checked one after the other.
+Regression, not RED evidence: `server/test/scheduling/assessment-race.test.js` passed on its first run. It holds the campaign lock, records an absence or a release, observes the submission waiting for that lock, then commits and expects 409. The full server suite passed 54 of 54 with format and lint clean.
+Kept: The existing campaign lock. Changed: Nothing. Rejected: Claiming this as test-first evidence.
+
+## PA4 handoff for #12
+For Huy's single review. Branch `feat/pa4-phuc`, base `60b3f73`, last test commit `264c1fb`, last production commit `b46b79c`. Prepared by the assistant at Phúc's request ([PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review)); no approval or review by Huy has taken place.
+
+### Run
+From `server/`, with a dedicated PostgreSQL 17 `DATABASE_URL` and a random `JWT_SECRET`: `npm ci --ignore-scripts`, `npm run format:check`, `npm run lint`, `npm test`. Last local result on Node 22.23.5: 54 of 54 passed, zero skipped, format and lint clean. The unchanged client passed 12 of 12 `node --test "client/src/features/**/*.test.js"` tests and built with Vite. `git diff 60b3f73 -- docs/api mock` is empty and no dependency changed.
+
+### Rules and tests
+| Rule | Enforced in `server/src/scheduling/` | Tests in `server/test/scheduling/` (names start with the ID) |
+|---|---|---|
+| R5 | `evaluate.js`, `setup.js` | `first-fit.test.js`, `generation.test.js`, `setup.test.js`, `input.test.js` |
+| R6 | `evaluate.js`, `schedule.js` | `draft.test.js`, `input.test.js` |
+| R7 | `confirmation.js`, `schedule.js`, `setup.js` | `confirmation.test.js`, `setup.test.js` |
+| R8 (assessment) | `interviews.js` | `interviews.test.js`, `assessment-race.test.js` |
+| S4 (assignment) | `interviews.js` | `interviews.test.js` |
+
+### API-only setup for BACKEND.md
+Each rule starts from a fresh `npm run seed`. Sign in with `POST /api/auth/login`; screening uses the `PATCH /api/applications/:id/screening` route from #11, which this branch does not have. `window` is `{"date":"2026-11-24","start":"09:00","end":"12:00"}`; "A01 09:00 I01 R-A" means one `assignments` row with slot `2026-11-24_0900_0920`.
+
+- R5: shortlist A01, A02, A03. `POST /api/schedule/draft {"action":"generate","revision":0,window}` returns 200 with A03 09:00 I01 R-A (submitted first), A01 09:00 I02 R-B, A02 09:20 I01 R-A.
+- R6, R7, R8 and S4 share one setup: shortlist A01 and A02, reject A03. Then, in order:
+  1. `POST /api/schedule/draft` preview with A01 09:00 I01 R-A and A02 09:00 I02 R-B: 200, both Conflict `APPLICANT_OVERLAP`.
+  2. `PUT /api/schedule` revision 0 with A02 moved to 09:20: 200, revision 1.
+  3. `POST /api/schedule/confirmation {"revision":1}`: 409 `CONFIRMATION_BLOCKED`, `fields.deadline`.
+  4. `int-content` `GET /api/interviews/IV-A01`: 404.
+  5. `POST /api/demo/steps {"action":"pastClose"}`, then confirmation revision 1 again: 200 Confirmed, revision 2.
+  6. `PUT /api/schedule` revision 2: 409 `LOCKED`.
+  7. `int-content`: `GET /api/interviews/IV-A01` 200; `IV-A02` 403.
+  8. `int-content` `POST /api/interviews/IV-A01/assessment {"feedback":"Clear writing."}`: 409 `INTERVIEW_NOT_ENDED`.
+  9. `POST /api/demo/steps {"action":"pastInterviews"}`. `int-comms` posting to IV-A01: 403. `int-content`: 201, then 409 `ALREADY_ASSESSED`.
+
+These requests and statuses were run against the real server on 2026-12-04, with the screening outcomes written directly to the disposable database.
+
+### C4 and C8–C10 check
+Built client against the real server and PostgreSQL, in the desktop app's browser, no client change needed:
+- C4: read, change the duration to 30 minutes, save, reload (6 slots), restore 20.
+- C8/C9: generate, save, confirmation refused with "Applications are still open", advance past close, confirm, read-only.
+- C10: list and detail for `int-content`, assessment after the interviews ended, recorded and not editable.
+
+### Open items
+- Shared defect for Huy: a malformed percent-encoding in a record path (for example `GET /api/interviews/%`) returns 500, because `server/src/middleware/errors.js` does not map the router's decoding error. Other `:id` routes are likely affected; not changed here.
+- Not verified until #11 is integrated: screening and withdrawal through the API, the interviewer's CV download (C10 shows "Route not found" with Retry today), results after an assessment, and intake racing a setup or confirmation write.
+- Not run: the official contract checker, the CI workflow on this head, a new 360/768/1280 px pass (client unchanged since PA3), and `checks/verify_interview_setup.py`.
+- The walkthrough replay was a scratch script, not committed: 39 of 39 setup, schedule and interview requests matched, with intake and screening arranged in the database.
