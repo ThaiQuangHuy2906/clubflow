@@ -2,6 +2,7 @@ import express from 'express';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
 import { confirmSchedule } from './confirmation.js';
 import { rejectBody, rejectQuery, requireObjectBody } from './input.js';
+import { readInterview, readInterviewList, submitAssessment } from './interviews.js';
 import { readSetupView, saveSetup } from './setup.js';
 import { changeSchedule, readScheduleCsv, readScheduleView } from './schedule.js';
 
@@ -71,6 +72,37 @@ export function createRouter(services) {
       })
       .end(csv);
   });
+
+  const interviewer = [authenticate, requireRole('Interviewer')];
+
+  router.get('/interviews', interviewer, read, async (request, response) => {
+    const list = await consistently((client, state) => readInterviewList(client, state, request.user.id));
+    send(response, list);
+  });
+
+  const readOwn = (request) =>
+    consistently((client, state) => readInterview(client, state, request.params.id, request.user.id));
+  router.get('/interviews/:id', interviewer, read, async (request, response) => {
+    send(response, await readOwn(request));
+  });
+
+  router.post(
+    '/interviews/:id/assessment',
+    interviewer,
+    // Scope comes before the body, so a refused caller learns nothing from validation.
+    async (request, _response, next) => {
+      await readOwn(request);
+      next();
+    },
+    express.json({ limit: '64kb' }),
+    rejectQuery,
+    async (request, response) => {
+      const interview = await mutate(request, 'Interviewer', (client, state) =>
+        submitAssessment(client, state, request.params.id, request.user.id, requireObjectBody(request)),
+      );
+      send(response, interview, 201);
+    },
+  );
 
   return router;
 }

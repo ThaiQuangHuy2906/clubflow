@@ -146,3 +146,7 @@ Kept: All four gates are collected into one refusal; the interviews, the revisio
 Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
 Asked for: Interview list and detail for the assigned interviewer only, and one assessment after the interview ends.
 RED: `server/test/scheduling/interviews.test.js`, one S4 and three R8 tests, all failing because the three routes are missing.
+GREEN: the four tests pass unchanged; the full server suite passed 51 of 51 with format and lint clean.
+Kept: One locked transaction for each read and write; 404 for an unknown interview and 403 for another interviewer's, both before the body is parsed.
+Changed: The first lint run reported three unused names in the row projection; they are now passed to the `canAssess` check.
+Rejected: Accepting an interviewer ID or a decision from the request body.
