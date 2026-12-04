@@ -403,3 +403,5 @@ The unchanged 404 test reached Express under Node 22.23.5 after the approved loc
 **API 404 implementation.** From RED commit `61947c7`, the original test passed on Node 22.23.5 after adding the /api fallback. The direct HTTP checks and exact JSON are in [Huy’s verification](docs/ai-logs/huy.md#api-404-fallback-verification).
 
 **Startup positive control.** The npm start process on Node 22.23.5 bound 0.0.0.0:64100 and served the existing JSON 404 over loopback. The original regression passed. [Startup evidence](docs/ai-logs/huy.md#startup-positive-control)
+
+**S2 startup RED.** Four isolated process cases exercised the real startup path on Node 22.23.5. The valid-secret control passed. Missing, empty and whitespace-only secrets each allowed HTTP 404, failing all three refusal assertions. [Results and scope](docs/ai-logs/huy.md#s2-startup-red-checkpoint)

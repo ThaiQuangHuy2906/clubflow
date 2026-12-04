@@ -112,6 +112,8 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Startup positive control.** On 4 December, npm start on Node 22.23.5 served the contracted JSON 404 on requested port 64100, bound to 0.0.0.0. Secret refusal and the remaining foundation checks are pending. [Run evidence](docs/ai-logs/huy.md#startup-positive-control)
 
+**S2 startup RED.** The valid-secret HTTP control passed. All three invalid-secret processes served HTTP instead of refusing startup. Implementation approval is pending. [Test evidence](docs/ai-logs/huy.md#s2-startup-red-checkpoint)
+
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
 | PORT | 3001. Listen on all interfaces. The test harness can request a free port. |

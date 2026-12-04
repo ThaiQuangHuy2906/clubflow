@@ -680,3 +680,13 @@ Huy subsequently authorized a local commit of the handler and five evidence file
 Ran npm start from server/ with a valid synthetic environment and PORT=64100. The Windows TCP listener table for npm's Node child showed 0.0.0.0:64100. A GET to /api/no-such-route through 127.0.0.1:64100 returned 404, application/json; charset=utf-8 and `{"error":{"code":"NOT_FOUND","message":"Route not found.","fields":{}}}`. The probe stopped the processes and verified the listener was gone. The unchanged npm test passed one test with zero skips. Separate port checks covered default 3001, zero, 65535 and five invalid inputs. Secret validation and database work remain pending.
 
 Huy approved the local startup commit after a fresh positive control. With Windows Node 22.23.5 and PORT=57404, the npm start child listened on 0.0.0.0:57404. GET /api/no-such-route via loopback returned 404 and the same NOT_FOUND JSON above. The listener was released after the probe. npm test passed one test, zero skipped, exit 0. [Commit approval](../ai-prompts/huy.md#4-december-2026--huy-local-startup-commit-approval)
+
+#### S2 startup RED checkpoint
+
+4 December 2026, Huy, Codex and Node 22.23.5 on Windows. Verified Git identity and fast-forwarded the clean member branch to integrated main `b9322fcb3bd9367d4f62f1ff74b0563556019f23`. GitHub showed no open PR and zero checks or status contexts on that base. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-pa4-execution-and-s2-startup-request)
+
+**Asked for and kept.** Test the production startup entry point in a separate process per case. Use a controlled child environment and direct Node execution so the developer’s .env cannot supply a secret. Kept the existing 404 test, HTTP contract, handler and config.
+
+**Changed.** Added only the S2 startup tests and their records. A generated valid secret allowed GET /api/no-such-route to return 404 with the contracted JSON body. With the variable absent, empty, or whitespace only, each process unexpectedly listened and answered the same request with HTTP 404. Each refusal assertion failed on serving HTTP. Teardown stopped each child.
+
+**Commands and limits.** From server/, npm test on Node 22.23.5 exited 1: five tests, two passed (the original 404 and S2 control), three failed, zero skipped. No setup/import failure was counted as behavioral evidence. No DB operation or production change in this checkpoint. Huy reserved implementation until after the RED commit and a further instruction.

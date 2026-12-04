@@ -2504,3 +2504,30 @@ Codex on `feat/pa4-huy` at brief revision `ed8a200854b6796ed1584e2a10954ffac8ba2
 #### 4 December 2026 — Huy, local startup commit approval
 
 <pre>Duyệt kiểm tra diff và commit local phần `npm start` cùng hồ sơ kiểm chứng. Chạy lại ca HTTP hợp lệ trên Node 22 và báo SHA. Dừng trước test hoặc triển khai kiểm tra `JWT_SECRET`, thao tác DB và push.  </pre>
+
+#### 4 December 2026 — Huy, PA4 execution and S2 startup request
+
+Brief revision: `b9322fc`.
+
+~~~~text
+Tôi là Thái Quang Huy (24127177), team lead ClubFlow. Hãy thực thi toàn bộ phần PA4 thuộc Huy theo thứ tự #9 → #10 → #13 và tự tiếp tục mọi việc đã đủ điều kiện. Dùng “PA4 Huy” và, khi đủ điều kiện, “PA4 Integration” trong brief.md làm đặc tả thực thi. Đọc AGENTS.md, PA4_Todo.md, docs/api/, rubric và issue tương ứng. Bắt đầu bằng kiểm tra GitHub, SHA, CI, Git identity và checkout thực tế. Mốc bàn giao gần nhất là main@b9322fc.\
+\
+QUYỀN TÔI DUYỆT CHO ĐỢT NÀY\
+\- Chỉ làm trong checkout ClubFlow hiện tại, trên feat/pa4-huy, tích hợp vào main. Được fast-forward an toàn; không tạo worktree, clone hay bản sao làm việc phụ. Giữ nguyên thay đổi chưa commit của người khác.\
+\- Tôi duyệt tạo các thư mục đúng phạm vi Huy đã liệt kê trong checklist cho #9, #10 và #13. Được cài dependency đúng danh sách dự án sau khi kiểm tra phiên bản, lockfile và install hook; dùng npm ci --ignore-scripts. Khi cần dependency mới ngoài danh sách, hỏi tôi.\
+\- Tôi duyệt stage, commit local theo từng mục đích, push nhánh, mở PR với Refs #N và merge bằng merge commit cho phần Huy đã review. Trước mỗi lần merge, xác minh lại head SHA, diff, trạng thái CI và các phép kiểm bắt buộc. Giữ nguyên các commit RED/GREEN. Không force-push, squash hoặc ghi lại lịch sử.\
+\- Được tạo, seed và reset DB/schema PostgreSQL 17 cục bộ dành riêng cho test của đợt này. Trước thao tác phá huỷ phải xác minh đích thực sự là DB test riêng do đợt này tạo. Nếu chỉ có DATABASE_URL trỏ tới DB có sẵn, dùng chung hoặc chưa rõ chủ sở hữu, dừng phần DB và hỏi tôi. Không dùng cloud trả phí, deploy hay đưa secret vào log.\
+\
+BẮT ĐẦU NGAY\
+\- #9: làm bài RED S2 cho startup trước. Dùng entry point thật trên Node 22, một đối chứng hợp lệ gửi được HTTP và ba ca JWT_SECRET thiếu, rỗng, toàn khoảng trắng. Cô lập môi trường tiến trình con để .env của máy không làm sai kết quả. Ghi assertion và kết quả từng ca.\
+\- Hoàn thành phần còn lại của #9 theo checklist: config/startup, schema/seed lặp lại được, login/JWT/role, demo clock, private storage, transaction/locking, fixture cô lập, router exports, format/lint/test và CI PostgreSQL 17. Trước khi bàn giao cho Học và Phúc, kiểm tra trên SHA đã tích hợp; chuẩn bị một tin nhắn có SHA, lệnh chạy, tên cột, exports, fixture và kết quả thật.\
+\- #10: sau khi #9 đã tích hợp, làm bốn operation campaign và tích hợp trình duyệt thật; chứng minh C1/C3, R1, R7 và quyền xem dữ liệu. Huy có thể làm #10 trong khi Học làm #11 và Phúc làm #12. Giữ đúng sáu tệp C4 của Phúc và phạm vi ứng dụng của Học.\
+\- #13: chuẩn bị bằng chứng độc lập khi có thể. Chỉ nghiệm thu toàn bộ sau khi #10/#11/#12 đã tích hợp. Chạy đúng cả hai chế độ checker, từng phép kiểm BACKEND.md trên seed riêng, kiểm tra restart, quyền, race/rollback, browser C1–C11 và dist offline. Hoàn thiện tài liệu tiếng Anh và bảng tự đánh giá dựa trên kết quả thật. Trình điểm đề xuất và phạm vi đóng gói cho tôi duyệt trước khi tạo ZIP/tag. Tôi tự nộp Classroom.\
+\
+CÁCH LÀM LIÊN TỤC\
+\- Với mỗi rule: đọc hợp đồng và caller, viết test HTTP có ID và đối chứng, chạy RED đúng nguyên nhân, kiểm tra diff rồi commit riêng test cùng bằng chứng. Lỗi import, DB chưa sẵn sàng hay sai môi trường không được tính là RED nghiệp vụ.\
+\- Sau khi có SHA RED, gửi tôi MỘT tin ngắn gồm rule, SHA, assertion thực tế và câu duyệt triển khai để tôi trả lời. Có thể gom nhiều SHA RED độc lập đã thực sự kiểm chứng vào cùng một yêu cầu duyệt. Chỉ triển khai các rule sau khi nhận câu trả lời đó. Không tự sinh lời duyệt hoặc ghi prompt trước thành prompt sau.\
+\- Khi tôi duyệt triển khai, tự làm trọn phần tương ứng: code tối thiểu, chạy nguyên test tới GREEN, regression phù hợp, kiểm tra diff, cập nhật bằng chứng, commit, push và mở PR. Gộp các rule liên quan trong một PR có thể review, giữ từng commit riêng. Khi cần tôi review, đưa một bản tổng hợp có head SHA, phạm vi, CI, kết quả và quyết định cần tôi xác nhận. Sau review, tự thực hiện các bước Git đã duyệt; không hỏi lại từng lệnh.\
+\- Nếu bị chặn bởi việc của Học/Phúc, tiếp tục phần độc lập của Huy. Khi hết việc có thể làm, báo đúng blocker, ai xử lý và bằng chứng cần để tiếp tục. Không làm thay dưới danh tính đồng đội. Không báo hoàn thành khi chỉ mới có code, mock hoặc kế hoạch.\
+\- Log nguyên văn yêu cầu thực tế theo thứ tự; ghi rõ lệnh, kết quả, SHA, giới hạn và quyết định của con người. Sau mỗi mốc chỉ báo ngắn: đã xong gì, bằng chứng ở đâu, đang làm tiếp gì, tôi có cần hành động không. Không dừng chỉ để đề xuất một bước đã được duyệt trong prompt này.
+~~~~
