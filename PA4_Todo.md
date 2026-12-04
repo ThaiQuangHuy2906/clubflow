@@ -126,7 +126,9 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Schema and seed integration.** Huy reviewed and approved [PR #22](https://github.com/ThaiQuangHuy2906/clubflow/pull/22) at `2d0d82b`. It merged into main at `9094a210735bf1572ab1140a875f26efa383bbbd`. The integrated tree matches the reviewed head. On that SHA `npm run seed` reproduced the direct fixtures and PDF hashes on an empty and already-seeded PostgreSQL 17.12 database. [Integrated verification](docs/ai-logs/huy.md#schema-and-seed-integration)
 
-**C2 sign-in RED.** The seeded account, loopback HTTP fallback and campaign state controls passed. Express returned 404 NOT_FOUND at the documented login path for valid credentials, a wrong password, an unknown email, an extra role field and malformed JSON. The intended statuses are 200, 401, 401, 400 and 400. The full run had 13 passes and 2 intended failures. C2 implementation awaits approval from this test checkpoint. [Commands and assertions](docs/ai-logs/huy.md#c2-sign-in-red)
+**C2 sign-in RED.** At `999836c`, the seeded account, loopback HTTP fallback and campaign state controls passed. Express returned 404 NOT_FOUND at the documented login path for valid credentials, a wrong password, an unknown email, an extra role field and malformed JSON. The intended statuses are 200, 401, 401, 400 and 400. The full run had 13 passes and 2 intended failures. [Commands and assertions](docs/ai-logs/huy.md#c2-sign-in-red)
+
+**C2 sign-in GREEN.** Huy approved implementation from `999836c`. Express now uses the PostgreSQL account, native scrypt and HS256 with a 24-hour lifetime. The unchanged suite passed 15 tests on Node 22.23.5 and PostgreSQL 17.12. The production entry point accepted all five demo accounts and verified the 400, 401 and generic 500 cases without changing the demo state. The verified lockfile has jsonwebtoken 9.0.3. Protected token verification, the wider S1–S3 checks and review on integrated main remain separate checkpoints. [Commands and results](docs/ai-logs/huy.md#c2-sign-in-green)
 
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
