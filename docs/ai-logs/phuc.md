@@ -159,3 +159,9 @@ RED: `server/test/scheduling/input.test.js`, one R5 and one R6 test, both receiv
 GREEN: both tests pass unchanged; the full server suite passed 53 of 53 with format and lint clean.
 Checked: A scratch replay of the walkthrough's setup, schedule and interview examples matched the live server in 39 of 39 requests; intake and screening were arranged in the database because that module is not on this branch. The probe's other 500 responses come from malformed percent-encoding in a record path, handled by the shared error middleware, and are reported to Huy instead of changed here.
 Kept: Field validation before any write. Changed: The two comparisons now run only on values of the expected type. Rejected: Catching the error inside the scheduling router, which would also change the other modules' errors.
+
+## PA4-10 — R8 concurrent absence and release
+Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
+Asked for: Issue #12 also requires the release and absence races, which the earlier tests had only checked one after the other.
+Regression, not RED evidence: `server/test/scheduling/assessment-race.test.js` passed on its first run. It holds the campaign lock, records an absence or a release, observes the submission waiting for that lock, then commits and expects 409. The full server suite passed 54 of 54 with format and lint clean.
+Kept: The existing campaign lock. Changed: Nothing. Rejected: Claiming this as test-first evidence.
