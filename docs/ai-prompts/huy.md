@@ -1857,3 +1857,15 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, public campaign implementation and browser verification approval
 
 <pre>Tôi duyệt triển khai `GET /api/campaign` từ RED `08ec34f`. Giữ nguyên cả bốn bài test, chạy GREEN và hồi quy, kiểm chứng C1/C3 trên trình duyệt với Express thật, rồi mở một PR `Refs #10` để tôi review.</pre>
+
+### 4 December 2026 — Huy, PR 30 merge and issue 10 acceptance review
+
+<pre>Tôi đã review PR #30 tại `1ee4547` và duyệt merge bằng merge commit nếu SHA, phạm vi 5 tệp và cả hai lượt CI vẫn khớp. Sau merge, xác minh trên SHA tích hợp và đối chiếu tiêu chí đóng issue #10.  </pre>
+
+### 4 December 2026 — Huy, issue 10 closure and handoff approval
+
+<pre>Duyệt đóng issue #10 dựa trên bằng chứng tại `main@0ef720e`. Xác minh trạng thái trên GitHub rồi cập nhật ô Campaign #10 trong `PA4_Todo.md` và hồ sơ bàn giao.  </pre>
+
+### 4 December 2026 — Huy, issue 10 handoff publication approval
+
+<pre>Duyệt commit, push và mở PR chỉ gồm `PA4_Todo.md`, `docs/ai-logs/huy.md` và `docs/ai-prompts/huy.md` cho hồ sơ bàn giao #10. Dừng trước merge.  </pre>

@@ -1087,3 +1087,46 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Rejected and corrected.** The initial browser probe used the wrong Executive heading level. A subsequent probe tried to read a duplicate navigation response body after Chrome released it. The rerun checked the rendered reload and retrieved the matching envelope through the browser context. The first cleanup needed a separate verified stop because the probe shadowed the test data-directory variable. The race probe initially lost a dollar-quote delimiter when assembling its transient command, then passed after preserving the SQL literally. These were probe issues. No project test, expected API value or fixture was loosened. The build reported the existing React Router `use client` bundling warnings and a warning for the isolated output directory.
 
 **Human decision and limits.** Huy authorized implementation and opening the PR. This evidence covers the Huy #10 Campaign checklist item pending review and verification on the integrated SHA. The full checker, restart, C4 through C11 and offline acceptance for #13 are separate. The transient browser and deliberate database-failure probes supplement the committed HTTP suite.
+
+### Campaign integration and issue #10 acceptance review
+
+4 December 2026 · Huy · Codex, Git, GitHub CLI, Node 22.23.5, Express 5.3.0, PostgreSQL 17.12, Vite 8.3.8, Playwright and Chrome 158.0.8127.108. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-30-merge-and-issue-10-acceptance-review)
+
+**Asked for and approved.** Huy reviewed PR #30 at `1ee4547` and authorized a merge commit after checking the head, five paths and both CI runs. Huy requested verification on the integrated SHA and an assessment of the issue #10 closure criteria.
+
+**Kept and changed.** `gh pr view 30` and `gh run list --commit` confirmed CLEAN, MERGEABLE, the reviewed head `1ee4547467a368bce21b20c7a782876a1a596225`, the five reviewed paths and successful push and pull-request CI on that head. `gh pr merge 30 --merge --match-head-commit` integrated `0ef720ede200164132e88c5dd6a64140479820ba` with parents `9246df9` and `1ee4547`. `git ls-remote` confirmed GitHub main and `git diff --exit-code` confirmed the reviewed tree matches the integration. Fast-forwarded local main and feat/pa4-huy. The original RED test, prior tests, contract and PA3 mock match `08ec34f`. [PR #30](https://github.com/ThaiQuangHuy2906/clubflow/pull/30) · [Pre-merge push CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47336482677) · [Pre-merge PR CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47336545154)
+
+**Commands and actual results.** From the clean integrated SHA, in `server/`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/campaign/*.test.js"` passed 7 of 7, `npm test` passed 29 of 29, and `npm run format:check` and `npm run lint` exited 0. From the root, `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs` passed 14 of 14. No failures or skips were reported. The isolated race and rollback probe passed. A public read during the blocked publication returned the previous committed snapshot, and a simulated late insert error produced a sanitized 500 and preserved both snapshots. Main CI passed its locked install, formatting, lint, 29 server tests, 14 client and mock tests and Vite build on `0ef720e`. [Integrated main CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47336898446)
+
+**Campaign checklist acceptance.** The shared foundation and handoff are integrated through PRs #25 and #26. These are the reviewed, separate campaign test and feature commits now on main.
+
+| Operation and check | RED | GREEN | Integration and observed result |
+| --- | --- | --- | --- |
+| POST /api/campaign/publication · R1 | `eab51b9` | `8a80c8c` | PR #27, `1986832`. Missing name, inverted dates and null quota returned 400 with the specific field and preserved both snapshots. A valid submission returned 200 and wrote both. The integrated extra HTTP probe returned 409 IN_USE and preserved both after excluding a referenced position. |
+| PUT /api/campaign/draft · R1 | `1cde895` | `9e1ce6c` | PR #28, `c9a3600`. An incomplete draft saved with 200 and left the public version intact. |
+| GET /api/campaign/draft · S4 | `443b525` | `f37e20d` | PR #29, `9246df9`. The Executive reloaded the saved draft with 200. The Applicant received 403. |
+| GET /api/campaign · C1, S4, R1, R7 | `08ec34f` | `7753bbc` | PR #30, `0ef720e`. Guest, Executive and Interviewer received only the published projection. The two Applicant fixtures received their own prefill and safe offered windows. An invalid bearer received 401. Intake included the opening instant and excluded the closing instant at full precision. After confirmation, the published campaign remained visible, intake stayed closed and both writes returned 409 LOCKED without changing state. |
+
+**C1/C3 on integrated main.** Ran `npm run build -- --outDir <isolated build directory>` and `npm run seed`. Replayed Chrome via Vite preview and the real Express proxy. C1 showed the seeded quota 3, position link and published page at 360, 768 and 1280 px. Applicant sign-in rendered the five own values and offered windows. After close the campaign still rendered and the Apply link disappeared. C3 rendered the real closing-date 400 with focus and input retention, let the Executive save and reload an incomplete draft, preview without a write, then publish the public quota 4 and stable link. The later private save did not affect the public snapshot. No non-local requests or page errors were observed. Verified removal of the isolated PostgreSQL cluster, build output and drive alias.
+
+**Human decision and limits.** The verified evidence supports the #10 Campaign item in `PA4_Todo.md` and both issue acceptance bullets. GitHub issue #10 was OPEN after this review and awaited Huy's closure decision. The full PA4 checker, restart and offline walkthrough remain part of #13.
+
+### Issue #10 closure
+
+4 December 2026 · Huy · Codex, Git and GitHub CLI. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-issue-10-closure-and-handoff-approval)
+
+**Asked for and approved.** Huy authorized closing #10 with the acceptance evidence on `main@0ef720e`, then verifying the GitHub status and updating the Campaign checklist and handoff.
+
+**Kept and changed.** The acceptance results and RED/GREEN commit pairs above remain the basis for closure. Checked off the #10 Campaign item in `PA4_Todo.md` and linked the integrated handoff and GitHub issue.
+
+**Commands and actual results.** `git ls-remote origin refs/heads/main` returned `0ef720ede200164132e88c5dd6a64140479820ba`. `gh pr view 30` confirmed the same merge SHA, and `gh run view 47336898446` confirmed completed, successful CI on that SHA. `gh issue close 10 --reason completed` succeeded. A fresh `gh issue view 10` returned `state=CLOSED`, `stateReason=COMPLETED` and `closedAt=2026-12-04T12:58:14Z`. [GitHub issue #10](https://github.com/ThaiQuangHuy2906/clubflow/issues/10) · [Main CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47336898446)
+
+**Rejected and limits.** No changes to the implementation or acceptance criteria were needed. The checklist and handoff updates are local documentation for review.
+
+### Issue #10 handoff publication approval
+
+4 December 2026 · Huy · Codex, Git and GitHub CLI. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-issue-10-handoff-publication-approval)
+
+**Asked for and approved.** Huy authorized one documentation commit, a push to `feat/pa4-huy` and a PR with `Refs #10` into `main`. The approved paths are `PA4_Todo.md`, `docs/ai-logs/huy.md` and `docs/ai-prompts/huy.md`. Merge requires separate approval.
+
+**Kept and checked.** `git status --short --branch` showed only the three handoff files above `0ef720e`. `gh issue view 10` confirmed CLOSED and COMPLETED. `gh run view 47336898446` confirmed successful integrated CI at that SHA. The documentation records the checked Campaign item, integrated results and actual approval. The implementation, tests, contract and seed are unchanged.
