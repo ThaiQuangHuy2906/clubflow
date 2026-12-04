@@ -1849,3 +1849,7 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, protected draft read implementation approval
 
 <pre>Duyệt triển khai `GET /api/campaign/draft` từ RED `443b525`. Trả đúng bản nháp đã lưu cho Executive và `403 FORBIDDEN` cho Applicant theo hợp đồng. Giữ nguyên bài test, chạy GREEN và hồi quy, rồi commit, push và mở PR với `Refs #10`.  </pre>
+
+### 4 December 2026 — Huy, PR 29 merge and integrated verification
+
+<pre>Tôi đã review PR #29 tại `f37e20d` và duyệt merge bằng merge commit nếu SHA, phạm vi 5 tệp và cả hai lượt CI vẫn khớp. Sau merge, xác minh trên SHA tích hợp.</pre>
