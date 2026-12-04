@@ -4,14 +4,14 @@ import { compareInstants } from './validation.js';
 const formatServerTime = `rtrim(rtrim(to_char(server_time AT TIME ZONE INTERVAL '7 hours',
                                 'YYYY-MM-DD"T"HH24:MI:SS.US'), '0'), '.') || '+07:00'`;
 
-export async function readCampaignDraft(pool) {
+async function readSnapshot(pool, kind, applicantId = null) {
   const {
     rows: [state],
   } = await pool.query(
-    `SELECT draft.campaign_id AS "campaignId",
-            CASE WHEN draft.campaign_id IS NOT NULL THEN jsonb_build_object(
-              'name', draft.name, 'hostClub', draft.host_club, 'description', draft.description,
-              'instructions', draft.instructions, 'opensAt', draft.opens_at, 'closesAt', draft.closes_at,
+    `SELECT snapshot.campaign_id AS "campaignId",
+            CASE WHEN snapshot.campaign_id IS NOT NULL THEN jsonb_build_object(
+              'name', snapshot.name, 'hostClub', snapshot.host_club, 'description', snapshot.description,
+              'instructions', snapshot.instructions, 'opensAt', snapshot.opens_at, 'closesAt', snapshot.closes_at,
               'departments', COALESCE((
                 SELECT jsonb_agg(jsonb_build_object(
                   'id', department.id, 'name', department.name,
@@ -26,20 +26,58 @@ export async function readCampaignDraft(pool) {
                   ), '[]'::jsonb)
                 ) ORDER BY department.sort_order)
                 FROM departments department
-                WHERE department.campaign_id = draft.campaign_id AND department.kind = draft.kind
+                WHERE department.campaign_id = snapshot.campaign_id AND department.kind = snapshot.kind
               ), '[]'::jsonb)
-            ) END AS draft,
+            ) END AS snapshot,
             EXISTS (SELECT 1 FROM campaign_snapshots
                     WHERE campaign_id = campaign.id AND kind = 'published') AS published,
             campaign.schedule_locked AS locked, ${formatServerTime} AS "serverTime",
-            campaign.can_begin AS "canBegin"
+            campaign.can_begin AS "canBegin",
+            (SELECT jsonb_build_object(
+               'studentName', profile.student_name, 'studentNumber', profile.student_number,
+               'faculty', profile.faculty, 'email', profile.email, 'phone', profile.phone
+             ) FROM applicant_profiles profile WHERE profile.account_id = $3) AS profile,
+            CASE WHEN $3 IS NOT NULL AND snapshot.campaign_id IS NOT NULL THEN (
+              SELECT jsonb_agg(jsonb_build_object(
+                'id', offered.id, 'date', to_char(setup.interview_date, 'YYYY-MM-DD'),
+                'start', to_char(offered.start_time, 'HH24:MI'), 'end', to_char(offered.end_time, 'HH24:MI')
+              ) ORDER BY offered.start_time, offered.end_time, offered.id)
+              FROM interview_setups setup
+              JOIN availability_windows offered ON offered.campaign_id = setup.campaign_id
+              WHERE setup.campaign_id = snapshot.campaign_id
+            ) END AS "availabilityWindows"
      FROM campaigns campaign
-     LEFT JOIN campaign_snapshots draft ON draft.campaign_id = campaign.id AND draft.kind = 'draft'
+     LEFT JOIN campaign_snapshots snapshot ON snapshot.campaign_id = campaign.id AND snapshot.kind = $2
      WHERE campaign.id = $1`,
-    ['CF-2026-01'],
+    ['CF-2026-01', kind, applicantId],
   );
   if (!state) throw new Error('The campaign runtime row is missing.');
   return state;
+}
+
+export async function readCampaignDraft(pool) {
+  const { campaignId, snapshot, published, locked, serverTime, canBegin } = await readSnapshot(pool, 'draft');
+  return { campaignId, draft: snapshot, published, locked, serverTime, canBegin };
+}
+
+export async function readPublishedCampaign(pool, applicantId) {
+  const { campaignId, snapshot, locked, serverTime, profile, availabilityWindows } = await readSnapshot(
+    pool,
+    'published',
+    applicantId,
+  );
+  const campaign = snapshot ? { id: campaignId, ...snapshot } : null;
+  const acceptingApplications =
+    campaign !== null &&
+    !locked &&
+    compareInstants(campaign.opensAt, serverTime) <= 0 &&
+    compareInstants(serverTime, campaign.closesAt) < 0;
+  const result = { campaign, acceptingApplications };
+  if (applicantId !== null) {
+    result.profile = profile;
+    result.availabilityWindows = availabilityWindows ?? [];
+  }
+  return result;
 }
 
 async function checkCampaignDates(client, campaignId, closesAt) {
