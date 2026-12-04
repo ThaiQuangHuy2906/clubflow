@@ -1,9 +1,8 @@
 import express from 'express';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
-import { countRows, evaluateRows, generateAssignments, schedulingContext } from './evaluate.js';
 import { rejectBody, rejectQuery, requireObjectBody } from './input.js';
 import { readSetupView, saveSetup } from './setup.js';
-import { readScheduleRevision, readSetup, readShortlist } from './store.js';
+import { changeSchedule, readScheduleCsv, readScheduleView } from './schedule.js';
 
 export function createRouter(services) {
   const router = express.Router();
@@ -40,22 +39,29 @@ export function createRouter(services) {
     },
   );
 
-  router.post('/schedule/draft', executive, express.json({ limit: '1mb' }), async (request, response) => {
-    const { window } = request.body;
-    const view = await consistently(async (client, { id }) => {
-      const setup = await readSetup(client, id);
-      const shortlist = await readShortlist(client, id);
-      const context = schedulingContext(setup, shortlist, window);
-      const rows = evaluateRows(shortlist, context, generateAssignments(shortlist, context));
-      return {
-        state: 'Preview',
-        revision: await readScheduleRevision(client, id),
-        window,
-        rows,
-        counts: countRows(rows),
-      };
-    });
+  router.get('/schedule', executive, read, async (_request, response) => {
+    send(response, await consistently(readScheduleView));
+  });
+
+  const change = (save) => async (request, response) => {
+    const view = await mutate(request, 'Executive', (client, state) =>
+      changeSchedule(client, state, requireObjectBody(request), { save }),
+    );
     send(response, view);
+  };
+  const scheduleJson = [...executive, express.json({ limit: '1mb' }), rejectQuery];
+  router.post('/schedule/draft', scheduleJson, change(false));
+  router.put('/schedule', scheduleJson, change(true));
+
+  router.get('/schedule/export', executive, read, async (_request, response) => {
+    const csv = await consistently(readScheduleCsv);
+    response
+      .set({
+        'Cache-Control': 'no-store',
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="schedule.csv"',
+      })
+      .end(csv);
   });
 
   return router;

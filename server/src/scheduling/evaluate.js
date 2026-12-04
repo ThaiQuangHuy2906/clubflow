@@ -71,12 +71,55 @@ export function generateAssignments(shortlist, context) {
   });
 }
 
-export function evaluateRows(shortlist, context, assignments) {
+// Reasons one filled choice is not eligible on current data.
+function choiceIssues(application, choice, slot, context) {
+  const found = [];
+  const add = (code, resourceId) => found.push(issue(code, resourceId, [application.id]));
+  if (!slot) add('INVALID_SLOT', choice.slotId);
+  else if (!context.available.get(application.id).includes(slot.id)) {
+    add('APPLICANT_UNAVAILABLE', application.applicantId);
+  }
+  const person = context.people.find(({ id }) => id === choice.interviewerId);
+  if (!person?.positionIds.includes(application.positionId)) add('UNQUALIFIED', choice.interviewerId);
+  else if (slot && !covers(person.availability, slot)) add('INTERVIEWER_UNAVAILABLE', person.id);
+  if (!context.rooms.includes(choice.roomId)) add('ROOM_UNAVAILABLE', choice.roomId);
+  return found;
+}
+
+const sharedResources = [
+  ['applicantId', 'APPLICANT_OVERLAP'],
+  ['interviewerId', 'INTERVIEWER_OVERLAP'],
+  ['roomId', 'ROOM_OVERLAP'],
+];
+
+// Both rows of an overlapping pair receive the same issue for every resource they share.
+function markOverlaps(eligible) {
+  eligible.forEach(({ row, slot }, index) => {
+    for (const other of eligible.slice(index + 1)) {
+      if (!overlaps(slot, other.slot)) continue;
+      for (const [field, code] of sharedResources) {
+        if (row[field] !== other.row[field]) continue;
+        const shared = issue(code, row[field], [row.applicationId, other.row.applicationId]);
+        row.issues.push(shared);
+        other.row.issues.push(shared);
+        row.status = other.row.status = 'Conflict';
+      }
+    }
+  });
+}
+
+// One row per shortlisted application in ID order. With explain false, a row without a choice
+// only says that nothing is assigned yet.
+export function evaluateRows(shortlist, context, assignments, { explain = true } = {}) {
   const selected = new Map(assignments.map((choice) => [choice.applicationId, choice]));
   const ordered = [...shortlist].sort((a, b) => compareText(a.id, b.id));
+  const eligible = [];
+  const unfilled = [];
+
   const rows = ordered.map((application) => {
-    const { slotId, interviewerId, roomId } = selected.get(application.id) ?? blankChoice(application.id);
-    return {
+    const choice = selected.get(application.id) ?? blankChoice(application.id);
+    const { slotId, interviewerId, roomId } = choice;
+    const row = {
       applicationId: application.id,
       applicantId: application.applicantId,
       applicantName: application.applicantName,
@@ -86,20 +129,29 @@ export function evaluateRows(shortlist, context, assignments) {
       slotId,
       interviewerId,
       roomId,
-      status: slotId ? 'Proposed' : 'Unassigned',
+      status: 'Unassigned',
       issues: [],
     };
+    if (!slotId) {
+      unfilled.push({ application, row });
+      return row;
+    }
+    const slot = context.inside.find(({ id }) => id === slotId);
+    row.issues = choiceIssues(application, choice, slot, context);
+    if (!row.issues.length) {
+      row.status = 'Proposed';
+      eligible.push({ row, slot });
+    }
+    return row;
   });
 
   // A row without a choice is checked against the choices the other rows hold.
-  const occupied = rows
-    .filter((row) => row.slotId)
-    .map((row) => ({ ...row, slot: context.inside.find((slot) => slot.id === row.slotId) }));
-  rows.forEach((row, index) => {
-    if (row.slotId) return;
-    const { reason } = firstChoice(ordered[index], context, occupied);
+  const occupied = eligible.map(({ row, slot }) => ({ ...row, slot }));
+  for (const { application, row } of unfilled) {
+    const reason = explain ? firstChoice(application, context, occupied).reason : null;
     row.issues = [reason ?? issue('NO_ASSIGNMENT', null, [row.applicationId])];
-  });
+  }
+  markOverlaps(eligible);
   return rows;
 }
 

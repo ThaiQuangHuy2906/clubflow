@@ -64,9 +64,41 @@ export async function readShortlist(client, campaignId) {
   return rows;
 }
 
-export async function readScheduleRevision(client, campaignId) {
+export async function readSavedSchedule(client, campaignId) {
   const {
     rows: [schedule],
-  } = await client.query('SELECT revision FROM schedules WHERE campaign_id = $1', [campaignId]);
-  return schedule?.revision ?? 0;
+  } = await client.query(
+    `SELECT revision, to_char(interview_date, 'YYYY-MM-DD') AS date, to_char(start_time, 'HH24:MI') AS start,
+            to_char(end_time, 'HH24:MI') AS "end"
+     FROM schedules WHERE campaign_id = $1`,
+    [campaignId],
+  );
+  if (!schedule) return null;
+  const { rows: assignments } = await client.query(
+    `SELECT application_id AS "applicationId", slot_id AS "slotId", interviewer_id AS "interviewerId",
+            room_id AS "roomId"
+     FROM schedule_assignments WHERE campaign_id = $1`,
+    [campaignId],
+  );
+  const { revision, date, start, end } = schedule;
+  return { revision, window: { date, start, end }, assignments };
+}
+
+export async function writeSchedule(client, campaignId, { revision, window, assignments }) {
+  await client.query(
+    `INSERT INTO schedules (campaign_id, revision, interview_date, start_time, end_time)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (campaign_id) DO UPDATE SET revision = EXCLUDED.revision,
+       interview_date = EXCLUDED.interview_date, start_time = EXCLUDED.start_time,
+       end_time = EXCLUDED.end_time`,
+    [campaignId, revision, window.date, window.start, window.end],
+  );
+  await client.query('DELETE FROM schedule_assignments WHERE campaign_id = $1', [campaignId]);
+  for (const { applicationId, slotId, interviewerId, roomId } of assignments) {
+    await client.query(
+      `INSERT INTO schedule_assignments (campaign_id, application_id, slot_id, interviewer_id, room_id)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [campaignId, applicationId, slotId, interviewerId, roomId],
+    );
+  }
 }
