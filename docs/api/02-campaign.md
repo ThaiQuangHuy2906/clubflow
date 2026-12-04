@@ -1,61 +1,16 @@
 # Campaign · C1, C3 and the C5 slot catalogue
 
-## POST /api/demo/steps · creation prerequisite
+## Prerequisite for creation
 
-The initial Executive read of `/campaign/draft` on the direct seed advertises `demo.enabled=true` and `demo.canBegin=true`. The first write here selects the other approved story. It preserves accounts, interviewer/room catalogues and the starting clock. See [demo lifecycle](09-demo.md).
-
-```http
-POST /api/demo/steps
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
-
-{"action":"beginCreation"}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"action":"beginCreation","serverTime":"2026-11-16T08:00:00+07:00","canBegin":false}
-```
+The initial Executive read of `/campaign/draft` on the direct seed advertises `demo.enabled=true` and `demo.canBegin=true`. The opening action in the walkthrough selects the creation story. It preserves accounts, interviewer/room catalogues and the starting clock. See [demo lifecycle](09-demo.md).
 
 ## GET /api/campaign
 
 Public, no parameters or body. Returns `{campaign,acceptingApplications}`. `campaign` is null before publication. Otherwise it contains the published campaign ID and the fields below. `acceptingApplications` is true only for a published, unlocked campaign whose server time lies in `[opensAt, closesAt)`. An authenticated Applicant also receives `profile` and `availabilityWindows`. The profile comes from the caller’s account and contains `studentName,studentNumber,faculty,email,phone` even before publication. C5 pre-fills all five. The advertised windows are safe `{id,date,start,end}` records from C4, or an empty list without a published campaign and setup. C8 generates interview slots within the intervals selected by the Applicant. Public, Executive and Interviewer reads omit both Applicant-only keys. Personalised responses must not be shared by caches. Other callers see the public projection. Drafts, interviewer qualifications, personal availability, notes and assignments are private. Reads after the deadline still show the published campaign.
 
-```http
-GET /api/campaign
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{"campaign":null,"acceptingApplications":false}
-```
-
 ## GET /api/campaign/draft
 
 Executive, no parameters or body. Returns `{campaignId,draft,published,locked,serverTime,demo}`. `published` means a published snapshot exists, even if the draft has since changed. The first save or publication creates the singleton with ID `CF-2026-01`. Before that, ID and draft are null. `serverTime` is authoritative. `demo` has booleans `enabled` and `canBegin`. Outside the demo profile both are false. A confirmed campaign remains readable.
-
-```http
-GET /api/campaign/draft
-Authorization: Bearer {{token:exec}}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "campaignId": null,
-  "draft": null,
-  "published": false,
-  "locked": false,
-  "serverTime": "2026-11-16T08:00:00+07:00",
-  "demo": {"enabled":true,"canBegin":false}
-}
-```
 
 ## PUT /api/campaign/draft
 
@@ -75,129 +30,13 @@ Executive. No parameters. Send the entire editable campaign object. Both draft a
 
 A new row ID adds a department or position, a retained ID edits it, and omission removes that row and its children from this version. Department IDs are unique in the campaign. Return 400 VALIDATION for incorrect structure, duplicate IDs, invalid dates or out-of-range fields. Return 409 IN_USE if publication would remove a position referenced by a submission or saved setup. A draft may omit published rows while being edited. Return 409 LOCKED after confirmation for both writes. A failure changes neither snapshot. Successful draft save returns the full Executive envelope shown by GET.
 
-```http
-PUT /api/campaign/draft
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
+## POST /api/campaign/publication
 
-{
-  "name": "",
-  "hostClub": "Student Creative Club",
-  "description": "Join the club for the autumn term.",
-  "opensAt": "2026-11-15T08:00:00+07:00",
-  "closesAt": "2026-11-20T23:59:00+07:00",
-  "instructions": "Choose a position and attach a PDF CV.",
-  "departments": [
-    {
-      "id": "media",
-      "name": "Media",
-      "positions": [
-        {
-          "id": "content",
-          "name": "Content",
-          "quota": 3,
-          "description": "Write club stories.",
-          "requirements": "Writing sample"
-        },
-        {
-          "id": "comms",
-          "name": "Communications",
-          "quota": 2,
-          "description": "Plan club outreach.",
-          "requirements": "Teamwork"
-        },
-        {
-          "id": "temporary",
-          "name": "Temporary position",
-          "quota": 1,
-          "description": "",
-          "requirements": ""
-        }
-      ]
-    },
-    {
-      "id": "operations",
-      "name": "Operations",
-      "positions": [
-        {
-          "id": "events",
-          "name": "Events",
-          "quota": 2,
-          "description": "Coordinate club events.",
-          "requirements": "Planning"
-        }
-      ]
-    },
-    {"id":"temporary-team","name":"Temporary department","positions":[]}
-  ]
-}
-```
+Executive. No parameters. The body is the current form with the same structure as PUT. Validate the full submitted version, including all publication-only requirements. Atomically store it as both the editable and the public snapshot, returning the same Executive envelope. This also supports publishing directly from the form without first saving.
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
+## Fresh-seed examples
 
-{
-  "campaignId": "CF-2026-01",
-  "draft": {
-    "name": "",
-    "hostClub": "Student Creative Club",
-    "description": "Join the club for the autumn term.",
-    "opensAt": "2026-11-15T08:00:00+07:00",
-    "closesAt": "2026-11-20T23:59:00+07:00",
-    "instructions": "Choose a position and attach a PDF CV.",
-    "departments": [
-      {
-        "id": "media",
-        "name": "Media",
-        "positions": [
-          {
-            "id": "content",
-            "name": "Content",
-            "quota": 3,
-            "description": "Write club stories.",
-            "requirements": "Writing sample"
-          },
-          {
-            "id": "comms",
-            "name": "Communications",
-            "quota": 2,
-            "description": "Plan club outreach.",
-            "requirements": "Teamwork"
-          },
-          {
-            "id": "temporary",
-            "name": "Temporary position",
-            "quota": 1,
-            "description": "",
-            "requirements": ""
-          }
-        ]
-      },
-      {
-        "id": "operations",
-        "name": "Operations",
-        "positions": [
-          {
-            "id": "events",
-            "name": "Events",
-            "quota": 2,
-            "description": "Coordinate club events.",
-            "requirements": "Planning"
-          }
-        ]
-      },
-      {"id":"temporary-team","name":"Temporary department","positions":[]}
-    ]
-  },
-  "published": false,
-  "locked": false,
-  "serverTime": "2026-11-16T08:00:00+07:00",
-  "demo": {"enabled":true,"canBegin":false}
-}
-```
-
-A zero quota fails even a draft save. The error path follows the row ID through removals and reordering. The earlier saved version is still available.
+An invalid draft fails on the stable position ID. The public read still returns the seeded snapshot. An Applicant cannot open the Executive draft. See [the full sequence](10-walkthrough.md#campaign-creation-and-publication) for the ordered actions and responses.
 
 ```http
 PUT /api/campaign/draft
@@ -262,179 +101,6 @@ Content-Type: application/json
 }
 ```
 
-## POST /api/campaign/publication
-
-Executive. No parameters. The body is the current form with the same structure as PUT. Validate the full submitted version, including all publication-only requirements. Atomically store it as both the editable and the public snapshot, returning the same Executive envelope. This also supports publishing directly from the form without first saving. The first attempt below removes the temporary department and position, but still lacks a name. The saved draft remains intact. The second attempt fixes the name and publishes the reduced row set.
-
-```http
-POST /api/campaign/publication
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
-
-{
-  "name": "",
-  "hostClub": "Student Creative Club",
-  "description": "Join the club for the autumn term.",
-  "opensAt": "2026-11-15T08:00:00+07:00",
-  "closesAt": "2026-11-20T23:59:00+07:00",
-  "instructions": "Choose a position and attach a PDF CV.",
-  "departments": [
-    {
-      "id": "media",
-      "name": "Media",
-      "positions": [
-        {
-          "id": "content",
-          "name": "Content",
-          "quota": 3,
-          "description": "Write club stories.",
-          "requirements": "Writing sample"
-        },
-        {
-          "id": "comms",
-          "name": "Communications",
-          "quota": 2,
-          "description": "Plan club outreach.",
-          "requirements": "Teamwork"
-        }
-      ]
-    },
-    {
-      "id": "operations",
-      "name": "Operations",
-      "positions": [
-        {
-          "id": "events",
-          "name": "Events",
-          "quota": 2,
-          "description": "Coordinate club events.",
-          "requirements": "Planning"
-        }
-      ]
-    }
-  ]
-}
-```
-
-```http
-HTTP/1.1 400 Bad Request
-Content-Type: application/json
-
-{
-  "error": {
-    "code": "VALIDATION",
-    "message": "Check the highlighted fields.",
-    "fields": {"name":"Enter the campaign name."}
-  }
-}
-```
-
-```http
-POST /api/campaign/publication
-Authorization: Bearer {{token:exec}}
-Content-Type: application/json
-
-{
-  "name": "Creative Club Recruitment 2026",
-  "hostClub": "Student Creative Club",
-  "description": "Join the club for the autumn term.",
-  "opensAt": "2026-11-15T08:00:00+07:00",
-  "closesAt": "2026-11-20T23:59:00+07:00",
-  "instructions": "Choose a position and attach a PDF CV.",
-  "departments": [
-    {
-      "id": "media",
-      "name": "Media",
-      "positions": [
-        {
-          "id": "content",
-          "name": "Content",
-          "quota": 3,
-          "description": "Write club stories.",
-          "requirements": "Writing sample"
-        },
-        {
-          "id": "comms",
-          "name": "Communications",
-          "quota": 2,
-          "description": "Plan club outreach.",
-          "requirements": "Teamwork"
-        }
-      ]
-    },
-    {
-      "id": "operations",
-      "name": "Operations",
-      "positions": [
-        {
-          "id": "events",
-          "name": "Events",
-          "quota": 2,
-          "description": "Coordinate club events.",
-          "requirements": "Planning"
-        }
-      ]
-    }
-  ]
-}
-```
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "campaignId": "CF-2026-01",
-  "draft": {
-    "name": "Creative Club Recruitment 2026",
-    "hostClub": "Student Creative Club",
-    "description": "Join the club for the autumn term.",
-    "opensAt": "2026-11-15T08:00:00+07:00",
-    "closesAt": "2026-11-20T23:59:00+07:00",
-    "instructions": "Choose a position and attach a PDF CV.",
-    "departments": [
-      {
-        "id": "media",
-        "name": "Media",
-        "positions": [
-          {
-            "id": "content",
-            "name": "Content",
-            "quota": 3,
-            "description": "Write club stories.",
-            "requirements": "Writing sample"
-          },
-          {
-            "id": "comms",
-            "name": "Communications",
-            "quota": 2,
-            "description": "Plan club outreach.",
-            "requirements": "Teamwork"
-          }
-        ]
-      },
-      {
-        "id": "operations",
-        "name": "Operations",
-        "positions": [
-          {
-            "id": "events",
-            "name": "Events",
-            "quota": 2,
-            "description": "Coordinate club events.",
-            "requirements": "Planning"
-          }
-        ]
-      }
-    ]
-  },
-  "published": true,
-  "locked": false,
-  "serverTime": "2026-11-16T08:00:00+07:00",
-  "demo": {"enabled":true,"canBegin":false}
-}
-```
-
 ```http
 GET /api/campaign
 ```
@@ -492,8 +158,22 @@ Content-Type: application/json
 }
 ```
 
+```http
+GET /api/campaign/draft
+Authorization: Bearer {{token:studentA}}
+```
+
+```http
+HTTP/1.1 403 Forbidden
+Content-Type: application/json
+
+{"error":{"code":"FORBIDDEN","message":"Access denied.","fields":{}}}
+```
+
 ## Changes
 
 Initial T1 proposal for team review, 2026-11-23.
 
 2026-11-23 — Defined the account-bound prefill and offered-window projection used by C5.
+
+2026-12-04 — Moved the eight creation examples to the lifecycle transcript. The independent examples cover draft validation, the published snapshot and the Executive role boundary.

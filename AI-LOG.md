@@ -381,3 +381,11 @@ Thái Quang Huy (24127177). **Tool:** Codex, Git, GitHub CLI, Poppler, Node and 
 
 
 **Follow-up authorization.** Huy approved the nine-file setup commit, branch push and opening a PR for his review. Merge approval and the issue #8 contract amendment remain separate. [Actual follow-up](brief.md#4-december-2026--huy-setup-pr-authorization)
+
+### 2026-12-04 — Issue #8 contract reconciliation
+
+Thái Quang Huy (24127177) · Codex. Huy merged setup in PR #14 at `23882cc`. The next authorized work was the contract amendment. [Actual request](brief.md#4-december-2026--huy-issue-8-contract-reconciliation) · [Full checks, corrections and limits](docs/ai-logs/huy.md#issue-8-contract-reconciliation).
+
+**Kept.** All 94 historic executable pairs and all 27 indexed operations have mapped destinations. **Changed.** Consolidated 89 lifecycle pairs, retained five login/seed pairs, added 25 independent direct-seed examples and specified the PA4 duplicate, CV, privacy, JWT, clock and lock behavior. **Rejected.** The extra duplicate probe in the direct prefix consumed the PA3 creation action. Its independent scenario and the original lifecycle 409 assertion remain in the contract.
+
+**Evidence.** The original full checker answered 94/94 on the historical mock. Its final ordered run against the amended documents answered 118/119 with 27/27 methods. The isolated walkthrough answered 88/89. Both reported the same PA3 duplicate 200. The private note and filename also have intentional value differences. Isolated login printed 2/2 and hit a Windows runtime shutdown assertion. Huy subsequently reviewed the amendment and approved the separate local commit of these 17 documentation files. The integrated SHA is pending. [Approval](brief.md#4-december-2026--huy-local-contract-commit-approval). [Coverage and handoff](PA4_Todo.md#historical-example-inventory)

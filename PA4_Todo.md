@@ -13,7 +13,7 @@ For Huy, Học and Phúc. Huy maintains this file. Deadline **7 December 2026, 2
 
 ## Execution order and ownership
 
-Huy authorized the nine-file setup commit, branch push and PR on 4 December. Integration awaits his review of `feat/pa4-huy`. The contract amendment in #8 follows that review.
+Huy merged the nine-file setup in [PR #14](https://github.com/ThaiQuangHuy2906/clubflow/pull/14) on 4 December. Both `main` and the clean local `feat/pa4-huy` used for #8 resolved to `23882cce5ae4642e6929472e82f93127ee30e00b`. GitHub lists Huy as merger and has no separate submitted review. Huy reviewed the #8 wire contract and authorized one local commit containing exactly 17 documentation files on `feat/pa4-huy`. Publication and integration require his separate approval.
 
 | Work package | Accountable account | Start condition | Handoff |
 |---|---|---|---|
@@ -40,47 +40,69 @@ C4 transfers from Huy's PA3 scope to Phúc because the C4 and C8 editors share t
 
 ## Contract and seed decisions
 
-- [ ] **Huy · #8 · after setup checkpoint.** Amend the affected resource files and index first, date their final `## Changes` entries and commit the contract by itself after review. Preserve the former semantics in Git. Verify an old-to-new ledger of all 94 original pairs (including multipart and denial examples); identify each intentional status/value change, destination and corresponding caller. No production edit until Huy integrates this decision.
+- [x] **Huy · #8 · after setup checkpoint.** Amend the affected resource files and index first, date their final `## Changes` entries and commit the contract by itself after review. Preserve the former semantics in Git. Verify an old-to-new ledger of all 94 original pairs (including multipart and denial examples); identify each intentional status/value change, destination and corresponding caller. No production edit until Huy integrates this decision.
 - [ ] **Huy · #8 · after the inventory.** Preserve all stateful pairs in their original logical order in a final self-contained `docs/api/10-walkthrough.md`. Start with the pristine Executive creation action and perform every required setup through the API. Keep the login template in 01 and direct-seed checks in README. In 02–09 keep/add meaningful direct-seed positive reads, validation and refusal examples with exact nested responses that leave the pristine state intact. Link from each resource to its complete success sequence. Thus the full run reaches 10 on the same seed as `--only 10-walkthrough.md`. Keep full positive coverage for every successful write, including the actions that are irreversible after confirmation. Do not drop pairs, weaken field comparisons, add reset endpoints or teach the server that it is being checked. Compare the coverage ledger and run both replay modes; record intentional PA4-only differences on the old mock, then require all examples on Express in #13.
-- [ ] **Huy · #8 · after reviewing clients.** Specify `409 DUPLICATE_APPLICATION` in the existing error envelope with `fields.applicationId` holding the caller's existing ID. New creation remains 201. PA3 currently returns 200/created:false and `ApplyPage.jsx` routes only on successful responses. Học makes the specific 409 open the owned record. Replace the suffix-based CV rejection with byte/size validation: a valid PDF uploaded under a traversal-style or misleading name is accepted into private storage under a generated name and downloaded as PDF. Ignore the supplied path and never use the client MIME/name as proof. Retain the exact limit (5,242,880 bytes), check corresponding UI messaging and return the stored bytes. Document S5 fixtures directly in the HTTP tests where the checker's filename-based generator cannot represent the case.
+- [ ] **Huy · #8 · after reviewing clients.** Specify `409 DUPLICATE_APPLICATION` in the existing error envelope with `fields.applicationId` holding the caller's existing ID. New creation remains 201. PA3 currently returns 200/created:false and `ApplyPage.jsx` routes only on successful responses. Học makes the specific 409 open the owned record. Replace the suffix-based CV rejection with byte/size validation: a valid PDF uploaded under a traversal-style or misleading name is accepted into private storage under a generated name and downloaded as PDF. Ignore the supplied path and never use the client MIME/name as proof. Retain the exact limit (5,242,880 bytes), check corresponding UI messaging and return the stored bytes. Use a real file with a multipart filename override for the checker example. The S5 HTTP tests must assert stored bytes, filenames and cleanup beyond the checker’s status and JSON comparisons.
 - [ ] **Huy · #8 · after reading seed and demo rules.** Direct seed: `CF-2026-01`, Student A owns A01 Content and A02 Communications; Student B owns A03 Content, next A04. Creation mode starts empty at A01. Seed the exact synthetic A01 private note `PA4 internal: verify the Content writing sample.`; the original mock assigns an empty note. Seed readable private CVs. Both I01 and I02 may qualify for Content and Communications. In the S4 confirmed fixture explicitly assign A01 to I01 and A02 to I02; mere qualification grants no access. Document these facts in Changes and the actual seed in BACKEND.md. Seed restores once-per-seed eligibility; ordinary restart preserves data, clock, locks, release and whether creation was consumed.
 - [ ] **Huy · #8 · before foundation.** Keep PA3's single-club scope, relative URLs, roles, validation and error keys. Distinguish the mock's stable demo tokens and injected 500 mode from real verified JWTs and sanitized unexpected 500s. R7 freezes campaign, setup, intake, screening edits and schedule writes. Preserve the separately versioned release of an already saved screening snapshot after C9, without changing the locked review. R8 permits assessment and final-result writes under their own gates. Keep the two cited [product rulings](FRONTEND.md#product-owner-decisions) on intake, first-fit, screening, missing assessments and campaign-wide final release. A separate screening-rejection notice is still undecided; the required final-result notices are in scope.
 
 **Observed PA3 contract baseline.** With the official checker and a new in-memory mock process per file, the matching example counts were README 3/3, 01 2/2, 02 8/8, 03 2/3, 04 28/30, 05 4/17, 06 3/11, 07 2/16, 08 2/3 and 09 0/1. Local Windows Node 24.14.1 also hit a libuv shutdown assertion after printing summaries for 01 and 09. Do not treat these two process exits as passes. The required runtime for final replay is Linux Node 22. Private checker SHA-256: `d232d042c293bb1c006d005d2bdac6ff32d30c48895128c4ddf6b3e65bb37658`. Huy runs the supplied, unmodified checker locally; collaborators can work from the tracked HTTP examples and Node tests.
 
+### Historical example inventory
+
+Source `23882cc`, which has the same API documents and mock as PA3 `505bf94`. Pair numbers are one-based, top to bottom within each file. Within each range the mapping is one-to-one and order preserving. README and 01 retain their original pairs. Each row from 02 through 09 gives the destination in [10-walkthrough.md](docs/api/10-walkthrough.md). The last column counts additional direct-seed pairs in the resource file.
+
+| Historical file | Old pairs | Destination and pairs | Direct pairs added |
+|---|---:|---|---:|
+| README | 1–3 | README 1–3 | 0 |
+| 01 auth | 1–2 | 01 auth 1–2 | 0 |
+| 02 campaign | 1–8 | 10, 1–8 | 3 |
+| 03 setup | 1–3 | 10, 9–11 | 3 |
+| 04 applications | 1–30 | 10, 12–41 | 6 |
+| 05 schedule | 1–17 | 10, 42–58 | 2 |
+| 06 interviews | 1–11 | 10, 59–69 | 3 |
+| 07 results | 1–16 | 10, 70–85 | 3 |
+| 08 notifications | 1–3 | 10, 86–88 | 2 |
+| 09 demo | 1 | 10, 89 | 3 |
+
+Of the 94 mapped pairs, 92 preserve both original fenced blocks exactly after line-ending normalization. Historical 04 pair 11 (10 pair 22) keeps the multipart request and changes the duplicate reply to 409 with `error.fields.applicationId`. Historical 04 pair 12 (10 pair 23) keeps the 201 A02 reply and all contact/window fields. Its upload now uses the real repository PDF and an untrusted multipart filename. A01 still tests the exact 5,242,880-byte upper bound. The PA4 fixture display name is `cv.pdf`. Direct 04 checks HTML disguised as a PDF, Student B's A03, Executive-only A01 note, the owner projection and denied CV access. Its independent S5 scenario also specifies acceptance of PDF bytes with a non-PDF filename and MIME type. Total: 119 pairs, 27 indexed methods.
+
+- [x] **Huy · #8 · local document evidence.** Compared every historical request/answer and matched the 27 method/path pairs with the ownership table. On the unchanged normal mock the original full run answered 94/94. The amended full run answered 118/119 and the isolated lifecycle 88/89, with the same owned duplicate returning 200 instead of the PA4 409 in both. The direct A01 note and A02 filename values also differ on the mock. See [per-file counts and exact checks](docs/ai-logs/huy.md#issue-8-contract-reconciliation).
+- [ ] **Huy · #8 · contract handoff.** Huy approved the reviewed local contract commit. Obtain separate authorization for publication and integration. Record its actual SHA on `main` here before #9. The real PostgreSQL seed and HTTP acceptance are delivered under #9–#12 and replayed under #13.
+
 ### Endpoint ownership
 
 Each row identifies the production owner and its verification issue. The linked [API index](docs/api/README.md) defines all roles and parameters. #8 governs contract edits and #13 independently replays every row.
 
-| Method | Path | Accountable owner | Issue |
-|---|---|---|---|
-| POST | `/api/auth/login` | Huy | #9 |
-| GET | `/api/campaign` | Huy | #10 |
-| GET | `/api/campaign/draft` | Huy | #10 |
-| PUT | `/api/campaign/draft` | Huy | #10 |
-| POST | `/api/campaign/publication` | Huy | #10 |
-| GET | `/api/campaign/setup` | Phúc | #12 |
-| PUT | `/api/campaign/setup` | Phúc | #12 |
-| POST | `/api/applications` | Học | #11 |
-| GET | `/api/applications` | Học | #11 |
-| GET | `/api/applications/export` | Học | #11 |
-| GET | `/api/applications/:id` | Học | #11 |
-| GET | `/api/applications/:id/cv` | Học | #11 |
-| PATCH | `/api/applications/:id/screening` | Học | #11 |
-| POST | `/api/applications/:id/screening/publication` | Học | #11 |
-| GET | `/api/schedule` | Phúc | #12 |
-| POST | `/api/schedule/draft` | Phúc | #12 |
-| PUT | `/api/schedule` | Phúc | #12 |
-| GET | `/api/schedule/export` | Phúc | #12 |
-| POST | `/api/schedule/confirmation` | Phúc | #12 |
-| GET | `/api/interviews` | Phúc | #12 |
-| GET | `/api/interviews/:id` | Phúc | #12 |
-| POST | `/api/interviews/:id/assessment` | Phúc | #12 |
-| GET | `/api/results` | Học | #11 |
-| PUT | `/api/applications/:id/result` | Học | #11 |
-| POST | `/api/results/publication` | Học | #11 |
-| GET | `/api/notifications` | Học | #11 |
-| POST | `/api/demo/steps` | Huy | #9 |
+| Method | Path | Accountable owner | Issue | Browser callers |
+|---|---|---|---|---|
+| POST | `/api/auth/login` | Huy | #9 | [auth.jsx](client/src/auth.jsx) |
+| GET | `/api/campaign` | Huy | #10 | [PublicCampaignPage.jsx](client/src/features/campaign/PublicCampaignPage.jsx), [ApplyPage.jsx](client/src/features/applications/ApplyPage.jsx), [ReviewPage.jsx](client/src/features/applications/ReviewPage.jsx) |
+| GET | `/api/campaign/draft` | Huy | #10 | [router.jsx](client/src/router.jsx), [CampaignEditorPage.jsx](client/src/features/campaign/CampaignEditorPage.jsx) |
+| PUT | `/api/campaign/draft` | Huy | #10 | [CampaignEditorPage.jsx](client/src/features/campaign/CampaignEditorPage.jsx) |
+| POST | `/api/campaign/publication` | Huy | #10 | [CampaignEditorPage.jsx](client/src/features/campaign/CampaignEditorPage.jsx) |
+| GET | `/api/campaign/setup` | Phúc | #12 | [InterviewSetupPage.jsx](client/src/features/campaign/InterviewSetupPage.jsx), [SchedulePage.jsx](client/src/features/scheduling/SchedulePage.jsx) |
+| PUT | `/api/campaign/setup` | Phúc | #12 | [InterviewSetupPage.jsx](client/src/features/campaign/InterviewSetupPage.jsx), [SchedulePage.jsx](client/src/features/scheduling/SchedulePage.jsx) |
+| POST | `/api/applications` | Học | #11 | [ApplyPage.jsx](client/src/features/applications/ApplyPage.jsx) |
+| GET | `/api/applications` | Học | #11 | [MyApplications.jsx](client/src/features/applications/MyApplications.jsx), [review-data.js](client/src/features/applications/review-data.js) |
+| GET | `/api/applications/export` | Học | #11 | [ReviewPage.jsx](client/src/features/applications/ReviewPage.jsx), [review-data.js](client/src/features/applications/review-data.js) |
+| GET | `/api/applications/:id` | Học | #11 | [MyApplications.jsx](client/src/features/applications/MyApplications.jsx), [ReviewDetail.jsx](client/src/features/applications/ReviewDetail.jsx) |
+| GET | `/api/applications/:id/cv` | Học | #11 | [ReviewDetail.jsx](client/src/features/applications/ReviewDetail.jsx), [InterviewCv.jsx](client/src/features/scheduling/InterviewCv.jsx) |
+| PATCH | `/api/applications/:id/screening` | Học | #11 | [ReviewDetail.jsx](client/src/features/applications/ReviewDetail.jsx) |
+| POST | `/api/applications/:id/screening/publication` | Học | #11 | [ReviewDetail.jsx](client/src/features/applications/ReviewDetail.jsx) |
+| GET | `/api/schedule` | Phúc | #12 | [SchedulePage.jsx](client/src/features/scheduling/SchedulePage.jsx) |
+| POST | `/api/schedule/draft` | Phúc | #12 | [SchedulePage.jsx](client/src/features/scheduling/SchedulePage.jsx) |
+| PUT | `/api/schedule` | Phúc | #12 | [SchedulePage.jsx](client/src/features/scheduling/SchedulePage.jsx) |
+| GET | `/api/schedule/export` | Phúc | #12 | [ExportButton.jsx](client/src/features/scheduling/ExportButton.jsx) |
+| POST | `/api/schedule/confirmation` | Phúc | #12 | [ConfirmPanel.jsx](client/src/features/scheduling/ConfirmPanel.jsx) |
+| GET | `/api/interviews` | Phúc | #12 | [MyInterviewsPage.jsx](client/src/features/scheduling/MyInterviewsPage.jsx) |
+| GET | `/api/interviews/:id` | Phúc | #12 | [InterviewPage.jsx](client/src/features/scheduling/InterviewPage.jsx) |
+| POST | `/api/interviews/:id/assessment` | Phúc | #12 | [AssessmentSection.jsx](client/src/features/scheduling/AssessmentSection.jsx) |
+| GET | `/api/results` | Học | #11 | [ResultsPage.jsx](client/src/features/applications/ResultsPage.jsx) |
+| PUT | `/api/applications/:id/result` | Học | #11 | [ResultsPage.jsx](client/src/features/applications/ResultsPage.jsx) |
+| POST | `/api/results/publication` | Học | #11 | [ResultsPage.jsx](client/src/features/applications/ResultsPage.jsx) |
+| GET | `/api/notifications` | Học | #11 | [MyApplications.jsx](client/src/features/applications/MyApplications.jsx) |
+| POST | `/api/demo/steps` | Huy | #9 | [router.jsx](client/src/router.jsx) |
 
 ## Shared foundation checkpoint
 
