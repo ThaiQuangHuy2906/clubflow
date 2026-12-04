@@ -8,12 +8,16 @@ Use Node 22.13 or later in the 22 line and a dedicated PostgreSQL 17 database. C
 
 ```sh
 npm ci --ignore-scripts
+npm run format:check
+npm run lint
 npm test
 npm run seed
 npm start
 ```
 
-The test fixture uses the production schema and seed in its own search path. The explicit seed command resets the marking database. The start command uses the selected port and preserves state.
+The test fixture uses the production schema and seed in its own search path. The explicit seed command resets the dedicated marking database. The start command uses the selected port and preserves state. An unknown API path returns JSON with HTTP 404 and NOT_FOUND.
+
+The [PA4 workflow](../.github/workflows/pa4.yml) runs on pushes and pull requests with Linux, Node 22 and PostgreSQL 17. It runs the server lock audit, formatting, lint and the same HTTP tests, then the client and mock regressions and the Vite build. The head and check links belong to the reviewed integration record.
 
 ## Router and service entry points
 
@@ -47,3 +51,5 @@ The [schema](../server/src/db/schema.sql) is the source for types, constraints a
 ## Verified scope
 
 The production routes exercised here are POST /api/auth/login and POST /api/demo/steps. Huy owns campaign reads and editing in #10, Học owns applications and final results in #11, and Phúc owns interview setup, scheduling and assessments in #12. The three empty exports reserve these entry points. Each owner first writes a real contract behavior test on the integrated #9 foundation.
+
+On a dedicated PostgreSQL 17.12 instance, the fixtures used distinct schemas, separate CV directories and independent clocks. Chrome signed in all five demo accounts through Vite and Express, reached the role homes and cleared the tab's session on sign-out. The resource data in those views depends on #10, #11 and #12. [Test commands, observed results and limits](../docs/ai-logs/huy.md#foundation-quality-gates)
