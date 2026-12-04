@@ -1869,3 +1869,17 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, issue 10 handoff publication approval
 
 <pre>Duyệt commit, push và mở PR chỉ gồm `PA4_Todo.md`, `docs/ai-logs/huy.md` và `docs/ai-prompts/huy.md` cho hồ sơ bàn giao #10. Dừng trước merge.  </pre>
+
+### 4 December 2026 — Huy, PR 31 merge and main verification approval
+
+<pre>Tôi đã review PR #31 tại `d4631e6` và duyệt merge bằng merge commit nếu SHA, đúng 3 tệp hồ sơ và cả hai lượt CI vẫn khớp. Sau merge, xác minh SHA trên `main`.  </pre>
+
+### 5 December 2026 — Huy, final PA4 corrections and integration
+
+<pre>Bạn sửa hết toàn bộ luôn đi, cho hoàn thành hết PA4 cho tôi, đảm bảo không sai sót. Lập checklist lỗi và sửa từng lỗi cho tôi. Merge hết vào main, và hoàn thành PA4 cho tôi.</pre>
+
+The assistant asked Huy whether his integration commits could cover the two member modules with separate RED and repair commits, and whether he authorized an in-repo disposable environment and archive verification. His replies were:
+
+<pre>Duyệt trước cho các bản sửa PA4 của Huy, giữ riêng commit RED và bản sửa</pre>
+
+<pre>Duyệt thư mục kiểm thử trong repo, reset DB chuyên dùng và tạo/kiểm ZIP</pre>
