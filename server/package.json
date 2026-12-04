@@ -1,0 +1,14 @@
+{
+  "name": "clubflow-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <23"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  }
+}
