@@ -124,3 +124,5 @@ Changed: Nothing. Rejected: Nothing.
 Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
 Asked for: Deterministic reasons for unassigned rows; 15 and 30 minute grids, qualifications and both availabilities.
 RED: `server/test/scheduling/generation.test.js`. The reasons test fails because `issues` is empty. The grid test passed on its first run, because the first-fit slice already covers it, so it is a regression test and not RED evidence.
+GREEN: reasons in `evaluate.js`, in the contract order. `npm test` 36/36, format and lint passed, tests unchanged.
+Kept: A row without a choice is checked against the choices of the other rows. Changed: Nothing. Rejected: Nothing.
