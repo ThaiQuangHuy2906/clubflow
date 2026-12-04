@@ -327,3 +327,98 @@ commit lại, nếu ổn và Học không còn task thì handoff và tạo PR
 ```text
 Cập nhật nhánh pa3/hoc-applications từ main rồi sửa cả 3 lỗi Huy yêu cầu trên PR #4, làm phân trang trước. Test lại 2 ca công bố trên hai tab, nếu ổn thì commit, push lên PR cũ và nhờ Huy review lại.
 ```
+
+## PA#4
+
+### Issue #11 · First HTTP test · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Branch and start: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+- Invoked source: [PA4 Hoc](../../brief.md#pa4-hoc), last revised at
+  `2a2ced57d25afc25af50808250cbcbeab50ec17d`, blob `c2eb7a48d642e93cb9c2b1d03baf11ebd50a7edf`.
+- Issue: [#11](https://github.com/ThaiQuangHuy2906/clubflow/issues/11)
+
+#### Actual invocation
+
+```text
+Hai bạn bắt đầu PA4 được rồi nhé. Mình chốt dùng chung bản main mới nhất trên GitHub, SHA 60b3f73. Cả hai chạy git switch main rồi git pull --ff-only origin main.
+- Học tạo feat/pa4-hoc từ bản vừa pull và làm #11 về hồ sơ ứng tuyển, duyệt hồ sơ và công bố kết quả.
+- Phúc tạo feat/pa4-phuc từ bản vừa pull và làm #12 về thiết lập phỏng vấn, xếp lịch và đánh giá.
+Hai bạn làm song song. Bắt đầu bằng bài kiểm thử HTTP đầu tiên, rồi gửi mình tên bài, lỗi thực tế và SHA đã chạy để mình review.
+```
+
+### Issue #11 · R2 HTTP RED rerun · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Branch and tested HEAD: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+- Invoked source: [PA4 Hoc](../../brief.md#pa4-hoc), last revised at
+  `2a2ced57d25afc25af50808250cbcbeab50ec17d`, blob `c2eb7a48d642e93cb9c2b1d03baf11ebd50a7edf`.
+- Issue: [#11](https://github.com/ThaiQuangHuy2906/clubflow/issues/11)
+
+#### Actual invocation
+
+```text
+Mình là Lê Nguyễn Quốc Học, phụ trách issue #11 của ClubFlow PA4 trên nhánh feat/pa4-hoc. Phần của mình gồm nộp và theo dõi hồ sơ, truy cập CV theo quyền, duyệt hồ sơ và công bố kết quả toàn đợt tuyển.\
+
+Đọc AGENTS.md, mục PA4 Hoc trong brief.md, mục Applications and results trong PA4_Todo.md, issue #11 và contract liên quan trong docs/api/. Kiểm tra checkout, git status, Git identity và SHA. Mốc Huy duyệt để bắt đầu là 60b3f735b86f86eb9b3153f18655f951b6c421b0. Nếu chưa có nhánh, tạo feat/pa4-hoc từ đúng mốc đó. Nếu nhánh hoặc tệp đang làm đã tồn tại, kiểm tra và tiếp tục từ trạng thái thực tế.\
+
+Lượt này chỉ chuẩn bị bài HTTP RED đầu tiên để mình và Huy review. Dùng lại server/test/applications/submission.test.js nếu tệp đã có trong checkout. Nếu chưa có, tạo bài `R2 accepts 300 motivation words and rejects 301 without writing an application or CV` trong thư mục test đã được phê duyệt cho #11. Dùng fixture thật, Node 22 và PostgreSQL 17. Kiểm tra đăng nhập và đợt tuyển đang mở qua HTTP. Gửi hồ sơ 301 từ với kỳ vọng HTTP 400 VALIDATION và kiểm tra hồ sơ/CV không phát sinh. Gửi mẫu hợp lệ 300 từ với kỳ vọng HTTP 201. Chạy cả hai request để thấy trạng thái thực tế của từng mẫu.\
+
+Lần chạy trước ở mốc chung nhận 404 cho cả hai request. Hãy chạy lại trên checkout của mình và ghi kết quả quan sát được. Ghi nguyên văn prompt vào docs/ai-prompts/hoc.md và ghi lệnh, kết quả, SHA và các kiểm tra đã chạy vào docs/ai-logs/hoc.md. Kiểm tra diff của test, evidence, docs/api, mock và staged changes.\
+
+Gửi mình tên bài test, đường dẫn, HTTP status thực tế và kỳ vọng, lệnh chạy và SHA. Dừng ở checkpoint RED để review. Chờ mình duyệt riêng trước khi commit test hoặc bắt đầu viết mã triển khai.
+```
+
+### Issue #11 · R2 RED commit approval · 2026-12-04
+
+```text
+Mình duyệt checkpoint RED. Stage bài test và hai file evidence, kiểm tra staged diff rồi commit riêng RED trên feat/pa4-hoc. Gửi mình SHA commit, chưa push hay viết mã triển khai.
+```
+
+### Issue #11 · R2 GREEN implementation approval · 2026-12-04
+
+```text
+Mình duyệt triển khai tối thiểu R2 cho POST /api/applications từ commit RED 5a1d0a2 trên feat/pa4-hoc. Chạy lại bài test 300/301 từ nguyên trạng trên Node 22 và PostgreSQL 17. Ghi evidence rồi dừng ở GREEN để review, chưa commit hay push.
+```
+
+### Issue #11 · Handoff continuation request · 2026-12-04
+
+```text
+Thực hiện cho tới ki đủ để bàn giao cho Huy đi
+```
+
+#### R2 GREEN commit approval
+
+```text
+Duyệt commit R2 GREEN, chưa push
+```
+
+### Issue #11 · CV RED commit and GREEN implementation approval · 2026-12-04
+
+```text
+Mình duyệt commit riêng CV RED. Commit xong thì triển khai tối thiểu quyền tải CV, chạy lại nguyên trạng cả bài CV và R2, ghi evidence rồi dừng ở GREEN để mình review. Chưa push.
+```
+
+### Issue #11 · CV GREEN commit and application reads RED approval · 2026-12-04
+
+```text
+Mình duyệt commit riêng CV GREEN. Commit xong thì chuẩn bị và chạy HTTP RED cho danh sách và chi tiết hồ sơ theo quyền Applicant/Executive, ghi evidence rồi dừng để mình review. Chưa push.
+```
+
+### Issue #11 · Application reads RED commit and GREEN implementation approval · 2026-12-04
+
+```text
+Mình duyệt commit riêng RED cho danh sách và chi tiết hồ sơ. Commit xong thì triển khai tối thiểu quyền Applicant/Executive, chạy lại nguyên trạng bài đọc, CV và R2, ghi evidence rồi dừng ở GREEN để mình review. Chưa push.
+```
+
+### Issue #11 · Completion and local checkpoint authorization · 2026-12-04
+
+```text
+Thực hiện những phần còn lại. Tự kiểm tra xem bạn có đang đi đúng hướng chưa. Xem kĩ các việc Học cần làm và hoàn thành trong 1 lượt. Cho phép gọi subagent Kiro để hỗ trợ
+```
+
+```text
+Duyệt mọi commit local của #11
+```

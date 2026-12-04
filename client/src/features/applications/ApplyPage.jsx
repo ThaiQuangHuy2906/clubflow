@@ -36,8 +36,7 @@ function validEmail(value) {
 async function cvError(file) {
   if (!file?.size) return 'Choose a nonempty PDF CV.';
   if (file.size > MAX_CV_BYTES) return 'The CV must be no larger than 5 MB.';
-  const invalidPdf = 'Choose a PDF file with a .pdf extension and a valid PDF signature.';
-  if (!/\.pdf$/i.test(file.name) || file.type !== 'application/pdf') return invalidPdf;
+  const invalidPdf = 'Choose a file with a valid PDF signature.';
   try {
     if (await file.slice(0, 5).text() !== '%PDF-') return invalidPdf;
   } catch {
@@ -122,7 +121,14 @@ function ApplicationForm({ position, profile, windows }) {
       controller.signal.throwIfAborted();
       navigate('/me/applications/' + encodeURIComponent(id));
     } catch (error) {
-      if (!controller.signal.aborted) setFailure({ fields: error.fields, message: error.message });
+      if (controller.signal.aborted) return;
+      const applicationId = error.fields?.applicationId;
+      if (error.status === 409 && error.code === 'DUPLICATE_APPLICATION' &&
+          typeof applicationId === 'string' && /^A\d+$/.test(applicationId)) {
+        navigate('/me/applications/' + encodeURIComponent(applicationId));
+        return;
+      }
+      setFailure({ fields: error.fields, message: error.message });
     } finally {
       active.current = null;
       if (!controller.signal.aborted) setPending(false);
@@ -178,7 +184,7 @@ function ApplicationForm({ position, profile, windows }) {
       </div>
       <div className="apply-field">
         <label htmlFor={fieldId('cv')}>CV</label>
-        <input {...fieldProps('cv', errors, 'apply-cv-hint')} name="cv" type="file" accept=".pdf,application/pdf" required />
+        <input {...fieldProps('cv', errors, 'apply-cv-hint')} name="cv" type="file" required />
         <p className="muted apply-hint" id="apply-cv-hint">PDF only, up to 5 MB (5,242,880 bytes).</p>
         <FieldError name="cv" errors={errors} />
       </div>

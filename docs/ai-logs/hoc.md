@@ -615,3 +615,183 @@ Those harness attempts did not count as passing checks.
   and campaign helpers. All passed. Verified the feature patch against
   `origin/main`, with an empty contract/mock diff and clean whitespace checks.
   The course checker and W3C Nu were not rerun in this follow-up.
+
+## PA#4
+
+### Issue #11 · R2 HTTP RED · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Branch and tested HEAD: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+- Asked for: Start issue #11 from the announced main SHA, write and run the first HTTP test, then report its name, actual error and SHA for review. [Actual invocation](../ai-prompts/hoc.md#issue-11--first-http-test--2026-12-04)
+- Kept: Used the reviewed multipart contract, live Express and the foundation fixture with an isolated PostgreSQL schema and private upload directory. The case checks the seed and Applicant projection before sending either submission.
+- Changed: Added `server/test/applications/submission.test.js` and captured the invocation. The R2 case submits 301 words with a Unicode whitespace separator, compares refusal-side DB rows and files with their starting state, and uses a 300-word submission for the same position as the positive control.
+- Rejected: No edit or outcome was rejected by the reviewer during this step.
+
+#### Actual checks
+
+- `node --test test/applications/submission.test.js` from `server/`, Node v22.23.1 and dedicated PostgreSQL 17. Exit 1, one test failed. The test was `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`. Live sign-in and the open-campaign preconditions passed. The 301-word POST received HTTP 404 `NOT_FOUND` where HTTP 400 was expected. The 300-word control also received HTTP 404 where HTTP 201 was expected. Both requests reached the application API fallback before the refusal-state and acceptance assertions could run. After formatting the test, rerunning the same command at the same SHA reproduced both 404s and exit 1. The assertion failed at line 55.
+- The separate `node --test test/foundation/app-fixture.test.js` run passed both tests. The targeted Prettier and ESLint checks for `test/applications/submission.test.js` passed after a formatting-only adjustment.
+- The test and evidence are uncommitted for human review. This run confirms the missing route at the checkpoint. Motivation validation, successful persistence and refusal cleanup await implementation and an unchanged rerun.
+
+### Issue #11 · R2 HTTP RED rerun · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Asked for: Rerun and prepare the first R2 HTTP test for review on the existing checkout. [Actual invocation](../ai-prompts/hoc.md#issue-11--r2-http-red-rerun--2026-12-04)
+- Branch and tested HEAD: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`. The linked checkout was `.pa4-worktrees/hoc` with git directory `.git/worktrees/hoc` and common directory `.git` in the parent checkout. Author and committer identities resolved to Học's `KoKoNut` Git profile. The test and two evidence changes were already present on entry.
+- Reviewed: AGENTS.md, [PA4 Hoc](../../brief.md#pa4-hoc) (revision `2a2ced57d25afc25af50808250cbcbeab50ec17d`, blob `c2eb7a48d642e93cb9c2b1d03baf11ebd50a7edf`), [Applications and results](../../PA4_Todo.md#applications-and-results), [issue #11](https://github.com/ThaiQuangHuy2906/clubflow/issues/11), and the related API contracts.
+- Kept: Reused `server/test/applications/submission.test.js`, the live Express fixture, the real PDF fixture and the existing expectations. The case is `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`.
+- Changed: Added diagnostics for both HTTP responses and moved the refusal-side DB and directory comparisons before the first status assertion so they ran on this RED checkpoint. Both POSTs run before those assertions. Tested file blob `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Rejected: Review is pending.
+
+#### Actual checks
+
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/submission.test.js` from `server/` with Node v22.23.1 and PostgreSQL 17.12. The dedicated `postgres:17-alpine` container used a temporary loopback port and process-only configuration. The login and Applicant campaign controls returned 200. The campaign was open and advertised the chosen position and all three windows.
+- The 301-word POST expected HTTP 400 `VALIDATION` on `motivation`. It returned HTTP 404 `NOT_FOUND`. The observed application IDs and CV storage keys, and the private upload directory entries, matched their pre-request snapshots. The 300-word POST expected HTTP 201 and returned HTTP 404 `NOT_FOUND`. The run exited 1 with one test, one failure and zero skips. Line 62 failed on 404 versus 400. The route is absent at this checkpoint. Motivation validation, cleanup after a validation refusal and successful persistence still require a run against the implementation.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/foundation/app-fixture.test.js` on the same runtime. Both tests passed, exit 0. PostgreSQL reported zero remaining fixture schemas and the upload directory had no remaining entries. The disposable container was stopped and removed.
+- The targeted `node --check`, `node node_modules/prettier/bin/prettier.cjs --check` and `node node_modules/eslint/bin/eslint.js --max-warnings 0` checks for `test/applications/submission.test.js` all exited 0.
+- Reviewed the untracked test with `git diff --no-index -- /dev/null server/test/applications/submission.test.js` and the evidence with `git diff -- docs/ai-prompts/hoc.md docs/ai-logs/hoc.md`. Inspected `git diff -- server/test`, `git diff -- docs/api mock`, `git diff --cached` and the checkpoint-to-HEAD diff. The tracked test diff, contract/mock diff, staged diff and checkpoint-to-HEAD diff were empty. Whitespace checks passed. The checkpoint is pending review with the test and evidence unstaged.
+
+### Issue #11 · R2 RED commit approval · 2026-12-04
+
+- Học approved a separate RED commit for the test and two evidence files. [Actual approval](../ai-prompts/hoc.md#issue-11--r2-red-commit-approval--2026-12-04)
+- Verified the existing `feat/pa4-hoc` worktree, Git author and committer identity, and tested file blob `8430496a8ab96bcf5f2452e5b4531661ca027a91` against the recorded RED run at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+
+### Issue #11 · R2 HTTP GREEN · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Asked for: Implement the minimal R2 POST slice from the reviewed RED and stop at a GREEN checkpoint. [Actual approval](../ai-prompts/hoc.md#issue-11--r2-green-implementation-approval--2026-12-04)
+- Branch and start: clean `feat/pa4-hoc` at `5a1d0a26901cf6f221801c6bad686cec793c73e9`, based on `60b3f735b86f86eb9b3153f18655f951b6c421b0`. Reviewed the [PA4 Hoc brief](../../brief.md#pa4-hoc) at revision `2a2ced57d25afc25af50808250cbcbeab50ec17d`, the Applications and results checklist and the [submission contract](../api/04-applications.md#post-apiapplications).
+- Kept: The original RED test and fixtures. The submission test blob before and after implementation matched `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Changed: Registered the Applicant POST route. It authenticates before bounded multipart parsing, validates motivation with Unicode whitespace, checks the published campaign, offered windows and current role under the shared campaign lock, and writes the application, its windows and the counter/availability state in one transaction. A generated private PDF is written before commit. The parser caps each text part at 16 KiB and the PDF at 5,242,880 bytes.
+- Rejected: Review is pending. Exact upload-size and disguised-file regressions, CV download permissions and crash-time orphan reconciliation are outside this GREEN checkpoint. A CV is retained if the DB commit acknowledgement is lost, because the row may already reference it.
+
+#### Actual checks
+
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/submission.test.js` from `server/` with Node v22.23.1 and an isolated PostgreSQL 17.12 container. Exit 0, one pass, zero skips. Login and the open-campaign control returned 200. The 301-word request returned 400 `VALIDATION` on `motivation`, with unchanged application IDs, CV keys and private upload directory entries. The 300-word request returned 201 with `{id:"A04",created:true}`. PostgreSQL held the original motivation and `Submitted` status.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` on the same runtime. Exit 0, 30 passes, zero failures and skips. PostgreSQL reported zero remaining fixture schemas and the fixture upload root had no remaining entries.
+- A one-off live HTTP probe from `server/` with `node --input-type=module -` and the same kind of isolated fixture passed. Missing auth and Executive auth returned 401 and 403 respectively on malformed input with unchanged DB/files. Two simultaneous valid requests returned 201 and 409 `DUPLICATE_APPLICATION` for A04, adding one row and one generated file with exact PDF bytes. After the Executive advanced the clock, another request returned 409 `APPLICATIONS_CLOSED` with unchanged DB/files. Both containers were stopped and removed.
+- Ran `node node_modules/eslint/bin/eslint.js --max-warnings 0 src test eslint.config.js` and `node node_modules/prettier/bin/prettier.cjs --check src test eslint.config.js package.json .prettierrc.json`. Both exited 0.
+- Inspected the checkpoint diff, untracked submission parser, evidence diff, `git diff -- server/test`, `git diff -- docs/api mock` and `git diff --cached`. Test, contract/mock and staged diffs were empty. Tracked and staged whitespace checks passed. Stopped at the GREEN review checkpoint.
+
+### Issue #11 · Handoff readiness check · 2026-12-04
+
+- Học requested continuation toward handoff to Huy. [Actual request](../ai-prompts/hoc.md#issue-11--handoff-continuation-request--2026-12-04)
+- Verified `feat/pa4-hoc` at RED commit `5a1d0a26901cf6f221801c6bad686cec793c73e9` with the R2 GREEN production changes in the working tree. The original test, contract, mock and index were unchanged in this check.
+- Ran a one-off live HTTP probe with `node --input-type=module -` from `server/` on Node v22.23.1 and isolated PostgreSQL 17.12. Exit 0, one pass and zero skips. A PDF padded to 5,242,880 bytes, sent as `../../index.js` with `application/octet-stream`, returned 201 and persisted identical bytes under a generated PDF key. Adding one byte or sending HTML as a PDF returned 400 `VALIDATION` on `cv`. Two windows, repeated windows and an unknown window each returned 400 `VALIDATION` on `availabilityWindowIds`. Each refusal preserved the application rows, CV directory, next ID and campaign flags. Zero fixture schemas remained after the probe, and the disposable PostgreSQL container was stopped and removed.
+- R2 is ready for GREEN review. Full issue handoff still requires the application reads and authorized CV downloads, Executive screening and export, whole-campaign publication and notifications, and HTTP and browser evidence for those paths. Crash-time CV reconciliation and the integrated scheduling scenario are pending.
+- Học approved staging and committing the R2 GREEN checkpoint on its own. [Actual approval](../ai-prompts/hoc.md#r2-green-commit-approval)
+
+### Issue #11 · Private CV HTTP RED · 2026-12-04
+
+- Started from clean R2 GREEN commit `9b3b23a79d12d1b12250405cb0890f5a7e420846` on `feat/pa4-hoc`. [Continuation request](../ai-prompts/hoc.md#issue-11--handoff-continuation-request--2026-12-04)
+- Read the [CV download contract](../api/04-applications.md#get-apiapplicationsidcv), the role and fixture definitions, and the current review and interviewer download callers.
+- Added `R4/S4/S5 serves exact private CV bytes only to the owner, Executive or assigned Interviewer` in `server/test/applications/cv.test.js` (blob `da665662f8deaa8449c630625eee0cb2ef935273`). It uses direct and confirmed fixtures and covers the same student's two separate application grants. The success assertions check exact PDF bytes, MIME and attachment filename. The refusal assertions check the error envelope and the absence of an attachment.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/cv.test.js test/applications/submission.test.js` from `server/` on Node 22.23.1 and isolated PostgreSQL 17.12. Exit 1, one pass, one fail, zero skips. All nine CV requests returned HTTP 404. The expected statuses in order were 200, 200, 403, 403, 200, 403, 403, 404, 401. Live login controls completed and the unchanged R2 submission test passed. Zero fixture schemas remained and the PostgreSQL container was removed.
+- Targeted Prettier, ESLint and Node syntax checks exited 0. Reviewed the untracked test diff and the evidence diff. Contract/mock, tracked tests and staged diffs were empty. The CV RED is pending review and commit approval.
+- Học approved the separate CV RED commit and the minimum CV implementation after that commit. [Actual approval](../ai-prompts/hoc.md#issue-11--cv-red-commit-and-green-implementation-approval--2026-12-04)
+
+### Issue #11 · Private CV HTTP GREEN · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Started from clean CV RED commit `9158a6d0f5b2df7d09ab09f4b9151812183a587f` on `feat/pa4-hoc`. The parent is R2 GREEN `9b3b23a79d12d1b12250405cb0890f5a7e420846`. [Actual approval](../ai-prompts/hoc.md#issue-11--cv-red-commit-and-green-implementation-approval--2026-12-04)
+- Added the authenticated `GET /api/applications/:id/cv` route. A single parameterized query checks the current role, Applicant ownership or the confirmed Interviewer assignment for the requested application. The file is opened after authorization, under the configured private directory, using the generated storage key. Successful replies stream the stored file with the contracted PDF headers and `Cache-Control: no-store`.
+- Preserved both test files byte for byte. The CV and submission test Git blobs matched `da665662f8deaa8449c630625eee0cb2ef935273` and `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/cv.test.js test/applications/submission.test.js` from `server/` with Node v22.23.1 and PostgreSQL 17.12. Exit 0, two passes, zero skips. The owner, Executive and assigned Interviewer each received HTTP 200, exact fixture PDF bytes, `application/pdf` and attachment filename `cv.pdf`. The unrelated Applicant and the Interviewer cases without a confirmed assignment for that application received 403. The missing application and signed-out request returned 404 and 401 respectively. R2 returned 400 `VALIDATION` at 301 words with unchanged DB/CV state and 201 at 300 words.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` in the same environment. Exit 0, 31 passes, zero failures and skips. No fixture schemas or upload entries remained, and the disposable container was removed.
+- Full server Prettier and ESLint checks passed. Reviewed the implementation and evidence diff, including the new untracked download module. Test, contract/mock and staged diffs were empty. The browser and scheduling integration checks are pending.
+- Học approved the separate CV GREEN commit and the subsequent reads RED checkpoint. [Actual approval](../ai-prompts/hoc.md#issue-11--cv-green-commit-and-application-reads-red-approval--2026-12-04)
+
+### Issue #11 · Application lists and details HTTP RED · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Started from clean CV GREEN commit `cb380f81d04497ca5d5378a828774517ddc2d596` on `feat/pa4-hoc`. [Actual approval](../ai-prompts/hoc.md#issue-11--cv-green-commit-and-application-reads-red-approval--2026-12-04)
+- Reviewed the [list](../api/04-applications.md#get-apiapplications) and [detail](../api/04-applications.md#get-apiapplicationsid) contracts, walkthrough examples, reviewed-stage foundation fixture, and current Applicant and Executive callers.
+- Added `R4/S4 scopes application lists and details by role and keeps unpublished screening private` in `server/test/applications/reads.test.js` (blob `ae811a10341d4bec68021e2fd2be92438210093d`). It covers both Applicants' separate lists, Executive filtering, sorting, pagination and campaign-wide counts, owner and Executive detail projections, the seeded private note, and query and access refusals.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/reads.test.js test/applications/cv.test.js test/applications/submission.test.js` from `server/` on Node v22.23.1 and isolated PostgreSQL 17.12. Exit 1, two passes, one failure, zero skips. Live login controls succeeded. All 12 list and detail requests returned 404. Their expected status matrix was 200, 200, 200, 400, 400, 403, 200, 200, 403, 403, 404, 401. The missing-ID status matched the fallback, and the other 11 responses differed from their contract expectations. Line 71 failed on the status matrix before the payload assertions. Both unchanged CV and R2 regressions passed. No fixture schemas or upload entries remained, and the disposable database container was removed.
+- Targeted Prettier, ESLint and Node syntax checks passed. Reviewed the untracked test and evidence diff. The production, contract/mock and staged diffs were empty. The reads RED is pending review.
+- Học approved the separate reads RED commit and the minimum list and detail implementation afterward. [Actual approval](../ai-prompts/hoc.md#issue-11--application-reads-red-commit-and-green-implementation-approval--2026-12-04)
+
+### Issue #11 · Application lists and details HTTP GREEN · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Started from clean reads RED commit `54f9bfdc992d63ff8715efb68f6d50b3d8c4e803` on `feat/pa4-hoc`. Its parent is CV GREEN `cb380f81d04497ca5d5378a828774517ddc2d596`. [Actual approval](../ai-prompts/hoc.md#issue-11--application-reads-red-commit-and-green-implementation-approval--2026-12-04)
+- Added authenticated `GET /api/applications` and `GET /api/applications/:id`. Applicant lists are scoped to the account and details enforce ownership. Executive filtering, ordering, pagination and campaign-wide counts are evaluated in PostgreSQL. The search treats the supplied term as a literal substring. Sort expressions come from a fixed server allowlist. Responses use explicit role-specific fields and keep unpublished screening information private.
+- Verified unchanged test blobs: reads `ae811a10341d4bec68021e2fd2be92438210093d`, CV `da665662f8deaa8449c630625eee0cb2ef935273`, and R2 `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/reads.test.js test/applications/cv.test.js test/applications/submission.test.js` from `server/` on Node v22.23.1 and isolated PostgreSQL 17.12. Exit 0, three passes and zero skips. All 12 read requests matched the expected status. The Applicant lists contained only their respective records. The Executive filtered page returned A01 with a filtered total of two and campaign-wide totals of three applications and two applicants. Only the Executive detail exposed the seeded private note and current Shortlisted status. The owner continued to see Submitted. The CV and 300/301-word submission regressions passed.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` in the same environment. Exit 0, 32 passes, zero failures and skips. Zero fixture schemas and no upload entries remained before the container was removed.
+- Full server Prettier and ESLint checks passed. Reviewed the implementation, evidence, and new untracked reads module. The test, contract/mock and staged diffs were empty. Browser checks and the full post-confirmation and publication scenarios remain pending. Stopped at GREEN for review.
+
+### Issue #11 · Screening and CSV HTTP RED · 2026-12-04
+
+- Started from reads GREEN `b49ffa9d20817382a7d7d8c47552f897c9831c7a`. [Local checkpoint authorization](../ai-prompts/hoc.md#issue-11--completion-and-local-checkpoint-authorization--2026-12-04)
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/screening.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. Exit 1, one failure. Executive detail control passed. Screening writes returned 404 for Executive and Applicant, and export returned 400 through the detail route. Expected 200, 403 and 200 respectively. Zero fixture schemas remained.
+
+### Issue #11 · Screening and CSV HTTP GREEN · 2026-12-04
+
+- From RED `19a0ae0697f564b6117f7278b560506c929416f3`, added Executive screening and publication with the campaign lock, per-application revision and owner-visible snapshot. Export uses list filtering and sorting, rejects pagination and returns escaped UTF-8 CSV. A screening change away from Shortlisted removes the obsolete draft assignment for that application only.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/applications/*.test.js"` from `server/` on Node 22.23.1 and isolated PostgreSQL 17.12. Exit 0, four passes and zero skips. Save/forbidden/export returned 200/403/200. The test verified stale release, repeat release, untouched sibling, post-confirmation lock and no private note in CSV. Original R2, reads and CV passed. Zero fixture schemas remained.
+
+### Issue #11 · Results and owner notifications HTTP RED · 2026-12-04
+
+- Started from screening/CSV GREEN `66c6b2aaf0fa919d330ddce0cbec34f5a9706af7`. Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/results.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. The post-interview owner detail control passed. Executive board, owner inbox and Applicant board returned 404/404/404 instead of 200/200/403. Exit 1, one failure, zero skips and no remaining fixture schemas.
+
+### Issue #11 · Results and owner notifications HTTP GREEN · 2026-12-04
+
+- From RED `5f42c0fc16b42d85f20d0573e3f0f80447975b7e`, added the Executive board, result save, atomic campaign release and Applicant inbox. The write transaction holds the shared campaign lock, checks the current role/revision and stores notifications with the same publication instant.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/applications/*.test.js"` in `server/` on Node 22.23.1 and PostgreSQL 17.12. Exit 0, five passes and zero skips. Board/inbox/Applicant role returned 200/200/403. Verified assessment/absence conflict, rejected applicant exclusion, missing-decision blocker, stale revision, private pre-release state and concurrent/idempotent release of exactly two notices. Used the real Express API with foundation interview fixtures and a test-owned assessment row. Zero fixture schemas remained.
+
+### Issue #11 · Intake recovery HTTP RED · 2026-12-04
+
+- Started from results GREEN `f30f9cf7b321f098cc592f0a8f8a32b56336a199`. Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/storage.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. The duplicate, invalid upload and window refusal controls passed. Concurrent valid uploads returned 201 and 409 as expected. The interrupted file remained on disk, failing line 72. Exit 1 with one failure and no remaining fixture schemas.
+
+### Issue #11 · Intake recovery and browser GREEN · 2026-12-04
+
+- From RED `4eee59955d3b553bd4785de7ecaa5a3b174bf9e9`, reconcile unreferenced generated CVs under the same campaign lock before the next valid new submission. Use a private directory dedicated to this database. Existing file references and seed-owned filenames are preserved. The Applicant form accepts PDF bytes regardless of extension/MIME and opens the owned record on `DUPLICATE_APPLICATION`.
+- The unchanged storage assertions first passed on Node 22.23.1 and PostgreSQL 17.12. ESLint then identified missing explicit bindings for the runtime Blob and FormData globals. Added those bindings without changing any fixture, case, or assertion, then reran the suite. `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` from `server/` passed 35/35, zero skips. The recovery test exercised exact PDF bytes and metadata, 401/403 role coverage in the adjacent CV tests, duplicate A01, the concurrent A04 race, invalid windows/content and orphan removal with committed files preserved.
+- Server Prettier and ESLint passed. Client `npm ci --ignore-scripts --no-fund` and Vite build to a temporary output directory passed. Vite reported the existing React Router module-directive warnings and the temporary output warning.
+- An independent S1 HTTP probe passed on PostgreSQL 17.12. The list and export treated percent, underscore and apostrophe as literal search text, validated every filter and pagination input, preserved database state and returned an empty out-of-range page with the real total.
+- Chromium via Playwright confirmed C5 create A04 and duplicate navigation to A01, C6 scoped owner views, C7 screening release and privacy, and C11 publish with owner-only notices. Checked one main h1 and no document horizontal overflow at 360/768/1280 px. The first browser launch selected an unavailable Chromium revision. The rerun used the installed headless Chromium and passed. Rendering inside the PDF viewer was not assessed in headless Chromium. HTTP tests checked the exact bytes.
+
+### Issue #11 · Read authorization order HTTP RED · 2026-12-04
+
+- Self-review against the common request rules found that known cross-owner detail and CV reads with unsupported query parameters returned validation before resource authorization. From `ba1b5889ef015a7dfda8368e91482f4016fbe61f`, `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/read-scope.test.js` on Node 22.23.1 and PostgreSQL 17.12 reproduced 400/400 rather than 403/403 after successful authenticated owner controls. Exit 1 and no remaining fixture schemas.
+
+### Issue #11 · Handoff to Huy · 2026-12-04
+
+- Final implementation started from read-authorization RED `cc9519abc5e88e2da1ca275c39b4864d82bd21bf`. Cross-owner detail and CV requests now return 403 before validating query parameters. The owner still receives 400 for unsupported parameters. Duplicate and stale-screening messages match the walkthrough. The review page uses separate download and preview URLs and only embeds PDF preview when the browser supports it. The first browser download probe observed a preview-triggered UUID filename. The rerun watched the actual download link and verified `cv.pdf` and byte equality.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"` from `server/` on Node 22.23.1 and isolated PostgreSQL 17.12. Exit 0, 36 passes, zero failures and skips. All seven application test files passed. No test changes followed this final run. Fixture schemas were removed and the disposable container stopped.
+- From `server/`, Prettier `--check src test eslint.config.js package.json .prettierrc.json` and ESLint `--max-warnings 0 src test eslint.config.js` passed. The client production build passed after the final browser change. Test runner uses the existing lockfiles. No production build output or QA dependencies were added to the branch.
+- The final Chromium/Playwright probe passed against real Express and PostgreSQL. C5 posted a renamed PDF as A04 and opened A01 after a 409 duplicate. C6 showed only the signed-in Applicant's records. C7 downloaded the original PDF bytes and CSV without the note, saved and published screening and displayed Shortlisted to the owner without leaking the private marker. C11 saved Pass/Fail, published two notices to the owner and exposed none to the unrelated Applicant. The probe captured 12 screenshots of C5, C6, C7 and C11 at 360/768/1280 px. Each captured state had one main h1 and no document horizontal overflow. The browser script and screenshots are local QA artifacts.
+- Kiro reviewed the initial branch in read-only mode, standard tier, high effort, Claude Sonnet 5.5. The worker exited 0 but reported shell permission failures, so the findings came from source inspection. Codex verified the missing routes, frontend duplicate behavior, CV byte checks and recovery with real fixtures. The existing PA4 evidence was independently verified in the worktree.
+
+#### Role and stage matrix
+
+| Surface | Applicant owner | Other Applicant | Executive | Interviewer |
+|---|---|---|---|---|
+| List and detail | Own applications and released screening/result | Own list only, foreign detail 403 | All records, private note on detail only | 403 |
+| CV | Exact PDF bytes | 403 | Exact PDF bytes | 403 before C9. After C9, exact PDF only for the assigned application |
+| Screening and CSV | Owner sees released status and reason | 403 on writes and export | Revision-checked writes, filtered CSV, edits lock after C9 | 403 on writes and export |
+| Final results and notices | Result and notice after campaign release | No foreign data | Board, decisions and publication | No board or inbox |
+
+#### API-only replay for BACKEND.md
+
+1. Start with the [foundation setup](../../checks/pa4-foundation.md) and a disposable PostgreSQL 17 database, private upload directory, Node 22 and demo profile. Run `npm ci --ignore-scripts` and `npm test` from `server/`. The feature fixtures seed their own schemas and private directories.
+2. On a separate fresh seed, run the authenticated [intake and screening requests](../api/10-walkthrough.md#intake-and-screening). Verify a new position creates its own ID, an existing position returns that owner's ID, and both owner and Executive downloads match the submitted PDF. Use the four-account matrix above for refusals and compare counts, notes and revision before and after publication.
+3. In the integrated build, use [setup and confirmation](../api/10-walkthrough.md#interview-setup-and-applicant-choices), [schedule confirmation](../api/10-walkthrough.md#schedule-editing-and-confirmation) and the [assigned interview and assessment calls](../api/10-walkthrough.md#assigned-interviews-and-assessment). Advance past interviews. Run the [decisions and release requests](../api/10-walkthrough.md#decisions-and-campaign-release). Re-read the board revision after each edit, verify a blocked release first, then publish and retry the same revision. Check [owner inboxes](../api/10-walkthrough.md#owner-notifications) and application results after release and restart.
+4. The scheduling module on this checkout is a stub. The local C11 and assignment checks used the foundation confirmed/past-interviews fixtures and the results test supplied an assessment row. Re-run confirmation, role checks, real assessment versus absence/publication races and full checker modes when Phúc's issue #12 joins the integration build. Huy owns that integration, PR review and issue closure.
+5. Shared issue for Huy to review. A separate direct-fixture HTTP probe confirmed `beginCreation` returned 200 and removed the three application rows while leaving their three seed-owned CV files. Học's recovery removes unreferenced application-generated files at the next valid intake write. Responsibility for seed-owned files stays with shared demo/seed infrastructure.
+
+#### Application test references
+
+Verified code commit `a1f0bde4e79b0896bded67365ab3e4596ad4bdad`.
+
+- [submission.test.js](../../server/test/applications/submission.test.js) — `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`
+- [storage.test.js](../../server/test/applications/storage.test.js) — `R3/S5 preserves committed CVs and reconciles an interrupted upload before creating a new application`
+- [reads.test.js](../../server/test/applications/reads.test.js) — `R4/S4 scopes application lists and details by role and keeps unpublished screening private`
+- [cv.test.js](../../server/test/applications/cv.test.js) — `R4/S4/S5 serves exact private CV bytes only to the owner, Executive or assigned Interviewer`
+- [read-scope.test.js](../../server/test/applications/read-scope.test.js) — `S4 refuses cross-owner detail and CV requests before query validation`
+- [screening.test.js](../../server/test/applications/screening.test.js) — `R4/R7/S4 isolates screening revisions, rejects stale release, and exports only public review columns`
+- [results.test.js](../../server/test/applications/results.test.js) — `R8 releases one reviewed results snapshot and one owner notice per eligible application`

@@ -8,9 +8,13 @@ function ReviewCv({ path, application }) {
   const [preview, setPreview] = useState(null);
   useEffect(() => {
     if (cv.data?.type !== 'application/pdf') return;
-    const url = URL.createObjectURL(cv.data);
-    setPreview({ source: cv.data, url });
-    return () => URL.revokeObjectURL(url);
+    const downloadUrl = URL.createObjectURL(cv.data);
+    const previewUrl = navigator.pdfViewerEnabled ? URL.createObjectURL(cv.data) : null;
+    setPreview({ source: cv.data, downloadUrl, previewUrl });
+    return () => {
+      URL.revokeObjectURL(downloadUrl);
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
   }, [cv.data]);
 
   let content = <LoadingState />;
@@ -20,8 +24,8 @@ function ReviewCv({ path, application }) {
     content = <ErrorState message="The server did not return a PDF CV." onRetry={cv.reload} />;
   } else if (preview && preview.source === cv.data) {
     content = <>
-      <a className="button" href={preview.url} download={application.cvFileName || 'cv.pdf'}>Download CV PDF</a>
-      <iframe title={'CV preview for ' + application.id} src={preview.url + '#view=FitH&toolbar=0'} />
+      <a className="button" href={preview.downloadUrl} download={application.cvFileName || 'cv.pdf'}>Download CV PDF</a>
+      {preview.previewUrl && <iframe title={'CV preview for ' + application.id} src={preview.previewUrl + '#view=FitH&toolbar=0'} />}
     </>;
   }
   return <section className="review-cv" aria-label="CV">
