@@ -733,3 +733,7 @@ Those harness attempts did not count as passing checks.
 
 - From RED `19a0ae0697f564b6117f7278b560506c929416f3`, added Executive screening and publication with the campaign lock, per-application revision and owner-visible snapshot. Export uses list filtering and sorting, rejects pagination and returns escaped UTF-8 CSV. A screening change away from Shortlisted removes the obsolete draft assignment for that application only.
 - Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js "test/applications/*.test.js"` from `server/` on Node 22.23.1 and isolated PostgreSQL 17.12. Exit 0, four passes and zero skips. Save/forbidden/export returned 200/403/200. The test verified stale release, repeat release, untouched sibling, post-confirmation lock and no private note in CSV. Original R2, reads and CV passed. Zero fixture schemas remained.
+
+### Issue #11 · Results and owner notifications HTTP RED · 2026-12-04
+
+- Started from screening/CSV GREEN `66c6b2aaf0fa919d330ddce0cbec34f5a9706af7`. Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/results.test.js` from `server/` on Node 22.23.1 and PostgreSQL 17.12. The post-interview owner detail control passed. Executive board, owner inbox and Applicant board returned 404/404/404 instead of 200/200/403. Exit 1, one failure, zero skips and no remaining fixture schemas.
