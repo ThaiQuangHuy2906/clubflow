@@ -830,3 +830,23 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 - An isolated unseeded schema produced the contracted 500 JSON. The first probe had expected an empty stderr and failed after both processes had emitted a line. Reproduced the optional missing .env notice independently with `node --env-file-if-exists=.env -e 0`, and observed empty stderr from the same CLI check without that option. Reran the unchanged suite and the probe, and verified that each process emitted exactly that native notice with no additional output. The application never disclosed the underlying query error. The probe processes, dedicated PostgreSQL clusters and temporary drive aliases were removed.
 
 **Rejected and limits.** Rejected the probe's assumption that optional env-file loading is silent. The two RED tests and the error response assertion stayed intact. This checkpoint covers issuing a signed token and read-only credential handling. Verification of bearers on protected endpoints, role and assignment denials, the full S1–S3 evidence and CI remain open under #9. The PR awaits Huy's review.
+
+#### C2 integration
+
+4 December 2026 · Huy · Codex, GitHub CLI, Node 22.23.5 and PostgreSQL 17.12. Huy reviewed PR #23 at `f593dbee2b987df831449c038a6f0b7787f7a61c` and authorized the conditional merge. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-23-merge-and-foundation-continuation)
+
+**Human decision and verified result.** `npm test` on the reviewed head passed 15 tests, with zero failures and zero skips. Immediately before merging, GitHub reported OPEN, CLEAN, the approved 13 paths, zero check runs and zero legacy status contexts. The head-pinned merge produced `bb5f50302e88660b84e4da153ab04ece7b84e2a4` on main, with parents `9094a21` and `f593dbe`. Compared the integrated tree with the approved head and fast-forwarded the member branch. The fixture in the next checkpoint also signed in on the integrated Express app using accounts from all three roles. [PR #23](https://github.com/ThaiQuangHuy2906/clubflow/pull/23)
+
+#### S4 and demo steps RED
+
+4 December 2026 · Huy · Codex, Node 22.23.5, Express 5.3.0, jsonwebtoken 9.0.3 and PostgreSQL 17.12. Started from the clean integrated main `bb5f503` under Huy's Git identity.
+
+**Asked for.** Continue #9 after the C2 merge from the integrated login. The next protected operation is `POST /api/demo/steps`, called by the [browser router](../../client/src/router.jsx) and specified in [09-demo.md](../api/09-demo.md). [Actual request](../ai-prompts/huy.md#4-december-2026--huy-pr-23-merge-and-foundation-continuation)
+
+**Kept.** Used the real Express factory, production seed, schema-scoped PostgreSQL pool and native loopback HTTP. The tests obtained valid tokens from six successful C2 fixture logins across the three roles. The clock test prepared a confirmed pending interview in its isolated schema. Setup established the direct seed and the known business times before the assertions. The contract, prior tests, schema and production code stayed at the reviewed baseline.
+
+**Changed.** Added three tests in `server/test/foundation/demo-steps.test.js`. S4 distinguishes unauthenticated requests, valid tokens for a forbidden role, a role changed after sign-in, a disabled demo profile and the authorized Executive request. The clock test checks invalid input, forward steps at UTC+07:00, equal replay, refusal to move backwards and a single revision increment when an interview newly ends. The creation test sends two Executive requests concurrently and requires exactly one reset, retained accounts and clock, cleared fixture associations, the counter at A01 and the missing-prerequisite replies.
+
+**Commands and observed results.** `npm test` from `server/` on the dedicated PostgreSQL 17.12 cluster exited 1 with 15 passes, 3 failures and zero skips. Live login and the read-only controls passed. All three failures occurred at the demo response matrices. `node --test test/foundation/demo-steps.test.js` reproduced 12, 7 and 4 instances of 404 NOT_FOUND respectively. The enabled Executive request expected 200. The authorization matrix expected 401 and 403 for its refusal cases, and the clock and creation matrices also expected 400 and 409 where documented. Verified cleanup of the owned schemas, upload fixtures, test cluster and drive alias.
+
+**Rejected and next human decision.** A fallback 404 alone cannot establish protected-route behavior. The enabled Executive case must pass on the same documented operation as the refusal cases. The role, clock, revision and reset semantics await implementation approval from this RED checkpoint.
