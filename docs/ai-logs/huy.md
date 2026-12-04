@@ -1130,3 +1130,21 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Asked for and approved.** Huy authorized one documentation commit, a push to `feat/pa4-huy` and a PR with `Refs #10` into `main`. The approved paths are `PA4_Todo.md`, `docs/ai-logs/huy.md` and `docs/ai-prompts/huy.md`. Merge requires separate approval.
 
 **Kept and checked.** `git status --short --branch` showed only the three handoff files above `0ef720e`. `gh issue view 10` confirmed CLOSED and COMPLETED. `gh run view 47336898446` confirmed successful integrated CI at that SHA. The documentation records the checked Campaign item, integrated results and actual approval. The implementation, tests, contract and seed are unchanged.
+
+### Issue #10 handoff integration
+
+4 December 2026 · Huy · Codex, Git and GitHub CLI. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-31-merge-and-main-verification-approval)
+
+**Asked for and approved.** Huy reviewed PR #31 at `d4631e6` and authorized a merge commit after verifying the same head, the three handoff paths and both CI runs. Huy requested confirmation of the integrated main SHA.
+
+**Commands and actual results.** `gh pr view 31`, `gh run list --commit` and `git diff --check` confirmed the reviewed head, the exact three files and the successful push and pull-request runs. `gh pr merge 31 --merge --match-head-commit` created `60b3f735b86f86eb9b3153f18655f951b6c421b0` with parents `0ef720e` and `d4631e6`. `git ls-remote origin refs/heads/main` confirmed that SHA on GitHub. The reviewed and merged trees matched, and local main and feat/pa4-huy advanced by fast-forward. Git confirmed the completed Campaign item on the merged SHA, and `gh issue view 10` still reported CLOSED and COMPLETED. [PR #31](https://github.com/ThaiQuangHuy2906/clubflow/pull/31) · [Push CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47339605048) · [PR CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47339669729)
+
+**Kept and limits.** The integrated change contains only the reviewed documentation. Main CI at `60b3f73` passed the locked dependency install, format, lint, 29 server tests, 14 client and mock tests and Vite build, with zero failures and skips. The merge approval and this verification entry were recorded locally after integration. [Main CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47340305815)
+
+## PA4 final corrections and integration (#9, #11, #12, #13)
+
+5 December 2026 · Huy · Codex, Git, GitHub CLI. [Actual request and decisions](../ai-prompts/huy.md#5-december-2026--huy-final-pa4-corrections-and-integration)
+
+**Reviewed.** Started from `main@60b3f73`, Phúc's PR #32 at `fe2ab65`, and Học's PR #33 at `7373084`. Huy authorized integration, separately committed failing tests and repairs under his Git identity, and an isolated in-repository PostgreSQL validation environment and ZIP verification. The exact PA4 brief and both PR histories remain available from these SHAs. [Master checklist](../../PA4_Todo.md#final-defect-and-acceptance-checklist)
+
+**Prepared and verified.** Downloaded Node 22.23.5 and a PostgreSQL 17.12 portable package, verified the published SHA-256 digests and restricted the isolated database server to loopback. Windows `tar.exe` mangled the Unicode checkout path. Python extracted the verified archives, and a verified drive alias exposed an ASCII path for PostgreSQL. Windows PowerShell 5.1 lacked the first password-generation method, and the embedded distribution did not ship database CLI clients. Stopped the first test-only cluster, then used the compatible random-number API and the installed `pg` driver to start and verify a password-authenticated cluster containing `pa4_tests` and `pa4_marking`. The private runtime and course materials are outside the submission file set.

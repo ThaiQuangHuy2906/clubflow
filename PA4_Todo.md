@@ -189,6 +189,20 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 - [ ] **Phúc · #12 · integrated #9.** R6/R7, C8/C9: revalidate every preview/edit/save/confirmation on current state. Isolate applicant, interviewer and room collisions at 09:00–09:20 and verify both IDs and resource reasons; adjacent half-open slots do not overlap. Test all four confirmation blockers independently: still open, unreviewed record, unassigned shortlisted record, conflicting assignments. Assert 409 with reasons/IDs and no partial interviews. Confirm a valid saved revision once, create each interview atomically, lock subsequent edits/regeneration. Cross-check campaign/application locks in #13. Capture ID-first HTTP tests and real C8/C9 reasons/read-only UI.
 - [ ] **Phúc · #12 · integrated #9.** R8 assessment, S4 and C10: scope interview list/detail to assignment, enforce confirmed interview and end time, one feedback from the assigned interviewer, no private screening fields and no write after absence/final release. Prove an authorized success, early/unassigned/duplicate refusal, two concurrent submissions and correct CV access through Học's route at integration. Handoff includes test names, required fixture versus API-only setup, revised board behavior and both interviewer views.
 
+## Final defect and acceptance checklist
+
+This checklist tracks the remaining PA4 work from `main` at `60b3f73`, with #32 reviewed at `fe2ab65` and #33 reviewed at `7373084`. Huy owns integration and the final evidence. Mark an item complete only after recording the result for its candidate commit.
+
+- [ ] Fix #33 screening saves that leave `beginCreation` available. Prove that a successful screening write consumes creation eligibility and that a denied reset preserves application, screening, and CV state.
+- [ ] Fix #32 interview detail to check the assigned interviewer before query or body validation. Keep the assigned interviewer's success and field validation controls.
+- [ ] Fix #33 screening text normalization. Exercise trimming, empty private notes, and the 2,000-code-point acceptance and rejection boundaries.
+- [ ] Fix the shared malformed-path response in #9. Invalid path encoding must produce a field-level `400 VALIDATION`; an ordinary unknown record still follows its contracted status.
+- [ ] Retire only unreferenced synthetic seed CVs when `beginCreation` commits. Verify that denied resets preserve files, newly seeded CVs remain readable, and unrelated files are untouched.
+- [ ] Reconcile the original R6 saved-window assertion and the R3 test chronology with the contract and the evidence. Preserve the original commits and record any grading limits.
+- [ ] Verify and integrate the reviewed feature and repair commits into `main`, retaining the feature history. Confirm CI at the resulting commit and complete the outstanding issue acceptance.
+- [ ] Run real API, browser, official checker, restart, security, and marking-environment checks. Complete `BACKEND.md`, consolidate verified AI records, and calculate the self-assessment from the actual results.
+- [ ] Build and verify the submission ZIP from the accepted commit and confirm what has been handed in to Classroom.
+
 ## Integration and submission
 
 Huy owns every item in this section under [#13](https://github.com/ThaiQuangHuy2906/clubflow/issues/13). Record results at the exact candidate SHA in `checks/pa4-*`, link them from BACKEND.md and the assessment, and tick only after reproducing the stated acceptance. Feature owners provide handoffs and repair their own modules.
