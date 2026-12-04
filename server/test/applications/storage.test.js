@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import { Blob } from 'node:buffer';
 import { randomUUID } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { createAppFixture } from '../helpers/app-fixture.js';
+
+const { FormData } = globalThis;
 
 test('R3/S5 preserves committed CVs and reconciles an interrupted upload before creating a new application', async (t) => {
   const { baseUrl, login, pool, uploadDir } = await createAppFixture(t);

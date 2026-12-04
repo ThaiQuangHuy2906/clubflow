@@ -23,7 +23,7 @@ export function parseSubmission(request, response, next) {
   parseUpload(request, response, (error) => {
     if (!error) return next();
     if (error.code === 'LIMIT_FILE_SIZE') {
-      return next(validationError({ cv: 'Choose a PDF no larger than 5 MB.' }));
+      return next(validationError({ cv: 'Upload a PDF no larger than 5 MB.' }));
     }
     return next(
       validationError({ [error.field ?? 'body']: 'Send a valid submission within the upload limits.' }),
@@ -79,7 +79,7 @@ export function readSubmission(request) {
     fields.availabilityWindowIds = 'Choose at least three distinct offered windows.';
   }
   if (file?.buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
-    fields.cv = 'Choose a PDF CV.';
+    fields.cv = 'Upload a PDF no larger than 5 MB.';
   }
   if (Object.keys(fields).length) throw validationError(fields);
   return { positionId, email, phone, motivation, windowIds, cv: file.buffer };

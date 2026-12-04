@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, open, realpath, rm } from 'node:fs/promises';
+import { mkdir, open, readdir, realpath, rm } from 'node:fs/promises';
 import { isAbsolute, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -14,7 +14,7 @@ import { parseSubmission, readSubmission } from './submission-form.js';
 
 const frontend = fileURLToPath(new URL('../../../client/', import.meta.url));
 
-async function openPrivateCv(directory, key) {
+async function preparePrivateDirectory(directory) {
   const fromFrontend = relative(frontend, directory);
   if (!isAbsolute(fromFrontend) && fromFrontend !== '..' && !fromFrontend.startsWith('..' + sep)) {
     throw new Error('UPLOAD_DIR must be outside the frontend tree.');
@@ -23,7 +23,19 @@ async function openPrivateCv(directory, key) {
   if (relative(directory, await realpath(directory)) !== '') {
     throw new Error('UPLOAD_DIR must be a physical directory.');
   }
-  return open(join(directory, key), 'wx', 0o600);
+}
+
+async function reconcilePrivateCvs(client, directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const generated = entries.filter(
+    (entry) => entry.isFile() && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.pdf$/u.test(entry.name),
+  );
+  if (!generated.length) return;
+  const { rows } = await client.query('SELECT cv_storage_key FROM applications');
+  const referenced = new Set(rows.map(({ cv_storage_key: key }) => key));
+  for (const { name } of generated) {
+    if (!referenced.has(name)) await rm(join(directory, name), { force: true });
+  }
 }
 
 async function insertApplication(client, runtime, applicantId, form, key) {
@@ -130,7 +142,11 @@ export function createRouter(services) {
           const runtime = await lockCampaign(client);
           await requireCurrentRole(client, request.get('Authorization'), config.jwtSecret, 'Applicant');
           const applicationId = await insertApplication(client, runtime, request.user.id, form, key);
-          const file = await openPrivateCv(config.uploadDir, key);
+          // Submission writers share this campaign lock. A file from an interrupted
+          // write can be removed only when no committed row references its key.
+          await preparePrivateDirectory(config.uploadDir);
+          await reconcilePrivateCvs(client, config.uploadDir);
+          const file = await open(join(config.uploadDir, key), 'wx', 0o600);
           createdFile = true;
           try {
             await file.writeFile(form.cv);
