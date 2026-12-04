@@ -640,3 +640,35 @@ Prepared review text in chat with reproduction steps, ownership of the UI and AP
 #### Issue 8 contract integration
 
 4 December 2026 · Thái Quang Huy · Codex, Git and GitHub CLI. Huy first approved the push of `2373f9b` and creation of [PR #15](https://github.com/ThaiQuangHuy2906/clubflow/pull/15), then authorized a merge commit for the same head. Immediately before merging, `gh pr view 15` confirmed head `2373f9b255b42c0ad48104a629d48352416711fd`, base `23882cc`, mergeable state `CLEAN` and zero CI checks. The merge API received the full approved head SHA and merge method `merge`. GitHub recorded [a2ae5f2b186c65396f22d55083a555910ea33fe9](https://github.com/ThaiQuangHuy2906/clubflow/commit/a2ae5f2b186c65396f22d55083a555910ea33fe9) on `main` at 09:36:53 ICT. Its parents are the previous main and the reviewed head, in that order. `git diff --exit-code 2373f9b a2ae5f2` returned 0. The local main, origin/main and GitHub main refs matched. The local checker evidence for the identical content is in the reconciliation entry above. Huy requested a stop before #9. [Verbatim authorizations](../ai-prompts/huy.md#4-december-2026--huy-contract-publication-and-merge-approvals)
+
+### Issue 9 HTTP harness preparation
+
+4 December 2026 · Thái Quang Huy (24127177) · Codex, Git, npm, Node and Python. [Verbatim request](../ai-prompts/huy.md#4-december-2026--huy-issue-9-http-harness-preparation)
+
+**Asked for.** Fast-forward the clean member branch to integrated main `ed8a200854b6796ed1584e2a10954ffac8ba2088`, create the five named directories, prepare the real HTTP 404 test and inspect install hooks before asking to install dependencies. Huy reserved installation, commit, push and the remaining #9 work.
+
+**Kept.** The reviewed [unknown-route and JSON error contract](../api/README.md#requests-and-errors) and production Express entry point for the test. The test requires a nonempty message without prescribing its wording. The existing mock and its tests are historical evidence.
+
+**Changed.** Added one `node:test` case, a loopback listener helper with automatic teardown, a minimal `createApp()` factory and the server manifest and lockfile. The factory currently returns an Express application with its default routing behavior. Only Express 5.3.0 is a direct dependency of this slice.
+
+**Checks and results.** `git merge --ff-only ed8a200854b6796ed1584e2a10954ffac8ba2088` advanced the branch from `e6286c0`. `npm install --package-lock-only --ignore-scripts --no-audit --no-fund` in `server/` resolved 65 dependency entries in lockfile v3 without creating `node_modules`. Windows Node 24.14.1 / npm 11.11.0 reported EBADENGINE for the root package's Node 22 range. The SHA-256 of the checked lockfile bytes was `d33ce17301d00bd1501d3292316986f9b48dd7bcac13c9652ab11f846b1b83cd`. A read-only Python check verified SHA-512 integrity and package name/version for all 65 registry tarballs in memory. Zero lock entries set `hasInstallScript`. Zero shipped manifests declared `preinstall`, `install` or `postinstall`, and zero packages shipped a root `binding.gyp`. This finding applies to this exact lockfile.
+
+`node --check` succeeded for the three JS files. An independent transport probe using the helper received HTTP 204 from a native Node handler on an ephemeral loopback port. A subsequent fetch was rejected after test cleanup. `npm --prefix server test` discovered the 404 test file and exited 1 during module loading because Express is not installed. The request and contract assertions did not execute.
+
+**Rejected and remaining.** The transport control and missing dependency do not establish a behavioral RED or GREEN result for Express. Installing the locked graph requires Huy's approval. Replay the same test under Node 22 and inspect the actual HTTP response before any implementation or test commit. The remainder of #9 is pending.
+
+#### Approved install and first behavioral 404 failure
+
+4 December 2026 · Codex, npm 10.9.9 and existing Windows Node 22.23.5 (valid OpenJS Foundation signature). Huy authorized installation of the locked dependencies and execution of the original test. [Verbatim request](../ai-prompts/huy.md#4-december-2026--huy-approved-install-and-404-replay)
+
+In `server/`, `npm ci --ignore-scripts` exited 0, added 65 packages and reported zero known vulnerabilities in its audit of 66 packages. `npm test` ran one test against Express, with one failure and zero skips (exit 1). GET /api/no-such-route passed the 404 status assertion and failed the Content-Type assertion in `server/test/foundation/not-found.test.js` at line 11. Expected application/json; received text/html; charset=utf-8. The JSON body assertions were not reached. A separate fetch against the same app factory returned HTTP 404 and a 156-byte HTML error page containing `<pre>Cannot GET /api/no-such-route</pre>`. This establishes the behavioral RED for the unknown-route smoke test. No handler correction or Git write was requested.
+
+#### 404 RED checkpoint on the committed HTTP foundation
+
+4 December 2026 · Huy · Codex, Node 22.23.5 and npm. The foundation commit is `d665d98f44c5cce437e89b9a9510eac075f8c6a7`. Replayed the original test with `npm test` from server/. One test ran, one failed, zero skipped, exit 1. The status assertion at line 10 passed with 404. At line 11 the content-type assertion expected application/json and received text/html; charset=utf-8. The body assertions did not execute. The observed failure met Huy’s condition for a separate local test-and-evidence commit. The Express handler is unchanged. [Actual requests](../ai-prompts/huy.md#4-december-2026--http-foundation-and-404-red-checkpoints)
+
+#### API 404 fallback verification
+
+4 December 2026 · Huy · Codex and Node 22.23.5. Huy authorized the smallest API fallback on the clean RED commit `61947c7af715e4b726f4022924a683353e8bb0f7`. Before the edit, `npm test` in server/ exited 1 at the Content-Type assertion. Kept the original test, helper, dependencies and contract. Added one Express middleware mounted at /api in src/app.js. After the edit the same command passed 1 test, skipped 0 and exited 0. Independent HTTP requests to GET /api/no-such-route and POST /api/missing/nested both returned 404, application/json; charset=utf-8 and `{"error":{"code":"NOT_FOUND","message":"Route not found.","fields":{}}}`. GET /apiary retained the default HTML 404. Only unknown routes are covered. Commit and push require separate authorization. [Actual request](../ai-prompts/huy.md#4-december-2026--huy-implement-the-api-404-fallback)
+
+Huy subsequently authorized a local commit of the handler and five evidence files. The replay on Node 22.23.5 passed one test with zero skips. The test blob matched the RED commit. [Approval](../ai-prompts/huy.md#4-december-2026--huy-local-api-404-implementation-commit-approval)

@@ -1701,3 +1701,29 @@ Append an English entry to your own log with actual date, tool, Asked for, Kept,
 <pre>Duyệt push `feat/pa4-huy` tại `2373f9b` và mở PR vào `main` với `Refs #8`. Xác minh SHA trên GitHub, ghi kết quả checker và dừng trước merge.  </pre>
 
 <pre>Tôi duyệt merge PR #15 tại `2373f9b` vào `main` bằng merge commit. Kiểm tra lại SHA và trạng thái CI ngay trước khi merge, rồi báo SHA tích hợp. Dừng trước issue #9.  </pre>
+
+#### 4 December 2026 — Huy, issue 9 HTTP harness preparation
+
+Codex on `feat/pa4-huy` at brief revision `ed8a200854b6796ed1584e2a10954ffac8ba2088`.
+
+<pre>Duyệt tạo 5 thư mục `server/`, `server/src/`, `server/test/`, `server/test/helpers/`, `server/test/foundation/` trong checkout hiện tại. Đưa `feat/pa4-huy` tới SHA `ed8a200` bằng fast-forward, chuẩn bị bộ kiểm thử HTTP tối thiểu theo hợp đồng 404 và kiểm tra install hook của dependency trước khi xin duyệt cài. Dừng trước commit, push và các phần còn lại của #9.  </pre>
+
+#### 4 December 2026 — Huy, approved install and 404 replay
+
+<pre>Duyệt chạy `npm ci --ignore-scripts` trong `server/`, bao gồm việc tạo `server/node_modules/` và các thư mục con theo lockfile đã kiểm. Dùng Node 22.13+ trong dòng 22; nếu cần cài thêm runtime thì hỏi trước. Chạy nguyên bài 404, báo assertion và phản hồi HTTP thực tế. Dừng trước khi sửa handler, commit hoặc push.  </pre>
+
+#### 4 December 2026 — HTTP foundation and 404 RED checkpoints
+
+<pre>Kiểm tra diff và đề xuất danh sách tệp cho commit nền HTTP và commit RED 404 riêng. Xác minh thứ tự đó cho phép chạy lại đúng assertion đã thất bại. Dừng trước stage, commit, sửa handler và push.  </pre>
+
+<pre>Duyệt stage và commit local đúng 4 tệp nền HTTP đã liệt kê. Kiểm tra diff đã stage trước khi commit và danh sách tệp từ SHA sau commit. Giữ bài 404 và 5 tệp hồ sơ ngoài commit. Dừng trước commit RED, sửa handler và push.  </pre>
+
+<pre>Duyệt chạy lại nguyên bài 404 trên Node 22. Nếu status 404 đạt và assertion `Content-Type` vẫn nhận `text/html` thay vì `application/json`, cập nhật hồ sơ rồi stage và commit local đúng bài test cùng 5 tệp hồ sơ. Báo SHA và kết quả kiểm tra. Dừng trước sửa handler và push.  </pre>
+
+#### 4 December 2026 — Huy, implement the API 404 fallback
+
+<pre>Duyệt sửa tối thiểu handler cho đường dẫn API không tồn tại theo hợp đồng `404 NOT_FOUND`. Giữ nguyên bài test ở `61947c7`, chạy lại trên Node 22, báo kết quả và phản hồi JSON thực tế. Dừng trước commit và push.  </pre>
+
+#### 4 December 2026 — Huy, local API 404 implementation commit approval
+
+<pre>Duyệt kiểm tra diff và commit local đúng `server/src/app.js` cùng 5 tệp hồ sơ #9. Xác minh bài test giữ nguyên từ `61947c7`, chạy lại trên Node 22 và báo SHA. Dừng trước push và phần tiếp theo của #9.  </pre>
