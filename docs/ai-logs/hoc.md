@@ -615,3 +615,45 @@ Those harness attempts did not count as passing checks.
   and campaign helpers. All passed. Verified the feature patch against
   `origin/main`, with an empty contract/mock diff and clean whitespace checks.
   The course checker and W3C Nu were not rerun in this follow-up.
+
+## PA#4
+
+### Issue #11 · R2 HTTP RED · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Branch and tested HEAD: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
+- Asked for: Start issue #11 from the announced main SHA, write and run the first HTTP test, then report its name, actual error and SHA for review. [Actual invocation](../ai-prompts/hoc.md#issue-11--first-http-test--2026-12-04)
+- Kept: Used the reviewed multipart contract, live Express and the foundation fixture with an isolated PostgreSQL schema and private upload directory. The case checks the seed and Applicant projection before sending either submission.
+- Changed: Added `server/test/applications/submission.test.js` and captured the invocation. The R2 case submits 301 words with a Unicode whitespace separator, compares refusal-side DB rows and files with their starting state, and uses a 300-word submission for the same position as the positive control.
+- Rejected: No edit or outcome was rejected by the reviewer during this step.
+
+#### Actual checks
+
+- `node --test test/applications/submission.test.js` from `server/`, Node v22.23.1 and dedicated PostgreSQL 17. Exit 1, one test failed. The test was `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`. Live sign-in and the open-campaign preconditions passed. The 301-word POST received HTTP 404 `NOT_FOUND` where HTTP 400 was expected. The 300-word control also received HTTP 404 where HTTP 201 was expected. Both requests reached the application API fallback before the refusal-state and acceptance assertions could run. After formatting the test, rerunning the same command at the same SHA reproduced both 404s and exit 1. The assertion failed at line 55.
+- The separate `node --test test/foundation/app-fixture.test.js` run passed both tests. The targeted Prettier and ESLint checks for `test/applications/submission.test.js` passed after a formatting-only adjustment.
+- The test and evidence are uncommitted for human review. This run confirms the missing route at the checkpoint. Motivation validation, successful persistence and refusal cleanup await implementation and an unchanged rerun.
+
+### Issue #11 · R2 HTTP RED rerun · 2026-12-04
+
+- Owner: Lê Nguyễn Quốc Học (24127044)
+- Tool: Codex
+- Asked for: Rerun and prepare the first R2 HTTP test for review on the existing checkout. [Actual invocation](../ai-prompts/hoc.md#issue-11--r2-http-red-rerun--2026-12-04)
+- Branch and tested HEAD: `feat/pa4-hoc` at `60b3f735b86f86eb9b3153f18655f951b6c421b0`. The linked checkout was `.pa4-worktrees/hoc` with git directory `.git/worktrees/hoc` and common directory `.git` in the parent checkout. Author and committer identities resolved to Học's `KoKoNut` Git profile. The test and two evidence changes were already present on entry.
+- Reviewed: AGENTS.md, [PA4 Hoc](../../brief.md#pa4-hoc) (revision `2a2ced57d25afc25af50808250cbcbeab50ec17d`, blob `c2eb7a48d642e93cb9c2b1d03baf11ebd50a7edf`), [Applications and results](../../PA4_Todo.md#applications-and-results), [issue #11](https://github.com/ThaiQuangHuy2906/clubflow/issues/11), and the related API contracts.
+- Kept: Reused `server/test/applications/submission.test.js`, the live Express fixture, the real PDF fixture and the existing expectations. The case is `R2 accepts 300 motivation words and rejects 301 without writing an application or CV`.
+- Changed: Added diagnostics for both HTTP responses and moved the refusal-side DB and directory comparisons before the first status assertion so they ran on this RED checkpoint. Both POSTs run before those assertions. Tested file blob `8430496a8ab96bcf5f2452e5b4531661ca027a91`.
+- Rejected: Review is pending.
+
+#### Actual checks
+
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/applications/submission.test.js` from `server/` with Node v22.23.1 and PostgreSQL 17.12. The dedicated `postgres:17-alpine` container used a temporary loopback port and process-only configuration. The login and Applicant campaign controls returned 200. The campaign was open and advertised the chosen position and all three windows.
+- The 301-word POST expected HTTP 400 `VALIDATION` on `motivation`. It returned HTTP 404 `NOT_FOUND`. The observed application IDs and CV storage keys, and the private upload directory entries, matched their pre-request snapshots. The 300-word POST expected HTTP 201 and returned HTTP 404 `NOT_FOUND`. The run exited 1 with one test, one failure and zero skips. Line 62 failed on 404 versus 400. The route is absent at this checkpoint. Motivation validation, cleanup after a validation refusal and successful persistence still require a run against the implementation.
+- Ran `node --env-file-if-exists=.env --test --test-reporter=./test/helpers/required-tap.js test/foundation/app-fixture.test.js` on the same runtime. Both tests passed, exit 0. PostgreSQL reported zero remaining fixture schemas and the upload directory had no remaining entries. The disposable container was stopped and removed.
+- The targeted `node --check`, `node node_modules/prettier/bin/prettier.cjs --check` and `node node_modules/eslint/bin/eslint.js --max-warnings 0` checks for `test/applications/submission.test.js` all exited 0.
+- Reviewed the untracked test with `git diff --no-index -- /dev/null server/test/applications/submission.test.js` and the evidence with `git diff -- docs/ai-prompts/hoc.md docs/ai-logs/hoc.md`. Inspected `git diff -- server/test`, `git diff -- docs/api mock`, `git diff --cached` and the checkpoint-to-HEAD diff. The tracked test diff, contract/mock diff, staged diff and checkpoint-to-HEAD diff were empty. Whitespace checks passed. The checkpoint is pending review with the test and evidence unstaged.
+
+### Issue #11 · R2 RED commit approval · 2026-12-04
+
+- Học approved a separate RED commit for the test and two evidence files. [Actual approval](../ai-prompts/hoc.md#issue-11--r2-red-commit-approval--2026-12-04)
+- Verified the existing `feat/pa4-hoc` worktree, Git author and committer identity, and tested file blob `8430496a8ab96bcf5f2452e5b4531661ca027a91` against the recorded RED run at `60b3f735b86f86eb9b3153f18655f951b6c421b0`.
