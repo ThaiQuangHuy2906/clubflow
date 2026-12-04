@@ -175,7 +175,7 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 ## Campaign
 
-- [ ] **Huy · #10 · integrated #9.** Serve all four 02-campaign operations in `server/src/campaign/`; prove R1 with `server/test/campaign/` against real HTTP. Cover incomplete drafts, per-field 400 when publishing with missing fields/invalid dates/no quota, unchanged snapshots on refusal, valid publication, in-use position, exact UTC+7 intake boundary and R7 post-confirm 409. Verify C1 public versus applicant projection and C3 edit/preview/reload/publication from the built client. Handoff includes test names, before/after SHAs, requests and rendered outcomes.
+- [x] **Huy · #10 · integrated #9.** Serve all four 02-campaign operations in `server/src/campaign/`; prove R1 with `server/test/campaign/` against real HTTP. Cover incomplete drafts, per-field 400 when publishing with missing fields/invalid dates/no quota, unchanged snapshots on refusal, valid publication, in-use position, exact UTC+7 intake boundary and R7 post-confirm 409. Verify C1 public versus applicant projection and C3 edit/preview/reload/publication from the built client. Handoff includes test names, before/after SHAs, requests and rendered outcomes. Verified on `main@0ef720e` and closed as completed on 4 December 2026. [Integrated campaign handoff](docs/ai-logs/huy.md#campaign-integration-and-issue-10-acceptance-review) · [GitHub issue #10](https://github.com/ThaiQuangHuy2906/clubflow/issues/10)
 
 ## Applications and results
 
