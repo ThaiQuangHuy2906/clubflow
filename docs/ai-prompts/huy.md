@@ -1853,3 +1853,7 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, PR 29 merge and integrated verification
 
 <pre>Tôi đã review PR #29 tại `f37e20d` và duyệt merge bằng merge commit nếu SHA, phạm vi 5 tệp và cả hai lượt CI vẫn khớp. Sau merge, xác minh trên SHA tích hợp.</pre>
+
+### 4 December 2026 — Huy, public campaign implementation and browser verification approval
+
+<pre>Tôi duyệt triển khai `GET /api/campaign` từ RED `08ec34f`. Giữ nguyên cả bốn bài test, chạy GREEN và hồi quy, kiểm chứng C1/C3 trên trình duyệt với Express thật, rồi mở một PR `Refs #10` để tôi review.</pre>
