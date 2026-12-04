@@ -35,7 +35,7 @@ function readObject(fields, value, path, allowed) {
   return true;
 }
 
-function readText(fields, value, path, max) {
+function readText(fields, value, path, max, required) {
   let text = '';
   if (typeof value === 'string') {
     const start = value.search(nonWhitespace);
@@ -45,15 +45,21 @@ function readText(fields, value, path, max) {
       text = value.slice(start, end);
     }
   }
-  if (!text || !text.isWellFormed() || text.includes('\0') || [...text].length > max) {
+  if (
+    typeof value !== 'string' ||
+    (required && !text) ||
+    !text.isWellFormed() ||
+    text.includes('\0') ||
+    [...text].length > max
+  ) {
     fields[path] = path === 'name' ? 'Enter the campaign name.' : 'Enter 1 to ' + max + ' characters.';
   }
   return text;
 }
 
-function readRows(fields, value, path, max, ids, readRow) {
-  if (!Array.isArray(value) || value.length < 1 || value.length > max) {
-    fields[path] = 'Enter 1 to ' + max + ' rows.';
+function readRows(fields, value, path, max, required, ids, readRow) {
+  if (!Array.isArray(value) || (required && value.length === 0) || value.length > max) {
+    fields[path] = (required ? 'Enter 1 to ' : 'Enter up to ') + max + ' rows.';
     return [];
   }
   return value.map((row, index) => {
@@ -68,7 +74,7 @@ function readRows(fields, value, path, max, ids, readRow) {
   });
 }
 
-export function readPublicationForm({ body, query }) {
+export function readCampaignForm({ body, query }, publish) {
   const fields = Object.create(null);
   for (const key of Object.keys(query)) fields[key] = 'Unexpected query parameter.';
   if (
@@ -86,40 +92,54 @@ export function readPublicationForm({ body, query }) {
   }
 
   const { opensAt, closesAt } = body;
-  if (!validInstant(opensAt)) fields.opensAt = 'Enter a timestamp with seconds and UTC offset.';
-  if (!validInstant(closesAt)) fields.closesAt = 'Enter a timestamp with seconds and UTC offset.';
-  if (!fields.opensAt && !fields.closesAt && compareInstants(opensAt, closesAt) >= 0) {
+  if ((publish || opensAt !== '') && !validInstant(opensAt)) {
+    fields.opensAt = 'Enter a timestamp with seconds and UTC offset.';
+  }
+  if ((publish || closesAt !== '') && !validInstant(closesAt)) {
+    fields.closesAt = 'Enter a timestamp with seconds and UTC offset.';
+  }
+  if (opensAt && closesAt && !fields.opensAt && !fields.closesAt && compareInstants(opensAt, closesAt) >= 0) {
     fields.closesAt = 'Close after opening.';
   }
 
   const positionIds = new Set();
   function readPosition(row, path) {
     if (!readObject(fields, row, path, ['id', 'name', 'quota', 'description', 'requirements'])) return null;
-    if (!Number.isInteger(row.quota) || row.quota < 1 || row.quota > 999) {
+    const { quota } = row;
+    const quotaOptional = !publish && quota === null;
+    if (!quotaOptional && (!Number.isInteger(quota) || quota < 1 || quota > 999)) {
       fields[path + '.quota'] = 'Enter a whole number from 1 to 999.';
     }
     return {
       id: row.id,
-      name: readText(fields, row.name, path + '.name', 100),
-      quota: row.quota,
-      description: readText(fields, row.description, path + '.description', 2000),
-      requirements: readText(fields, row.requirements, path + '.requirements', 2000),
+      name: readText(fields, row.name, path + '.name', 100, publish),
+      quota,
+      description: readText(fields, row.description, path + '.description', 2000, publish),
+      requirements: readText(fields, row.requirements, path + '.requirements', 2000, publish),
     };
   }
 
   const draft = {
-    name: readText(fields, body.name, 'name', 120),
-    hostClub: readText(fields, body.hostClub, 'hostClub', 120),
-    description: readText(fields, body.description, 'description', 2000),
-    instructions: readText(fields, body.instructions, 'instructions', 2000),
+    name: readText(fields, body.name, 'name', 120, publish),
+    hostClub: readText(fields, body.hostClub, 'hostClub', 120, publish),
+    description: readText(fields, body.description, 'description', 2000, publish),
+    instructions: readText(fields, body.instructions, 'instructions', 2000, publish),
     opensAt,
     closesAt,
-    departments: readRows(fields, body.departments, 'departments', 30, new Set(), (row, path) => {
+    departments: readRows(fields, body.departments, 'departments', 30, publish, new Set(), (row, path) => {
       if (!readObject(fields, row, path, ['id', 'name', 'positions'])) return null;
       return {
         id: row.id,
-        name: readText(fields, row.name, path + '.name', 100),
-        positions: readRows(fields, row.positions, path + '.positions', 50, positionIds, readPosition),
+        name: readText(fields, row.name, path + '.name', 100, publish),
+        positions: readRows(
+          fields,
+          row.positions,
+          path + '.positions',
+          50,
+          publish,
+          positionIds,
+          readPosition,
+        ),
       };
     }),
   };

@@ -1833,3 +1833,7 @@ CÁCH LÀM LIÊN TỤC
 ### 4 December 2026 — Huy, R1 incomplete draft RED request
 
 <pre>Từ `main@1986832`, viết và chạy bài RED cho `PUT /api/campaign/draft`. Chứng minh form chưa hoàn chỉnh vẫn lưu được và bản công khai giữ nguyên. Ghi kết quả rồi chờ tôi duyệt triển khai.  </pre>
+
+### 4 December 2026 — Huy, R1 incomplete draft implementation approval
+
+<pre>Duyệt triển khai `PUT /api/campaign/draft` từ RED `1cde895`. Chấp nhận form chưa hoàn chỉnh theo hợp đồng và chỉ cập nhật bản nháp. Giữ nguyên bài test, chạy GREEN và hồi quy, rồi commit, push và mở PR với `Refs #10`.  </pre>
