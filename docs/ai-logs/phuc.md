@@ -156,3 +156,6 @@ Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-p
 Asked for: Part of the same implementation request; the assistant probed the finished routes with unusual JSON values.
 Found: A `durationMinutes` or window `start` sent as `{"toString":1}` reached a `<` or `>` comparison and returned 500 instead of a field error. Both defects were in code the assistant had written.
 RED: `server/test/scheduling/input.test.js`, one R5 and one R6 test, both receiving 500 `INTERNAL_ERROR` after a passing positive control.
+GREEN: both tests pass unchanged; the full server suite passed 53 of 53 with format and lint clean.
+Checked: A scratch replay of the walkthrough's setup, schedule and interview examples matched the live server in 39 of 39 requests; intake and screening were arranged in the database because that module is not on this branch. The probe's other 500 responses come from malformed percent-encoding in a record path, handled by the shared error middleware, and are reported to Huy instead of changed here.
+Kept: Field validation before any write. Changed: The two comparisons now run only on values of the expected type. Rejected: Catching the error inside the scheduling router, which would also change the other modules' errors.

@@ -58,7 +58,11 @@ function checkWindow(fields, window, setup) {
   const { date, start, end } = window;
   fields.check(date === setup.date, 'window.date', 'Use the configured interview date.');
   fields.check(isTime(start) && start >= setup.start, 'window.start', 'Choose a start inside setup.');
-  fields.check(isTime(end) && end <= setup.end && end > start, 'window.end', 'Choose an end inside setup.');
+  fields.check(
+    isTime(end) && end <= setup.end && (!isTime(start) || end > start),
+    'window.end',
+    'Choose an end inside setup.',
+  );
   if (isTime(start) && isTime(end)) {
     fields.check(
       slotGrid(setup).some((slot) => contains(window, slot)),

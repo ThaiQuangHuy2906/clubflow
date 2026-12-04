@@ -150,7 +150,8 @@ function readSetupForm(body, catalog, closesAt) {
   fields.check([15, 20, 30].includes(durationMinutes), 'durationMinutes', 'Choose 15, 20 or 30 minutes.');
   if (isTime(start) && isTime(end)) {
     fields.check(
-      start < end && !(toMinutes(end) - toMinutes(start) < durationMinutes),
+      start < end &&
+        !(toMinutes(end) - toMinutes(start) < (Number.isInteger(durationMinutes) ? durationMinutes : 0)),
       'end',
       'Allow at least one full slot.',
     );
