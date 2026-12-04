@@ -788,3 +788,25 @@ Huy reviewed PR #20 at `7b54570b950dc26dc95dd3cc1a6931bd617f3113`. GitHub confir
 **Rejected.** A deterministic shared CV key would couple independent schemas during replacement and rollback. Each application receives a generated key. Cleanup operates on the generated seed keys retired by the transaction.
 
 **Limits and next decision.** The rollback probe covers a definite refusal before commit. A lost commit acknowledgement requires reconciliation and can leave unreferenced files while protecting files that may be committed. The seed is administrative. Live authorization, the demo HTTP mutations and PA4 Actions checks are future parts of #9. Huy's PR review and verification on integrated main remain the schema/seed checklist gate.
+
+#### Schema and seed integration
+
+4 December 2026 · Huy · Codex, GitHub CLI, Node 22.23.5 and PostgreSQL 17.12. Huy reviewed PR #22 at `2d0d82b4820a8596332475ba694a67e8290d957d` and approved the conditional merge. [Actual approval](../ai-prompts/huy.md#4-december-2026--huy-pr-22-merge-and-foundation-continuation)
+
+**Verification and decision.** The reviewed head passed `npm test` with 13 passes and zero failures or skips on the dedicated test cluster. Immediately before merging, GitHub reported the agreed 13 paths, OPEN and CLEAN, zero check runs and zero legacy statuses. The guarded merge used that exact head. GitHub confirmed main at `9094a210735bf1572ab1140a875f26efa383bbbd`, with parents `0694f4c` and `2d0d82b`. The tree compared equal to the reviewed head and the working branch fast-forwarded. [PR #22](https://github.com/ThaiQuangHuy2906/clubflow/pull/22)
+
+**Integrated proof.** On `9094a21`, `npm run seed` succeeded on an empty PostgreSQL 17.12 database and succeeded again over the resulting seed. SQL and file reads confirmed five accounts, the two distinct application owners, the A01 note, three exact sample PDFs, the initial business clock and A04 next. The dedicated cluster and temporary drive alias were removed. This verifies the schema and seed checklist item. Protected HTTP ownership coverage belongs to the endpoint tests.
+
+#### C2 sign-in RED
+
+4 December 2026 · Huy · Codex, Node 22.23.5, Express 5.3.0 and PostgreSQL 17.12. Started from the clean integrated SHA `9094a21` under Huy's Git identity.
+
+**Asked for.** Continue #9 after the reviewed merge. The next open operation is `POST /api/auth/login`, specified in [01-auth.md](../api/01-auth.md) and used by [auth.jsx](../../client/src/auth.jsx). [Actual request](../ai-prompts/huy.md#4-december-2026--huy-pr-22-merge-and-foundation-continuation)
+
+**Kept.** The tests reuse the live PostgreSQL seed fixture, Express application factory and loopback HTTP helper. The seeded Student A record, real application's JSON fallback, and unchanged business clock, creation eligibility, application count and next ID assertions passed.
+
+**Changed.** Added two English C2 tests in `server/test/foundation/auth-login.test.js`. They require a successful case-insensitive sign-in, server-derived user identity and an expiring HS256 signature verified with the configured secret on real time. A second test includes a successful login control alongside exact wrong-password and unknown-email 401 replies and validation of an unexpected role field and malformed JSON.
+
+**Commands and actual results.** Ran `npm test` in `server/` on the dedicated PostgreSQL 17.12 instance. It exited 1 with 13 passes, 2 failures and zero skips. The positive credential assertion expected HTTP 200 and got 404 NOT_FOUND. The input matrix expected 200, 401, 401, 400, 400 and got 404 NOT_FOUND in each case. The absence of the login route is the observed C2 gap.
+
+**Rejected and human decision.** Counting generic 404 responses as credential or validation refusals would mask the missing login route. These failures establish the C2 checkpoint for Huy's separate implementation approval. Security claims for protected HTTP operations will require their own live positive controls.
