@@ -1,6 +1,6 @@
 # ClubFlow PA4 execution checklist
 
-For Huy, Học and Phúc. Huy maintains this file. Deadline **7 December 2026, 22:00 ICT (UTC+07:00)**. [PA4 milestone](https://github.com/ThaiQuangHuy2906/clubflow/milestone/1) · [Member prompts](brief.md#pa4-execution-brief) · [Endpoint contract](docs/api/README.md). A checked row attests only to the evidence named on that row. The working self-assessment has no PA4 score until integrated verification.
+For Huy, Học and Phúc. Huy maintains this file. Deadline **7 December 2026, 22:00 ICT (UTC+07:00)**. [PA4 milestone](https://github.com/ThaiQuangHuy2906/clubflow/milestone/1) · [Member prompts](brief.md#pa4-execution-brief) · [Endpoint contract](docs/api/README.md). Issues #8–#12 are closed. Issue #13 tracks the verified submission archive and Classroom receipt. See the [final defect checklist](#final-defect-and-acceptance-checklist), [acceptance results](checks/pa4-acceptance.md) and [self-assessment](SELF_ASSESSMENT_REPORT.md).
 
 ## Baseline audit and setup
 
@@ -193,14 +193,14 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 This checklist tracks the remaining PA4 work from `main` at `60b3f73`, with #32 reviewed at `fe2ab65` and #33 reviewed at `7373084`. Huy owns integration and the final evidence. Mark an item complete only after recording the result for its candidate commit.
 
-- [ ] Fix #33 screening saves that leave `beginCreation` available. Prove that a successful screening write consumes creation eligibility and that a denied reset preserves application, screening, and CV state.
-- [ ] Fix #32 interview detail to check the assigned interviewer before query or body validation. Keep the assigned interviewer's success and field validation controls.
-- [ ] Fix #33 screening text normalization. Exercise trimming, empty private notes, and the 2,000-code-point acceptance and rejection boundaries.
-- [ ] Fix the shared malformed-path response in #9. Invalid path encoding must produce a field-level `400 VALIDATION`; an ordinary unknown record still follows its contracted status.
-- [ ] Retire only unreferenced synthetic seed CVs when `beginCreation` commits. Verify that denied resets preserve files, newly seeded CVs remain readable, and unrelated files are untouched.
-- [ ] Reconcile the original R6 saved-window assertion and the R3 test chronology with the contract and the evidence. Preserve the original commits and record any grading limits.
-- [ ] Verify and integrate the reviewed feature and repair commits into `main`, retaining the feature history. Confirm CI at the resulting commit and complete the outstanding issue acceptance.
-- [ ] Run real API, browser, official checker, restart, security, and marking-environment checks. Complete `BACKEND.md`, consolidate verified AI records, and calculate the self-assessment from the actual results.
+- [x] Fix #33 screening saves that left `beginCreation` available. `93f476b` reproduced the lost-data path and `e9ece55` made the reset return 409 with the application, screening and CV intact.
+- [x] Fix #32 interview detail to check assignment before query or body validation. `d24301c` reproduced the wrong 400, and `395e516` retained valid controls while returning 403 to the unassigned interviewer.
+- [x] Fix #33 screening text normalization. `4a6f89b` reproduced the boundary failure, and `e2e82a3` passed trimming, empty notes and the 2,000-code-point boundaries.
+- [x] Fix the shared malformed-path response in #9. `c8b2f29` observed 500, and `ca85e14` returned field-level `400 VALIDATION`. The ordinary JSON 404 regression also passed.
+- [x] Retire only unreferenced synthetic seed CVs after `beginCreation` commits. `4eeaded` saw three remaining seed files, and `4ccdc53` passed denied-reset, post-commit, unrelated-file and reseed controls.
+- [x] Reconcile the original R6 saved-window expectation and R3 test chronology. Retain the historical commits, report the original R6 replay result and record the grading limits in [acceptance evidence](checks/pa4-acceptance.md#test-history-and-grading-limits).
+- [x] Integrate the feature and repair commits as merges. [PR #34](https://github.com/ThaiQuangHuy2906/clubflow/pull/34), [PR #32](https://github.com/ThaiQuangHuy2906/clubflow/pull/32) and [PR #33](https://github.com/ThaiQuangHuy2906/clubflow/pull/33) are in `main@e424e99`.
+- [x] Exercise the real integrated API, browser, official checker, restart, security and Linux marking profile. See [acceptance evidence](checks/pa4-acceptance.md), [BACKEND.md](BACKEND.md), [consolidated AI records](AI-LOG.md#pa4) and the [self-assessment](SELF_ASSESSMENT_REPORT.md).
 - [ ] Build and verify the submission ZIP from the accepted commit and confirm what has been handed in to Classroom.
 
 ## Integration and submission

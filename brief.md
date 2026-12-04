@@ -1,7 +1,7 @@
-# ClubFlow PA3 — Team prompt library and actual-prompt register
+# ClubFlow — Team prompt library and actual-prompt register
 
-**CSC13008 · Web Application Development · 24KTPM1**
-**Deadline** · 30 November 2026, 22:00 (Vietnam time)
+**Active milestone** · [PA4 execution brief and actual requests](#pa4-execution-brief) · 7 December 2026, 22:00 (Vietnam time)
+**Historical material below** · CSC13008 · Web Application Development · 24KTPM1 · PA3 deadline 30 November 2026, 22:00 (Vietnam time)
 **Maintainer and sole merger** · Thái Quang Huy (24127177)
 
 ## A. Implementation prompt library
@@ -2584,3 +2584,15 @@ CÁCH LÀM LIÊN TỤC
 #### 4 December 2026 — Huy, PR 25 merge and foundation handoff
 
 <pre>Tôi đã review PR #25 tại `7a3a08e` và duyệt merge bằng merge commit nếu SHA, phạm vi 34 tệp và cả hai lượt CI vẫn phù hợp. Sau merge, xác minh trên SHA tích hợp và hoàn tất hồ sơ bàn giao #9 cho Học và Phúc.  </pre>
+
+#### 5 December 2026 — Huy, PA4 final corrections, integration and marking
+
+Codex began on the local `feat/pa4-huy` checkout aligned to `main@60b3f73`. The actual request and scope decisions follow. [Review, test and verification evidence](checks/pa4-acceptance.md)
+
+<pre>Bạn sửa hết toàn bộ luôn đi, cho hoàn thành hết PA4 cho tôi, đảm bảo không sai sót. Lập checklist lỗi và sửa từng lỗi cho tôi. Merge hết vào main, và hoàn thành PA4 cho tôi.</pre>
+
+<pre>Duyệt trước cho các bản sửa PA4 của Huy, giữ riêng commit RED và bản sửa</pre>
+
+<pre>Duyệt thư mục kiểm thử trong repo, reset DB chuyên dùng và tạo/kiểm ZIP</pre>
+
+The personal registers retain the owners' executed messages and approvals. [Huy](docs/ai-prompts/huy.md) · [Học](docs/ai-prompts/hoc.md) · [Phúc](docs/ai-prompts/phuc.md)

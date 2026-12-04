@@ -1,30 +1,30 @@
-# ClubFlow PA4 self-assessment — working copy
+# ClubFlow PA4 self-assessment
 
-For the ClubFlow team and CSC13008 marker. **Active milestone: PA4. Total claimed: pending / 100.** The team has completed planning and GitHub setup. Score each row only after checking the integrated candidate. No PA4 archive total has been approved.
+For the ClubFlow team and CSC13008 marker. **Proposed total: 96 / 100.** This is a rubric-based self-assessment of the integrated PA4 candidate. The lecturer determines the awarded grade.
 
 Submitted by: Lê Nguyễn Quốc Học (24127044), Thái Quang Huy (24127177), Trần Hoàng Phúc (24127505).
 
-| PA4 criterion | Max | Claimed | Current evidence or evidence still required |
+| PA4 criterion | Max | Self-assessment | Evidence |
 |---|---:|---|---|
-| Contract served | 15 | Pending | [Baseline and planned amendments](PA4_Todo.md#contract-and-seed-decisions). Both replay modes on Express are pending. |
-| Rules R1–R8 | 15 | Pending | Integrated direct HTTP proofs and BACKEND.md rows pending. |
-| Whole flow on real API | 10 | Pending | Rebuilt browser flow C1–C11, restart and rotation pending. |
-| Structure, database and seed | 5 | Pending | Committed schema/lock and empty/repeated PostgreSQL 17 seed evidence pending. |
-| Sign-in, JWT and roles | 10 | Pending | Hashes, lifetime, role matrix and browser sign-out pending. |
-| Security flaws S1–S5 | 15 | Pending | [Initial history scan](PA4_Todo.md#baseline-audit-and-setup). Production security checks and final history audit pending. |
-| Tests | 10 | Pending | Original RED/GREEN HTTP tests on the integrated server pending. |
-| Brief and rules | 5 | Pending | [PA4 prompts and actual requests](brief.md#pa4-execution-brief), [PA4 rules](AGENTS.md#pa4-backend-work). Final history review pending. |
-| AI-LOG.md | 10 | Pending | [Setup entry](AI-LOG.md#pa4). Feature records and incremental consolidation pending. |
-| Commit history | 5 | Pending | Existing PA3 history preserved at `505bf94`. PA4 approved checkpoints and original-test replay pending. |
-| **Total** | **100** | **Pending** | Match the approved, verified total to the actual submission filename. |
+| Contract served | 15 | 15 | [Checker evidence](checks/pa4-acceptance.md#contract-checker). Full 119 / 119 across 27 / 27 operations and each file independently seeded. |
+| Rules R1–R8 | 15 | 15 | [Rule matrix](BACKEND.md#rules-and-checks) and [cross-module HTTP test](server/test/integration/acceptance.test.js). |
+| Whole flow on real API | 10 | 9 | [Browser and durability evidence](checks/pa4-acceptance.md#rebuilt-frontend-and-durability). The direct-seed flow covered C1–C11 in the browser. After the browser creation reset, the remaining creation story was exercised through the official API walkthrough. |
+| Structure, database and seed | 5 | 5 | [Linux marking profile](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). Committed schema, locked install, two seed runs and independent startup control. |
+| Sign-in, JWT and roles | 10 | 10 | [Authentication and storage decisions](BACKEND.md#sign-in), 25-operation role matrix, five browser sign-ins and observed 401 sign-in transition. |
+| Security flaws S1–S5 | 15 | 15 | [Rule and security checks](BACKEND.md#rules-and-checks), file bytes and isolation tests, and [history scan and matrix](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). |
+| Tests | 10 | 8 | [68 offline tests and original replay limits](checks/pa4-acceptance.md#test-history-and-grading-limits). The earliest R6 source has one incompatible assertion. R3's combined test records a cleanup RED after duplicate handling existed. |
+| Brief and rules | 5 | 5 | [PA4 actual execution messages](brief.md#pa4-actual-requests), [team evidence registers](brief.md#5-december-2026--huy-pa4-final-corrections-integration-and-marking) and [project rules](AGENTS.md#pa4-backend-work). |
+| AI-LOG.md | 10 | 10 | [Consolidated PA#4 entries](AI-LOG.md#pa4) and the retained member logs, actual decisions, RED/GREEN results and corrections. |
+| Commit history | 5 | 4 | [Integration record](checks/pa4-acceptance.md#integrated-source-and-corrections). Phúc proceeded before Huy reviewed his RED checkpoint. The decision and original unsquashed commits are preserved. |
+| **Total** | **100** | **96** | **Proposed PA4 self-assessment, subject to marking.** |
 
 ### What we did not manage
 
-This setup has no PA4 backend implementation, marking run or verified submission ZIP. Replace this paragraph with actual residual gaps when the team scores its submission.
+The full browser interaction from creation through release and the first-version RED/GREEN evidence for every rule remain incomplete. The team exercised the entire creation sequence on the real API. The R6 correction and R3 chronology are recorded with their original commits.
 
 ### What we would do differently
 
-Record the team's retrospective after the integrated checks and before submission.
+Agree on the behavioral oracle for each case before committing its RED test. Perform review before feature implementation, preserve the test source unchanged and use an API-only setup for the shared walkthrough as soon as both modules can run together.
 
 ---
 
