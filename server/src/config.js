@@ -1,3 +1,9 @@
+export function requireJwtSecret() {
+  if (!process.env.JWT_SECRET?.trim()) {
+    throw new Error('JWT_SECRET must be set and nonblank.');
+  }
+}
+
 export function readPort() {
   const value = process.env.PORT ?? '3001';
   const port = Number(value);

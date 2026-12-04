@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
 import { createApp } from './app.js';
-import { readPort } from './config.js';
+import { readPort, requireJwtSecret } from './config.js';
 
+requireJwtSecret();
 const server = createServer(createApp());
 server.listen(readPort(), '0.0.0.0', () => {
   const { address, port } = server.address();
