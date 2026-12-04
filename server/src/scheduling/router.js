@@ -1,5 +1,6 @@
 import express from 'express';
 import { requireAuth, requireCurrentRole, requireRole } from '../middleware/auth.js';
+import { confirmSchedule } from './confirmation.js';
 import { rejectBody, rejectQuery, requireObjectBody } from './input.js';
 import { readSetupView, saveSetup } from './setup.js';
 import { changeSchedule, readScheduleCsv, readScheduleView } from './schedule.js';
@@ -52,6 +53,13 @@ export function createRouter(services) {
   const scheduleJson = [...executive, express.json({ limit: '1mb' }), rejectQuery];
   router.post('/schedule/draft', scheduleJson, change(false));
   router.put('/schedule', scheduleJson, change(true));
+
+  router.post('/schedule/confirmation', scheduleJson, async (request, response) => {
+    const view = await mutate(request, 'Executive', (client, state) =>
+      confirmSchedule(client, state, requireObjectBody(request)),
+    );
+    send(response, view);
+  });
 
   router.get('/schedule/export', executive, read, async (_request, response) => {
     const csv = await consistently(readScheduleCsv);
