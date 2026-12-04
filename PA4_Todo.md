@@ -118,6 +118,8 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **PostgreSQL driver checkpoint.** The resolved lockfile adds pg 8.23.1 with zero detected install hooks across 79 packages. An isolated Windows PostgreSQL 17.12 cluster accepted a bound query through the driver and was removed after verification. The schema and seed checks are pending. [Run evidence](docs/ai-logs/huy.md#postgresql-driver-and-isolated-connection-check)
 
+**Seed execution checkpoint.** PR #21 integrated at `0694f4c`. The executable seed command applies the campaign runtime row in a PostgreSQL transaction. Two runs and a rollback probe passed locally on PostgreSQL 17.12. The complete demo fixture remains pending. [Verification](docs/ai-logs/huy.md#seed-execution-checkpoint)
+
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
 | PORT | 3001. Listen on all interfaces. The test harness can request a free port. |

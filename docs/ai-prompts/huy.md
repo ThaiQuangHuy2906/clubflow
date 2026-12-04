@@ -1783,3 +1783,7 @@ CÁCH LÀM LIÊN TỤC
 
 <pre>1. Ảnh - Bạn bỏ cái dấu "\" đi được ko, sao cái prompt tôi gửi nó ko có cái "\" mà này nó lại hiện vậy, khắc phục cái lỗi đó đi, đừng bao giờ xảy ra nữa.
 2. Tôi đã review PR #20 tại `7b54570` và duyệt merge bằng merge commit nếu SHA, phạm vi 9 tệp và trạng thái CI vẫn phù hợp. Xác minh SHA tích hợp rồi tiếp tục #9 theo quy trình đã duyệt.  </pre>
+
+#### 4 December 2026 — Huy, PR 21 merge and schema and seed request
+
+<pre>Tôi đã review PR #21 tại `17fa2d7` và duyệt merge bằng merge commit nếu SHA, phạm vi 8 tệp và CI vẫn phù hợp. Sau khi xác minh SHA tích hợp, tiếp tục phần schema và seed của #9 theo quy trình đã duyệt.  </pre>
