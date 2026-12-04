@@ -412,3 +412,13 @@ Mình duyệt commit riêng CV GREEN. Commit xong thì chuẩn bị và chạy H
 ```text
 Mình duyệt commit riêng RED cho danh sách và chi tiết hồ sơ. Commit xong thì triển khai tối thiểu quyền Applicant/Executive, chạy lại nguyên trạng bài đọc, CV và R2, ghi evidence rồi dừng ở GREEN để mình review. Chưa push.
 ```
+
+### Issue #11 · Completion and local checkpoint authorization · 2026-12-04
+
+```text
+Thực hiện những phần còn lại. Tự kiểm tra xem bạn có đang đi đúng hướng chưa. Xem kĩ các việc Học cần làm và hoàn thành trong 1 lượt. Cho phép gọi subagent Kiro để hỗ trợ
+```
+
+```text
+Duyệt mọi commit local của #11
+```
