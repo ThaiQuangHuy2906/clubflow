@@ -131,3 +131,4 @@ Kept: A row without a choice is checked against the choices of the other rows. C
 Tool: Claude Code (Claude Sonnet 5.5). Date: 2026-12-04. Prompt: [PA4-4](../ai-prompts/phuc.md#pa4-4--implement-without-waiting-for-the-review).
 Asked for: Recheck every edit, mark both rows of each conflict, persist drafts with revisions, refuse invalid and out-of-state requests, export CSV.
 RED: `server/test/scheduling/draft.test.js`, five R6 tests, all failing: preview ignores the submitted rows, and `GET`/`PUT /api/schedule` and the export are missing.
+Correction to the RED test, made before the implementation existed: its last read expected `window: null` after the setup was deleted. The assistant wrote that wrong: a saved draft still exists there, and [05-schedule](../api/05-schedule.md) returns the saved window first. The expectation is now the saved window, in its own commit after `83e23c4`.

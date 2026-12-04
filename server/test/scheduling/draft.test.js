@@ -235,8 +235,9 @@ test('R6 refuses malformed or out-of-state draft requests and preserves the save
   await pool.query('DELETE FROM application_windows WHERE campaign_id = $1', [campaignId]);
   await pool.query('DELETE FROM interview_setups WHERE campaign_id = $1', [campaignId]);
   assert.deepEqual(code(await save(request, [], 1)), [409, 'SETUP_REQUIRED']);
+  // The saved draft keeps its window even when no setup remains.
   const empty = await request('exec', 'GET', '/api/schedule');
-  assert.deepEqual([empty.status, empty.body.window, empty.body.rows], [200, null, []]);
+  assert.deepEqual([empty.status, empty.body.window, empty.body.rows], [200, fullWindow, []]);
 
   const locked = await createSchedulingFixture(t, { stage: 'confirmed' });
   const frozen = await readSchedulingState(locked.pool);
