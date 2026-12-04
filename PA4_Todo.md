@@ -116,7 +116,13 @@ Use one Node 22 process with Express and PostgreSQL 17. Select the following dir
 
 **Shared startup configuration RED.** Under Node 22.23.5, the marking-settings control served the contracted HTTP reply. Missing or malformed database configuration, a source-tree upload path, an invalid date and an invalid demo flag each unexpectedly allowed startup. Huy then approved implementation from RED commit `f958d72`. The six-setting reader and example environment are in place. All 11 unchanged tests passed and the npm start HTTP control succeeded. [PR #20](https://github.com/ThaiQuangHuy2906/clubflow/pull/20) integrated the reviewed head `7b54570` into main at `4d1bb7273c50f0c40cce686a6485a0ea71f78297`. [GREEN evidence](docs/ai-logs/huy.md#shared-startup-configuration-green). [Results](docs/ai-logs/huy.md#s2-integration-and-startup-configuration-red)
 
-**PostgreSQL driver checkpoint.** The resolved lockfile adds pg 8.23.1 with zero detected install hooks across 79 packages. An isolated Windows PostgreSQL 17.12 cluster accepted a bound query through the driver and was removed after verification. The schema and seed checks are pending. [Run evidence](docs/ai-logs/huy.md#postgresql-driver-and-isolated-connection-check)
+**PostgreSQL driver checkpoint.** The resolved lockfile adds pg 8.23.1 with zero detected install hooks across 79 packages. An isolated Windows PostgreSQL 17.12 cluster accepted a bound query through the driver and was removed after verification. [Run evidence](docs/ai-logs/huy.md#postgresql-driver-and-isolated-connection-check)
+
+**Seed execution checkpoint.** PR #21 integrated at `0694f4c`. The executable seed command applies the campaign runtime row in a PostgreSQL transaction. Two runs and a rollback probe passed locally on PostgreSQL 17.12. [Verification](docs/ai-logs/huy.md#seed-execution-checkpoint)
+
+**Demo seed RED.** At `a47ab69`, the seed CLI persisted the campaign runtime row and restored the clock and creation eligibility on Node 22.23.5 and PostgreSQL 17.12. The accounts and applications relations were absent, and the reset counter was 1 instead of 4. The suite reported 11 passes, 2 intended failures and zero skips. [Commands and assertions](docs/ai-logs/huy.md#demo-seed-red)
+
+**Demo seed GREEN.** Huy approved implementation from `a47ab69`. The 23-table schema and seed passed all 13 unchanged server tests on Node 22.23.5 and PostgreSQL 17.12. Verified the five scrypt hashes, A01–A03, the A01 private note, PDF bytes, A04 counter and durable clock. Independent checks covered empty and previously seeded schemas, concurrent reseed, isolation, key constraints and rollback after a PostgreSQL write refusal. The schema/seed checkbox awaits review and verification on integrated main. [Commands and results](docs/ai-logs/huy.md#schema-and-demo-seed-green)
 
 | Variable in server/.env.example | Marking value or behavior |
 |---|---|
