@@ -1,6 +1,29 @@
 # ClubFlow PA5 self-assessment
 
-**Current milestone:** PA5 harness dossier and final build. **Total I claim:** pending verification. Huy will complete the six evidence-backed rows and calculate the total after the member handoffs and release checks. [PA5 criteria and acceptance](PA5_Todo.md#rubric-audit-at-the-pa4-handoff)
+Submitted by: 24127044 — Lê Nguyễn Quốc Học
+
+Submitted by: 24127177 — Thái Quang Huy
+
+Submitted by: 24127505 — Trần Hoàng Phúc
+
+Total I claim: **Pending verification / 100**. This is the current PA5 worksheet. Huy assigns and checks the six values after the reviewed handoffs and release evidence.
+
+| Criterion | Max | I claim | Evidence |
+|---|---:|---|---|
+| The rules file and how it changed | 15 | Pending | [Active rules](AGENTS.md) and [timeline](HARNESS.md#rules-file-timeline). The PA3 evidence ownership and PA4 transcript correction trace to actual requests and logs. Check the final file and its commands after both handoffs. |
+| Gates that run and can fail | 25 | Pending | [Gate matrix](HARNESS.md#the-gates), one [PA4 marking RED](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47397749966) with its [GREEN](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47398388842), and [PA5 setup CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785). Member RED evidence, genuine Actions capture and tagged replay are release acceptance items. |
+| Self-review | 25 | Pending | [Verified PA2, PA3 and PA4 incidents](HARNESS.md#self-review), including the marking failure caught by CI. Reconcile the dossier with Học’s verified handoff. |
+| Project AI log | 20 | Pending | [Root AI log](AI-LOG.md#pa5), actual approvals and invocation in [brief.md](brief.md#pa5-execution-record), and [three archive samples](HARNESS.md#self-review). Member PA5 entries will be incorporated after review. |
+| Human gates | 10 | Pending | [Decisions, operators and retained work](HARNESS.md#human-gates). Human approval controls the exact integration, score, tag and official submission. Repeat the secret audit on the submission inputs. |
+| Commit history of the harness | 5 | Pending | [Rules timeline](HARNESS.md#rules-file-timeline) and the [four separate setup commits](https://github.com/ThaiQuangHuy2906/clubflow/pull/41/commits). Earlier mixed commits such as `599f028` and `7a3a08e` limit the historical claim. Verify the packaged Git history. |
+
+### What I did not manage
+
+The current record has no Actions runs from PA2 or PA3. The original R6 test assertion still disagrees with the documented saved-window priority. Historical tests-first evidence for R3, S1 and S3 has the limits described in the PA4 acceptance report. The two member handoffs and tagged PA5 release are pending at this checkpoint. [PA4 history limits](checks/pa4-acceptance.md#test-history-and-grading-limits)
+
+### What I would do differently
+
+Install the real HTTP gate in CI before the first feature branches and keep an authorized success control in each new suite. [Evidence behind the choice](HARNESS.md#what-we-would-change)
 
 ---
 
