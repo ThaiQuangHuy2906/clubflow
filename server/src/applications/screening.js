@@ -2,26 +2,38 @@ import { requireCurrentRole } from '../middleware/auth.js';
 import { ApiError, validationError } from '../middleware/errors.js';
 import { applicationDetail } from './reads.js';
 
-export function validateJson(request, keys) {
+function inspectJson(request, keys, { allowEmpty = false } = {}) {
   const fields = Object.create(null);
   for (const key of Object.keys(request.query)) fields[key] = 'Unexpected query parameter.';
   const { body } = request;
-  if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length === 0) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    (!allowEmpty && Object.keys(body).length === 0)
+  ) {
     fields.body = 'Supply a JSON object with the required fields.';
-  } else {
-    for (const key of Object.keys(body)) {
-      if (!keys.includes(key)) fields[key] = 'Unexpected field.';
-    }
+    return { body: null, fields };
   }
+  for (const key of Object.keys(body)) {
+    if (!keys.includes(key)) fields[key] = 'Unexpected field.';
+  }
+  return { body, fields };
+}
+
+export function validateJson(request, keys) {
+  const { body, fields } = inspectJson(request, keys);
   if (Object.keys(fields).length) throw validationError(fields);
   return body;
 }
 
 export function publicationRevision(request) {
-  const { revision } = validateJson(request, ['revision']);
-  if (!Number.isSafeInteger(revision) || revision < 0) {
-    throw validationError({ revision: 'Enter the current nonnegative revision.' });
+  const { body, fields } = inspectJson(request, ['revision'], { allowEmpty: true });
+  const revision = body?.revision;
+  if (body && (!Number.isSafeInteger(revision) || revision < 0)) {
+    fields.revision ??= 'Enter the current nonnegative revision.';
   }
+  if (Object.keys(fields).length) throw validationError(fields);
   return revision;
 }
 
