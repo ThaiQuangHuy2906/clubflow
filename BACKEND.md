@@ -82,6 +82,8 @@ Before each row, stop the server, run `npm run seed` from `server/` on the dedic
 
 Use the provided checker from outside the submitted folder. From the repository root, run `node <path-to-provided-checker> --repo . --base http://localhost:3001` on a fresh seed. Stop the server, seed the dedicated database and restart for each `--only <file.md>` invocation, including `README.md` and `10-walkthrough.md`.
 
+The [R7 exact-deadline test](server/test/integration/schedule-deadline.test.js) verifies confirmation at the published closing instant and a 409 deadline refusal with unchanged state just before it. Run `node --test test/integration/schedule-deadline.test.js` from `server/` with the dedicated test database. [Deadline replay and checker results](checks/pa4-acceptance.md#r7-deadline-repair-and-recheck)
+
 ## Uploads
 
 The authenticated intake accepts one multipart `cv` with `%PDF-` magic bytes and a maximum size of 5,242,880 bytes. The client filename and media type are untrusted. The private, dedicated `UPLOAD_DIR` stores generated PDF keys. The application owner, an Executive or the confirmed assigned interviewer may download a committed file through `GET /api/applications/:id/cv`. Downloads are no-store PDF attachments. Failed uploads preserve application state and the server reconciles interrupted application-generated writes during the next valid submission. The demo reset retires its own synthetic seed files only after the database commit.
@@ -98,4 +100,4 @@ The server hashes the fixture passwords with salted scrypt and verifies an expir
 
 ## Not done
 
-The exposed API has no withdrawal action and the milestone has no separate screening-rejection notice. The first committed R6 test's expectation for a saved window was corrected in a later test-only commit to match the pre-existing contract. The original expectation and its grading implication remain documented in the PA4 acceptance evidence.
+The exposed API has no withdrawal action and the milestone has no separate screening-rejection notice. The R6 assertion correction and the tests-first evidence for R3, S1 and S3 remain subject to the lecturer's interpretation. [Historical replays and rubric questions](checks/pa4-acceptance.md#test-history-and-grading-limits)

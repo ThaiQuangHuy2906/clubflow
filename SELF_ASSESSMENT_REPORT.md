@@ -1,26 +1,26 @@
 # ClubFlow PA4 self-assessment
 
-For the ClubFlow team and CSC13008 marker. **Proposed total: 97 / 100.** This is a rubric-based self-assessment of the PA4 candidate. The lecturer determines the awarded grade.
+For the ClubFlow team and CSC13008 marker. **Proposed total: 97 / 100.** This assessment covers the candidate based on `main@b952532` with the documented R7 deadline repair. The lecturer determines the awarded grade.
 
 Submitted by: Lê Nguyễn Quốc Học (24127044), Thái Quang Huy (24127177), Trần Hoàng Phúc (24127505).
 
 | PA4 criterion | Max | Self-assessment | Evidence |
 |---|---:|---|---|
-| Contract served | 15 | 15 | [Checker evidence](checks/pa4-acceptance.md#contract-checker). Full 119 / 119 across 27 / 27 operations and each file independently seeded. |
-| Rules R1–R8 | 15 | 15 | [Rule matrix and executable checks](BACKEND.md#rules-and-checks), with independent HTTP runs on fresh seeds, and the [cross-module HTTP test](server/test/integration/acceptance.test.js). |
-| Whole flow on real API | 10 | 10 | [Browser and durability evidence](checks/pa4-acceptance.md#rebuilt-frontend-and-durability). Direct-seed and creation-to-release journeys covered all C1–C11 on the built client and real API. The checks exercised the visible scheduling refusals and restart persistence. |
+| Contract served | 15 | 15 | [Checker recheck](checks/pa4-acceptance.md#r7-deadline-repair-and-recheck). Full 119 / 119 across 27 / 27 operations, with 11 / 11 independently seeded files. |
+| Rules R1–R8 | 15 | 15 | [13 fresh-seed rule checks](BACKEND.md#rules-and-checks), the [cross-module HTTP test](server/test/integration/acceptance.test.js) and the [R7 deadline regression](server/test/integration/schedule-deadline.test.js). |
+| Whole flow on real API | 10 | 10 | [Browser and durability recheck](checks/pa4-acceptance.md#r7-deadline-repair-and-recheck). Both C1–C11 journeys passed on the built client with visible scheduling refusals, private PDF access and restart persistence. Signing-key rotation led to sign-in. |
 | Structure, database and seed | 5 | 5 | [Linux marking profile](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). Committed schema, locked install, two seed runs and independent startup control. |
 | Sign-in, JWT and roles | 10 | 10 | [Authentication and storage decisions](BACKEND.md#sign-in), 25-operation role matrix, five browser sign-ins and observed 401 sign-in transition. |
 | Security flaws S1–S5 | 15 | 15 | [Rule and security checks](BACKEND.md#rules-and-checks), file bytes and isolation tests, and [history scan and matrix](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). |
-| Tests | 10 | 8 | [71 current backend tests and original replay evidence](checks/pa4-acceptance.md#test-history-and-grading-limits). The earliest R6 source has one incompatible assertion. R3, S1 and S3 lack evidence of an original rule-specific RED before implementation. |
+| Tests | 10 | 8 | [72 current backend tests](checks/pa4-acceptance.md#r7-deadline-repair-and-recheck) and [original replays](checks/pa4-acceptance.md#test-history-and-grading-limits). The earliest R6 source still fails one incompatible assertion. R3 has an earlier mock checker mismatch. S1 and S3 have later passing Express regressions. The R3, S1 and S3 searches found no prior rule-specific failing Express test. |
 | Brief and rules | 5 | 5 | [PA4 actual execution messages](brief.md#pa4-actual-requests), [team evidence registers](brief.md#5-december-2026--huy-pa4-final-corrections-integration-and-marking) and [project rules](AGENTS.md#pa4-backend-work). |
 | AI-LOG.md | 10 | 10 | [Consolidated PA#4 entries](AI-LOG.md#pa4) and the retained member logs, actual decisions, RED/GREEN results and corrections. |
-| Commit history | 5 | 4 | [Commit chronology](checks/pa4-acceptance.md#test-history-and-grading-limits). The original R3 duplicate handling and the S1/S3 behavior precede their named rule checkpoints. The original commits and later repairs are preserved. |
+| Commit history | 5 | 4 | [Commit chronology](checks/pa4-acceptance.md#test-history-and-grading-limits). The original R3 duplicate handling and the S1/S3 behavior precede their named rule checkpoints. The R7 deadline repair has its own preceding HTTP regression at `a521de2`. |
 | **Total** | **100** | **97** | **Proposed PA4 self-assessment, subject to marking.** |
 
 ### What we did not manage
 
-The original-test replay still has one R6 failure because its earliest assertion expects an absent window after setup removal, although a saved draft exists. The R3, S1 and S3 chronology leaves gaps under the tests-first rubric. Later tests and verified repairs complement the original evidence. The proposed point deductions reflect those historical gaps.
+The R6 replay still fails the original assertion about a saved window after setup removal. A contract-consistent correction predates the implementation. The R3 checker caught the 409 discrepancy before the Express implementation, and the S1 and S3 HTTP tests provide later runtime evidence. The proposed deductions reflect the lecturer's pending interpretation of this history under criteria 7 and 10. [Exact questions and replay results](checks/pa4-acceptance.md#test-history-and-grading-limits)
 
 ### What we would do differently
 
