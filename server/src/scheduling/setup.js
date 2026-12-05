@@ -2,13 +2,7 @@ import { compareInstants } from '../campaign/validation.js';
 import { ApiError } from '../middleware/errors.js';
 import { Fields, isObject } from './input.js';
 import { readSetup } from './store.js';
-import { compareIntervals, contains, intervalId, slotGrid, toMinutes } from './time.js';
-
-const isTime = (value) => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
-const isDate = (value) =>
-  typeof value === 'string' &&
-  /^[1-9]\d{3}-\d{2}-\d{2}$/.test(value) &&
-  new Date(value + 'T00:00:00Z').toJSON()?.slice(0, 10) === value;
+import { compareIntervals, contains, intervalId, isDate, isTime, slotGrid, toMinutes } from './time.js';
 
 // The campaign the setup belongs to: the published version, or the draft before publication.
 async function readCurrentCampaign(client, campaignId) {
@@ -77,7 +71,10 @@ function checkFrozenAvailability(body, frozen) {
     }
   }
   const windows = body.availabilityWindows;
-  if (Array.isArray(windows) && windows.every((window) => isTime(window?.start) && isTime(window?.end))) {
+  if (
+    Array.isArray(windows) &&
+    windows.every((window) => isTime(window?.start) && isTime(window?.end) && window.start < window.end)
+  ) {
     const offered = frozen.availabilityWindows;
     const same =
       windows.length === offered.length &&

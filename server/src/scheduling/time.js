@@ -1,6 +1,13 @@
 // Times are zero-padded HH:mm strings on one interview date, so string order is time order.
 // Intervals are half open: one ending at 09:20 leaves 09:20 free.
 
+export const isTime = (value) => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+
+export const isDate = (value) =>
+  typeof value === 'string' &&
+  /^[1-9]\d{3}-\d{2}-\d{2}$/.test(value) &&
+  new Date(value + 'T00:00:00Z').toJSON()?.slice(0, 10) === value;
+
 export const toMinutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
 const toTime = (minutes) =>

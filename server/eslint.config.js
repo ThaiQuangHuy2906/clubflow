@@ -24,6 +24,7 @@ export default defineConfig([
   },
   {
     files: ['test/**/*.js'],
+    languageOptions: { globals: { structuredClone: 'readonly' } },
     rules: {
       'no-restricted-syntax': [
         'error',
