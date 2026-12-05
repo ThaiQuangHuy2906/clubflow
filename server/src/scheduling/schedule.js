@@ -3,7 +3,7 @@ import { describeIssue } from './describe.js';
 import { countRows, evaluateRows, generateAssignments, schedulingContext } from './evaluate.js';
 import { Fields } from './input.js';
 import { readSavedSchedule, readSetup, readShortlist, writeSchedule } from './store.js';
-import { contains, slotGrid } from './time.js';
+import { contains, isDate, isTime, slotGrid } from './time.js';
 
 const choiceKeys = ['slotId', 'interviewerId', 'roomId'];
 const resourceId = /^[\w-]{1,64}$/;
@@ -54,16 +54,17 @@ export async function readScheduleView(client, state) {
 
 function checkWindow(fields, window, setup) {
   if (!fields.object(window, ['date', 'start', 'end'], 'window')) return;
-  const isTime = (value) => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
   const { date, start, end } = window;
+  const startValid = isTime(start);
+  const endValid = isTime(end);
+  fields.check(isDate(date), 'window.date', 'Enter a valid calendar date.');
+  fields.check(startValid, 'window.start', 'Enter a start time.');
+  fields.check(endValid && (!startValid || end > start), 'window.end', 'Enter an end time after start.');
+  if (!setup) return;
   fields.check(date === setup.date, 'window.date', 'Use the configured interview date.');
-  fields.check(isTime(start) && start >= setup.start, 'window.start', 'Choose a start inside setup.');
-  fields.check(
-    isTime(end) && end <= setup.end && (!isTime(start) || end > start),
-    'window.end',
-    'Choose an end inside setup.',
-  );
-  if (isTime(start) && isTime(end)) {
+  fields.check(startValid && start >= setup.start, 'window.start', 'Choose a start inside setup.');
+  fields.check(endValid && end <= setup.end, 'window.end', 'Choose an end inside setup.');
+  if (startValid && endValid) {
     fields.check(
       slotGrid(setup).some((slot) => contains(window, slot)),
       'window.end',
@@ -82,7 +83,11 @@ function checkAssignments(fields, assignments, shortlist) {
     const named = typeof id === 'string' && resourceId.test(id) && !seen.has(id);
     const path = 'assignments.' + (named ? id : index);
     if (!fields.object(row, ['applicationId', ...choiceKeys], path)) return;
-    fields.check(required.has(id) && !seen.has(id), path, 'Choose each shortlisted ID exactly once.');
+    fields.check(
+      named && (required.size === 0 || required.has(id)),
+      path,
+      'Choose each shortlisted ID exactly once.',
+    );
     seen.add(id);
     if (choiceKeys.every((key) => row[key] === null)) return;
     for (const key of choiceKeys) {
@@ -102,9 +107,7 @@ function checkAssignments(fields, assignments, shortlist) {
 export async function changeSchedule(client, state, body, { save }) {
   requireUnlocked(state);
   const setup = await readSetup(client, state.id);
-  if (!setup) throw new ApiError(409, 'SETUP_REQUIRED', 'Save interview setup first.');
-  const shortlist = await readShortlist(client, state.id);
-  if (!shortlist.length) throw new ApiError(409, 'NO_SHORTLIST', 'Shortlist an application first.');
+  const shortlist = setup ? await readShortlist(client, state.id) : [];
 
   const generating = !save && body.action === 'generate';
   const fields = new Fields();
@@ -122,6 +125,8 @@ export async function changeSchedule(client, state, body, { save }) {
   if (!generating) checkAssignments(fields, body.assignments, shortlist);
   fields.finish();
 
+  if (!setup) throw new ApiError(409, 'SETUP_REQUIRED', 'Save interview setup first.');
+  if (!shortlist.length) throw new ApiError(409, 'NO_SHORTLIST', 'Shortlist an application first.');
   const saved = await readSavedSchedule(client, state.id);
   const current = saved?.revision ?? 0;
   requireCurrentRevision(body.revision, current);
