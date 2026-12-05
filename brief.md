@@ -2596,3 +2596,7 @@ Codex began on the local `feat/pa4-huy` checkout aligned to `main@60b3f73`. The 
 <pre>Duyệt thư mục kiểm thử trong repo, reset DB chuyên dùng và tạo/kiểm ZIP</pre>
 
 The personal registers retain the owners' executed messages and approvals. [Huy](docs/ai-prompts/huy.md) · [Học](docs/ai-prompts/hoc.md) · [Phúc](docs/ai-prompts/phuc.md)
+
+#### 5 December 2026 — Huy, PA4 score and evidence review
+
+<pre>Tôi muốn nó lên 100/100</pre>

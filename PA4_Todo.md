@@ -198,9 +198,14 @@ This checklist tracks the remaining PA4 work from `main` at `60b3f73`, with #32 
 - [x] Fix #33 screening text normalization. `4a6f89b` reproduced the boundary failure, and `e2e82a3` passed trimming, empty notes and the 2,000-code-point boundaries.
 - [x] Fix the shared malformed-path response in #9. `c8b2f29` observed 500, and `ca85e14` returned field-level `400 VALIDATION`. The ordinary JSON 404 regression also passed.
 - [x] Retire only unreferenced synthetic seed CVs after `beginCreation` commits. `4eeaded` saw three remaining seed files, and `4ccdc53` passed denied-reset, post-commit, unrelated-file and reseed controls.
+- [x] Correct both publication routes' field-level validation for a missing or malformed `revision`. `8462dc2` reproduced both errors and `e763e15` passed the unchanged test, including successful publication.
+- [x] Validate schedule input before testing setup and shortlist prerequisites. `2f4044e` reproduced premature `409` responses and `38ee005` returned the documented fields with `400`. Well-formed requests retained their prerequisite errors.
+- [x] Validate an offered interval of zero minutes under the availability freeze. `ac6866a` reproduced the incorrect `409` and `9c06be1` returned the interval-end field with `400`. The lock still refused a valid interval change.
 - [x] Reconcile the original R6 saved-window expectation and R3 test chronology. Retain the historical commits, report the original R6 replay result and record the grading limits in [acceptance evidence](checks/pa4-acceptance.md#test-history-and-grading-limits).
 - [x] Integrate the feature and repair commits as merges. [PR #34](https://github.com/ThaiQuangHuy2906/clubflow/pull/34), [PR #32](https://github.com/ThaiQuangHuy2906/clubflow/pull/32) and [PR #33](https://github.com/ThaiQuangHuy2906/clubflow/pull/33) are in `main@e424e99`.
 - [x] Exercise the real integrated API, browser, official checker, restart, security and Linux marking profile. See [acceptance evidence](checks/pa4-acceptance.md), [BACKEND.md](BACKEND.md), [consolidated AI records](AI-LOG.md#pa4) and the [self-assessment](SELF_ASSESSMENT_REPORT.md).
+- [x] Make the 13 BACKEND rule checks runnable on fresh marking seed data and correct the R3 concurrent Events sequence. All 13 commands passed. [Commands and expected results](BACKEND.md#rules-and-checks)
+- [x] Verify the entire creation-to-release browser journey in addition to the direct-seed journey. Both passed C1–C11 and restart checks. [Browser evidence](checks/pa4-acceptance.md#rebuilt-frontend-and-durability)
 - [ ] Build and verify the submission ZIP from the accepted commit and confirm what has been handed in to Classroom.
 
 ## Integration and submission

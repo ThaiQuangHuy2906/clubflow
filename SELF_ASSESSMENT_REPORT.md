@@ -1,26 +1,26 @@
 # ClubFlow PA4 self-assessment
 
-For the ClubFlow team and CSC13008 marker. **Proposed total: 96 / 100.** This is a rubric-based self-assessment of the integrated PA4 candidate. The lecturer determines the awarded grade.
+For the ClubFlow team and CSC13008 marker. **Proposed total: 97 / 100.** This is a rubric-based self-assessment of the PA4 candidate. The lecturer determines the awarded grade.
 
 Submitted by: Lê Nguyễn Quốc Học (24127044), Thái Quang Huy (24127177), Trần Hoàng Phúc (24127505).
 
 | PA4 criterion | Max | Self-assessment | Evidence |
 |---|---:|---|---|
 | Contract served | 15 | 15 | [Checker evidence](checks/pa4-acceptance.md#contract-checker). Full 119 / 119 across 27 / 27 operations and each file independently seeded. |
-| Rules R1–R8 | 15 | 15 | [Rule matrix](BACKEND.md#rules-and-checks) and [cross-module HTTP test](server/test/integration/acceptance.test.js). |
-| Whole flow on real API | 10 | 9 | [Browser and durability evidence](checks/pa4-acceptance.md#rebuilt-frontend-and-durability). The direct-seed flow covered C1–C11 in the browser. After the browser creation reset, the remaining creation story was exercised through the official API walkthrough. |
+| Rules R1–R8 | 15 | 15 | [Rule matrix and executable checks](BACKEND.md#rules-and-checks), with independent HTTP runs on fresh seeds, and the [cross-module HTTP test](server/test/integration/acceptance.test.js). |
+| Whole flow on real API | 10 | 10 | [Browser and durability evidence](checks/pa4-acceptance.md#rebuilt-frontend-and-durability). Direct-seed and creation-to-release journeys covered all C1–C11 on the built client and real API. The checks exercised the visible scheduling refusals and restart persistence. |
 | Structure, database and seed | 5 | 5 | [Linux marking profile](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). Committed schema, locked install, two seed runs and independent startup control. |
 | Sign-in, JWT and roles | 10 | 10 | [Authentication and storage decisions](BACKEND.md#sign-in), 25-operation role matrix, five browser sign-ins and observed 401 sign-in transition. |
 | Security flaws S1–S5 | 15 | 15 | [Rule and security checks](BACKEND.md#rules-and-checks), file bytes and isolation tests, and [history scan and matrix](checks/pa4-acceptance.md#linux-marking-profile-and-runtime-rules). |
-| Tests | 10 | 8 | [68 offline tests and original replay limits](checks/pa4-acceptance.md#test-history-and-grading-limits). The earliest R6 source has one incompatible assertion. R3's combined test records a cleanup RED after duplicate handling existed. |
+| Tests | 10 | 8 | [71 current backend tests and original replay evidence](checks/pa4-acceptance.md#test-history-and-grading-limits). The earliest R6 source has one incompatible assertion. R3, S1 and S3 lack evidence of an original rule-specific RED before implementation. |
 | Brief and rules | 5 | 5 | [PA4 actual execution messages](brief.md#pa4-actual-requests), [team evidence registers](brief.md#5-december-2026--huy-pa4-final-corrections-integration-and-marking) and [project rules](AGENTS.md#pa4-backend-work). |
 | AI-LOG.md | 10 | 10 | [Consolidated PA#4 entries](AI-LOG.md#pa4) and the retained member logs, actual decisions, RED/GREEN results and corrections. |
-| Commit history | 5 | 4 | [Integration record](checks/pa4-acceptance.md#integrated-source-and-corrections). Phúc proceeded before Huy reviewed his RED checkpoint. The decision and original unsquashed commits are preserved. |
-| **Total** | **100** | **96** | **Proposed PA4 self-assessment, subject to marking.** |
+| Commit history | 5 | 4 | [Commit chronology](checks/pa4-acceptance.md#test-history-and-grading-limits). The original R3 duplicate handling and the S1/S3 behavior precede their named rule checkpoints. The original commits and later repairs are preserved. |
+| **Total** | **100** | **97** | **Proposed PA4 self-assessment, subject to marking.** |
 
 ### What we did not manage
 
-The full browser interaction from creation through release and the first-version RED/GREEN evidence for every rule remain incomplete. The team exercised the entire creation sequence on the real API. The R6 correction and R3 chronology are recorded with their original commits.
+The original-test replay still has one R6 failure because its earliest assertion expects an absent window after setup removal, although a saved draft exists. The R3, S1 and S3 chronology leaves gaps under the tests-first rubric. Later tests and verified repairs complement the original evidence. The proposed point deductions reflect those historical gaps.
 
 ### What we would do differently
 
