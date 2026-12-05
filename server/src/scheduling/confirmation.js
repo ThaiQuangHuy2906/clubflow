@@ -1,3 +1,4 @@
+import { compareInstants } from '../campaign/validation.js';
 import { ApiError } from '../middleware/errors.js';
 import { describeIssue } from './describe.js';
 import { Fields } from './input.js';
@@ -12,13 +13,16 @@ async function readBlockers(client, campaignId, rows) {
   const {
     rows: [intake],
   } = await client.query(
-    `SELECT snapshot.closes_at::timestamptz <= campaign.server_time AS closed
+    `SELECT snapshot.closes_at AS "closesAt",
+            to_char(campaign.server_time AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "serverTime"
      FROM campaigns campaign
      JOIN campaign_snapshots snapshot ON snapshot.campaign_id = campaign.id AND snapshot.kind = 'published'
      WHERE campaign.id = $1`,
     [campaignId],
   );
-  if (!intake?.closed) fields.deadline = 'Applications are still open.';
+  if (!intake || compareInstants(intake.serverTime, intake.closesAt) < 0) {
+    fields.deadline = 'Applications are still open.';
+  }
 
   const { rows: unreviewed } = await client.query(
     `SELECT id FROM applications WHERE campaign_id = $1 AND status = 'Submitted' ORDER BY id COLLATE "C"`,
