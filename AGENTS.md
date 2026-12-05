@@ -1,3 +1,18 @@
+# ClubFlow assistant rules
+
+## Active milestone · PA5 harness dossier and final build
+
+Start with [PA5_Todo.md](PA5_Todo.md), your assigned GitHub issue and your single [execution prompt](brief.md#pa5-execution-brief). Use the integrated setup on `main`, your own Git identity, primary checkout and named PA5 branch. The PA5 checklist defines exclusive writable paths. Huy owns root evidence, approves integrations and merges. Resume from actual refs, PRs and evidence. Report cross-owner problems to Huy and continue independent work.
+
+- Use the existing React/Vite client, relative `/api`, Express on Node 22 and PostgreSQL 17. Follow [the contract](docs/api/README.md) and the cited product-owner decisions. Install from locks with `npm ci --ignore-scripts` in each package. In `server/` run `npm run format:check`, `npm run lint` and `npm test` with a dedicated test database and a random local signing key.
+- At root run `node checks/pa4-foundation.mjs` and `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`. Build with `npm run build` in `client/`. The Linux/Docker marking command is `bash checks/pa4-marking.sh`. Match these commands to CI and the final HARNESS guide.
+- Read code, callers, original tests and actual diffs. For a product correction, observe the intended HTTP/behavioral RED with a positive control, obtain approval for its separate commit, then repair and rerun unchanged GREEN. Never weaken a gate, bypass authorization, change a seed/contract to pass or change schema outside Huy’s committed SQL mechanism.
+- Keep course material, secrets, real env files, uploads and applicants’ personal data out of prompts, Git and the ZIP. Record actual interactions as they occur. Preserve past entries and failed runs. Label controlled demonstrations and verify every claimed incident against the fix and its original detector.
+- Obtain explicit human approval for new directories, commits, pushes, PR publication, merges, destructive actions, packaging and the final tag. Huy submits manually. Keep the PA4 archive and the verified PA5/PA6 build immutable.
+
+<details>
+<summary>Submitted PA3 and PA4 working rules</summary>
+
 # ClubFlow PA3 assistant rules
 
 - Read [PA3_PLAN.md](PA3_PLAN.md) for owners, browser routes, shared interfaces, workflow and acceptance. The PA3 rubric governs grading and the final brief governs ClubFlow behavior. Read the relevant contract, callers and checks before editing. An invocation by ID authorizes only that task from `brief.md` after its branch, review and checkpoint gates are met.
@@ -20,3 +35,5 @@ For a new server dependency, check the resolved lockfile for install hooks befor
 - Before any implementation request: clean SHA, actual prompt, reviewed contract. Write a runnable ID-first HTTP test with a positive control, observe the intended RED and get approval for its separate commit before implementation. Run unchanged GREEN and regressions. Inspect the full checkpoint diff, staged changes, `git diff -- server/test` and `git diff -- docs/api mock`. Preserve original tests and feature commits.
 - Never commit secrets, real .env, private course materials, uploads or student data. Never put real personal data in prompts or fixtures, build queries from request strings, allow unrestricted CORS, use a fallback JWT secret or authorize through client fields. Never weaken a test, change a seed or contract to pass, apply schema changes outside Huy's committed SQL mechanism, edit another member's scope or fabricate approvals, history, scores, incidents or test results.
 - Keep outputs in English, record actual prompts verbatim in chronological order and use the course AI-log fields. Copy the user-visible prompt into the evidence block and compare it with the displayed request before committing. Restore original line breaks, list markers, URLs and globs when the transport escaped them. Preserve literal backslashes in paths, commands, regular expressions and JSON. Library prompts are prepared only. Huy verifies actual member handoffs and consolidates root records after reviewed merges. Confirm both official checker replay modes, fresh BACKEND.md checks, offline dist and restart persistence before declaring PA4 ready. Preserve the submitted commit and ZIP.
+
+</details>

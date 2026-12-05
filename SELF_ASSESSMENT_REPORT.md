@@ -1,3 +1,9 @@
+# ClubFlow PA5 self-assessment
+
+**Current milestone:** PA5 harness dossier and final build. **Total I claim:** pending verification. Huy will complete the six evidence-backed rows and calculate the total after the member handoffs and release checks. [PA5 criteria and acceptance](PA5_Todo.md#rubric-audit-at-the-pa4-handoff)
+
+---
+
 # ClubFlow PA4 self-assessment
 
 For the ClubFlow team and CSC13008 marker. **Proposed total: 97 / 100.** This assessment covers the candidate based on `main@b952532` with the documented R7 deadline repair. The lecturer determines the awarded grade.

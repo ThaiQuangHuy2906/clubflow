@@ -463,3 +463,16 @@ Thái Quang Huy (24127177). **Tool.** Codex, Git, Node 22.23.5, PostgreSQL 17.12
 **Kept and changed.** The three new HTTP tests failed on the original production code and passed unchanged after field-validation repairs. Kept the existing contracts, seed and first test commits. Added independently runnable BACKEND checks and corrected R3 so the two concurrent Events requests are the first Events submissions. The Windows PostgreSQL launcher initially held an inherited output pipe open. Running it with its own log let the launcher return and the tests complete. ESLint initially flagged the new test's use of `structuredClone`. Declared the Node standard global for tests and reran formatting and lint successfully.
 
 **Verified and reviewed.** The backend passed 71 tests. The course checker answered 119 of 119 examples over 27 operations, and all 11 independent file runs passed. All 13 documented rule commands passed on separate fresh seeds. The two built-client journeys passed 75 viewport checks and 240 browser API requests, with no external requests or page errors. They kept both decisions, the confirmed schedule, time, assessment and the uploaded PDF through a server restart. The first R6 version still fails one assertion against the reviewed contract. R3, S1 and S3 lack their original rule-specific test-first evidence. The proposed self-assessment is 97 of 100, with the original history preserved. [Detailed results and scoring basis](checks/pa4-acceptance.md)
+
+
+## PA#5
+
+### 2026-12-05 — Huy, prepare the PA5 harness dossier and team assignments
+
+Tool: Codex with Git, GitHub CLI, Python ZIP inspection and Poppler.
+Asked for: Verify the submitted PA4 baseline, set up the PA5 milestone/issues and give each member one complete execution prompt.
+Kept: The submitted PA4 commit and ZIP, the existing formatter/linter/test workflow, all earlier milestone evidence and the three pairs of personal evidence files.
+Changed: Created the milestone and issues #38–#40, assigned one owner each, linked both handoffs to #40 and added the PA5 checklist, rules and prepared prompts. The milestone API retained only the date, so the description carries 22:00 ICT. A PowerShell-quoted GitHub filter lost string quotes during inspection. Reading structured JSON verified the assignments and run conclusions.
+Rejected: A fourth integration assignment would duplicate Huy’s one prompt. Treating the original R6 test as passing, or presenting a prepared prompt as already executed, would contradict the evidence.
+
+The ZIP supplied the commit independently of main. PA4’s 212 tracked files and three build artifacts matched; the PA4 root log contains the archived PA2 and PA3 text. GitHub supplies a PA4 marking failure and correction. Huy confirms PA4 submission. Setup remains a local reviewable diff pending commit/push/merge approval. No member execution, PA5 score or Classroom action is claimed. [Setup verification](docs/ai-logs/huy.md#pa5-setup) · [Actual request](brief.md#pa5-execution-record)
