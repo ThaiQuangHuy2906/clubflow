@@ -6,3 +6,5 @@ node_modules/
 !.env.example
 /server/uploads/
 *.zip
+/.pa4-validation/
+/.pa5-validation/
