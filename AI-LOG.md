@@ -476,3 +476,40 @@ Changed: Created the milestone and issues #38–#40, assigned one owner each, li
 Rejected: A fourth integration assignment would duplicate Huy’s one prompt. Treating the original R6 test as passing, or presenting a prepared prompt as already executed, would contradict the evidence.
 
 The ZIP supplied the commit independently of main. PA4’s 212 tracked files and three build artifacts matched; the PA4 root log contains the archived PA2 and PA3 text. GitHub supplies a PA4 marking failure and correction. Huy confirms PA4 submission. Setup remains a local reviewable diff pending commit/push/merge approval. No member execution, PA5 score or Classroom action is claimed. [Setup verification](docs/ai-logs/huy.md#pa5-setup) · [Actual request](brief.md#pa5-execution-record)
+
+
+### 2026-12-05 — Huy, publish and integrate the PA5 setup
+
+Tool: Codex and GitHub CLI under Huy’s authenticated account.
+
+Asked for: Commit the reviewed eight-file setup, push the branch, open a PR, then merge only after Huy separately approved the exact head and its successful checks.
+
+Kept: All four setup commits, the reviewed tree and the PA4 ancestry.
+
+Changed: Published [PR #41](https://github.com/ThaiQuangHuy2906/clubflow/pull/41) at `3fd21494a6a45780e550866fc4a08191f02c83e3`. After Huy approved that head, Codex performed the merge with SHA matching. GitHub and the advertised `main` ref agreed on `eb83095798fadf462a1a3643b435869563737142`, with the approved tree and both parent commits. The [integrated run](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785) passed both jobs.
+
+Rejected: Treating permission to publish a PR as permission to merge it. Huy retained the review and merge decision because that action advances the team’s shared baseline. The assistant executed the approved operation. [Actual approvals](brief.md#pa5-setup-publication-and-merge) · [Personal evidence](docs/ai-logs/huy.md#pa5-setup-publication-and-merge-log)
+
+### 2026-12-05 — Huy, verify the dossier’s historical evidence (#40)
+
+Tool: Codex with read-only parallel evidence checks, Git, GitHub CLI, Python and Poppler.
+
+Asked for: Audit the actual rules history, assistant mistakes, human decisions and prior logs, then write the seven English dossier sections.
+
+Kept: The archived PA2–PA4 material, genuine detector/fix links and the boundary between original tests and the current suite. Preserved the user’s older local Markdown changes in the working tree.
+
+Changed: Drafted [HARNESS.md](HARNESS.md) and the unscored [PA5 worksheet](SELF_ASSESSMENT_REPORT.md). Verified six rules revisions and three integrations whose rule blobs match their branch parents. Checked a root log entry from each of PA2, PA3 and PA4, three incidents and the live PA4 marking failure. Verified the main CI result and the exact proof supporting the human-retained review and score decisions. [Detailed audit](docs/ai-logs/huy.md#pa5-huy-historical-audit)
+
+Rejected: Attributing routine tests-first failures to assistant mistakes, assigning a PA5 score with unverified handoffs and letting an uncommitted editor reformat change prior evidence. The baseline Git object scan found no candidates within its documented pattern scope.
+
+### 2026-12-05 — Huy, replay the real PA4 behavior on the PA5 baseline (#40)
+
+Tool: Codex, Node 22.23.5, PostgreSQL 17.12, the official course checker, Playwright and Chrome.
+
+Asked for: Rerun the real API, original assertions, rule guards and both browser journeys against the integrated setup tree while the member handoffs are pending.
+
+Kept: The matching PA4 source, tests and archive, and the private scope of the course tools. Huy approved the disposable run. The rebuilt distribution’s three files match the verification receipt for the PA4 ZIP. [Baseline approval](brief.md#pa5-huy-baseline-approval)
+
+Changed: Rebuilt Vite and served it through Express with mock stopped. Current HTTP/security tests passed 72 of 72. The checker passed 119 examples, indexed 27 endpoints and passed all 11 files on independent seeds. All 13 rule checks and both browser journeys passed, including restart persistence and forced sign-in after key rotation. [Verified commands and totals](docs/ai-logs/huy.md#pa5-huy-baseline-replay)
+
+Rejected: Using a passed current suite to erase the original R6 assertion’s disagreement. Exact original-source replay returned 70 passes and one R6 failure. The Windows runner was corrected after two startup-handling errors. This run establishes the setup baseline. The final candidate and tag require their own evidence.
