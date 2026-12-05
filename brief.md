@@ -2600,3 +2600,623 @@ The personal registers retain the owners' executed messages and approvals. [Huy]
 #### 5 December 2026 — Huy, PA4 score and evidence review
 
 <pre>Tôi muốn nó lên 100/100</pre>
+
+
+## PA5 execution brief
+
+For the ClubFlow team. After Huy integrates the setup on `main`, each member copies the **entire text block under their name once**. These three prepared prompts cover the assignment through review and handoff. Actual invocations belong in the execution record below. [Authoritative checklist](PA5_Todo.md) · [PA5 milestone, due 7 December 2026 at 22:00 ICT](https://github.com/ThaiQuangHuy2906/clubflow/milestone/2)
+
+| Member | Issue and verified assignee | Dependency |
+|---|---|---|
+| Huy | [#40 · ThaiQuangHuy2906](https://github.com/ThaiQuangHuy2906/clubflow/issues/40) | Start independently. Final acceptance requires the merged handoffs from #38 and #39. |
+| Hoc | [#38 · KoKoNutKing](https://github.com/ThaiQuangHuy2906/clubflow/issues/38) | Integrated setup on main. Its handoff unblocks #40. |
+| Phuc | [#39 · thphuc06](https://github.com/ThaiQuangHuy2906/clubflow/issues/39) | Integrated setup on main. Its handoff unblocks #40. |
+
+### Huy — Complete PA5 Execution Prompt
+
+```text
+I am Thái Quang Huy (24127177, ThaiQuangHuy2906), ClubFlow’s integrator. Execute my entire PA5 assignment through the verified submission handoff using this one request. My issue is https://github.com/ThaiQuangHuy2906/clubflow/issues/40. I alone approve integration and manually submit. Use the English dossier requirements and acceptance checkboxes in PA5_Todo.md, particularly “Huy · dossier and integration” and “Final build and release”.
+
+1. Before editing, read AGENTS.md, PA5_Todo.md, my issue and its two dependencies, the prior assessment/AI logs, BACKEND.md, FRONTEND.md, the reviewed docs/api/, owner decisions, actual harness/workflow and relevant historical patches. Use the private PA5 rubric, official templates, final brief and checker where available to me. Verify the submitted PA4 SHA 691898608978fc6e817303158e354474e7b4a10f and archive digest in the checklist. Fetch live refs; check status, Git author/email, gh api user and the integrated setup on origin/main. Work in my primary checkout on feat/pa5-huy. Reuse existing branch/PR safely and record setup/base/head. If setup has not landed, finish its review/approval handoff first. Preserve others’ work. On resume, inspect actual files, refs, approvals, issues, runs and logs and continue only unfinished items.
+2. Follow my exact writable paths in “Owners, writable paths and handoffs”; everything else is read-only. I own root documents, my personal evidence, final build and release evidence, and bounded late repairs. Học owns test evidence and Phúc owns CI evidence and the PNG. Route cross-owner changes to the named owner; continue independent work. Record this actual request and real follow-ups chronologically in docs/ai-prompts/huy.md and append dated Tool, Asked for, Kept, Changed and Rejected in docs/ai-logs/huy.md as work happens. Append verified activity to root brief.md and AI-LOG.md. Keep prepared prompts distinct. Preserve PA2–PA4 submissions and original tests verbatim.
+3. Start all independent work now. Audit every rules-file change with git log --follow -p and verify merge-only wording, date, SHA, changed lines and actual motivation. Check two incident/log-to-rule links and correct AGENTS.md only where the project needs it. Trace human-controlled decisions, actual operator, reasons and sources; verify one real piece of work retained by humans against a matching log or record the gap. Inspect accessible Git history for secrets without printing them. Draft all seven English HARNESS.md sections from the checklist. Verify contributors and historical limits. Update checkboxes using actual evidence; no provisional score from ambition.
+4. Review each available handoff independently: https://github.com/ThaiQuangHuy2906/clubflow/issues/38 (KoKoNutKing) and https://github.com/ThaiQuangHuy2906/clubflow/issues/39 (thphuc06). Open each original detector, fix diff, PR head, CI run, gate command, original test and screenshot. Check all actual diffs, including staged, new files, server/test and docs/api/mock boundaries. Return concrete defects to the owner. Obtain my approval before each exact-head merge, preserve commits, verify ancestry on main and integrate genuine members’ evidence as it arrives. Complete independent tasks first; then monitor outstanding reviews/handoffs where possible. If another person must act, give their issue, head, exact missing evidence and resume condition. Both accepted PRs are required for final release.
+5. Consolidate the gate matrix, fresh-copy setup, historical timeline, at least three supported assistant mistakes across at least two milestones (one automated catch), human gates and evidence-based reflection. Follow the checklist to verify every cited commit, gate RED, restored GREEN and three sampled root log entries. State any unsupported historical criterion. Confirm the documentation works without the private checker; run my additional official PA4 acceptance separately. Run HTTP/security, literal originals, client/mock, both contract modes, independent per-rule checks, offline marking, both C1–C11 browser paths, PDF authorization, restart persistence and 401 behavior. Rebuild and verify client/dist against Express with mock stopped. For a genuine product defect, reproduce first with my reserved test/positive control, get its separate RED commit approved, correct inside my ownership and rerun unchanged GREEN and regressions. Investigate failures and repeat until acceptance or a documented external blocker.
+6. Preserve earlier assessments. Write the official English PA5 report with member lines, six evidence-backed rows, the verified sum, omissions and reflection. Freeze the tested build and dist bytes in the approved Git tree. Independently verify the candidate in an approved fresh copy. Present the SHA and exact tag operation for my approval. Check out final in another approved fresh directory, run every documented gate and generate checks/gates-final.txt from actual tagged stdout/stderr and exit codes. Preserve and compare the candidate and tagged outputs. Keep the tag immutable; stop for a release correction if substantive results change. With explicit packaging approval, create the numerically scored ZIP, including real .git, the exact PA6 build and all required evidence, with the checklist exclusions. Extract the actual archive freshly; check CRC, Git integrity, SHA/tag, tracked bytes, dist hashes, dossier, filename/score and replay. Give me the ZIP path/hash, exact commit, outputs and limitations. I perform the Classroom upload; record submission only with confirmation.
+7. Prepare meaningful, separate changes for rules, gates and AI evidence as they occur. Before any commit, push, PR publication, merge, new directory/fresh copy, destructive operation, tag or packaging, request the exact applicable human approval and continue automatically when approved. Never force-push, squash evidence or rewrite history. No additional task prompt is required. Report each accepted requirement, evidence path/SHA, pending decision and who must act.
+```
+
+### Hoc — Complete PA5 Execution Prompt
+
+```text
+I am Lê Nguyễn Quốc Học (24127044, KoKoNutKing). Execute my complete test-harness and self-review assignment through Huy’s verified PR handoff under https://github.com/ThaiQuangHuy2906/clubflow/issues/38. Use the “Học · tests and self-review” checkboxes and rubric 2, 3, 4 and 6 in PA5_Todo.md. The tracked materials are sufficient. I do not need access to Huy’s private course materials.
+
+1. Before editing, inspect AGENTS.md, PA5_Todo.md, my live issue, prior personal/root evidence, checks/pa4-acceptance.md, BACKEND.md, FRONTEND.md, docs/api/, PA3_PLAN.md, the actual test runner/fixtures, callers, CI and relevant Git history. Verify my Git name/email and gh api user; fetch refs, inspect dirty/staged files and verify origin/main includes the integrated PA5 setup descended from PA4 691898608978fc6e817303158e354474e7b4a10f. In my existing primary checkout create or safely resume feat/pa5-hoc. Record actual base/head. On repeat, inspect current files, PRs, CI, approvals and logs and resume unfinished items without duplicating evidence or commits.
+2. Write only the Học paths enumerated in the checklist and issue: checks/pa5-test-evidence.md, my prompt/log registers, the assigned server/client tests, campaign Python checks, mock test and two checks scripts. Preserve Huy’s two reserved release tests. Root docs, product sources, dependencies, configuration, other owners’ evidence and all other paths are read-only. Record this actual prompt and follow-ups verbatim in docs/ai-prompts/hoc.md and keep dated Tool, Asked for, Kept, Changed and Rejected entries in docs/ai-logs/hoc.md while working. Document real mistakes, corrections, commands, outcomes, SHAs and limits. Record human-only work only when verified.
+3. Audit and execute every test work item. Use the checked-in Node 22/PG 17 instructions, a dedicated disposable DB and fresh authorized environment. Run npm ci --ignore-scripts and npm test in server/, plus the root command node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs. Inspect actual HTTP and security tests, positive/refusal controls, frontend/browser scope, TAP failure/zero-test handling, mocks, and what CI actually executes. Map each gate to purpose, config/origin, cwd, command, RED/repair and clean results. Trace first-added test blobs, run exact originals against the candidate and inspect RED-to-fix ancestry for R1–R8/S1–S5. Preserve the historical R6 mismatch and R3/S1/S3 limits. Record counts and skips on the actual SHA. If a genuine historical failure is missing, use a labelled controlled local demonstration with a restored GREEN. An existing historical limitation stays visible.
+4. Establish at least three genuine assistant mistakes across two milestones, one originally caught by an automated gate. Follow the PA3 PR #4 review and PA4 gate/fix leads. For each cite the original assistant output/log, detector and observation, fix commit/diff, verification and subsequent rule or reason none was needed. Distinguish synthetic experiments, planned tests-first REDs and actual mistakes. Report only corroborated incidents. Investigate failures, repair only owned test/harness defects against independent expectations, preserve original assertions and rerun unchanged tests/regressions. For a product/config defect send Huy the path, expected contract, minimal defensive test evidence and owner needed; continue the other tasks.
+5. Inspect every added/modified/staged file, git diff -- server/test, git diff -- docs/api mock and the full branch diff. Put a gate matrix, original-test results, incident rows and limitations in checks/pa5-test-evidence.md. Prepare separate meaningful commits under my actual identity. Request exact approvals before commit, push, PR publication, destructive operations or new directories/fresh copies. Resume automatically after approval. Do not merge into main. Open or prepare my PR to main for Huy with my tested head, commands/exits, evidence paths and outstanding limits. Check CI, address Huy’s feedback and verify the handoff/merge on https://github.com/ThaiQuangHuy2906/clubflow/issues/40. If waiting on another person, finish all independent tasks and give a resumable blocker with the exact decision required. Report every completed requirement, its evidence and what remains; the same prompt covers review corrections.
+```
+
+### Phuc — Complete PA5 Execution Prompt
+
+```text
+I am Trần Hoàng Phúc (24127505, thphuc06). Execute my complete formatter, linter and CI assignment through Huy’s verified PR handoff under https://github.com/ThaiQuangHuy2906/clubflow/issues/39. Follow “Phúc · formatting, lint and CI” and rubric 2, 3, 4 and 6 in PA5_Todo.md. Use the tracked files and GitHub; Huy’s private course materials are unnecessary.
+
+1. Before editing, inspect AGENTS.md, PA5_Todo.md, my live issue, BACKEND.md, FRONTEND.md, checks/pa4-foundation.md, checks/pa4-acceptance.md, personal/root AI records, manifests/locks, test entry points, gate code, .github/workflows/pa4.yml and actual Actions history. Verify my Git name/email and gh api user, status/index, branches and live origin/main. Ensure the integrated setup descends from PA4 691898608978fc6e817303158e354474e7b4a10f. Create or safely resume feat/pa5-phuc in my primary checkout and record base/head. On repeat inspect current progress, approvals, PRs, images and CI before resuming only unfinished work.
+2. Use only the exact Phúc file list in the issue and checklist: checks/pa5-ci-evidence.md, checks/ci-runs.png, my two registers, the existing workflow, both manifests and locks, the listed ESLint/Prettier files, lock preflight and marking shell script. Product/test sources, root/shared docs and other members’ files are read-only. Keep the actual invocation and real follow-ups verbatim in docs/ai-prompts/phuc.md; write dated Tool, Asked for, Kept, Changed and Rejected in docs/ai-logs/phuc.md during work. Log real checks, decisions, rejected changes, failures and fixes. Keep controlled demonstrations separate from assistant incidents.
+3. Trace every non-test gate’s scope, tool/config, origin commit, command/cwd, execution location and actual failure. Cross-check test commands with Học’s interface, independently of his PR. Run the PA5_Todo command inventory on a fresh approved setup, with pinned Node 22, PostgreSQL 17, locked installs and Docker for isolated marking. Verify local/CI parity, real unfiltered pushes, propagated exit codes and actual job output. Check the historical Prettier/ESLint nonzero controls and reproduce whenever proof is insufficient. For missing RED evidence use a reversible harmless fixture/input only in an approved isolated environment or branch, run the documented command, record the intended failure, restore owned input and obtain clean GREEN. Do not weaken rules, suppress errors, change a test, or create a broken push for a photo. Correct only demonstrated issues within ownership; review exact config/lock diffs, obtain dependency approval if required, then repeat affected commands and CI.
+4. Inspect real PA4 Actions jobs 47397749966 and 47398388842 and commits 39e9dd4 and 15cd992, including the failing marking step. Record run links, dates, event, head, original failure and correction. After approval, push meaningful PA5 work and verify a real PA5 run. Capture the actual repository Actions page as checks/ci-runs.png: show PA4 and PA5 plus a red run and the green correction where supported. Use a real page/filter and legible capture; no edited screenshot, montage or fabricated history. Record URL/filter, IDs, dates, conclusions and visible limitations in checks/pa5-ci-evidence.md. If blocked on a run/permission, verify other gates and prepare the rest of the handoff.
+5. Inspect all staged/unstaged/new files, full branch diff, gate configs, server/test and docs/api/mock boundaries. Submit the evidence matrix, original image, exact commands, historical limits and real current head/run. Prepare meaningful separate commits as work occurs, requesting exact human approval before commit, push, PR publication, new directories/fresh copies and destructive operations. Resume automatically on approval. A second approved screenshot commit may follow the first genuine PA5 run. Prepare/open the PR to main for Huy, check final-head CI and handle review corrections in this assignment. Verify Huy’s received handoff on https://github.com/ThaiQuangHuy2906/clubflow/issues/40; Huy alone approves and merges. Report each requirement with evidence, remaining limitation and owner of any outstanding decision.
+```
+
+### PA5 execution record
+
+Only a request actually sent appears here. Huy appends each member’s verified invocation and follow-ups after receiving the personal record.
+
+<details>
+<summary>5 December 2026 · Huy’s actual PA5 setup request</summary>
+
+<pre># CLUBFLOW — PA5 MASTER SETUP AND AUTONOMOUS TEAM EXECUTION
+
+Repository: https://github.com/ThaiQuangHuy2906/clubflow
+
+PA4 has been successfully submitted. I explicitly authorize the transition to PA5.
+
+Act as a senior software architect, harness engineer, security engineer, QA lead, GitHub maintainer and strict CSC13008 lecturer.
+
+Your objective is to establish the complete PA5 execution environment and prepare the team to achieve the highest legitimately achievable marks, with maximum correctness, reproducibility, authentic evidence and minimum collaboration overhead.
+
+The most important requirement is that, after your setup, each team member needs to copy and send only ONE complete prompt from brief.md to their AI coding agent to execute their entire assigned PA5 workload from start to finish.
+
+Do not require separate prompts for individual issues, implementation steps, tests, reviews, documentation, corrections or handoffs.
+
+Prioritize quality and correctness over implementation time. Avoid overengineering, unnecessary documentation, duplicated requirements and complicated workflows.
+
+## 1. Inspect authoritative materials and the submitted baseline
+
+Before making changes, thoroughly inspect the actual local workspace, repository implementation, Git history, branches, tags, collaborators, issues, pull requests, GitHub Actions runs, tests, configurations and historical evidence.
+
+Read the complete official materials in the local course-materials/ directory, especially:
+
+- PA5-rubric-harness-and-ai-dossier.pdf
+- PA4-rubric-express-back-end.pdf
+- ClubFlow-final-project-brief.pdf
+- contract-check.mjs
+- contract-check-README.md
+
+Locate and read the official AI-LOG.md and SELF_ASSESSMENT_REPORT templates if available.
+
+Inspect all relevant repository files, including:
+
+- AGENTS.md
+- brief.md
+- AI-LOG.md
+- PA4_Todo.md
+- PA3_PLAN.md
+- PA2_CLUBFLOW_SOURCE_OF_TRUTH.md
+- BACKEND.md
+- FRONTEND.md
+- SELF_ASSESSMENT_REPORT.md
+- docs/api/
+- docs/ai-prompts/
+- docs/ai-logs/
+- checks/
+- .github/workflows/
+- server/
+- client/
+- mock/
+
+Read actual implementations and historical diffs rather than relying only on documentation claims.
+
+Verify the exact submitted PA4 commit using the submission archive, available tags and local evidence. Do not assume that the latest main commit is necessarily the submitted commit.
+
+Preserve the exact submitted PA4 snapshot and archive.
+
+The PA5 rubric is the authoritative grading specification. The final project brief, applicable product-owner decisions and docs/api/ govern product behavior.
+
+Never commit, push or package course-materials/. Verify that it remains ignored and untracked.
+
+Hoc and Phuc must be able to execute their entire assigned workload without access to Huy's private course-materials/ directory.
+
+## 2. Preserve all previous milestones
+
+Continue directly from the verified PA4 baseline.
+
+Preserve all previously submitted PA2, PA3 and PA4 content, implementation, prompts, AI logs, evidence and Git history.
+
+Append PA5 below the existing content of brief.md and AI-LOG.md.
+
+Continue using the existing personal AI evidence files.
+
+Preserve previous self-assessments while clearly identifying the current PA5 assessment and total.
+
+Update AGENTS.md only where necessary to reflect genuine current requirements, conventions and lessons.
+
+Never rewrite, backdate, fabricate or artificially reconstruct previous milestone history.
+
+Do not unnecessarily rebuild the existing frontend, backend or harness.
+
+PA5 is primarily the harness dossier and final-build milestone, not a new product-development assignment.
+
+## 3. Establish complete rubric coverage
+
+Audit the repository against all six PA5 criteria:
+
+1. The rules file and how it changed — 15 points.
+2. Gates that run and can fail — 25 points.
+3. Self-review: what the harness caught — 25 points.
+4. AI-LOG.md for the whole project — 20 points.
+5. Human gates — 10 points.
+6. Commit history of the harness — 5 points.
+
+For every criterion, distinguish:
+
+- Existing verified evidence.
+- Existing evidence requiring further verification.
+- Remaining actionable work.
+- Historical limitations that cannot legitimately be repaired retroactively.
+- Final acceptance requirements.
+
+Inspect actual commits, configurations, AI logs, tests and CI runs before determining what remains.
+
+Do not assume that a passing test, existing document or closed issue proves complete rubric compliance.
+
+Target the highest rubric band wherever supported by genuine evidence. Never manufacture evidence to achieve a higher score.
+
+## 4. Divide the entire PA5 workload among three members
+
+Use the following initial responsibilities, refining the exact scope and workload after inspecting the actual repository.
+
+Huy — Thái Quang Huy (24127177):
+
+- Team leadership and integration.
+- AGENTS.md audit and necessary rule improvements.
+- Complete rules-file timeline.
+- Human gates and genuine human decisions.
+- HARNESS.md ownership and final consolidation.
+- Root brief.md and AI-LOG.md.
+- PA5_Todo.md.
+- Verification of historical evidence.
+- Review and integration of Hoc's and Phuc's work.
+- Final regression verification.
+- SELF_ASSESSMENT_REPORT.md.
+- Final build, release evidence, Git tag and submission archive.
+
+Hoc — Lê Nguyễn Quốc Học (24127044):
+
+- Complete test-harness audit.
+- Verification of backend HTTP tests, security tests and relevant frontend tests.
+- Original test integrity and tests-first history.
+- Reproducibility of test commands.
+- Evidence that test gates genuinely detect incorrect behavior.
+- Investigation of genuine assistant mistakes and self-review incidents.
+- Verification of failure evidence, corrections and fix commits across milestones.
+- Necessary authorized test-related improvements.
+- Complete evidence handoff for HARNESS.md.
+
+Phuc — Trần Hoàng Phúc (24127505):
+
+- Complete formatter, linter and CI audit.
+- Verification of existing gate configuration and execution commands.
+- Consistency between local and CI commands.
+- Evidence that formatter and linter gates genuinely fail when appropriate.
+- Historical GitHub Actions RED/GREEN evidence.
+- Genuine CI execution during PA5.
+- Actual GitHub Actions screenshots.
+- Necessary authorized formatter, linter and CI improvements.
+- Complete evidence handoff for HARNESS.md.
+
+All members must maintain their own AI prompts and logs.
+
+Assign every writable file to exactly one owner, including package manifests, lockfiles, tests, gate configuration, workflow files and evidence files.
+
+Huy exclusively owns shared root documentation and final integration artifacts.
+
+Hoc and Phuc must deliver their dossier contributions through explicitly assigned evidence files, personal logs and pull requests rather than concurrently editing shared documents.
+
+Keep the workload balanced and the ownership boundaries genuinely independent.
+
+Allow all three members to begin their independent work concurrently after the setup is integrated.
+
+Where a dependency exists, define the exact handoff and acceptance condition.
+
+If an unexpected cross-owner modification is required, report it to Huy and continue independent work. Never silently modify another member's files.
+
+## 5. Directly create the actual GitHub issues
+
+You are explicitly authorized to create and configure the PA5 GitHub milestone, necessary labels, issues, dependencies and member assignments on ThaiQuangHuy2906/clubflow.
+
+Use authenticated GitHub CLI or available GitHub tools.
+
+Do not merely prepare issue drafts, suggest issue content or ask me to create issues manually.
+
+Inspect existing GitHub resources first. Reuse suitable labels and avoid duplicate issues.
+
+Verify the actual GitHub accounts of Huy, Hoc and Phuc using repository evidence and previous PA4 assignments.
+
+Create a minimal but complete set of issues grouped by coherent ownership and deliverables. Prefer one primary execution issue per member, with a separate integration/release issue only if necessary.
+
+Every issue must include:
+
+- A concise English title prefixed with [PA5].
+- Exactly one accountable owner and verified GitHub assignee.
+- The PA5 milestone and relevant labels.
+- Complete scope and deliverables.
+- Applicable rubric criteria.
+- Exact writable file boundaries.
+- Prerequisites and actual issue dependencies.
+- Markdown acceptance checklist.
+- Required verification and authentic evidence.
+- Explicit completion and handoff conditions.
+
+Set the milestone deadline to December 7, 2026, at 22:00 ICT where supported.
+
+Use main as the integrated branch and preferably one PA5 working branch per member:
+
+- feat/pa5-huy
+- feat/pa5-hoc
+- feat/pa5-phuc
+
+Follow existing repository conventions where more appropriate.
+
+Huy alone approves integration and merges into main.
+
+Preserve meaningful individual commits and genuine historical evidence. Never squash away grading evidence or force-push shared history.
+
+Verify all created GitHub resources through actual GitHub queries.
+
+Record their real issue numbers, URLs, assignees and dependencies in PA5_Todo.md and brief.md.
+
+Do not guess usernames or claim that an operation succeeded without verification.
+
+## 6. Create the definitive PA5_Todo.md
+
+Create PA5_Todo.md at the repository root.
+
+It must be the single authoritative PA5 execution checklist, meeting the highest standards of correctness, completeness, precision, actionability, maintainability and evidence traceability.
+
+Organize it around:
+
+- Submitted PA4 baseline.
+- Repository and historical evidence audit.
+- Team ownership and issue assignments.
+- Huy's complete workload.
+- Hoc's complete workload.
+- Phuc's complete workload.
+- Cross-owner handoffs and integration.
+- All six rubric criteria.
+- Final-build verification.
+- Submission artifacts and release acceptance.
+
+Every actionable item must have a Markdown checkbox, accountable owner, actual issue reference, necessary prerequisites, concrete acceptance condition, verification method and required evidence.
+
+Map every rubric requirement and submission artifact to an accountable task.
+
+Clearly distinguish completed work, remaining work and historical limitations.
+
+Do not mark any item complete without actual verification.
+
+Avoid redundant specifications and unnecessary task fragmentation.
+
+Huy maintains the master checklist using verified member handoffs.
+
+## 7. Generate exactly three complete execution prompts in brief.md
+
+This is the central deliverable of the setup.
+
+Append a clearly separated PA5 section below the existing PA4 content in brief.md without modifying previous milestone content.
+
+The PA5 section must contain exactly three primary, complete, independently executable member prompts:
+
+1. Huy — Complete PA5 Execution Prompt
+2. Hoc — Complete PA5 Execution Prompt
+3. Phuc — Complete PA5 Execution Prompt
+
+Write all three prompts in English.
+
+Each member must be able to copy their entire prompt once, paste it into their AI coding agent, and have that agent execute their complete assigned workload.
+
+Do not require:
+
+- Additional task-specific prompts.
+- Separate issue invocation prompts.
+- Manually substituted placeholders.
+- Complicated task identifiers.
+- Prompt assembly.
+- Repeated instructions for routine implementation or verification.
+- Access to private course materials.
+
+Each prompt must contain or unambiguously reference:
+
+- The member's identity and role.
+- Actual assigned GitHub issues and URLs.
+- Exact file ownership and prohibited modifications.
+- Required repository documents and source-of-truth references.
+- Branch and Git workflow.
+- Complete ordered execution sequence.
+- All assigned rubric requirements.
+- Concrete deliverables.
+- Tests and gate verification.
+- Historical evidence investigation.
+- Correction and regression requirements.
+- Personal AI prompt and log recording.
+- Commit and pull request requirements.
+- Acceptance criteria.
+- Final handoff conditions.
+
+Each prompt must explicitly instruct the member's AI agent to:
+
+1. Inspect the repository, assigned issues and checklist before editing.
+2. Verify the correct branch, baseline and Git identity.
+3. Execute every assigned task rather than merely describe a plan.
+4. Automatically progress through independent tasks in the correct order.
+5. Run the required checks and inspect actual outputs.
+6. Investigate failures, identify root causes and implement authorized corrections.
+7. Repeat verification until the acceptance conditions are satisfied or a genuine blocker is identified.
+8. Inspect all actual diffs and protect previous tests, evidence and ownership boundaries.
+9. Record authentic AI interactions, changes, rejected suggestions and verification results as work progresses.
+10. Prepare meaningful commits and the complete pull request or handoff under the existing human approval rules.
+11. Report every completed requirement, evidence location and unresolved limitation.
+
+Do not ask for unnecessary clarification or routine continuation prompts. Make reasonable decisions within the assigned scope and record them.
+
+Human approval remains mandatory for operations protected by AGENTS.md, including commits, pushes, merges, destructive operations, release tags and official submissions.
+
+At an approval checkpoint, clearly state the exact operation requiring approval. Continue automatically after approval without requiring the member to send another task prompt.
+
+If a genuine external dependency blocks one task, continue all other independent tasks. Provide an explicit blocked-state handoff when necessary.
+
+The prompts must be resumable and idempotent: if an agent session ends or the same prompt is sent again, inspect the actual progress and continue unfinished work without duplicating completed changes, commits, issues or evidence.
+
+Hoc's and Phuc's prompts must cover their complete workloads through verified handoff and pull request preparation.
+
+Huy's prompt must cover both his own independent workload and the complete subsequent integration, dossier consolidation, final verification, self-assessment, final tag and submission archive.
+
+Do not create a separate integration prompt for Huy.
+
+Huy's single prompt must handle team dependencies by completing all independent work first, then integrating verified member handoffs when available. It must never falsely claim completion before those dependencies are satisfied.
+
+Each prompt must be concise, precise, comprehensive, conflict-resistant and directly actionable.
+
+Clearly separate prepared prompts from prompts actually sent. Do not record an unexecuted prompt as an actual AI interaction.
+
+## 8. Define the mandatory harness and dossier acceptance requirements
+
+Reuse and verify the existing PA4 harness.
+
+Inspect the actual formatter, linter, test runner, HTTP and security tests, frontend tests, mock regressions, build checks, isolated marking checks and GitHub Actions workflows.
+
+Require reproducible formatter, linter and test commands from a fresh copy.
+
+Verify that CI runs the same documented commands on every push.
+
+For every documented gate, identify its purpose, configuration, originating commit, actual command, execution location and genuine evidence that it can fail.
+
+Use existing historical RED/GREEN evidence wherever possible.
+
+Where failure evidence is missing, conduct accurately labelled controlled failure demonstrations in an isolated environment or authorized branch. Restore the correct state and verify GREEN.
+
+Never misrepresent controlled experiments as historical assistant mistakes.
+
+Never weaken assertions, skip tests, disable meaningful lint rules, suppress genuine failures or create gates that cannot fail.
+
+Verify actual CI history across milestones. If earlier milestones lack CI runs, disclose the limitation honestly. Capture genuine PA5 runs without manufacturing earlier history.
+
+HARNESS.md must be written in English with all seven official substantive sections:
+
+1. Team.
+2. The gates.
+3. How to run them.
+4. Rules file timeline.
+5. Self-review.
+6. Human gates.
+7. What we would change.
+
+Require the following:
+
+Team:
+Actual full names, student IDs and verified contributions.
+
+The gates:
+One row per gate with its purpose, tool, command, execution location, originating commit and real RED evidence.
+
+How to run them:
+Complete fresh-copy setup, dependency installation, database configuration, required environment variables, exact gate commands and GitHub Actions link.
+
+Rules file timeline:
+One row per actual rules-file change since its creation, identifying the date, commit, changed line and genuine reason. Trace at least two rule changes to authentic incidents or AI-log entries wherever supported.
+
+Self-review:
+Investigate at least three genuine assistant mistakes across at least two milestones, including at least one caught by an automated gate. For every supported incident, identify the incorrect assistant output, actual detection mechanism, correction, fix commit and resulting rule change or reason no rule was necessary.
+
+Human gates:
+Identify actual human-controlled operations, who performed them and where they are recorded. Document at least one genuine task the team chose not to delegate and why, supported by the corresponding AI-log evidence.
+
+What we would change:
+A concise, evidence-based reflection on which gate the team would introduce first in a future project and why.
+
+Verify every historical claim against actual repository evidence.
+
+If a historical requirement cannot legitimately be satisfied, document the precise gap and reflect it honestly in the self-assessment.
+
+## 9. Preserve complete AI evidence
+
+Continue using the existing files:
+
+docs/ai-prompts/huy.md
+docs/ai-prompts/hoc.md
+docs/ai-prompts/phuc.md
+
+docs/ai-logs/huy.md
+docs/ai-logs/hoc.md
+docs/ai-logs/phuc.md
+
+Append PA5 sections without changing previous content.
+
+Each member's AI agent must maintain only that member's personal evidence files.
+
+Record exact actual prompts and follow-ups chronologically. Never invent unseen messages.
+
+For each AI-assisted task, follow the official AI-LOG format:
+
+- Actual date and task.
+- Tool.
+- Asked for.
+- Kept.
+- Changed.
+- Rejected.
+
+Include actual verification commands, results, relevant commits, genuine human decisions and unresolved limitations.
+
+Focus on concrete assistant mistakes, the checks that caught them, requested corrections and verified outcomes.
+
+Use Tool: none only for work genuinely performed without an assistant.
+
+Huy incrementally consolidates verified member entries into the root AI-LOG.md under PA5 and appends actual prompts to the appropriate execution record in brief.md.
+
+Do not postpone all logging until the end.
+
+Keep genuine harness changes, rule changes and AI-LOG updates in meaningful separate commits.
+
+Never fabricate or reconstruct historical evidence to satisfy the rubric.
+
+## 10. Define complete final-build and release acceptance
+
+Huy's single execution prompt must include the complete PA5 release workflow after the member handoffs are integrated.
+
+Verify the final frontend and backend against the PA4 contract and all applicable ClubFlow requirements.
+
+Run the necessary HTTP, security, contract, persistence, frontend and offline regression checks.
+
+Any necessary product correction must use genuine tests-first development and preserve previous test integrity.
+
+Rebuild client/dist/ and verify that the final build works independently of the mock.
+
+Prepare all required PA5 submission artifacts:
+
+- Complete frontend and backend.
+- Real hidden .git directory.
+- AGENTS.md.
+- Formatter, linter and test-runner configurations.
+- GitHub Actions workflow configuration.
+- HARNESS.md.
+- AI-LOG.md.
+- brief.md.
+- checks/gates-final.txt.
+- checks/ci-runs.png.
+- SELF_ASSESSMENT_REPORT.md.
+- Environment example files.
+- Other required existing project documentation.
+
+Capture checks/gates-final.txt from actual gate executions in a fresh copy.
+
+Capture checks/ci-runs.png from the actual GitHub Actions page, showing genuine runs from multiple milestones, including a RED run and its correction, as supported by the repository history.
+
+Never fabricate or manipulate evidence screenshots.
+
+Write an honest English PA5 SELF_ASSESSMENT_REPORT.md using the official template, with one evidence-backed row per criterion, correctly calculated total, remaining limitations and reflection.
+
+Do not automatically claim 100/100.
+
+Preserve the exact PA4 submission and previous assessment.
+
+Prepare and verify the complete release candidate, including required evidence files.
+
+Obtain human approval before creating the final tag.
+
+Tag the exact approved submission commit as final.
+
+Check out final into a fresh directory and execute every gate command documented in HARNESS.md.
+
+Verify that checks/gates-final.txt corresponds to the actual final build and that the recorded gate commands and substantive results are reproducible. Preserve genuine final-run output and disclose any meaningful discrepancies.
+
+Do not fabricate identical output or silently modify the tagged commit.
+
+If the final verification fails, report the defect and follow an explicitly approved release correction process.
+
+Package one PA5 ZIP containing the repository folder itself, its real hidden .git directory, final tag, complete build and required evidence.
+
+Exclude:
+
+- Every node_modules/ directory.
+- Real .env files.
+- Uploaded files.
+- course-materials/.
+- Secrets.
+- Previous ZIP archives.
+- Unnecessary temporary artifacts.
+
+Use the filename:
+
+24127044-24127177-24127505_&lt;verified-PA5-total&gt;.zip
+
+Extract the actual ZIP into a fresh directory and verify its contents, Git integrity, final tag, build, reproducibility, evidence and filename/score consistency.
+
+The submitted PA5 build must be the exact build used during PA6.
+
+Huy performs the official submission manually.
+
+## 11. Execute the actual PA5 setup now
+
+Perform the workspace and GitHub setup rather than merely returning a plan.
+
+You are authorized to:
+
+- Audit the repository, submitted PA4 baseline and historical evidence.
+- Create PA5_Todo.md.
+- Append the complete PA5 section and exactly three primary execution prompts to brief.md.
+- Update AGENTS.md where genuinely necessary.
+- Record authentic setup prompts and AI logs.
+- Configure necessary ignore rules.
+- Directly create and configure the actual PA5 GitHub milestone, labels, issues, dependencies and verified member assignments.
+- Establish exact non-overlapping file ownership.
+- Synchronize all actual issue references.
+- Verify all completed setup operations.
+
+Do not prematurely execute the members' assigned workloads during setup.
+
+Prepare the setup changes for Huy's review and integration so all members can obtain the same verified baseline from main.
+
+Respect existing human approval requirements.
+
+Before finishing, independently audit the entire setup as a strict lecturer, senior engineer and team lead.
+
+Verify that:
+
+- All six PA5 rubric criteria are completely covered.
+- Every required deliverable has exactly one accountable owner.
+- All actual GitHub issues exist and are correctly assigned.
+- PA5_Todo.md, GitHub issues and brief.md agree.
+- Parallel work has non-overlapping writable file ownership.
+- Dependencies and handoffs are explicit.
+- Previous submitted milestone content is preserved.
+- All historical claims are grounded in genuine evidence.
+- Every acceptance condition is objectively verifiable.
+- All three member prompts are independently executable.
+- Each member needs only one primary execution prompt for their entire workload.
+- Huy's prompt includes complete final integration and submission preparation.
+- No unnecessary follow-up prompt library or duplicated specification exists.
+- Genuine blockers and historical limitations are disclosed.
+- The release procedure satisfies PA5 and PA6 requirements.
+
+Correct every discovered setup defect within the authorized scope before reporting completion.
+
+Your final response must be concise and in Vietnamese, containing:
+
+1. Verified PA4 baseline.
+2. Existing PA5 evidence and remaining gaps.
+3. Files created or updated.
+4. Final responsibility and file-ownership matrix.
+5. Actual GitHub issues, URLs, assignees and milestone.
+6. Parallel execution order and necessary dependencies.
+7. Exact locations of the three complete execution prompts in brief.md.
+8. Setup verification results and genuine blockers.
+9. The exact next action for Huy, Hoc and Phuc.
+
+The final setup must be complete, precise, practical, conflict-resistant, rubric-aligned, independently verifiable and suitable for immediate end-to-end execution by each member's AI agent.
+
+Do not merely provide a plan. Perform the actual setup.
+</pre>
+
+</details>
