@@ -1179,3 +1179,71 @@ Rejected: Opening a fourth issue for integration, inferring the submitted SHA fr
 - The final PA4 extraction receipt reports 72 passing current server tests, 14 passing client/mock tests and 70 passes / 1 failure with original tests restored. These are prior PA4 runs. PA5 fresh-tag runs, screenshot, score, member PRs, release and manual submission remain outstanding. Huy authorized GitHub tracking setup; review and Git write operations remain separate approvals.
 
 - Setup review used Git, direct GitHub API reads, a Python comparison of the archived file bytes and a separate check of the tracked documents. Verified exactly 3 primary prompts, 6 criteria, 7 dossier sections, and the same displayed 560-line setup message in both execution records. Compared issue ownership text verbatim and checked 226 tracked, reserved and representative paths with zero overlaps. The review corrected a draft link to the actual Foundation quality gates heading. The eight-path diff is on the local Huy branch; both staged and protected product/test diffs are empty. No PA5 gate execution or approval is implied by these setup checks.
+
+
+<a id="pa5-setup-publication-and-merge-log"></a>
+
+### 2026-12-05 — Publish and merge the PA5 setup (#40)
+
+Tool: Codex, Git and GitHub CLI.
+
+Asked for: Commit/push the eight approved setup files and open PR #41. A separate message approved a merge commit only if the exact PR head stayed at `3fd21494a6a45780e550866fc4a08191f02c83e3` and all checks passed. [Actual approvals](../ai-prompts/huy.md#pa5-setup-publication-and-merge)
+
+Kept: The eight reviewed Git blobs, four distinct setup commits and archived PA4 history. Compared Git blob IDs and ran `git diff --check`.
+
+Changed: Pushed `feat/pa5-huy` and verified PR #41’s scope and SHA. Before merge, checked the four completed jobs on the authorized head. Codex ran `gh pr merge 41 --merge --match-head-commit 3fd21494a6a45780e550866fc4a08191f02c83e3` under Huy’s GitHub account. The GitHub ref and `git ls-remote` both returned `eb83095798fadf462a1a3643b435869563737142` for `main`. Its parents were the PA4 base and the approved setup head. The tree matched the head. [Push CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47485700448) · [PR CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47485737485) · [Main CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785)
+
+Rejected: Delegation of the integration decision to the assistant. Huy reviewed the scope, then kept the decision to advance shared `main` behind a separate exact-SHA approval. GitHub records the authenticated account and merge commit. The actual approval is in the prompt register. The helper for one post-merge read initially treated a PowerShell placeholder as a JavaScript expression. The corrected check confirmed the two parents, tree and eight paths.
+
+<a id="pa5-huy-execution-log"></a>
+
+### 2026-12-05 — Start Huy’s PA5 dossier and release assignment (#40)
+
+Tool: Codex, Git, GitHub CLI, Python ZIP inspection and Poppler.
+
+Asked for: Execute the whole Huy assignment with the approved PA5 brief, complete work that can proceed now and review both member submissions before release. [Actual invocation](../ai-prompts/huy.md#pa5-huy-execution)
+
+Kept: Existing branches, ownership boundaries, the PA4 ZIP and evidence prefixes from PA2 to PA4. Matched the invocation to the prepared Huy block after removing only its transport escapes. The editor had pre-existing formatting changes in `brief.md`. The appended evidence preserves those working-copy bytes. The historical formatting edits are outside this activity’s review scope.
+
+Changed: Refreshed local and GitHub refs, checked the issue assignments and native dependencies, and verified the PA4 archive’s checksum, internal head, 212 tracked files and three build digests. Started the dossier from GitHub’s setup merge `eb83095798fadf462a1a3643b435869563737142`.
+
+Rejected: Treating a prior PA4 run, the setup merge, or a green Actions run as the final PA5 checkout. Both member issues were open at the checkpoint. The GitHub reads showed neither a PA5 branch nor a PR for Học or Phúc.
+
+<a id="pa5-huy-historical-audit"></a>
+
+### 2026-12-05 — Verify history, human gates and rubric evidence (#40)
+
+Tool: Codex with two read-only parallel evidence checks, Git, GitHub CLI, Python, Poppler and Node 22.23.5.
+
+Asked for: Verify the six PA5 criteria and prepare all seven dossier sections while the team handoffs are pending.
+
+Kept: The original archive history and existing harness. The active AGENTS instructions already cover the seven gate commands, ownership and protected actions. Its active section contains 297 words. No new wording was warranted by this checkpoint.
+
+Changed: Read the private rubric and official templates locally. Used `git log --follow -p -- AGENTS.md`, the full history and parent-blob comparisons to verify six wording revisions and three integration-only merges. Matched the R0 ownership rule and the displayed-prompt comparison rule to original tasks. Opened the PA2 Schedule and PA3 Review commits and the PA4 marking job and fix. Verified the three archive root-log samples. Checked live GitHub issue accounts and dependencies. [Rules timeline](../../HARNESS.md#rules-file-timeline) · [Incidents and log samples](../../HARNESS.md#self-review) · [Human decisions and operators](../../HARNESS.md#human-gates)
+
+Rejected: Counting Phúc’s planned R5 RED as an assistant error. The marking incident has an actual, unexpected Docker failure. A read-only HTML spot check initially counted the summary filter’s disabled fieldset as a decision group. Restricting the check to decision controls verified eight note fields and eight disabled groups with both buttons in the archived review page. The Windows wildcard read for test helpers was rerun with an explicit directory path.
+
+- `git ls-remote origin` listed 48 entries and 33 distinct object tips, each in the local object store. The history detector checked all stored Git blobs and metadata across 39 local refs, including 755 text and 35 binary blobs. It reported zero candidates. An additional scan found no credential-bearing database URI outside its known local and placeholder hosts, and the path history contained no tracked real env file or course checker. This is a pattern screen and will repeat on the release tree.
+- `node checks/pa4-foundation.mjs` verified 179 server lock entries. With pinned Node 22.23.5, the server formatting and lint checks exited 0 and the client/mock command passed 14 tests with zero skips or failures. The integrated Linux setup run on `eb83095798fadf462a1a3643b435869563737142` logged 72 server tests in each job and 14 client/mock tests in `verify`. [Main CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785)
+- Personal approval and operator are recorded individually. Huy kept the PA2 claimed-score decision and performed the PA2 validator upload after the assistant hit a 403. Huy retained approval for the exact PA5 integration and the official submission. Codex handled the approved GitHub operation under his account.
+
+<a id="pa5-huy-baseline-replay"></a>
+
+### 2026-12-05 — Replay the baseline product and acceptance checks (#40)
+
+Tool: Codex, Node 22.23.5 with npm 10.9.9, PostgreSQL 17.12, the official checker, Playwright and locally installed Chrome.
+
+Asked for: Use the approved disposable test area to verify the setup baseline with real Express, PostgreSQL and the rebuilt frontend, including literal original tests and independently seeded cases. [Approval](../ai-prompts/huy.md#pa5-huy-baseline-approval)
+
+Kept: Verified that current product files, contracts, tests, workflow and mocks match the tree at `eb83095798fadf462a1a3643b435869563737142`. Used the existing private contract, browser and original-test tools. Adapted just the runtime paths and browser preview output directory. The private PA4 archive checksum still matches and no tracked product or test file changed.
+
+Changed: Fixed the Windows runner after a subprocess kept a pipe open despite the server reporting ready. The first successful launch using a file log then failed our overly strict PID-file readiness comparison. The validated runner uses `pg_ctl start -W`, the named local data directory, server readiness output and an authenticated PostgreSQL version query. It shut down its own cluster and removed the temporary drive alias and credential file. The `git check-ignore` guard now verifies the exit status for an explicit forward-slash path, avoiding display quoting differences.
+
+Rejected: Treating a portable wrapper failure as a ClubFlow behavior failure, changing a historic assertion, or calling the setup replay final-tag evidence. The first two runtime attempt logs remain in the approved private work area.
+
+- Working directory `server/`, `npm test` passed 72 / 72 HTTP and security tests. Literal-source replay used `node --env-file-if-exists=.env --import <private-original-test-loader> --test --test-reporter=./test/helpers/required-tap.js "test/**/*.test.js"`. The importer supplied the nine originally written variants from Git. It exited 1 with 70 passes and the exact original R6 saved-window assertion failing on the current server. No skips, TODOs or cancellations in either run. [Meaning of R6 and early RED limits](../../checks/pa4-acceptance.md#test-history-and-grading-limits)
+- The official checker full run passed 119 / 119 examples with all 27 indexed operations. All 11 individual files passed with a fresh schema and server each time, including 89 / 89 walkthrough examples. The full run and walkthrough each emitted seven informational notes already identified in the PA4 evidence. A separate fresh-seed run of each `node checks/pa4-rules.mjs <rule> <loopback-URL>` passed all 13 rule checks. The supplemental checker and logs stay private.
+- `npm run build -- --outDir <private-preflight-dist>` under `client/` exited 0. Computed and compared all three asset digests with the PA4 ZIP receipt. Both Chrome journeys ran using the Vite preview proxy and the real API. Direct seed verified 33 viewport checks and 121 API requests. Creation to release verified 42 viewport checks and 119 API requests. Each reported zero external requests and zero page errors, checked PDF byte access, and verified persistence across restart and visible forced sign-in after key rotation.
+- Private result locations under `.pa5-validation/preflight/retry-2/` are `results.json`, `http-security.log`, `original-tests.log`, `dist-hashes.json`, `contract-e4csaot5/summary.json`, `contract-gn8zxebx/summary.json`, `browser-60j6Gw/results.json` and `browser-creation-qERexw/results.json`. The Linux offline marking profile was verified on the exact setup tree in [Actions](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785). The Windows preflight covered the direct commands and private product replay.
+
+- Huy approved the documentation checkpoint after the dossier and baseline verification. The approval covers the local fast-forward, two scoped commits, push and draft PR publication. Merge, final tag, packaging and submission remain subject to their separate approval gates. [Actual approval](../ai-prompts/huy.md#pa5-huy-draft-approval)

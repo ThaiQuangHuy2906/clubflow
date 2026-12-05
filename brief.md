@@ -3220,3 +3220,47 @@ Do not merely provide a plan. Perform the actual setup.
 </pre>
 
 </details>
+
+
+<a id="pa5-setup-publication-and-merge"></a>
+
+#### 5 December 2026 — Huy, approve publication and merge of the PA5 setup
+
+<pre>Tôi đã duyệt diff 8 tệp setup PA5. Hãy commit theo từng phần có ý nghĩa, push `feat/pa5-huy`, mở PR vào `main` và gửi tôi SHA để duyệt merge.&#32;&#32;
+</pre>
+
+<pre>Tôi duyệt merge PR #41 bằng merge commit nếu head vẫn là `3fd21494a6a45780e550866fc4a08191f02c83e3` và mọi kiểm tra của SHA này đều đạt. Sau merge, xác minh `main` trên GitHub và gửi tôi SHA tích hợp.
+</pre>
+
+<a id="pa5-huy-execution"></a>
+
+#### 5 December 2026 — Huy, execute the PA5 integrator assignment
+
+<pre>I am Thái Quang Huy (24127177, ThaiQuangHuy2906), ClubFlow’s integrator. Execute my entire PA5 assignment through the verified submission handoff using this one request. My issue is https://github.com/ThaiQuangHuy2906/clubflow/issues/40. I alone approve integration and manually submit. Use the English dossier requirements and acceptance checkboxes in PA5_Todo.md, particularly “Huy · dossier and integration” and “Final build and release”.
+
+1. Before editing, read AGENTS.md, PA5_Todo.md, my issue and its two dependencies, the prior assessment/AI logs, BACKEND.md, FRONTEND.md, the reviewed docs/api/, owner decisions, actual harness/workflow and relevant historical patches. Use the private PA5 rubric, official templates, final brief and checker where available to me. Verify the submitted PA4 SHA 691898608978fc6e817303158e354474e7b4a10f and archive digest in the checklist. Fetch live refs; check status, Git author/email, gh api user and the integrated setup on origin/main. Work in my primary checkout on feat/pa5-huy. Reuse existing branch/PR safely and record setup/base/head. If setup has not landed, finish its review/approval handoff first. Preserve others’ work. On resume, inspect actual files, refs, approvals, issues, runs and logs and continue only unfinished items.
+2. Follow my exact writable paths in “Owners, writable paths and handoffs”; everything else is read-only. I own root documents, my personal evidence, final build and release evidence, and bounded late repairs. Học owns test evidence and Phúc owns CI evidence and the PNG. Route cross-owner changes to the named owner; continue independent work. Record this actual request and real follow-ups chronologically in docs/ai-prompts/huy.md and append dated Tool, Asked for, Kept, Changed and Rejected in docs/ai-logs/huy.md as work happens. Append verified activity to root brief.md and AI-LOG.md. Keep prepared prompts distinct. Preserve PA2–PA4 submissions and original tests verbatim.
+3. Start all independent work now. Audit every rules-file change with git log --follow -p and verify merge-only wording, date, SHA, changed lines and actual motivation. Check two incident/log-to-rule links and correct AGENTS.md only where the project needs it. Trace human-controlled decisions, actual operator, reasons and sources; verify one real piece of work retained by humans against a matching log or record the gap. Inspect accessible Git history for secrets without printing them. Draft all seven English HARNESS.md sections from the checklist. Verify contributors and historical limits. Update checkboxes using actual evidence; no provisional score from ambition.
+4. Review each available handoff independently: https://github.com/ThaiQuangHuy2906/clubflow/issues/38 (KoKoNutKing) and https://github.com/ThaiQuangHuy2906/clubflow/issues/39 (thphuc06). Open each original detector, fix diff, PR head, CI run, gate command, original test and screenshot. Check all actual diffs, including staged, new files, server/test and docs/api/mock boundaries. Return concrete defects to the owner. Obtain my approval before each exact-head merge, preserve commits, verify ancestry on main and integrate genuine members’ evidence as it arrives. Complete independent tasks first; then monitor outstanding reviews/handoffs where possible. If another person must act, give their issue, head, exact missing evidence and resume condition. Both accepted PRs are required for final release.
+5. Consolidate the gate matrix, fresh-copy setup, historical timeline, at least three supported assistant mistakes across at least two milestones (one automated catch), human gates and evidence-based reflection. Follow the checklist to verify every cited commit, gate RED, restored GREEN and three sampled root log entries. State any unsupported historical criterion. Confirm the documentation works without the private checker; run my additional official PA4 acceptance separately. Run HTTP/security, literal originals, client/mock, both contract modes, independent per-rule checks, offline marking, both C1–C11 browser paths, PDF authorization, restart persistence and 401 behavior. Rebuild and verify client/dist against Express with mock stopped. For a genuine product defect, reproduce first with my reserved test/positive control, get its separate RED commit approved, correct inside my ownership and rerun unchanged GREEN and regressions. Investigate failures and repeat until acceptance or a documented external blocker.
+6. Preserve earlier assessments. Write the official English PA5 report with member lines, six evidence-backed rows, the verified sum, omissions and reflection. Freeze the tested build and dist bytes in the approved Git tree. Independently verify the candidate in an approved fresh copy. Present the SHA and exact tag operation for my approval. Check out final in another approved fresh directory, run every documented gate and generate checks/gates-final.txt from actual tagged stdout/stderr and exit codes. Preserve and compare the candidate and tagged outputs. Keep the tag immutable; stop for a release correction if substantive results change. With explicit packaging approval, create the numerically scored ZIP, including real .git, the exact PA6 build and all required evidence, with the checklist exclusions. Extract the actual archive freshly; check CRC, Git integrity, SHA/tag, tracked bytes, dist hashes, dossier, filename/score and replay. Give me the ZIP path/hash, exact commit, outputs and limitations. I perform the Classroom upload; record submission only with confirmation.
+7. Prepare meaningful, separate changes for rules, gates and AI evidence as they occur. Before any commit, push, PR publication, merge, new directory/fresh copy, destructive operation, tag or packaging, request the exact applicable human approval and continue automatically when approved. Never force-push, squash evidence or rewrite history. No additional task prompt is required. Report each accepted requirement, evidence path/SHA, pending decision and who must act.
+</pre>
+
+
+<a id="pa5-huy-baseline-approval"></a>
+
+#### 5 December 2026 — Huy, approve the local baseline checks
+
+Huy selected this option when asked to authorize one baseline run under `.pa5-validation/preflight/`, its runtime subdirectories and cleanup of the test-owned schemas and `server/uploads/pa4-seed-*` fixtures created by the run.
+
+<pre>Duyệt lượt kiểm thử baseline</pre>
+
+
+<a id="pa5-huy-draft-approval"></a>
+
+#### 5 December 2026 — Huy, approve the integrator draft checkpoint
+
+Huy selected this option for a fast-forward to the approved setup, two commits covering the seven reviewed documents, push of the working branch and publication of a draft PR for issue #40. The approval covers the appended PA5 evidence in the brief and leaves the pre-existing editor changes in the working copy.
+
+<pre>Duyệt 2 commit, push và Draft PR</pre>
