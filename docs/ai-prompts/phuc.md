@@ -292,3 +292,11 @@ Second follow-up, sent after the assistant asked for approval to make two commit
 ```
 
 Gloss: leave out the Co-Authored-By line; is there any more work I could code, Huy will merge and test later anyway; make sure everything is finished. The assistant treated this as approval of the two commits, the push and the pull request (not a merge), without a Co-Authored-By trailer, and as a request to finish the rest of #39.
+
+Third follow-up, sent after the assistant asked for approval to add the screenshot and run-evidence commit and the log commit and push them:
+
+```text
+ok nha, và đồng thời xem coi có branch nào trên github thừa không thì xóa bớt nhé, làm xong đưa tôi tin nhắn ngắn gọn tôi handoff cho Huy qua tin nhắn
+```
+
+Gloss: OK; also check whether any branches on GitHub are redundant and delete the extra ones; when done, give me a short message I can send to Huy as the handoff. This approves the two commits and the push. For the branch cleanup the assistant must first list which branches are fully merged and not in use by someone else.
