@@ -74,9 +74,27 @@ E1 shows that the linter, not the formatter, catches an undefined name. Huy reco
 
 **Cause and correction of the marking failure.** Commit `39e9dd4` (Huy) mounted only `server/` read-only and also asked Docker to mount a tmpfs at `server/uploads` inside it, so Docker could not create the mount point. Commit `15cd992` (Huy, 2026-12-05 01:30 +0700) added `mkdir -p "$repository/server/uploads"` and mounted the whole checkout read-only at `/clubflow`; nothing else changed (`2 insertions(+), 1 deletion(-)`). The run `47398388842` against that head passed. This was a real gate that failed on a real push and was repaired; the commit message and the two runs agree with the diff.
 
-## PA5 run and screenshot
+## PA5 CI run
 
-Filled in after the approved push; see the section "PA5 CI run" below once it exists.
+The first PA5 push is `3b9402c` on `feat/pa5-phuc` (my second evidence commit, the head of [PR #43](https://github.com/ThaiQuangHuy2906/clubflow/pull/43)). Both runs completed with success on 6 December 2026:
+
+| Run | Event, head | Created (UTC) | Jobs |
+|---|---|---|---|
+| [47638227391](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47638227391) (PA4 workflow, run #56) | push, `feat/pa5-phuc`, `3b9402cfbcd3c38d33ccc3d5a59e0e3d1249f292` | 2026-12-06T10:23:56Z | `verify` (146046295243) success: Node v22.23.5, lock audit 179 packages, 72 of 72 server tests and 14 of 14 client and mock tests with zero skips; `marking` (146046294990) success: 72 of 72 tests, "Offline marking seed and public HTTP control ready in 536 ms." |
+| [47638246108](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47638246108) | pull_request, same head | 2026-12-06T10:24:09Z | `verify` (146046355044) and `marking` (146046355248) success |
+
+The CI results match the replay on `eb83095` (72 of 72, 14 of 14, marking ready). The only PA5 content on this head is documentation, so this run shows the gates pass on the PA5 base plus these files; it does not show any gate failing.
+
+## Screenshot `checks/ci-runs.png`
+
+- Source: the real public page `https://github.com/ThaiQuangHuy2906/clubflow/actions` with no filter, captured once on 6 December 2026 at about 10:26:25Z (17:26 Vietnam time) with headless Microsoft Edge at a 1400 x 2100 window (`--screenshot`, no sign-in). The file is that single capture, unedited: no composite, no pixel edits and no DOM changes. An earlier trial capture with an `event:push` filter was discarded because the unfiltered page already contains everything needed.
+- Page header: "57 workflow runs", all in the one workflow named `PA4`. The page shows the newest 25.
+- Visible rows (run numbers as the page prints them, with the run IDs from the links and the Actions API):
+  - PA5, green: `#57` pull request #43 (`47638246108`) and `#56` push `3b9402c` (`47638227391`), both on `feat/pa5-phuc`.
+  - PA4 red: `#37` pull request #35 (`47397761722`) and `#36` push `39e9dd4` (`47397749966`), both on `feat/pa4-completion`.
+  - PA4 correction, green: `#39` pull request #35 (`47398399156`) and `#38` push `15cd992` (`47398388842`).
+- Not visible: the planned tests-first red `47350399765` (`d7a9340`, run #22) is older than the first 25 rows, so it is cited only above.
+- Limits: a PA5 row is identifiable only by its branch `feat/pa5-phuc`, its commit and its pull request, because the workflow keeps the name `PA4`. There is no PA2 or PA3 row because those milestones had no workflow. The capture was taken before any later commit on this branch, so it shows no such run.
 
 ## Findings and limits
 
