@@ -1268,3 +1268,42 @@ Changed:
 Rejected: Extending `checks/pa4-foundation.mjs` to `client/package-lock.json` (no defect demonstrated; requires a hard-coded `fsevents` exemption), enabling branch protection on `main` late in PA5, squashing PR #43, rebasing published `feat/pa5-huy`, closing #39 without instruction, or committing/pushing the new integration edits prior to Huy’s review. During the approval call, passing a multiline string to `--body` in Windows PowerShell 5.1 split arguments (`accepts at most 1 arg(s), received 3`); piping via `--body-file -` avoided argument splitting cleanly.
 
 - **Limits and remaining blocker:** Phúc’s seven synthetic controls were audited against source rules and live CI rather than re-executed locally on this workstation. Issue [#38](https://github.com/ThaiQuangHuy2906/clubflow/issues/38) (`feat/pa5-hoc`, `KoKoNutKing`) still has no branch or PR on GitHub and remains the sole team handoff blocking final dossier completion, scoring, tagging (`final`) and packaging.
+
+<a id="pa5-huy-pr43-checkpoint-log"></a>
+
+### 2026-12-07 — Commit and push the #39 integration checkpoint and close #39 (#39, #40)
+
+Tool: Antigravity (Gemini), Git and GitHub CLI.
+
+Asked for: Following Huy’s review of the seven-file #39 integration diff on `feat/pa5-huy` (`45a2ed4`), create two separate commits, push `feat/pa5-huy` while preserving Draft status on PR #42, watch CI to completion, close issue #39 with PR #43 / `30e85716` / CI #60 references, and re-check issue #38. [Actual approval](../ai-prompts/huy.md#pa5-huy-pr43-checkpoint-approval)
+
+Kept: The exact reviewed seven-file diff without post-approval edits, Draft status on PR #42 and all existing branches.
+
+Changed:
+- Committed `11ea269def6cc70875529216003f093372d4e9ef` (`HARNESS.md`, `PA5_Todo.md`, `SELF_ASSESSMENT_REPORT.md`) and `07a53dd1701a681443e0a930d4763da1181aed23` (`brief.md`, `AI-LOG.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`) under Huy’s identity with no `Co-Authored-By` trailer.
+- Pushed `origin/feat/pa5-huy` to `07a53dd` and verified both CI runs passed: [push #61](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47729621544) (`verify` `146335753611`, `marking` `146335753296`) and [PR #62](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47729625369) (`verify` `146335765122`, `marking` `146335764748`).
+- Commented on and closed [issue #39](https://github.com/ThaiQuangHuy2906/clubflow/issues/39) as `COMPLETED` (`2026-12-07T01:31:54Z`).
+
+Rejected: Altering the already-reviewed diff to insert post-commit SHAs into the same commit.
+
+<a id="pa5-huy-pr44-integration-log"></a>
+
+### 2026-12-07 — Review, merge and integrate PR #44 (#38, #40)
+
+Tool: Antigravity (Gemini), Git, GitHub CLI/API and Python.
+
+Asked for: Independently review Học’s [PR #44](https://github.com/ThaiQuangHuy2906/clubflow/pull/44) (`feat/pa5-hoc`, head `48d3e6992383f26621fd843a9858cf7cbaf8dd24`) read-only, then—upon Huy’s confirmation and explicit approval—mark PR #44 ready for review, approve and merge it by merge commit into `main`, watch `main` CI, close issue #38, sync local `main` and `feat/pa5-huy`, and integrate #38 evidence into Huy’s seven files while pausing before commit/push. [Actual requests and approval](../ai-prompts/huy.md#pa5-huy-pr44-review-and-merge)
+
+Kept: Học’s commit `48d3e699` and branch `feat/pa5-hoc` intact, all existing tests, contracts, mock and `server/src/middleware/auth.js` unchanged, `SELF_ASSESSMENT_REPORT.md` scores at `Pending` pending integrated candidate verification, and all published `feat/pa5-huy` commits preserved.
+
+Changed:
+- Independent read-only review verified `git merge-base main origin/feat/pa5-hoc` equals `30e857163bcb69c572963a5ae765f3aefadb25e1`, author/committer `KoKoNut <hoc.lnq6@gmail.com>`, exact 3-file boundary (`checks/pa5-test-evidence.md`, `docs/ai-logs/hoc.md`, `docs/ai-prompts/hoc.md`; zero diff on `server/test`, `docs/api`, `mock`, `client`, `server/src` or `.github`), 40 test files (36 server, 3 client, 1 mock) and 10 differing first-committed blobs (confirming `f958d72` vs `c8fa337`), R1–R8/S1–S5 test mappings, `ba1b588` diff and `docs/ai-logs/hoc.md:753`, 34 valid hex SHAs, 23 valid relative links, zero secret leaks, and raw CI job logs for [push #63](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47741735577) (`146374231629`, `146374231353`) and [PR #64](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47742265576) (`146375931568`, `146375931236`).
+- Inspected `server/test/scheduling/draft.test.js:212`, `server/test/scheduling/interviews.test.js:85`, `server/test/scheduling/helpers.js` and `server/src/middleware/auth.js:14-32` regarding Học’s two transient local Docker `401` observations; noted `claims.iat > now` with zero backward-skew tolerance as a possible Docker/WSL2 clock-sync explanation (unverified hypothesis; unchanged repeat and CI `#63`–`#65` all passed 72/72).
+- After Huy’s approval, ran `gh pr ready 44`, posted the English approval review via `gh pr review 44 --approve --body-file -`, and merged via `gh pr merge 44 --merge --match-head-commit 48d3e6992383f26621fd843a9858cf7cbaf8dd24`, advancing `origin/main` to `9ef01e84097377702a781455b94ff4c132c080b9` (parents `30e85716` and `48d3e699`).
+- Watched [main CI #65](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47758038697) on `9ef01e84` to completion: `verify` (`146425769008`, 1 m 0 s) and `marking` (`146425769277`, 1 m 28 s) both succeeded.
+- Commented on and closed [issue #38](https://github.com/ThaiQuangHuy2906/clubflow/issues/38) as `COMPLETED` (`2026-12-07T05:42:23Z`).
+- Fast-forwarded local `main` (`30e8571..9ef01e8`) and merged `main` into `feat/pa5-huy` (`cc12cd2`), then integrated #38 evidence and the 08:30 #39 checkpoint into [HARNESS.md](../../HARNESS.md), [PA5_Todo.md](../../PA5_Todo.md), [SELF_ASSESSMENT_REPORT.md](../../SELF_ASSESSMENT_REPORT.md), [brief.md](../../brief.md), [AI-LOG.md](../../AI-LOG.md) and Huy’s registers; paused before staging/committing/pushing.
+
+Rejected: Squashing PR #44, deleting `feat/pa5-hoc`, weakening JWT `iat` validation without a reproduced defect, requesting a cosmetic extra Học commit for post-commit PR publication wording, or freezing PA5 scores before integrated candidate verification and `final` tag replay.
+
+- **Limits and next milestone:** Học’s two controlled probes (`root-control` and first-blob ESLint on `4eee599`) were audited against source diffs and CI logs rather than re-run on this workstation. Both member handoffs (#38 and #39) are now closed and integrated on `main@9ef01e84`; the next phase is Huy’s integrated candidate verification, final scoring, `final` tag, fresh tagged replay (`checks/gates-final.txt`) and PA5/PA6 ZIP packaging.

@@ -3324,3 +3324,90 @@ Yêu cầu thực hiện:
    - Cập nhật HARNESS.md: bổ sung 7 synthetic controls (L1, L2, F1, E1, E2, E3, B1), link checks/pa5-ci-evidence.md và checks/ci-runs.png, phạm vi server/client lock audit (179 vs 54 package với fsevents optional), thực trạng main chưa bật branch protection, thống kê run PA4/PA5 chính xác (gồm #51-#55 của Huy, #56-#57 lúc chụp ảnh tại 3b9402c và #58-#59 tại 991ca85), và ghi chú MSYS_NO_PATHCONV=1 trên Windows Git Bash.
    - Tích 4 checkbox của Phúc trong PA5_Todo.md, cập nhật bằng chứng tiêu chí 2 trong SELF_ASSESSMENT_REPORT.md (giữ Pending), và nối nguyên văn các prompt/follow-up + log PA5 ngày 2026-12-06 của Phúc vào brief.md và AI-LOG.md (kèm ghi chú làm rõ câu "Not committed yet" ở docs/ai-logs/phuc.md:224 đã được commit ở acebfa6/991ca85).
 4. Dừng trước khi commit/push các thay đổi mới trên feat/pa5-huy để báo cáo diff và xin phê duyệt commit/push riêng từ Huy.</pre>
+
+
+<a id="pa5-huy-pr43-checkpoint-approval"></a>
+
+#### 7 December 2026 — Huy, approve PR #43 integration commits, push and issue #39 closure (#39, #40)
+
+<pre>Tôi đã kiểm tra diff 7 file tích hợp #39 trên nhánh feat/pa5-huy (hiện đang ở commit merge cục bộ 45a2ed41a993e1e29c99e592065a7806f6f19753) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Tôi phê duyệt:
+1. Kiểm tra lại git status và diff (không có file ngoài 7 file Huy-owned), tạo 2 commit riêng biệt trên feat/pa5-huy (không Co-Authored-By, không squash):
+   - Commit 1: cập nhật dossier và checklist (HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md).
+   - Commit 2: cập nhật sổ prompt/log gốc và của Huy (brief.md, AI-LOG.md, docs/ai-prompts/huy.md, docs/ai-logs/huy.md).
+2. Push nhánh feat/pa5-huy lên origin (cập nhật Draft PR #42, vẫn giữ trạng thái Draft) và theo dõi CI đến khi hoàn tất.
+3. Đóng issue #39 trên GitHub với ghi chú tham chiếu PR #43, merge commit 30e857163bcb69c572963a5ae765f3aefadb25e1 và main CI run 47728297597.
+4. Báo cáo các SHA mới, kết quả CI trên feat/pa5-huy và trạng thái issue #38.</pre>
+
+
+<a id="pa5-hoc-execution"></a>
+
+#### 7 December 2026 — Hoc, execute the PA5 test gates and incident audit (#38)
+
+From [Học’s personal prompt register](docs/ai-prompts/hoc.md#issue-38--pa5-execution-request--2026-12-07) (`feat/pa5-hoc`, base `30e857163bcb69c572963a5ae765f3aefadb25e1`, head `48d3e6992383f26621fd843a9858cf7cbaf8dd24`, merged via [PR #44](https://github.com/ThaiQuangHuy2906/clubflow/pull/44)). Provenance: Học composed the Vietnamese execution request below referencing issue #38, `PA5_Todo.md` and `Hoc — Complete PA5 Execution Prompt` in `brief.md` rather than pasting the prepared English block verbatim. PR #44 and its CI runs (`#63`, `#64`) were published after the recorded local commit approval (`Duyệt commit local`).
+
+Initial request:
+
+<pre>Thực hiện phần PA5 #38 của Lê Nguyễn Quốc Học (24127044, GitHub KoKoNutKing) trong ClubFlow. Kiểm chứng các bộ test, chạy lại phiên bản đầu tiên của các test, xác minh các lỗi thực tế của trợ lý và chuẩn bị PR có bằng chứng để Huy review. Hoàn thành các bước được phép và tiếp tục phần việc độc lập nếu đang chờ duyệt.
+
+1. Xác minh checkout và phạm vi
+
+Làm việc tại D:\Projects\School Project\clubflow. Thực hiện kiểm tra Git và đồng bộ metadata theo AGENTS.md trước khi thay đổi Git và sau khi chuyển nhánh. Đọc issue https://github.com/ThaiQuangHuy2906/clubflow/issues/38, mục “Học · tests and self-review · #38” trong PA5_Todo.md và mục “Hoc — Complete PA5 Execution Prompt” trong brief.md. Dùng các tài liệu này để đối chiếu tiêu chí 2, 3, 4 và 6.
+
+Lần kiểm tra trước, main và origin/main cùng ở 30e8571, đã có setup PA5 và phần CI của Phúc. Checkout chính đang ở pa3/hoc-applications với 6 file sửa dở. Xác minh lại trạng thái thực tế, Git author, `gh api user`, nhánh và PR hiện có. Giữ nguyên phần PA3 đang làm dở. Chỉ tạo hoặc tiếp tục feat/pa5-hoc khi có checkout sạch phù hợp. Nếu cần thao tác với thay đổi PA3 hoặc tạo thư mục/bản sao mới, xin phép cho thao tác cụ thể và tiếp tục các bước đọc, kiểm kê trong lúc chờ.
+
+2. Phân công việc có thể chạy song song
+
+Được phép gọi subagent, bao gồm Kiro Worker. Giao việc đọc và xác minh theo hai hướng độc lập nếu môi trường hỗ trợ:
+
+- Một subagent kiểm kê test, fixture, TAP reporter và cấu hình CI. Yêu cầu trả bảng R1–R8/S1–S5 với tên test, đường dẫn, tình huống được phép và bị từ chối, cùng các điểm thiếu bằng chứng.
+- Dùng skill `kiro-worker` để giao Kiro truy vết lịch sử R6 và các đầu mối lỗi thực tế từ review PA3 PR #4 hoặc CI PA4. Yêu cầu trả SHA, file/diff hoặc permalink, kết quả quan sát ban đầu và các mắt xích chưa xác minh được.
+
+Giới hạn các worker ở chế độ chỉ đọc. Agent chính tự đối chiếu các phát hiện, chạy các kiểm tra cần thiết và chịu trách nhiệm về báo cáo cuối. Nếu worker không khả dụng, tiếp tục trực tiếp.
+
+3. Chạy test và lưu bằng chứng
+
+Dùng Node 22.23.5, PostgreSQL 17 với DB kiểm thử riêng và khóa ký cục bộ. Theo BACKEND.md, chạy `npm ci --ignore-scripts` và `npm test` trong `server/`. Từ root chạy `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`. Đối chiếu lệnh, thư mục và phạm vi với CI. Ghi SHA, phiên bản, cwd, lệnh, exit code, số pass/fail/skip và đầu ra liên quan. Ghi rõ check nào là Node test, browser check hoặc kiểm tra thủ công.
+
+Trong bản sao dùng một lần đã được phép, chạy lại nội dung nguyên bản của các test từ commit đầu tiên trên code ứng viên, với fixture và dependencies hiện tại. Đối chiếu với suite hiện tại. Truy vết R6 qua 83e23c4, 3b850f2 và 28d405c, rồi kiểm tra riêng các giới hạn của R3/S1/S3. Giữ nguyên assertions. Nếu thiếu bằng chứng RED lịch sử, có thể dùng một thử nghiệm có kiểm soát trong bản sao đã duyệt, ghi rõ kết quả nonzero và lần chạy lại exit 0 sau khi khôi phục.
+
+4. Xác minh lỗi và xử lý phát hiện
+
+Tìm ít nhất 3 lỗi thực tế của trợ lý qua ít nhất 2 milestone, trong đó ít nhất 1 lỗi ban đầu do kiểm tra tự động phát hiện. Với mỗi lỗi, trích đầu ra hoặc log gốc, nơi phát hiện, triệu chứng, commit sửa, kết quả kiểm chứng và quy tắc liên quan hoặc lý do không cần thêm quy tắc. Có thể bắt đầu từ review PA3 PR #4 và các lần chạy CI PA4. Ghi rõ mục nào thiếu bằng chứng. Các thử nghiệm có kiểm soát và RED dự kiến trong quy trình test-first không được tính là lỗi thực tế của trợ lý.
+
+Chỉ sửa lỗi test/harness đã xác minh trong phạm vi ghi của Học ở issue #38. Nếu cần sửa, dùng quy trình RED/GREEN theo AGENTS.md và chạy lại kiểm tra liên quan. Với lỗi sản phẩm, cấu hình hoặc contract, gửi Huy vị trí, hành vi mong đợi và bằng chứng tái hiện, rồi tiếp tục phần việc độc lập.
+
+5. Bàn giao
+
+Viết `checks/pa5-test-evidence.md` bằng tiếng Anh, gồm bảng test, kết quả chạy bản gốc, bảng lỗi thực tế và các giới hạn còn lại. Lưu nguyên văn prompt và follow-up thực tế trong `docs/ai-prompts/hoc.md`. Ghi kết quả thực tế trong `docs/ai-logs/hoc.md` theo các trường Tool, Asked for, Kept, Changed và Rejected. Kiểm tra toàn bộ diff, file mới, staged diff, `git diff -- server/test` và `git diff -- docs/api mock` trước bàn giao.
+
+Xin duyệt riêng theo AGENTS.md trước khi commit, push hoặc mở PR. Sau khi có phép, mở PR từ feat/pa5-hoc vào main, ghi `Refs #38`, đính kèm SHA đã test, lệnh và kết quả, ngoại lệ khi chạy test gốc, bảng lỗi và giới hạn còn lại. Kiểm tra CI trên đúng head và xử lý phản hồi của Huy. Huy duyệt và merge. Khi báo cáo, nêu rõ bằng chứng đã xác minh và, nếu còn chờ, quyết định cụ thể cần để tiếp tục.</pre>
+
+Worktree approval:
+
+<pre>pull main về chưa, sao lại sửa dở ? Được phép tạo worktree nhưng phải dọn dẹp sạch sau khi xong việc</pre>
+
+Local evidence commit approval:
+
+<pre>Duyệt commit local</pre>
+
+
+<a id="pa5-huy-pr44-review-and-merge"></a>
+
+#### 7 December 2026 — Huy, review PR #44 and approve ready-for-review and merge (#38, #40)
+
+Independent review request for [PR #44](https://github.com/ThaiQuangHuy2906/clubflow/pull/44):
+
+<pre>Học đã mở PR rồi, lên kiểm tra đi.</pre>
+
+Explicit ready-for-review, exact-head merge and dossier integration approval:
+
+<pre>Tôi xác nhận PR #44 (nhánh feat/pa5-hoc, head 48d3e6992383f26621fd843a9858cf7cbaf8dd24, issue #38) đã chốt để tích hợp và tôi phê duyệt chuyển PR #44 sang Ready for review rồi merge vào main bằng merge commit (không squash) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Yêu cầu thực hiện:
+1. Xác minh lại head live của PR #44 vẫn đúng 48d3e6992383f26621fd843a9858cf7cbaf8dd24 và các check CI đều xanh. Chuyển PR #44 từ Draft sang Ready for review, gửi review phê duyệt ngắn gọn bằng tiếng Anh, thực hiện merge commit vào main (không xóa nhánh feat/pa5-hoc) và theo dõi CI trên main đến khi hoàn tất.
+2. Đóng issue #38 với comment tham chiếu PR #44 (head 48d3e699), merge commit SHA trên main và link main CI run thành công.
+3. Đồng bộ main local với origin/main và merge main vào feat/pa5-huy (hiện ở 07a53dd) bằng merge commit không viết lại lịch sử.
+4. Tích hợp đầy đủ bằng chứng #38 (cùng bản ghi phê duyệt commit/push/đóng #39 lúc 08:30 ngày 2026-12-07 và CI #61/#62 của 07a53dd) vào 7 file thuộc quyền ghi của Huy trên feat/pa5-huy: HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md (giữ Pending cho tới bước chấm điểm sau khi chạy kiểm chứng ứng viên tích hợp), brief.md, AI-LOG.md, docs/ai-prompts/huy.md và docs/ai-logs/huy.md.
+5. Tự kiểm tra diff, ranh giới file, liên kết nội bộ và SHA; dừng trước khi commit/push phần cập nhật tài liệu mới trên feat/pa5-huy để báo cáo diff và chuẩn bị bước kiểm chứng ứng viên tích hợp cuối.</pre>
