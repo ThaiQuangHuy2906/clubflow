@@ -3220,3 +3220,765 @@ Do not merely provide a plan. Perform the actual setup.
 </pre>
 
 </details>
+
+
+<a id="pa5-setup-publication-and-merge"></a>
+
+#### 5 December 2026 — Huy, approve publication and merge of the PA5 setup
+
+<pre>Tôi đã duyệt diff 8 tệp setup PA5. Hãy commit theo từng phần có ý nghĩa, push `feat/pa5-huy`, mở PR vào `main` và gửi tôi SHA để duyệt merge.&#32;&#32;
+</pre>
+
+<pre>Tôi duyệt merge PR #41 bằng merge commit nếu head vẫn là `3fd21494a6a45780e550866fc4a08191f02c83e3` và mọi kiểm tra của SHA này đều đạt. Sau merge, xác minh `main` trên GitHub và gửi tôi SHA tích hợp.
+</pre>
+
+<a id="pa5-huy-execution"></a>
+
+#### 5 December 2026 — Huy, execute the PA5 integrator assignment
+
+<pre>I am Thái Quang Huy (24127177, ThaiQuangHuy2906), ClubFlow’s integrator. Execute my entire PA5 assignment through the verified submission handoff using this one request. My issue is https://github.com/ThaiQuangHuy2906/clubflow/issues/40. I alone approve integration and manually submit. Use the English dossier requirements and acceptance checkboxes in PA5_Todo.md, particularly “Huy · dossier and integration” and “Final build and release”.
+
+1. Before editing, read AGENTS.md, PA5_Todo.md, my issue and its two dependencies, the prior assessment/AI logs, BACKEND.md, FRONTEND.md, the reviewed docs/api/, owner decisions, actual harness/workflow and relevant historical patches. Use the private PA5 rubric, official templates, final brief and checker where available to me. Verify the submitted PA4 SHA 691898608978fc6e817303158e354474e7b4a10f and archive digest in the checklist. Fetch live refs; check status, Git author/email, gh api user and the integrated setup on origin/main. Work in my primary checkout on feat/pa5-huy. Reuse existing branch/PR safely and record setup/base/head. If setup has not landed, finish its review/approval handoff first. Preserve others’ work. On resume, inspect actual files, refs, approvals, issues, runs and logs and continue only unfinished items.
+2. Follow my exact writable paths in “Owners, writable paths and handoffs”; everything else is read-only. I own root documents, my personal evidence, final build and release evidence, and bounded late repairs. Học owns test evidence and Phúc owns CI evidence and the PNG. Route cross-owner changes to the named owner; continue independent work. Record this actual request and real follow-ups chronologically in docs/ai-prompts/huy.md and append dated Tool, Asked for, Kept, Changed and Rejected in docs/ai-logs/huy.md as work happens. Append verified activity to root brief.md and AI-LOG.md. Keep prepared prompts distinct. Preserve PA2–PA4 submissions and original tests verbatim.
+3. Start all independent work now. Audit every rules-file change with git log --follow -p and verify merge-only wording, date, SHA, changed lines and actual motivation. Check two incident/log-to-rule links and correct AGENTS.md only where the project needs it. Trace human-controlled decisions, actual operator, reasons and sources; verify one real piece of work retained by humans against a matching log or record the gap. Inspect accessible Git history for secrets without printing them. Draft all seven English HARNESS.md sections from the checklist. Verify contributors and historical limits. Update checkboxes using actual evidence; no provisional score from ambition.
+4. Review each available handoff independently: https://github.com/ThaiQuangHuy2906/clubflow/issues/38 (KoKoNutKing) and https://github.com/ThaiQuangHuy2906/clubflow/issues/39 (thphuc06). Open each original detector, fix diff, PR head, CI run, gate command, original test and screenshot. Check all actual diffs, including staged, new files, server/test and docs/api/mock boundaries. Return concrete defects to the owner. Obtain my approval before each exact-head merge, preserve commits, verify ancestry on main and integrate genuine members’ evidence as it arrives. Complete independent tasks first; then monitor outstanding reviews/handoffs where possible. If another person must act, give their issue, head, exact missing evidence and resume condition. Both accepted PRs are required for final release.
+5. Consolidate the gate matrix, fresh-copy setup, historical timeline, at least three supported assistant mistakes across at least two milestones (one automated catch), human gates and evidence-based reflection. Follow the checklist to verify every cited commit, gate RED, restored GREEN and three sampled root log entries. State any unsupported historical criterion. Confirm the documentation works without the private checker; run my additional official PA4 acceptance separately. Run HTTP/security, literal originals, client/mock, both contract modes, independent per-rule checks, offline marking, both C1–C11 browser paths, PDF authorization, restart persistence and 401 behavior. Rebuild and verify client/dist against Express with mock stopped. For a genuine product defect, reproduce first with my reserved test/positive control, get its separate RED commit approved, correct inside my ownership and rerun unchanged GREEN and regressions. Investigate failures and repeat until acceptance or a documented external blocker.
+6. Preserve earlier assessments. Write the official English PA5 report with member lines, six evidence-backed rows, the verified sum, omissions and reflection. Freeze the tested build and dist bytes in the approved Git tree. Independently verify the candidate in an approved fresh copy. Present the SHA and exact tag operation for my approval. Check out final in another approved fresh directory, run every documented gate and generate checks/gates-final.txt from actual tagged stdout/stderr and exit codes. Preserve and compare the candidate and tagged outputs. Keep the tag immutable; stop for a release correction if substantive results change. With explicit packaging approval, create the numerically scored ZIP, including real .git, the exact PA6 build and all required evidence, with the checklist exclusions. Extract the actual archive freshly; check CRC, Git integrity, SHA/tag, tracked bytes, dist hashes, dossier, filename/score and replay. Give me the ZIP path/hash, exact commit, outputs and limitations. I perform the Classroom upload; record submission only with confirmation.
+7. Prepare meaningful, separate changes for rules, gates and AI evidence as they occur. Before any commit, push, PR publication, merge, new directory/fresh copy, destructive operation, tag or packaging, request the exact applicable human approval and continue automatically when approved. Never force-push, squash evidence or rewrite history. No additional task prompt is required. Report each accepted requirement, evidence path/SHA, pending decision and who must act.
+</pre>
+
+
+<a id="pa5-huy-baseline-approval"></a>
+
+#### 5 December 2026 — Huy, approve the local baseline checks
+
+Huy selected this option when asked to authorize one baseline run under `.pa5-validation/preflight/`, its runtime subdirectories and cleanup of the test-owned schemas and `server/uploads/pa4-seed-*` fixtures created by the run.
+
+<pre>Duyệt lượt kiểm thử baseline</pre>
+
+
+<a id="pa5-huy-draft-approval"></a>
+
+#### 5 December 2026 — Huy, approve the integrator draft checkpoint
+
+Huy selected this option for a fast-forward to the approved setup, two commits covering the seven reviewed documents, push of the working branch and publication of a draft PR for issue #40. The approval covers the appended PA5 evidence in the brief and leaves the pre-existing editor changes in the working copy.
+
+<pre>Duyệt 2 commit, push và Draft PR</pre>
+
+
+<a id="pa5-phuc-execution"></a>
+
+#### 6 December 2026 — Phuc, execute the PA5 formatter, linter and CI assignment (#39)
+
+From [Phúc’s personal prompt register](docs/ai-prompts/phuc.md#pa5-1--pull-the-repository-and-execute-huys-assigned-pa5-block) (`feat/pa5-phuc`, base `eb83095798fadf462a1a3643b435869563737142`, head `991ca854f1144836c27e272367ac2d479da4fa2a`, merged via [PR #43](https://github.com/ThaiQuangHuy2906/clubflow/pull/43)). Provenance: the prepared block `Phuc — Complete PA5 Execution Prompt` above was read from `main` at this request and not pasted verbatim into the message.
+
+Initial request:
+
+<pre>kéo repo về đi, sau đó xem prompt, brief Huy làm cho tôi,. Huy gửi tin nhắn "Setup PA5 đã có trên main. Mỗi bạn mở mục PA5 trong brief.md, copy toàn bộ khối dưới tên mình rồi gửi một lần cho AI agent đang mở repo ClubFlow.". Và tôi cần bạn làm toàn bộ việc mà Huy giao</pre>
+
+Follow-up 1 (approving `.pa5-validation/phuc/`, the fresh clone and disposable Docker containers):
+
+<pre>bạn làm được hết mà đúng không, làm đi, tôi bật docker rồi đso</pre>
+
+Follow-up 2 (approving the first two commits without `Co-Authored-By`, pushing `feat/pa5-phuc` and opening PR #43):
+
+<pre>đừng để coauthored by làm gì, với cả còn việc gì mà tôi có thể code thêm không, HUy sẽ là người gộp và test sau cũng được, đảm bảo xong toàn bộ</pre>
+
+Follow-up 3 (approving the screenshot/run-evidence commit, the log commit and pushing them):
+
+<pre>ok nha, và đồng thời xem coi có branch nào trên github thừa không thì xóa bớt nhé, làm xong đưa tôi tin nhắn ngắn gọn tôi handoff cho Huy qua tin nhắn</pre>
+
+
+<a id="pa5-huy-pr43-review-and-merge"></a>
+
+#### 7 December 2026 — Huy, review PR #43 and approve its merge into `main` (#39, #40)
+
+Status check before review:
+
+<pre>Kiểm tra trạng thái hiện tại, các issue, các PR, repo,.....</pre>
+
+Independent review request for [PR #43](https://github.com/ThaiQuangHuy2906/clubflow/pull/43):
+
+<pre>Thực hiện review chi tiết PR #43 (nhánh feat/pa5-phuc, head 991ca854f1144836c27e272367ac2d479da4fa2a, issue #39) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Bối cảnh và phạm vi:
+- Kiểm tra theo các yêu cầu của issue #39 và mục review/integrate của #40 trong PA5_Todo.md và AGENTS.md.
+- Chỉ review và báo cáo kết quả cho Huy; không commit, không push, không approve và không merge PR #43 khi chưa có chấp thuận rõ ràng.
+
+Các nội dung cần kiểm chứng:
+1. Kiểm tra ancestry từ base eb83095798fadf462a1a3643b435869563737142, danh tính tác giả trên từng commit, và xác nhận toàn bộ diff chỉ nằm trong writable paths của Phúc (checks/pa5-ci-evidence.md, checks/ci-runs.png, docs/ai-logs/phuc.md, docs/ai-prompts/phuc.md), không chạm docs/api, mock, server/test, workflow hay lockfile.
+2. Đọc toàn bộ checks/pa5-ci-evidence.md, docs/ai-logs/phuc.md và docs/ai-prompts/phuc.md; đối chiếu các lệnh, exit code, run ID, SHA và kết luận với GitHub Actions thực tế (47397749966, 47398388842, 47638227391, 47638246108, 47638787178, 47638792302) và với bảng gate trong HARNESS.md.
+3. Mở kiểm tra ảnh checks/ci-runs.png xem có hiển thị rõ và trung thực các run PA4 đỏ/xanh và PA5, không cắt ghép, không lộ dữ liệu nhạy cảm hay tài liệu môn học riêng tư.
+4. Đánh giá 2 câu hỏi Phúc nêu trong mô tả PR (mở rộng lock audit sang client/package-lock.json và bật branch protection cho main) kèm khuyến nghị ngắn gọn phù hợp với mốc PA5.
+
+Đầu ra mong muốn: báo cáo review phân theo mức độ (Blocker / Cần sửa / Lưu ý), kết luận sẵn sàng hay chưa sẵn sàng để Huy approve merge PR #43 tại head 991ca854, và danh sách mục cần cập nhật vào HARNESS.md sau khi merge.</pre>
+
+Explicit exact-head merge approval and dossier integration request:
+
+<pre>Tôi phê duyệt merge PR #43 (nhánh feat/pa5-phuc, head 991ca854f1144836c27e272367ac2d479da4fa2a, issue #39) vào main bằng merge commit (không squash) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Yêu cầu thực hiện:
+1. Kiểm tra lại trước khi merge rằng head live của PR #43 vẫn đúng 991ca854f1144836c27e272367ac2d479da4fa2a và các check CI đều xanh. Không bật branch protection cho main và không mở rộng checks/pa4-foundation.mjs sang client/package-lock.json; để lại ghi chú review ngắn gọn trên PR #43 trả lời 2 câu hỏi của Phúc rồi thực hiện merge commit vào main.
+2. Xác minh main trên origin sau merge, kiểm tra CI trên main, đồng bộ main local với origin/main và cập nhật nhánh feat/pa5-huy (đang ở 52e0f17) cho phù hợp mà không mất lịch sử commit.
+3. Tích hợp bằng chứng #39 vào các file thuộc quyền ghi của Huy trên feat/pa5-huy:
+   - Cập nhật HARNESS.md: bổ sung 7 synthetic controls (L1, L2, F1, E1, E2, E3, B1), link checks/pa5-ci-evidence.md và checks/ci-runs.png, phạm vi server/client lock audit (179 vs 54 package với fsevents optional), thực trạng main chưa bật branch protection, thống kê run PA4/PA5 chính xác (gồm #51-#55 của Huy, #56-#57 lúc chụp ảnh tại 3b9402c và #58-#59 tại 991ca85), và ghi chú MSYS_NO_PATHCONV=1 trên Windows Git Bash.
+   - Tích 4 checkbox của Phúc trong PA5_Todo.md, cập nhật bằng chứng tiêu chí 2 trong SELF_ASSESSMENT_REPORT.md (giữ Pending), và nối nguyên văn các prompt/follow-up + log PA5 ngày 2026-12-06 của Phúc vào brief.md và AI-LOG.md (kèm ghi chú làm rõ câu "Not committed yet" ở docs/ai-logs/phuc.md:224 đã được commit ở acebfa6/991ca85).
+4. Dừng trước khi commit/push các thay đổi mới trên feat/pa5-huy để báo cáo diff và xin phê duyệt commit/push riêng từ Huy.</pre>
+
+
+<a id="pa5-huy-pr43-checkpoint-approval"></a>
+
+#### 7 December 2026 — Huy, approve PR #43 integration commits, push and issue #39 closure (#39, #40)
+
+<pre>Tôi đã kiểm tra diff 7 file tích hợp #39 trên nhánh feat/pa5-huy (hiện đang ở commit merge cục bộ 45a2ed41a993e1e29c99e592065a7806f6f19753) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Tôi phê duyệt:
+1. Kiểm tra lại git status và diff (không có file ngoài 7 file Huy-owned), tạo 2 commit riêng biệt trên feat/pa5-huy (không Co-Authored-By, không squash):
+   - Commit 1: cập nhật dossier và checklist (HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md).
+   - Commit 2: cập nhật sổ prompt/log gốc và của Huy (brief.md, AI-LOG.md, docs/ai-prompts/huy.md, docs/ai-logs/huy.md).
+2. Push nhánh feat/pa5-huy lên origin (cập nhật Draft PR #42, vẫn giữ trạng thái Draft) và theo dõi CI đến khi hoàn tất.
+3. Đóng issue #39 trên GitHub với ghi chú tham chiếu PR #43, merge commit 30e857163bcb69c572963a5ae765f3aefadb25e1 và main CI run 47728297597.
+4. Báo cáo các SHA mới, kết quả CI trên feat/pa5-huy và trạng thái issue #38.</pre>
+
+
+<a id="pa5-hoc-execution"></a>
+
+#### 7 December 2026 — Hoc, execute the PA5 test gates and incident audit (#38)
+
+From [Học’s personal prompt register](docs/ai-prompts/hoc.md#issue-38--pa5-execution-request--2026-12-07) (`feat/pa5-hoc`, base `30e857163bcb69c572963a5ae765f3aefadb25e1`, head `48d3e6992383f26621fd843a9858cf7cbaf8dd24`, merged via [PR #44](https://github.com/ThaiQuangHuy2906/clubflow/pull/44)). Provenance: Học composed the Vietnamese execution request below referencing issue #38, `PA5_Todo.md` and `Hoc — Complete PA5 Execution Prompt` in `brief.md` rather than pasting the prepared English block verbatim. PR #44 and its CI runs (`#63`, `#64`) were published after the recorded local commit approval (`Duyệt commit local`).
+
+Initial request:
+
+<pre>Thực hiện phần PA5 #38 của Lê Nguyễn Quốc Học (24127044, GitHub KoKoNutKing) trong ClubFlow. Kiểm chứng các bộ test, chạy lại phiên bản đầu tiên của các test, xác minh các lỗi thực tế của trợ lý và chuẩn bị PR có bằng chứng để Huy review. Hoàn thành các bước được phép và tiếp tục phần việc độc lập nếu đang chờ duyệt.
+
+1. Xác minh checkout và phạm vi
+
+Làm việc tại D:\Projects\School Project\clubflow. Thực hiện kiểm tra Git và đồng bộ metadata theo AGENTS.md trước khi thay đổi Git và sau khi chuyển nhánh. Đọc issue https://github.com/ThaiQuangHuy2906/clubflow/issues/38, mục “Học · tests and self-review · #38” trong PA5_Todo.md và mục “Hoc — Complete PA5 Execution Prompt” trong brief.md. Dùng các tài liệu này để đối chiếu tiêu chí 2, 3, 4 và 6.
+
+Lần kiểm tra trước, main và origin/main cùng ở 30e8571, đã có setup PA5 và phần CI của Phúc. Checkout chính đang ở pa3/hoc-applications với 6 file sửa dở. Xác minh lại trạng thái thực tế, Git author, `gh api user`, nhánh và PR hiện có. Giữ nguyên phần PA3 đang làm dở. Chỉ tạo hoặc tiếp tục feat/pa5-hoc khi có checkout sạch phù hợp. Nếu cần thao tác với thay đổi PA3 hoặc tạo thư mục/bản sao mới, xin phép cho thao tác cụ thể và tiếp tục các bước đọc, kiểm kê trong lúc chờ.
+
+2. Phân công việc có thể chạy song song
+
+Được phép gọi subagent, bao gồm Kiro Worker. Giao việc đọc và xác minh theo hai hướng độc lập nếu môi trường hỗ trợ:
+
+- Một subagent kiểm kê test, fixture, TAP reporter và cấu hình CI. Yêu cầu trả bảng R1–R8/S1–S5 với tên test, đường dẫn, tình huống được phép và bị từ chối, cùng các điểm thiếu bằng chứng.
+- Dùng skill `kiro-worker` để giao Kiro truy vết lịch sử R6 và các đầu mối lỗi thực tế từ review PA3 PR #4 hoặc CI PA4. Yêu cầu trả SHA, file/diff hoặc permalink, kết quả quan sát ban đầu và các mắt xích chưa xác minh được.
+
+Giới hạn các worker ở chế độ chỉ đọc. Agent chính tự đối chiếu các phát hiện, chạy các kiểm tra cần thiết và chịu trách nhiệm về báo cáo cuối. Nếu worker không khả dụng, tiếp tục trực tiếp.
+
+3. Chạy test và lưu bằng chứng
+
+Dùng Node 22.23.5, PostgreSQL 17 với DB kiểm thử riêng và khóa ký cục bộ. Theo BACKEND.md, chạy `npm ci --ignore-scripts` và `npm test` trong `server/`. Từ root chạy `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`. Đối chiếu lệnh, thư mục và phạm vi với CI. Ghi SHA, phiên bản, cwd, lệnh, exit code, số pass/fail/skip và đầu ra liên quan. Ghi rõ check nào là Node test, browser check hoặc kiểm tra thủ công.
+
+Trong bản sao dùng một lần đã được phép, chạy lại nội dung nguyên bản của các test từ commit đầu tiên trên code ứng viên, với fixture và dependencies hiện tại. Đối chiếu với suite hiện tại. Truy vết R6 qua 83e23c4, 3b850f2 và 28d405c, rồi kiểm tra riêng các giới hạn của R3/S1/S3. Giữ nguyên assertions. Nếu thiếu bằng chứng RED lịch sử, có thể dùng một thử nghiệm có kiểm soát trong bản sao đã duyệt, ghi rõ kết quả nonzero và lần chạy lại exit 0 sau khi khôi phục.
+
+4. Xác minh lỗi và xử lý phát hiện
+
+Tìm ít nhất 3 lỗi thực tế của trợ lý qua ít nhất 2 milestone, trong đó ít nhất 1 lỗi ban đầu do kiểm tra tự động phát hiện. Với mỗi lỗi, trích đầu ra hoặc log gốc, nơi phát hiện, triệu chứng, commit sửa, kết quả kiểm chứng và quy tắc liên quan hoặc lý do không cần thêm quy tắc. Có thể bắt đầu từ review PA3 PR #4 và các lần chạy CI PA4. Ghi rõ mục nào thiếu bằng chứng. Các thử nghiệm có kiểm soát và RED dự kiến trong quy trình test-first không được tính là lỗi thực tế của trợ lý.
+
+Chỉ sửa lỗi test/harness đã xác minh trong phạm vi ghi của Học ở issue #38. Nếu cần sửa, dùng quy trình RED/GREEN theo AGENTS.md và chạy lại kiểm tra liên quan. Với lỗi sản phẩm, cấu hình hoặc contract, gửi Huy vị trí, hành vi mong đợi và bằng chứng tái hiện, rồi tiếp tục phần việc độc lập.
+
+5. Bàn giao
+
+Viết `checks/pa5-test-evidence.md` bằng tiếng Anh, gồm bảng test, kết quả chạy bản gốc, bảng lỗi thực tế và các giới hạn còn lại. Lưu nguyên văn prompt và follow-up thực tế trong `docs/ai-prompts/hoc.md`. Ghi kết quả thực tế trong `docs/ai-logs/hoc.md` theo các trường Tool, Asked for, Kept, Changed và Rejected. Kiểm tra toàn bộ diff, file mới, staged diff, `git diff -- server/test` và `git diff -- docs/api mock` trước bàn giao.
+
+Xin duyệt riêng theo AGENTS.md trước khi commit, push hoặc mở PR. Sau khi có phép, mở PR từ feat/pa5-hoc vào main, ghi `Refs #38`, đính kèm SHA đã test, lệnh và kết quả, ngoại lệ khi chạy test gốc, bảng lỗi và giới hạn còn lại. Kiểm tra CI trên đúng head và xử lý phản hồi của Huy. Huy duyệt và merge. Khi báo cáo, nêu rõ bằng chứng đã xác minh và, nếu còn chờ, quyết định cụ thể cần để tiếp tục.</pre>
+
+Worktree approval:
+
+<pre>pull main về chưa, sao lại sửa dở ? Được phép tạo worktree nhưng phải dọn dẹp sạch sau khi xong việc</pre>
+
+Local evidence commit approval:
+
+<pre>Duyệt commit local</pre>
+
+
+<a id="pa5-huy-pr44-review-and-merge"></a>
+
+#### 7 December 2026 — Huy, review PR #44 and approve ready-for-review and merge (#38, #40)
+
+Independent review request for [PR #44](https://github.com/ThaiQuangHuy2906/clubflow/pull/44):
+
+<pre>Học đã mở PR rồi, lên kiểm tra đi.</pre>
+
+Explicit ready-for-review, exact-head merge and dossier integration approval:
+
+<pre>Tôi xác nhận PR #44 (nhánh feat/pa5-hoc, head 48d3e6992383f26621fd843a9858cf7cbaf8dd24, issue #38) đã chốt để tích hợp và tôi phê duyệt chuyển PR #44 sang Ready for review rồi merge vào main bằng merge commit (không squash) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Yêu cầu thực hiện:
+1. Xác minh lại head live của PR #44 vẫn đúng 48d3e6992383f26621fd843a9858cf7cbaf8dd24 và các check CI đều xanh. Chuyển PR #44 từ Draft sang Ready for review, gửi review phê duyệt ngắn gọn bằng tiếng Anh, thực hiện merge commit vào main (không xóa nhánh feat/pa5-hoc) và theo dõi CI trên main đến khi hoàn tất.
+2. Đóng issue #38 với comment tham chiếu PR #44 (head 48d3e699), merge commit SHA trên main và link main CI run thành công.
+3. Đồng bộ main local với origin/main và merge main vào feat/pa5-huy (hiện ở 07a53dd) bằng merge commit không viết lại lịch sử.
+4. Tích hợp đầy đủ bằng chứng #38 (cùng bản ghi phê duyệt commit/push/đóng #39 lúc 08:30 ngày 2026-12-07 và CI #61/#62 của 07a53dd) vào 7 file thuộc quyền ghi của Huy trên feat/pa5-huy: HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md (giữ Pending cho tới bước chấm điểm sau khi chạy kiểm chứng ứng viên tích hợp), brief.md, AI-LOG.md, docs/ai-prompts/huy.md và docs/ai-logs/huy.md.
+5. Tự kiểm tra diff, ranh giới file, liên kết nội bộ và SHA; dừng trước khi commit/push phần cập nhật tài liệu mới trên feat/pa5-huy để báo cáo diff và chuẩn bị bước kiểm chứng ứng viên tích hợp cuối.</pre>
+
+
+<a id="pa5-huy-candidate-verification-approval"></a>
+
+#### 7 December 2026 — Huy, approve #38 integration checkpoint and integrated candidate verification (#40)
+
+<pre>Tôi đã kiểm tra diff 7 file tích hợp #38 trên nhánh feat/pa5-huy (hiện ở commit merge cục bộ cc12cd2422aa0bdbd3266a23789df45220075c39) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Tôi phê duyệt 2 bước nối tiếp sau:
+1. Kiểm tra lại git status/diff đúng 7 file Huy-owned, tạo 2 commit riêng biệt trên feat/pa5-huy (không Co-Authored-By, không squash):
+   - Commit 1: cập nhật dossier và checklist (HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md).
+   - Commit 2: cập nhật sổ prompt/log gốc và của Huy (brief.md, AI-LOG.md, docs/ai-prompts/huy.md, docs/ai-logs/huy.md).
+   Push feat/pa5-huy lên origin (giữ PR #42 ở trạng thái Draft) và xác minh CI push/PR xanh trên head mới.
+2. Tôi phê duyệt tạo thư mục kiểm thử tạm .pa5-validation/candidate/ (cùng các thư mục con và cluster/DB PostgreSQL 17 cục bộ dùng riêng cho đợt kiểm tra này, không đụng vào .pa4-validation/ và gói PA4 gốc) để thực hiện mục "Verify the integrated candidate" và "Verify human control and AI evidence" trong PA5_Todo.md trên ứng viên tích hợp mới nhất:
+   - Chạy toàn bộ cổng HARNESS.md bằng Node 22.23.5 và PostgreSQL 17.12: lock audit, Prettier, ESLint, npm test (72/72), client/mock tests (14/14), npm run build trong client/ (kiểm tra digest của client/dist/ so với gói PA4), và isolated marking nếu Docker Desktop sẵn sàng (hoặc ghi rõ đối chiếu với Linux CI #65).
+   - Chạy original-test replay (xác nhận lại 70 pass / 1 fail R6), official PA4 checker đủ 2 chế độ (full + 11 file độc lập), 13 rule checks BACKEND.md, và cả 2 hành trình Chrome C1-C11 (direct seed & creation-to-release ở 360/768/1280 px, PDF bytes, restart persistence, forced 401 sign-in sau key rotation).
+   - Quét lại secret và lịch sử tất cả ref/object Git hiện có (không in giá trị), rà soát đủ 6 tiêu chí rubric PA5 để chuẩn bị bản đề xuất điểm chi tiết cho SELF_ASSESSMENT_REPORT.md.
+3. Dừng trước khi sửa điểm SELF_ASSESSMENT_REPORT.md, chuyển PR #42 sang Ready/merge vào main, tạo tag final hay đóng gói ZIP; báo cáo đầy đủ kết quả đo đạc, digest client/dist/, đề xuất điểm từng tiêu chí và các bước phê duyệt tiếp theo để Huy quyết định.</pre>
+
+
+<a id="pa5-huy-maximum-score-audit"></a>
+
+#### 7 December 2026 — Huy, reject premature 93/100 freeze and order maximum-score rubric audit (#40)
+
+<pre>I do not approve freezing the current 93/100 self-assessment yet.
+
+My target is 100/100 for PA5. Before finalizing the assessment, merging PR #42, creating the final tag or packaging the submission, perform an exhaustive, evidence-driven maximum-score audit and remediate every legitimate, actionable deficiency.
+
+Act as an exceptionally strict CSC13008 lecturer, independent software auditor, senior harness engineer, security engineer and release engineer.
+
+Your objective is to achieve the highest genuinely defensible PA5 score, ideally 100/100, through actual improvements and verifiable evidence rather than conservative assumptions, unsupported deductions or inflated claims.
+
+Do not merely revise the self-assessment score. Improve the underlying evidence and implementation wherever necessary.
+
+Do not restart PA5, recreate issues, duplicate documents or repeat completed work without a concrete verification reason.
+
+## 1. Resume from the actual integrated candidate
+
+Inspect the current local and remote repository state before making changes.
+
+The last reported checkpoint was:
+
+- PA4 submitted commit: 691898608978fc6e817303158e354474e7b4a10f
+- Integrated main: 9ef01e84097377702a781455b94ff4c132c080b9
+- feat/pa5-huy: 7728ffc437d4110f102d83de8ed717cb00d8d522
+- Draft integration PR: #42
+- Học's integrated handoff: PR #44
+- Phúc's integrated handoff: PR #43
+- Final integration and release: Issue #40
+
+Verify these references against the actual current state. Resume from the latest valid checkpoint rather than blindly assuming they remain unchanged.
+
+Preserve the exact submitted PA4 archive, commit, evidence and all historical milestone content.
+
+Read the complete official PA5 rubric from course-materials/, the official templates, AGENTS.md, HARNESS.md, PA5_Todo.md, SELF_ASSESSMENT_REPORT.md, brief.md, AI-LOG.md, member evidence, gate configurations, workflow runs, PR reviews and relevant historical commits.
+
+Treat the actual PA5 rubric as the grading authority. Do not invent additional grading requirements.
+
+## 2. Reassess all six criteria strictly against the highest rubric bands
+
+The previous proposed assessment was:
+
+C1: 14/15
+C2: 23/25
+C3: 24/25
+C4: 19/20
+C5: 9/10
+C6: 4/5
+Total: 93/100
+
+Independently challenge every proposed deduction.
+
+For each criterion, identify:
+
+- The exact official highest-band requirements.
+- Verified repository evidence satisfying each requirement.
+- Actual deficiencies supported by the rubric.
+- Unnecessary or unsupported deductions.
+- Actionable improvements.
+- Irreversible historical limitations.
+- The maximum defensible score after remediation.
+
+Distinguish mandatory rubric requirements from optional best practices.
+
+Do not deduct points merely because the repository lacks an optional tool, configuration, workflow or practice that the rubric does not require.
+
+Do not award full marks merely because the highest-band requirements appear broadly satisfied. Verify the concrete evidence and explain any residual grading uncertainty.
+
+## 3. Maximize C1 — Rules file and its changes (15/15)
+
+Audit the complete AGENTS.md history since its creation, including every substantive revision and relevant merge.
+
+Verify that the current rules are concise enough to read in two minutes, product-specific, actionable and consistent with the actual stack, commands, conventions and never list.
+
+Inspect whether historical sections make the active rules unnecessarily long or ambiguous.
+
+If necessary, make AGENTS.md more concise while preserving previous submitted content through immutable Git history and appropriate references. Do not delete historical evidence or alter submitted snapshots.
+
+Verify that all documented commands exist and match HARNESS.md and CI.
+
+Ensure the timeline records every actual change, its date, commit, changed rule and genuine reason.
+
+Identify at least two concrete rule lines traceable to authentic incidents or AI-LOG entries.
+
+The rubric permits rule changes traceable to AI-LOG entries; do not impose an additional requirement that both originate from production code defects.
+
+Where actual current findings justify a new or refined rule, implement the improvement, record the real reason and preserve it in a separate genuine rules-file commit.
+
+Do not invent an incident or add a meaningless rule merely to increase the historical change count.
+
+Target: 15/15 with exact supporting evidence.
+
+## 4. Maximize C2 — Gates that run and can fail (25/25)
+
+Audit the actual seven documented gates and their configuration, commands, runtime prerequisites, historical origins and failure evidence.
+
+Verify that formatter, linter and tests each run with a reproducible documented command from a fresh checkout and that CI executes the same commands on every push.
+
+Check actual GitHub Actions workflow configuration and run logs.
+
+The previous assessment deducted points because formatting and linting cover server/ only, no project pre-commit hook exists and CI began during PA4.
+
+Reassess those deductions against the actual rubric.
+
+Do not treat frontend-wide linting, a pre-commit hook, TypeScript, branch protection or CI dating back to PA2 as mandatory unless the official rubric explicitly requires them.
+
+PA4 and PA5 are distinct milestones. Verify whether the existing genuine Actions screenshot already satisfies the requirement to show runs from more than one milestone, including a RED run followed by its correction.
+
+For each documented gate:
+
+- Verify its exact command and working directory.
+- Verify its originating commit.
+- Verify a genuine historical failure or accurately labelled controlled failure demonstration.
+- Verify that the failure is meaningful and produces a nonzero exit.
+- Verify restoration to the correct GREEN state.
+- Verify that no configuration, assertion or gate was weakened.
+
+Check whether any existing local-only controlled failure evidence needs stronger reproducibility or explicit supporting commands.
+
+Where needed, perform minimal genuine gate-sensitivity demonstrations in an approved isolated environment or clearly labelled verification branch. Never contaminate the release candidate or misrepresent a deliberate experiment as a historical assistant mistake.
+
+Inspect the original test assertions and the documented R6 original-oracle exception. Verify that the corrected oracle follows the contract and was committed before implementation.
+
+Do not modify production behavior to satisfy a historically incorrect assertion.
+
+PA4-specific historical test-first limitations must not automatically become PA5 deductions unless they actually violate PA5 gate-integrity or history requirements.
+
+Ensure checks/gates-final.txt will be produced from actual execution of every documented gate on the exact final tag.
+
+The local Windows environment reportedly lacks Docker. Use genuine Linux CI evidence where appropriate, but ensure the final Linux marking gate is executed against the exact final tagged commit using an actual Linux runner or equivalent environment. Do not substitute an older candidate run or fabricate local output.
+
+Target: 25/25 with genuine gate failure, recovery and reproducibility evidence.
+
+## 5. Maximize C3 — Self-review (25/25)
+
+Independently verify all existing historical assistant incidents.
+
+Start with:
+
+- PA2 incorrect Schedule Edit targets: 63cda2d.
+- PA3 filtered pagination defect: ecb1040.
+- PA4 isolated Docker marking failure: 39e9dd4 -> 15cd992.
+- PA4 missing Blob/FormData bindings: 4eee599 -> ba1b588.
+- Additional genuine stale-publication and R6 oracle incidents where supported.
+
+For each incident, inspect actual original code, detection evidence, logs, PR reviews, fixing diff and verification results.
+
+Ensure at least three genuine incidents span at least two milestones and at least one was originally detected by an automated gate.
+
+Prefer the strongest independently verifiable incidents over a longer collection of weak or overlapping claims.
+
+For each selected incident, identify:
+
+- What the assistant actually produced.
+- Why it was incorrect.
+- Which actual check caught it.
+- The genuine repair.
+- The exact fixing commit.
+- The resulting rule change, or a concrete reason an existing rule already covered the failure.
+
+The rubric explicitly permits an explanation of why no new rule was needed.
+
+Do not deduct points merely because an existing effective rule made an additional rule unnecessary.
+
+Do not classify planned tests-first RED runs or controlled mutation experiments as unintended assistant mistakes.
+
+Investigate any genuine PA5 assistant mistakes already recorded, including actual tool, evidence, environment or release-verification mistakes. Include them only when they constitute relevant, independently verifiable harness incidents.
+
+Strengthen weak explanations, broken references or ambiguous attribution without fabricating missing historical evidence.
+
+Target: 25/25.
+
+## 6. Maximize C4 — AI-LOG.md for the whole project (20/20)
+
+Verify the exact immutable prefixes of AI-LOG.md against the submitted PA2, PA3 and PA4 snapshots.
+
+Confirm that all previous entries remain unchanged.
+
+Audit the complete AI-LOG history and personal member records:
+
+docs/ai-prompts/huy.md
+docs/ai-prompts/hoc.md
+docs/ai-prompts/phuc.md
+
+docs/ai-logs/huy.md
+docs/ai-logs/hoc.md
+docs/ai-logs/phuc.md
+
+Verify chronological growth, actual member contributions, real prompts, tool names, Kept, Changed, Rejected, test evidence, corrections and commit references.
+
+Reproduce the marker's sampling process using several entries across all three members and multiple milestones.
+
+Identify any missing genuine PA5 task entries and complete them using only actual available prompts, outputs and observed evidence.
+
+Where an earlier entry needs clarification, append a new dated correction or clarification. Never edit or retroactively reconstruct the original entry.
+
+Verify that actual human approvals are not confused with assistant-generated proposals.
+
+Keep AI-LOG updates in separate meaningful commits.
+
+Ensure this actual maximum-score audit request and its genuine outcomes are recorded in the appropriate prompt and log files, brief.md and root AI-LOG.md.
+
+Do not automatically deduct points for historical grouping if the actual rubric's highest-band requirements remain demonstrably satisfied. However, disclose any genuine incompleteness or lack of contemporaneous evidence.
+
+Target: 20/20.
+
+## 7. Maximize C5 — Human gates (10/10)
+
+Audit actual human-controlled operations, irreversible actions, approval checkpoints and retained human work.
+
+Verify who performed each action and where it is recorded.
+
+Inspect actual approvals for integration, database reset, release decisions, score selection, tag creation and submission.
+
+Distinguish a documented rule, a genuine human approval and an operation personally performed by a human.
+
+Do not claim that an assistant operation was performed personally by a team member.
+
+Verify at least one genuine task retained by the team rather than delegated, with the corresponding Tool: none or Rejected evidence and a concrete reason.
+
+Review the existing PA2 validator-upload and score-selection records.
+
+If the existing evidence is insufficient, identify a meaningful current verification or release decision that I should genuinely perform myself. Give me the exact action and acceptance condition. Record it only after I actually perform and confirm it.
+
+Reassess the deduction for missing GitHub branch protection. The rubric permits evidence through rules, commit authorship, actual approvals, hooks or CI settings; branch protection is not automatically mandatory.
+
+Do not change repository protection settings without my explicit approval.
+
+Review server/.env.example and all other environment examples.
+
+Distinguish non-sensitive deterministic marking configuration, placeholders, synthetic local credentials and genuine secrets.
+
+Ensure sensitive configuration uses safe placeholders or empty values, while preserving required non-secret marking defaults and reproducible startup behavior.
+
+Repeat the redacted secret and prohibited-path audit across all relevant local and remote refs, reachable history and final submission inputs.
+
+Never expose detected secret values in logs, documentation or chat.
+
+Target: 10/10.
+
+## 8. Maximize C6 — Harness commit history (5/5)
+
+Perform an independent path-specific Git history audit for:
+
+- AGENTS.md
+- AI-LOG.md
+- Formatter configuration
+- Linter configuration
+- Test runner configuration
+- Gate scripts
+- CI workflow
+- Relevant test files
+- Historical milestone evidence
+
+Inspect the exact chronology, author identities, commit messages and scope of each relevant change.
+
+Investigate mixed commits 599f028 and 7a3a08e and any other potential history deficiencies.
+
+Determine whether the full history satisfies the highest rubric band or whether earlier mixed commits genuinely prevent a defensible 5/5 claim.
+
+Preserve all existing Git history.
+
+Never rewrite, rebase, backdate, split, replace or fabricate historical commits to improve the score.
+
+Never manufacture new empty commits or meaningless changes to create an appearance of better historical discipline.
+
+For all genuine remaining PA5 improvements, use separate meaningful commits for distinct rules, gate, documentation and AI-log changes, with accurate authorship and explanations.
+
+If an irreversible historical limitation remains, state its exact rubric consequence. Do not attempt to conceal it.
+
+Target: 5/5 only if supported by the actual history.
+
+## 9. Remediate every legitimate remaining deficiency
+
+Do not stop after producing an audit report.
+
+Implement every safe, authorized and materially useful improvement identified by the six-criterion audit.
+
+Keep the existing working architecture, PA4 behavior, API contract and verified product scope.
+
+Avoid unnecessary refactoring or additional dependencies.
+
+For a genuine product defect, follow the existing tests-first procedure: meaningful RED with a positive control, separately approved test commit, minimal implementation, unchanged GREEN and regression verification.
+
+For a genuine harness defect, preserve the original evidence, correct the gate without weakening it and verify meaningful failure and successful recovery.
+
+Pay particular attention to the previously reported transient HTTP 401 failures. Investigate them only where justified by reproducible evidence. Do not invent a root cause, weaken JWT verification or change test expectations merely to obtain GREEN.
+
+Preserve the documented historical R6 oracle exception transparently.
+
+Continue using Issue #40 and PR #42 unless the actual repository state or a genuine scope boundary requires a different authorized path.
+
+Do not create duplicate issues or redo merged member handoffs.
+
+Update existing documents rather than creating redundant reports.
+
+Use PA5_Todo.md as the single authoritative checklist.
+
+## 10. Complete reproducible final-build preparation
+
+Verify and preserve the exact PA4 archive hash.
+
+Resolve the known Windows LF/CRLF client build discrepancy using the smallest legitimate reproducibility correction.
+
+Review client/.gitignore, source line endings and the existing decision to freeze client/dist/ in the final Git tree.
+
+Rebuild using the verified Node version and committed lockfiles.
+
+Verify the expected HTML, JavaScript and CSS digests. If a legitimate approved product correction changes the build, document the new digests and reason rather than forcing equality with the old PA4 build.
+
+Run the relevant regression suite on the resulting integrated candidate, including:
+
+- All documented harness gates.
+- Current backend HTTP and security tests.
+- Client and mock regression tests.
+- Official contract checker in full and per-file modes.
+- R1–R8 and S1–S5 rule checks.
+- Both real-API browser journeys.
+- Authorized CV upload/download.
+- Persistence after restart.
+- JWT secret rotation and frontend 401 behavior.
+- Offline runtime and the isolated Linux marking profile.
+- Git integrity and secret audit.
+
+Use previous verified results where the exact relevant inputs remain unchanged, but rerun affected checks after every material correction.
+
+Do not report previously observed test counts as new execution results.
+
+Keep the final tag and archive procedure consistent with the PA5 rubric.
+
+The actual gates-final.txt must come from execution on the exact final tagged commit. Handle it as a generated release artifact included in the submission archive without creating a circular commit-hash dependency or silently moving the final tag.
+
+Verify the real Actions screenshot, all required files, the self-contained .git directory, final build and reproducible gate commands before release.
+
+## 11. Recalculate the maximum defensible self-assessment
+
+After remediation and verification, independently grade the repository again against the actual PA5 rubric.
+
+Do not reuse the previous 93/100 recommendation without reassessment.
+
+Do not automatically choose 100/100 merely because that is my target.
+
+Do not apply arbitrary precautionary deductions unrelated to the rubric.
+
+For each criterion, present:
+
+- Maximum points.
+- Previous proposed score.
+- Newly supported score.
+- Exact highest-band requirement.
+- Concrete evidence.
+- Remaining limitation, if any.
+- Reason any full score cannot be defended.
+
+Distinguish the current verified candidate score from the projected final submission score that depends on final-tag replay and archive verification.
+
+Calculate the total correctly.
+
+If 100/100 is genuinely defensible, recommend 100/100.
+
+If any criterion cannot legitimately receive full marks, identify the precise reason, whether it can still be improved, and the highest defensible total.
+
+Do not finalize the numerical claim in SELF_ASSESSMENT_REPORT.md or the ZIP filename until I explicitly approve the recalculated score.
+
+Preserve the previous PA2, PA3 and PA4 assessments.
+
+## 12. Execution authority and stopping conditions
+
+Proceed with the actual audit and authorized local remediation now.
+
+Follow AGENTS.md and existing file ownership, scope and human approval requirements.
+
+Do not perform unauthorized commits, pushes, merges, destructive operations, remote protection changes, final tagging, packaging or official submission.
+
+Prepare exact diffs and group approval requests coherently while preserving distinct meaningful commits and genuine tests-first checkpoints.
+
+Do not request unnecessary routine clarification. Continue all independent work within the authorized scope.
+
+Record every genuine action, finding, correction, verification result and unresolved blocker in the existing PA5 evidence structure.
+
+Do not prematurely declare completion.
+
+Before finishing, conduct a second independent review as a strict marker who has never seen the project.
+
+Challenge every full-score claim against the rubric, actual repository state, original evidence and reproducibility.
+
+Resolve every remaining legitimate actionable deficiency within the authorized scope.
+
+Your final response must be in Vietnamese and contain:
+
+1. Verified repository and PR state.
+2. Unsupported deductions removed from the previous 93/100 assessment.
+3. Actual deficiencies discovered.
+4. Actual improvements implemented.
+5. Verification commands and real results.
+6. A six-criterion before/after score table.
+7. Exact evidence supporting each proposed score.
+8. Irreversible historical limitations.
+9. Maximum defensible total out of 100.
+10. Remaining human actions or approvals.
+11. The exact next release action.
+
+If the target of 100/100 cannot be legitimately achieved, explain precisely why instead of fabricating evidence or lowering the standard.
+
+My objective is the strongest possible actual submission, not merely a document claiming 100/100.
+
+Execute the audit and remediation. Do not return only another plan.</pre>
+
+<a id="pa5-huy-99-approval"></a>
+
+#### 7 December 2026 — Huy, approve projected 99/100 assessment, separated commits and PR #42 merge (#40)
+
+<pre>Tôi phê duyệt mức tự đánh giá PA5 dự kiến là 99/100:
+
+- C1 — Rules file: 15/15.
+- C2 — Gates: 25/25.
+- C3 — Self-review: 25/25.
+- C4 — AI-LOG.md: 20/20.
+- C5 — Human gates: 10/10.
+- C6 — Commit history: 4/5.
+
+Tên ZIP dự kiến: 24127044-24127177-24127505_99.zip.
+
+Repository: https://github.com/ThaiQuangHuy2906/clubflow
+
+Tiếp tục trực tiếp từ checkpoint Maximum Score Audit vừa hoàn thành. Không kiểm toán lại toàn bộ dự án, không setup lại PA5, không tạo Issue mới và không thực hiện thêm những cải tiến không cần thiết.
+
+Mục tiêu hiện tại là hoàn thiện ứng viên release, bảo toàn toàn bộ bằng chứng, tích hợp PR #42 và đưa main về trạng thái sẵn sàng tạo tag final.
+
+## 1. Xác minh checkpoint
+
+Kiểm tra trạng thái thực tế của local và remote, nhánh feat/pa5-huy, main, PR #42, Issue #40, Git identity, working tree và toàn bộ diff chưa commit.
+
+Checkpoint được báo cáo gần nhất:
+
+- feat/pa5-huy: 7728ffc437d4110f102d83de8ed717cb00d8d522
+- main: 9ef01e84097377702a781455b94ff4c132c080b9
+
+Xác minh các thay đổi đúng phạm vi sở hữu của Huy.
+
+Bảo toàn tuyệt đối ZIP PA4 đã nộp, các snapshot PA2–PA4 và lịch sử Git.
+
+## 2. Hoàn thiện ứng viên 99/100
+
+Cập nhật SELF_ASSESSMENT_REPORT.md theo mức điểm đã phê duyệt, có đầy đủ bằng chứng cho từng tiêu chí, tổng điểm chính xác và giới hạn lịch sử của C6.
+
+Mức 99/100 là mức tự đánh giá dự kiến của bản nộp sau khi hoàn thành mọi kiểm chứng release, không phải kết quả chấm chính thức.
+
+Giữ nguyên nội dung các báo cáo PA2, PA3 và PA4.
+
+Hoàn thiện các thay đổi đã thực hiện trong vòng Maximum Score Audit.
+
+Kiểm tra:
+
+- AGENTS.md ngắn gọn, đầy đủ và đồng bộ với HARNESS.md.
+- Tất cả liên kết, anchor và SHA đều hợp lệ.
+- HARNESS.md có đầy đủ bảy phần chính thức.
+- Các biến môi trường nhạy cảm hoặc phụ thuộc môi trường được để trống hoặc sử dụng placeholder phù hợp; các mặc định phi bí mật cần thiết phải được giải thích và nhất quán với hướng dẫn chạy.
+- Cả ba digest của client/dist/ tái lập chính xác trên checkout sạch.
+- Git không tự chuyển đổi line endings khiến các file dist đã đóng băng khác byte khi checkout.
+- AI-LOG.md giữ nguyên tuyệt đối các prefix PA2–PA4.
+- Không có secrets, course-materials/, uploaded files hoặc validation artifacts bị đưa vào Git.
+
+Không sửa backend, business rules, API contract hoặc các test assertions nếu không phát hiện lỗi thực tế cần khắc phục.
+
+## 3. Commit theo từng phần độc lập của harness
+
+Tôi phê duyệt việc tạo các commit cần thiết trên feat/pa5-huy trong phạm vi đã kiểm tra.
+
+Không ép số lượng commit cố định. Tách theo bản chất thay đổi để đáp ứng tốt nhất tiêu chí C6.
+
+Tách riêng các nhóm thay đổi hợp lý:
+
+- AGENTS.md.
+- Environment configuration.
+- Build reproducibility và frozen client/dist/.
+- HARNESS.md, PA5_Todo.md và self-assessment.
+- Root AI-LOG.md.
+- Actual prompt records và personal AI evidence.
+
+Sau khi commit AGENTS.md, bổ sung đúng SHA thực tế vào Rules file timeline trong HARNESS.md.
+
+Mỗi commit phải có nội dung thực chất, đúng tác giả và thông điệp tiếng Anh giải thích thay đổi.
+
+Không squash, rebase, force-push, backdate, rewrite lịch sử hoặc tạo commit giả.
+
+Ghi nhận prompt phê duyệt này nguyên văn và kết quả thực tế vào đúng hệ thống AI evidence hiện có.
+
+Không đánh dấu hoàn thành những công việc chưa thực hiện.
+
+## 4. Push, kiểm tra CI và merge PR #42
+
+Tôi phê duyệt push feat/pa5-huy lên origin và chuyển PR #42 sang Ready for review.
+
+Xác minh toàn bộ CI checks trên đúng head mới, bao gồm cả verify và marking.
+
+Nếu có lỗi, giữ nguyên bằng chứng RED, điều tra nguyên nhân và xử lý hợp lệ theo AGENTS.md. Không làm yếu gates hoặc thay đổi kỳ vọng chỉ để CI xanh.
+
+Không tự approve PR bằng chính tài khoản tác giả. Ghi nhận phê duyệt thực tế của Huy bằng hình thức hợp lệ hoặc sử dụng review thực tế từ thành viên khác nếu cần.
+
+Tôi phê duyệt merge PR #42 bằng merge commit, không squash, với điều kiện:
+
+- Toàn bộ diff đúng phạm vi được phê duyệt.
+- Exact PR head được xác minh.
+- Tất cả required checks đều GREEN.
+- Không có unresolved blocker hoặc unexpected change.
+- Không có merge conflict chưa được review.
+- Các điều kiện freeze và assessment thực sự được đáp ứng.
+
+Sử dụng exact-head protection khi merge.
+
+Đồng bộ local main với origin/main và kiểm tra CI mới trên đúng merge commit.
+
+Giữ nguyên nhánh feat/pa5-huy và toàn bộ lịch sử.
+
+## 5. Chuẩn bị giai đoạn release cuối
+
+Sau khi main được tích hợp thành công và toàn bộ CI checks xanh, xác định chính xác:
+
+- Main SHA sẽ được gắn tag final.
+- Toàn bộ dist digests.
+- Trạng thái required submission artifacts.
+- Phương án chạy đủ bảy gates trên exact final commit.
+- Phương án lấy Linux marking output từ đúng commit được tag final, ưu tiên một CI run trực tiếp trên tag final.
+- Phương án sinh checks/gates-final.txt từ kết quả thực tế mà không tạo circular commit dependency.
+- Quy trình đóng gói và kiểm chứng độc lập ZIP.
+- Các checkpoint phê duyệt còn lại.
+
+Chưa tạo tag final, chưa push tag, chưa đóng gói ZIP và chưa đóng Issue #40.
+
+Dừng tại checkpoint main đã tích hợp và CI GREEN.
+
+## 6. Báo cáo kết quả
+
+Báo cáo bằng tiếng Việt, ngắn gọn và chính xác:
+
+1. Các thay đổi thực tế.
+2. Danh sách commit và SHA.
+3. Trạng thái PR #42.
+4. Exact main SHA sau merge.
+5. CI run URLs và kết quả thực tế.
+6. Điểm tự đánh giá dự kiến 99/100 và mọi giới hạn còn lại.
+7. Trạng thái checklist PA5.
+8. Những yêu cầu release chưa hoàn thành.
+9. Một prompt phê duyệt cuối cùng, điền sẵn exact SHA, để tôi thực hiện toàn bộ bước tag final, fresh-copy verification, gates-final.txt, packaging và independent extraction verification.
+
+Không yêu cầu tôi tự điền placeholder hoặc ghép nhiều prompt.
+
+Không tuyên bố bản nộp đã hoàn thành khi chưa kiểm chứng tag final và ZIP thực tế.
+
+Thực hiện công việc ngay, không chỉ trả về kế hoạch.</pre>

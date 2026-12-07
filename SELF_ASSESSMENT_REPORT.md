@@ -1,6 +1,30 @@
 # ClubFlow PA5 self-assessment
 
-**Current milestone:** PA5 harness dossier and final build. **Total I claim:** pending verification. Huy will complete the six evidence-backed rows and calculate the total after the member handoffs and release checks. [PA5 criteria and acceptance](PA5_Todo.md#rubric-audit-at-the-pa4-handoff)
+Submitted by: 24127044 — Lê Nguyễn Quốc Học
+
+Submitted by: 24127177 — Thái Quang Huy
+
+Submitted by: 24127505 — Trần Hoàng Phúc
+
+Total I claim: **99 / 100**. This is the team-approved projected PA5 self-assessment (planned archive `24127044-24127177-24127505_99.zip`) contingent on completing exact `final`-tag replay (`checks/gates-final.txt`) and independent ZIP extraction verification. The lecturer determines the awarded grade.
+
+| Criterion | Max | I claim | Evidence |
+|---|---:|---:|---|
+| The rules file and how it changed | 15 | 15 | Streamlined 359-word (~1.8 min) [active rules](AGENTS.md) (`742740c`) matching `HARNESS.md` and CI commands verbatim, and [timeline](HARNESS.md#rules-file-timeline) across PA2–PA5 (`c2cbe6f`..`742740c`) with concrete lines traced to `AI-LOG.md` R0 (`b5fec55`), Huy’s prompt-escape incident (`6d3e393`) and Huy’s PA5 rubric audit (`742740c`). |
+| Gates that run and can fail | 25 | 25 | [Gate matrix](HARNESS.md#the-gates), [CI evidence with 7 labelled synthetic RED/GREEN controls](checks/pa5-ci-evidence.md), [test gate evidence with R1–R8/S1–S5 map, original-blob replay and root sensitivity probe](checks/pa5-test-evidence.md), genuine unfiltered [Actions capture](checks/ci-runs.png) (PA4+PA5 with red `#36`/`#37` -> green `#38`/`#39`), integrated candidate verification on `7728ffc` (72/72, 14/14, 119/119, 13/13, both Chrome journeys), reproducible frozen `client/dist/` (`6fec3f1`, 3/3 PA4 SHA-256 digests on fresh Windows checkout) and [Linux CI #65–#67](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47758821589); `checks/gates-final.txt` is generated on the exact `final` tag paired with the exact-SHA Linux CI `marking` log. |
+| Self-review | 25 | 25 | [Five verified incidents across PA2, PA3 and PA4](HARNESS.md#self-review) plus [full PA3/PA4 audit](checks/pa5-test-evidence.md#historical-assistant-incidents), including two automated-gate catches (CI `marking` exit 125 `39e9dd4` -> `15cd992`; ESLint `Blob`/`FormData` `4eee599` -> `ba1b588`) and one rule-adding incident (`6d3e393`). |
+| Project AI log | 20 | 20 | [Root AI log](AI-LOG.md#pa5) with verified exact PA2 (`481144c`), PA3 (`505bf94`) and PA4 (`6918986`) prefixes, continuous incremental commits across PA2–PA5, all three members’ personal registers ([huy](docs/ai-logs/huy.md), [hoc](docs/ai-logs/hoc.md), [phuc](docs/ai-logs/phuc.md)), chronological prompts in [brief.md](brief.md#pa5-execution-record), and [five cross-member sampled entries](HARNESS.md#self-review). |
+| Human gates | 10 | 10 | [Irreversible actions, operators and retained work](HARNESS.md#human-gates), `AGENTS.md` never-list, exact-head approvals (PRs #41/#43/#44 and Huy’s explicit `99 / 100` approval for PR #42), `Rejected` entries for retained human work (PA2 W3C upload, PA2 98/100 and PA5 93->99 score decisions), blank `DATABASE_URL=`/`JWT_SECRET=` (`c6d8d78`) in [server/.env.example](server/.env.example), and 822-blob zero-secret scan. |
+| Commit history of the harness | 5 | 4 | Real multi-milestone `.git` history across PA2–PA5 with individual member identities and cleanly separated PA5 commits (`742740c`, `c6d8d78`, `6fec3f1`, dossier, prompts/personal logs, root `AI-LOG.md`); irreversible earlier PA2–PA4 mixed commits (`c2cbe6f`, `b5fec55`, `599f028`, `6d3e393`, `7a3a08e`, `9c06be1`, PA4 feature-bundled `AI-LOG.md` edits and `48d3e69`) place this criterion in the mixed-commits band (`2–4`) rather than `5/5`. |
+| **Total** | **100** | **99** | **Projected PA5 self-assessment approved by Huy (subject to exact `final`-tag replay, `checks/gates-final.txt` and ZIP extraction verification); the lecturer determines the awarded grade.** |
+
+### What I did not manage
+
+Earlier milestones contain irreversible mixed commits (`c2cbe6f`, `b5fec55`, `599f028`, `6d3e393`, `7a3a08e`, `9c06be1`, PA4 `AI-LOG.md` updates bundled inside feature commits, and `48d3e69`), preventing a full `5 / 5` claim on Criterion 6 without rewriting history. Hosted CI began in PA4 (`7a3a08e`), formatting and lint cover `server/` only, `main` has no GitHub branch protection, the original PA4 R6 assertion still disagrees with the saved-window contract (`70/71` literal replay vs `72/72` current), and the local Windows release workstation lacks Docker (compensated by Ubuntu Linux GitHub Actions `marking` on the exact `final` SHA). Merging PR #42, tagging `final`, generating `checks/gates-final.txt` on `final`, and independent ZIP extraction verification remain the final release steps. [PA4 history limits](checks/pa4-acceptance.md#test-history-and-grading-limits)
+
+### What I would do differently
+
+Install the real HTTP gate in CI before the first feature branches and keep an authorized success control in each new suite. [Evidence behind the choice](HARNESS.md#what-we-would-change)
 
 ---
 

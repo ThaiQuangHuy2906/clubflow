@@ -1,0 +1,2 @@
+# Preserve exact frozen production build bytes across OS line-ending settings.
+client/dist/** -text
