@@ -1,39 +1,30 @@
 # ClubFlow assistant rules
 
-## Active milestone · PA5 harness dossier and final build
+<a id="pa4-backend-work"></a>
+Active rules for PA5 (harness dossier and final build) and PA6 (demo of the same build). Submitted PA2–PA4 rules stay immutable in Git (`git show 481144c:AGENTS.md`, `505bf94:AGENTS.md`, `6918986:AGENTS.md`), [PA3_PLAN.md](PA3_PLAN.md) and [PA4_Todo.md](PA4_Todo.md).
 
-Start with [PA5_Todo.md](PA5_Todo.md), your assigned GitHub issue and your single [execution prompt](brief.md#pa5-execution-brief). Use the integrated setup on `main`, your own Git identity, primary checkout and named PA5 branch. The PA5 checklist defines exclusive writable paths. Huy owns root evidence, approves integrations and merges. Resume from actual refs, PRs and evidence. Report cross-owner problems to Huy and continue independent work.
+## Stack and ownership
 
-- Use the existing React/Vite client, relative `/api`, Express on Node 22 and PostgreSQL 17. Follow [the contract](docs/api/README.md) and the cited product-owner decisions. Install from locks with `npm ci --ignore-scripts` in each package. In `server/` run `npm run format:check`, `npm run lint` and `npm test` with a dedicated test database and a random local signing key.
-- At root run `node checks/pa4-foundation.mjs` and `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`. Build with `npm run build` in `client/`. The Linux/Docker marking command is `bash checks/pa4-marking.sh`. Match these commands to CI and the final HARNESS guide.
-- Read code, callers, original tests and actual diffs. For a product correction, observe the intended HTTP/behavioral RED with a positive control, obtain approval for its separate commit, then repair and rerun unchanged GREEN. Never weaken a gate, bypass authorization, change a seed/contract to pass or change schema outside Huy’s committed SQL mechanism.
-- Keep course material, secrets, real env files, uploads and applicants’ personal data out of prompts, Git and the ZIP. Record actual interactions as they occur. Preserve past entries and failed runs. Label controlled demonstrations and verify every claimed incident against the fix and its original detector.
-- Obtain explicit human approval for new directories, commits, pushes, PR publication, merges, destructive actions, packaging and the final tag. Huy submits manually. Keep the PA4 archive and the verified PA5/PA6 build immutable.
+- React 19 + Vite 8 client using relative `/api`; Node 22.23.5 + Express 5 server; PostgreSQL 17 (`pg`), native `scrypt`, HS256 JWTs, `multer` private CV uploads, Prettier, ESLint and `node:test` (`server/test/helpers/required-tap.js`).
+- Follow [PA5_Todo.md](PA5_Todo.md), [the API contract](docs/api/README.md) and [owner decisions](BACKEND.md#product-owner-decisions). Respect exclusive writable paths. Huy owns root evidence, final `client/dist/`, integrations and merges to `main`.
 
-<details>
-<summary>Submitted PA3 and PA4 working rules</summary>
+## Commands (identical to `HARNESS.md` and `.github/workflows/pa4.yml`)
 
-# ClubFlow PA3 assistant rules
+- Install locks: `(cd server && npm ci --ignore-scripts)` and `(cd client && npm ci --ignore-scripts)`.
+- Root: `node checks/pa4-foundation.mjs` and `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`.
+- Backend (`server/`, dedicated PostgreSQL 17 DB + random `JWT_SECRET`): `npm run format:check`, `npm run lint`, `npm test`.
+- Frontend (`client/`): `npm run build`.
+- Isolated Linux/Docker marking (root): `bash checks/pa4-marking.sh` (Windows Git Bash: prefix `MSYS_NO_PATHCONV=1`).
 
-- Read [PA3_PLAN.md](PA3_PLAN.md) for owners, browser routes, shared interfaces, workflow and acceptance. The PA3 rubric governs grading and the final brief governs ClubFlow behavior. Read the relevant contract, callers and checks before editing. An invocation by ID authorizes only that task from `brief.md` after its branch, review and checkpoint gates are met.
-- Preserve PA2 history. Each member owns their feature folder and their own `docs/ai-prompts/<member>.md` and `docs/ai-logs/<member>.md`, as listed in the plan. Huy owns shared infrastructure, dependencies, `docs/api/`, `mock/` and root evidence. Only Huy merges into `main`. Route shared defects and cross-owner changes to Huy.
-- Follow contract → mock → verified scaffold → branches. Treat `docs/api/` as the API source of truth. Never invent an endpoint. Stop the dependent work and report the missing operation to Huy. Never edit `docs/api/` or `mock/` during a feature task without explicit authorization. Log approved later changes in the agreed `## Changes`.
-- Use React/Vite, React Router, the agreed feature exports, `useAuth()`, `apiRequest()`, native forms and locally bundled plain CSS. Call only documented relative `/api/` paths. Use the shared session for authenticated requests, including downloads. Add dependencies only with approval.
-- Load main-flow data, permissions, counts and state from the API. Show loading, error with Retry, empty lists and zero totals. Map validation errors to labelled fields, keep input after failure and prevent double submits. Keep private notes, CVs and results within their authorized audience.
-- Preserve semantic HTML, one h1, heading order, visible labels, keyboard navigation, readable drawers and mobile tap targets. Use feature-scoped CSS and test 360/768/1280 px. Keep the page free of clipping and horizontal scroll.
-- Before each implementation request, use a clean Git checkpoint. Afterwards inspect the actual diff, including `git diff -- docs/api mock` and staged changes. Run relevant checks before reporting completion. State exactly what ran and what remains unverified.
-- Keep submission documents in English and preserve verbatim messages. Each member stages their two evidence files with their feature. Record the exact invocation, task ID, `brief.md` revision, genuine follow-ups and actual checks. Huy consolidates root evidence after the verified baseline and approved merges. Integrate his campaign records before writing further Huy entries on `main`. Proposed library blocks receive no execution entries until invoked. Never fabricate test results, mistakes, corrections, review, approvals, scores or Git history. Obtain authorization before a commit, push, merge or deployment.
+## Conventions and approvals
 
-## PA4 backend work
+- Read code, callers, original tests and diffs first. Product fixes require a meaningful RED with positive control, separate approved test commit, minimal repair and unchanged GREEN.
+- Keep separate commits for rules, gates, build and AI logs under each member’s Git identity. Record user-visible prompts verbatim chronologically (no transport escapes; keep literal backslashes) and append dated `Tool`, `Asked for`, `Kept`, `Changed`, `Rejected` entries.
+- Label controlled failure probes and verify every incident against its original detector and fix commit. Obtain explicit human approval for new directories, commits, pushes, PR publication, merges, destructive actions, `git tag final` and packaging. Huy submits manually.
 
-For PA4, start with [the current checklist](PA4_Todo.md), [the active brief](brief.md#pa4-execution-brief) and the assigned GitHub issue. The PA3 rules above preserve its history. The PA4 rubric governs grading, the final brief and cited owner decisions govern behavior, and the reviewed docs/api/ governs the wire contract.
+## Never list (ClubFlow)
 
-For a new server dependency, check the resolved lockfile for install hooks before approval. The marking install is `npm ci --ignore-scripts`; do not add server packages with install scripts.
-
-- Work in the current checkout under the actual member's Git identity. Huy owns shared setup, docs/api/, schema/seed, mounts, dependencies, CI, generated dist and root evidence. Use the checklist's exact C4 file transfer and feature boundaries. Only Huy reviews and merges. Obtain explicit approval for new directories, commit, push, merge, destructive operations, packaging, tag and submission.
-- Implement one Node 22 Express app, PostgreSQL 17 through pg and DATABASE_URL, native scrypt, verified algorithm-pinned JWTs with mandatory JWT_SECRET, private bounded multipart storage, node:test and shared validation/errors. Read the six documented variables in one config module. Use durable seed/demo time, parameterized SQL, same-client transactions and current role, owner and interviewer assignment checks. Treat qualified and assigned interviewers as distinct.
-- Before any implementation request: clean SHA, actual prompt, reviewed contract. Write a runnable ID-first HTTP test with a positive control, observe the intended RED and get approval for its separate commit before implementation. Run unchanged GREEN and regressions. Inspect the full checkpoint diff, staged changes, `git diff -- server/test` and `git diff -- docs/api mock`. Preserve original tests and feature commits.
-- Never commit secrets, real .env, private course materials, uploads or student data. Never put real personal data in prompts or fixtures, build queries from request strings, allow unrestricted CORS, use a fallback JWT secret or authorize through client fields. Never weaken a test, change a seed or contract to pass, apply schema changes outside Huy's committed SQL mechanism, edit another member's scope or fabricate approvals, history, scores, incidents or test results.
-- Keep outputs in English, record actual prompts verbatim in chronological order and use the course AI-log fields. Copy the user-visible prompt into the evidence block and compare it with the displayed request before committing. Restore original line breaks, list markers, URLs and globs when the transport escaped them. Preserve literal backslashes in paths, commands, regular expressions and JSON. Library prompts are prepared only. Huy verifies actual member handoffs and consolidates root records after reviewed merges. Confirm both official checker replay modes, fresh BACKEND.md checks, offline dist and restart persistence before declaring PA4 ready. Preserve the submitted commit and ZIP.
-
-</details>
+- Never commit `.env`, secrets, private course materials, `node_modules/`, uploads or applicants’ personal data; never put a real student’s CV or personal data in prompts, fixtures or seeds.
+- Never edit or skip a test, loosen assertions, silence lint, weaken a CI gate or alter a seed/contract to go green.
+- Never change the database schema outside Huy’s committed SQL (`server/src/db/`) or bypass role, owner or interviewer authorization.
+- Never rewrite published history, force-push, squash evidence, alter the PA4 archive or fabricate results, approvals or incidents.
