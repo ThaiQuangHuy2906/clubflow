@@ -1307,3 +1307,59 @@ Changed:
 Rejected: Squashing PR #44, deleting `feat/pa5-hoc`, weakening JWT `iat` validation without a reproduced defect, requesting a cosmetic extra Học commit for post-commit PR publication wording, or freezing PA5 scores before integrated candidate verification and `final` tag replay.
 
 - **Limits and next milestone:** Học’s two controlled probes (`root-control` and first-blob ESLint on `4eee599`) were audited against source diffs and CI logs rather than re-run on this workstation. Both member handoffs (#38 and #39) are now closed and integrated on `main@9ef01e84`; the next phase is Huy’s integrated candidate verification, final scoring, `final` tag, fresh tagged replay (`checks/gates-final.txt`) and PA5/PA6 ZIP packaging.
+
+<a id="pa5-huy-candidate-verification-log"></a>
+
+### 2026-12-07 — Commit #38 integration and verify the integrated candidate (#40)
+
+Tool: Antigravity (Gemini), Git, GitHub CLI, Node v22.23.5 (npm 10.9.9), PostgreSQL 17.12, the official PA4 contract checker, Playwright and Chrome.
+
+Asked for: Commit and push the reviewed #38 integration diff in two separate commits on `feat/pa5-huy`, verify push/PR CI, create `.pa5-validation/candidate/` with an isolated PostgreSQL 17.12 cluster, run all `HARNESS.md` gates, original-test replay, official checker (full + 11 files), 13 `BACKEND.md` rule checks, both Chrome C1–C11 journeys and a full Git secret/history audit, then stop before scoring/merging/tagging. [Actual approval](../ai-prompts/huy.md#pa5-huy-candidate-verification-approval)
+
+Kept: Immutable PA4 ZIP (`34,676,059` bytes, SHA-256 `159479b48d191044d484264904e3d508d356a67ee64261033d87d384353532a3`), all product/test code, Draft PR #42 and `Pending` scores in `SELF_ASSESSMENT_REPORT.md`.
+
+Changed:
+- Committed `5b4e2f1a954de380935f225a593cef1b3bbf3df7` (`HARNESS.md`, `PA5_Todo.md`, `SELF_ASSESSMENT_REPORT.md`) and `7728ffc437d4110f102d83de8ed717cb00d8d522` (`brief.md`, `AI-LOG.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`), pushed `origin/feat/pa5-huy`, and verified green CI on [push #66](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47758816366) (`verify` `146428239960`, `marking` `146428240041`) and [PR #67](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47758821589) (`verify` `146428256501`, `marking` `146428256129`).
+- In a fresh `--no-local` clone of `7728ffc` under `.pa5-validation/candidate/clone`, ran all direct gates and release regressions: `pa4-foundation.mjs` exit 0 (179 packages), `npm run format:check` exit 0, `npm run lint` exit 0, `npm test` exit 0 (72/72, 0 fail/skip/todo/cancelled, zero transient 401s), root client/mock tests exit 0 (14/14), `npm run build` exit 0, original-test replay expected exit 1 (70/71 on R6 `not ok 55`), official checker full 119/119 (7 known benign notes) + all 11 individual files exit 0, all 13 `BACKEND.md` rule checks exit 0, `browser-direct` exit 0 (13 lessons, 33 viewports, 121 requests, 0 foreign, 0 errors), and `browser-creation` exit 0 (13 lessons, 42 viewports, 119 requests, 0 foreign, 0 errors). Stopped PostgreSQL 17.12 and removed temporary `subst V:`.
+- Full redacted Git audit scanned 40 local refs, 54 remote entries (37 distinct tips) and 822 blobs (786 text, 36 binary): zero secret findings, zero forbidden paths; PA2 (`481144c`), PA3 (`505bf94`) and PA4 (`6918986`) `AI-LOG.md` prefixes matched verbatim; 54/54 `HARNESS.md` SHAs valid.
+
+Rejected: Two local runner bugs were corrected and rerun: stdout pipe inheritance on `pg_ctl start` / `git cat-file --batch` pipe deadlock (fixed with file-backed stdout and 50-blob chunked reads), and running Node on `subst V:` causing `seed-fixture.js:50` realpath mismatch (fixed by keeping `V:` strictly for PostgreSQL binaries/data and running Node on `D:\...`). Local Docker is absent on this Windows host; Linux marking is verified via CI #65–#67. Detected a Windows CRLF build discrepancy in `client/dist/index.html` (`\r\r\n`, 493 bytes vs PA4 479 bytes, while JS and CSS bundles matched byte for byte).
+
+<a id="pa5-huy-maximum-score-audit-log"></a>
+
+### 2026-12-07 — Maximum-score rubric audit and local remediation (#40)
+
+Tool: Antigravity (Gemini), Git, Python, Node v22.23.5 (npm 10.9.9) and Vite 8.3.8.
+
+Asked for: Reject freezing the precautionary 93/100 proposal; audit all six PA5 criteria strictly against the official rubric, remove unsupported deductions, remediate every legitimate actionable deficiency locally (rules conciseness, `.env.example`, reproducible Windows/Unix `client/dist/` build, `HARNESS.md` evidence strengthening) without altering Git history or finalizing the numeric score before Huy’s approval. [Actual request](../ai-prompts/huy.md#pa5-huy-maximum-score-audit)
+
+Kept: Immutable PA2–PA4 Git history and `AI-LOG.md` prefixes, all tests/contracts/auth code, server-only `checks/pa4-foundation.mjs`, absent `main` branch protection, and `Pending` scores in `SELF_ASSESSMENT_REPORT.md`.
+
+Changed:
+- Streamlined `AGENTS.md` to 359 words total (~1.8 min read), replacing the 1,100-word legacy `<details>` block with Git pointers to `481144c`/`505bf94`/`6918986`, aligning all commands verbatim with `HARNESS.md`/CI and stating the explicit ClubFlow never-list.
+- Emptied `DATABASE_URL=` alongside `JWT_SECRET=` in `server/.env.example` (verified `server/.env.example` is the sole tracked `*env*` file and no test/script reads values from it) while keeping the four non-secret PA4/PA6 marking defaults.
+- Added `normalizeHtmlEol` (`order: 'pre'`) in `client/vite.config.js` and removed `/dist/` from `client/.gitignore`; verified `npm run build` reproduces all three PA4 `client/dist/` SHA-256 digests (`index.html` `866788da...`, `index-DBAvnR6c.js` `218220df...`, `index-eF-NSq26.css` `2ef98b97...`) identically on both the LF primary checkout and the CRLF Windows clone in `.pa5-validation/candidate/clone`.
+- Strengthened `HARNESS.md` (`4eee599`->`ba1b588` in `The gates`, `6d3e393` in `Self-review` for 5 verified incidents across PA2–PA4, 5 cross-member AI-LOG samples, full irreversible-action table in `Human gates`, updated 822-blob scan and `7728ffc` candidate results), `PA5_Todo.md` (19/25 checked), unscored `SELF_ASSESSMENT_REPORT.md`, and prompt/log registers.
+
+Rejected: Claiming 5/5 on Criterion 6 despite irreversible earlier mixed commits (`c2cbe6f`, `b5fec55`, `599f028`, `6d3e393`, `7a3a08e`, `9c06be1`, and PA4 `AI-LOG.md` updates bundled inside feature commits); rewriting history; or keeping an initial `order: 'post'` HTML EOL hook that turned `\r\r\n` into `\n\n` before switching it to `order: 'pre'`. All local remediations remain uncommitted pending Huy’s review and separate score/commit approvals.
+
+<a id="pa5-huy-99-approval-log"></a>
+
+### 2026-12-07 — Finalize 99/100 release candidate and separated harness commits (#40)
+
+Tool: Antigravity (Gemini), Git, Python, Node v22.23.5 (npm 10.9.9), Vite 8.3.8 and GitHub CLI.
+
+Asked for: Huy approved the projected 99 / 100 PA5 self-assessment (`15 + 25 + 25 + 20 + 10 + 4`, planned archive `24127044-24127177-24127505_99.zip`), `.gitattributes` protection against Git EOL rewriting of frozen `client/dist/` assets, cleanly separated harness commits on `feat/pa5-huy`, pushing and marking PR #42 ready for review, verifying CI (`verify` and `marking`), and merging PR #42 into `main` with exact-head protection while stopping before `git tag final`, ZIP packaging or closing issue #40. [Actual approval](../ai-prompts/huy.md#pa5-huy-99-approval)
+
+Kept: Immutable PA4 ZIP (`34,676,059` B, SHA-256 `159479b48d191044d484264904e3d508d356a67ee64261033d87d384353532a3`), PA2–PA4 Git history and `AI-LOG.md` prefixes, verbatim PA4/PA3 sections in `SELF_ASSESSMENT_REPORT.md`, all backend/contract/test assertions, `feat/pa5-huy` branch, and open issue #40 / untagged `main` pending final tag approval.
+
+Changed:
+- Verified all three frozen `client/dist/` files contain `LF` bytes (`15`, `10`, `1`) and added `.gitattributes` (`client/dist/** -text`) so Windows `core.autocrlf=true` checkouts preserve exact bytes (`git check-attr text` reports `unset` for all three dist files and `unspecified` for source/doc files).
+- Created separated commits on `feat/pa5-huy` under `Thái Quang Huy <24127177@student.hcmus.edu.vn>`:
+  - `742740c5f1cf9708d270c9510025e9b368ea66fa`: `AGENTS.md` only (359 visible words, preserved `#pa4-backend-work` anchor).
+  - `c6d8d78958b7640872f205fcf761e614d2722d1a`: `server/.env.example` only (blank `DATABASE_URL=` and `JWT_SECRET=`).
+  - `6fec3f1c23d28d908b4e821dbcda8fb23180a4fe`: `.gitattributes`, `client/vite.config.js`, `client/.gitignore`, frozen `client/dist/**`; verified fresh `--no-local` Windows clone with `core.autocrlf=true` reproduced all three PA4 SHA-256 digests (`866788da...`, `218220df...`, `2ef98b97...`) byte for byte.
+  - `7d4f88cd3145d3319a0c85c28eee76eba42bbac0`: `HARNESS.md` (added `742740c` to `Rules file timeline`, `.gitattributes` note and Huy’s 99/100 approval), `PA5_Todo.md` (`Finalize the seven sections` checked; `Freeze and assess` kept open pending `main` merge SHA), and `SELF_ASSESSMENT_REPORT.md` (projected `99 / 100`, PA4/PA3 sections verified byte-identical).
+- Recorded Huy’s verbatim approval in `brief.md` and `docs/ai-prompts/huy.md` and this log entry in `docs/ai-logs/huy.md`, followed by a dedicated root `AI-LOG.md` commit before pushing `feat/pa5-huy`, checking CI and merging PR #42.
+
+Rejected: Self-approving PR #42 from the PR author’s own GitHub account (documenting Huy’s approval via PR comment instead), squashing commits, modifying backend/contract/tests, marking incomplete `Freeze and assess`/tag/packaging boxes done before execution, or creating `git tag final` prior to explicit post-merge approval.
