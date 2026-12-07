@@ -3264,3 +3264,63 @@ Huy selected this option when asked to authorize one baseline run under `.pa5-va
 Huy selected this option for a fast-forward to the approved setup, two commits covering the seven reviewed documents, push of the working branch and publication of a draft PR for issue #40. The approval covers the appended PA5 evidence in the brief and leaves the pre-existing editor changes in the working copy.
 
 <pre>Duyệt 2 commit, push và Draft PR</pre>
+
+
+<a id="pa5-phuc-execution"></a>
+
+#### 6 December 2026 — Phuc, execute the PA5 formatter, linter and CI assignment (#39)
+
+From [Phúc’s personal prompt register](docs/ai-prompts/phuc.md#pa5-1--pull-the-repository-and-execute-huys-assigned-pa5-block) (`feat/pa5-phuc`, base `eb83095798fadf462a1a3643b435869563737142`, head `991ca854f1144836c27e272367ac2d479da4fa2a`, merged via [PR #43](https://github.com/ThaiQuangHuy2906/clubflow/pull/43)). Provenance: the prepared block `Phuc — Complete PA5 Execution Prompt` above was read from `main` at this request and not pasted verbatim into the message.
+
+Initial request:
+
+<pre>kéo repo về đi, sau đó xem prompt, brief Huy làm cho tôi,. Huy gửi tin nhắn "Setup PA5 đã có trên main. Mỗi bạn mở mục PA5 trong brief.md, copy toàn bộ khối dưới tên mình rồi gửi một lần cho AI agent đang mở repo ClubFlow.". Và tôi cần bạn làm toàn bộ việc mà Huy giao</pre>
+
+Follow-up 1 (approving `.pa5-validation/phuc/`, the fresh clone and disposable Docker containers):
+
+<pre>bạn làm được hết mà đúng không, làm đi, tôi bật docker rồi đso</pre>
+
+Follow-up 2 (approving the first two commits without `Co-Authored-By`, pushing `feat/pa5-phuc` and opening PR #43):
+
+<pre>đừng để coauthored by làm gì, với cả còn việc gì mà tôi có thể code thêm không, HUy sẽ là người gộp và test sau cũng được, đảm bảo xong toàn bộ</pre>
+
+Follow-up 3 (approving the screenshot/run-evidence commit, the log commit and pushing them):
+
+<pre>ok nha, và đồng thời xem coi có branch nào trên github thừa không thì xóa bớt nhé, làm xong đưa tôi tin nhắn ngắn gọn tôi handoff cho Huy qua tin nhắn</pre>
+
+
+<a id="pa5-huy-pr43-review-and-merge"></a>
+
+#### 7 December 2026 — Huy, review PR #43 and approve its merge into `main` (#39, #40)
+
+Status check before review:
+
+<pre>Kiểm tra trạng thái hiện tại, các issue, các PR, repo,.....</pre>
+
+Independent review request for [PR #43](https://github.com/ThaiQuangHuy2906/clubflow/pull/43):
+
+<pre>Thực hiện review chi tiết PR #43 (nhánh feat/pa5-phuc, head 991ca854f1144836c27e272367ac2d479da4fa2a, issue #39) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Bối cảnh và phạm vi:
+- Kiểm tra theo các yêu cầu của issue #39 và mục review/integrate của #40 trong PA5_Todo.md và AGENTS.md.
+- Chỉ review và báo cáo kết quả cho Huy; không commit, không push, không approve và không merge PR #43 khi chưa có chấp thuận rõ ràng.
+
+Các nội dung cần kiểm chứng:
+1. Kiểm tra ancestry từ base eb83095798fadf462a1a3643b435869563737142, danh tính tác giả trên từng commit, và xác nhận toàn bộ diff chỉ nằm trong writable paths của Phúc (checks/pa5-ci-evidence.md, checks/ci-runs.png, docs/ai-logs/phuc.md, docs/ai-prompts/phuc.md), không chạm docs/api, mock, server/test, workflow hay lockfile.
+2. Đọc toàn bộ checks/pa5-ci-evidence.md, docs/ai-logs/phuc.md và docs/ai-prompts/phuc.md; đối chiếu các lệnh, exit code, run ID, SHA và kết luận với GitHub Actions thực tế (47397749966, 47398388842, 47638227391, 47638246108, 47638787178, 47638792302) và với bảng gate trong HARNESS.md.
+3. Mở kiểm tra ảnh checks/ci-runs.png xem có hiển thị rõ và trung thực các run PA4 đỏ/xanh và PA5, không cắt ghép, không lộ dữ liệu nhạy cảm hay tài liệu môn học riêng tư.
+4. Đánh giá 2 câu hỏi Phúc nêu trong mô tả PR (mở rộng lock audit sang client/package-lock.json và bật branch protection cho main) kèm khuyến nghị ngắn gọn phù hợp với mốc PA5.
+
+Đầu ra mong muốn: báo cáo review phân theo mức độ (Blocker / Cần sửa / Lưu ý), kết luận sẵn sàng hay chưa sẵn sàng để Huy approve merge PR #43 tại head 991ca854, và danh sách mục cần cập nhật vào HARNESS.md sau khi merge.</pre>
+
+Explicit exact-head merge approval and dossier integration request:
+
+<pre>Tôi phê duyệt merge PR #43 (nhánh feat/pa5-phuc, head 991ca854f1144836c27e272367ac2d479da4fa2a, issue #39) vào main bằng merge commit (không squash) tại repository d:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow.
+
+Yêu cầu thực hiện:
+1. Kiểm tra lại trước khi merge rằng head live của PR #43 vẫn đúng 991ca854f1144836c27e272367ac2d479da4fa2a và các check CI đều xanh. Không bật branch protection cho main và không mở rộng checks/pa4-foundation.mjs sang client/package-lock.json; để lại ghi chú review ngắn gọn trên PR #43 trả lời 2 câu hỏi của Phúc rồi thực hiện merge commit vào main.
+2. Xác minh main trên origin sau merge, kiểm tra CI trên main, đồng bộ main local với origin/main và cập nhật nhánh feat/pa5-huy (đang ở 52e0f17) cho phù hợp mà không mất lịch sử commit.
+3. Tích hợp bằng chứng #39 vào các file thuộc quyền ghi của Huy trên feat/pa5-huy:
+   - Cập nhật HARNESS.md: bổ sung 7 synthetic controls (L1, L2, F1, E1, E2, E3, B1), link checks/pa5-ci-evidence.md và checks/ci-runs.png, phạm vi server/client lock audit (179 vs 54 package với fsevents optional), thực trạng main chưa bật branch protection, thống kê run PA4/PA5 chính xác (gồm #51-#55 của Huy, #56-#57 lúc chụp ảnh tại 3b9402c và #58-#59 tại 991ca85), và ghi chú MSYS_NO_PATHCONV=1 trên Windows Git Bash.
+   - Tích 4 checkbox của Phúc trong PA5_Todo.md, cập nhật bằng chứng tiêu chí 2 trong SELF_ASSESSMENT_REPORT.md (giữ Pending), và nối nguyên văn các prompt/follow-up + log PA5 ngày 2026-12-06 của Phúc vào brief.md và AI-LOG.md (kèm ghi chú làm rõ câu "Not committed yet" ở docs/ai-logs/phuc.md:224 đã được commit ở acebfa6/991ca85).
+4. Dừng trước khi commit/push các thay đổi mới trên feat/pa5-huy để báo cáo diff và xin phê duyệt commit/push riêng từ Huy.</pre>
