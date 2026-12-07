@@ -11,7 +11,7 @@ Total I claim: **Pending verification / 100**. This is the current PA5 worksheet
 | Criterion | Max | I claim | Evidence |
 |---|---:|---|---|
 | The rules file and how it changed | 15 | Pending | [Active rules](AGENTS.md) and [timeline](HARNESS.md#rules-file-timeline). The PA3 evidence ownership and PA4 transcript correction trace to actual requests and logs. Check the final file and its commands after both handoffs. |
-| Gates that run and can fail | 25 | Pending | [Gate matrix](HARNESS.md#the-gates), one [PA4 marking RED](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47397749966) with its [GREEN](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47398388842), and [PA5 setup CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785). Member RED evidence, genuine Actions capture and tagged replay are release acceptance items. |
+| Gates that run and can fail | 25 | Pending | [Gate matrix](HARNESS.md#the-gates), [CI evidence with 7 labelled synthetic RED/GREEN controls](checks/pa5-ci-evidence.md), genuine unfiltered [Actions capture](checks/ci-runs.png), [PA4 marking RED](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47397749966) with its [GREEN](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47398388842), [PA5 setup CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47486028785), [PR #43 CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47638792302) and [main merge CI #60](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/47728297597). Học’s #38 test-gate evidence and the tagged `final` replay remain release acceptance items. |
 | Self-review | 25 | Pending | [Verified PA2, PA3 and PA4 incidents](HARNESS.md#self-review), including the marking failure caught by CI. Reconcile the dossier with Học’s verified handoff. |
 | Project AI log | 20 | Pending | [Root AI log](AI-LOG.md#pa5), actual approvals and invocation in [brief.md](brief.md#pa5-execution-record), and [three archive samples](HARNESS.md#self-review). Member PA5 entries will be incorporated after review. |
 | Human gates | 10 | Pending | [Decisions, operators and retained work](HARNESS.md#human-gates). Human approval controls the exact integration, score, tag and official submission. Repeat the secret audit on the submission inputs. |
@@ -19,7 +19,7 @@ Total I claim: **Pending verification / 100**. This is the current PA5 worksheet
 
 ### What I did not manage
 
-The current record has no Actions runs from PA2 or PA3. The original R6 test assertion still disagrees with the documented saved-window priority. Historical tests-first evidence for R3, S1 and S3 has the limits described in the PA4 acceptance report. The two member handoffs and tagged PA5 release are pending at this checkpoint. [PA4 history limits](checks/pa4-acceptance.md#test-history-and-grading-limits)
+The current record has no Actions runs from PA2 or PA3. The original R6 test assertion still disagrees with the documented saved-window priority. Historical tests-first evidence for R3, S1 and S3 has the limits described in the PA4 acceptance report. Phúc’s #39 handoff is merged, while Học’s #38 handoff and the tagged PA5 release remain pending at this checkpoint. [PA4 history limits](checks/pa4-acceptance.md#test-history-and-grading-limits)
 
 ### What I would do differently
 
