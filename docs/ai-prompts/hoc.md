@@ -422,3 +422,54 @@ Thực hiện những phần còn lại. Tự kiểm tra xem bạn có đang đi
 ```text
 Duyệt mọi commit local của #11
 ```
+
+### Issue #38 · PA5 execution request · 2026-12-07
+
+```text
+Thực hiện phần PA5 #38 của Lê Nguyễn Quốc Học (24127044, GitHub KoKoNutKing) trong ClubFlow. Kiểm chứng các bộ test, chạy lại phiên bản đầu tiên của các test, xác minh các lỗi thực tế của trợ lý và chuẩn bị PR có bằng chứng để Huy review. Hoàn thành các bước được phép và tiếp tục phần việc độc lập nếu đang chờ duyệt.
+
+1. Xác minh checkout và phạm vi
+
+Làm việc tại D:\Projects\School Project\clubflow. Thực hiện kiểm tra Git và đồng bộ metadata theo AGENTS.md trước khi thay đổi Git và sau khi chuyển nhánh. Đọc issue https://github.com/ThaiQuangHuy2906/clubflow/issues/38, mục “Học · tests and self-review · #38” trong PA5_Todo.md và mục “Hoc — Complete PA5 Execution Prompt” trong brief.md. Dùng các tài liệu này để đối chiếu tiêu chí 2, 3, 4 và 6.
+
+Lần kiểm tra trước, main và origin/main cùng ở 30e8571, đã có setup PA5 và phần CI của Phúc. Checkout chính đang ở pa3/hoc-applications với 6 file sửa dở. Xác minh lại trạng thái thực tế, Git author, `gh api user`, nhánh và PR hiện có. Giữ nguyên phần PA3 đang làm dở. Chỉ tạo hoặc tiếp tục feat/pa5-hoc khi có checkout sạch phù hợp. Nếu cần thao tác với thay đổi PA3 hoặc tạo thư mục/bản sao mới, xin phép cho thao tác cụ thể và tiếp tục các bước đọc, kiểm kê trong lúc chờ.
+
+2. Phân công việc có thể chạy song song
+
+Được phép gọi subagent, bao gồm Kiro Worker. Giao việc đọc và xác minh theo hai hướng độc lập nếu môi trường hỗ trợ:
+
+- Một subagent kiểm kê test, fixture, TAP reporter và cấu hình CI. Yêu cầu trả bảng R1–R8/S1–S5 với tên test, đường dẫn, tình huống được phép và bị từ chối, cùng các điểm thiếu bằng chứng.
+- Dùng skill `kiro-worker` để giao Kiro truy vết lịch sử R6 và các đầu mối lỗi thực tế từ review PA3 PR #4 hoặc CI PA4. Yêu cầu trả SHA, file/diff hoặc permalink, kết quả quan sát ban đầu và các mắt xích chưa xác minh được.
+
+Giới hạn các worker ở chế độ chỉ đọc. Agent chính tự đối chiếu các phát hiện, chạy các kiểm tra cần thiết và chịu trách nhiệm về báo cáo cuối. Nếu worker không khả dụng, tiếp tục trực tiếp.
+
+3. Chạy test và lưu bằng chứng
+
+Dùng Node 22.23.5, PostgreSQL 17 với DB kiểm thử riêng và khóa ký cục bộ. Theo BACKEND.md, chạy `npm ci --ignore-scripts` và `npm test` trong `server/`. Từ root chạy `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`. Đối chiếu lệnh, thư mục và phạm vi với CI. Ghi SHA, phiên bản, cwd, lệnh, exit code, số pass/fail/skip và đầu ra liên quan. Ghi rõ check nào là Node test, browser check hoặc kiểm tra thủ công.
+
+Trong bản sao dùng một lần đã được phép, chạy lại nội dung nguyên bản của các test từ commit đầu tiên trên code ứng viên, với fixture và dependencies hiện tại. Đối chiếu với suite hiện tại. Truy vết R6 qua 83e23c4, 3b850f2 và 28d405c, rồi kiểm tra riêng các giới hạn của R3/S1/S3. Giữ nguyên assertions. Nếu thiếu bằng chứng RED lịch sử, có thể dùng một thử nghiệm có kiểm soát trong bản sao đã duyệt, ghi rõ kết quả nonzero và lần chạy lại exit 0 sau khi khôi phục.
+
+4. Xác minh lỗi và xử lý phát hiện
+
+Tìm ít nhất 3 lỗi thực tế của trợ lý qua ít nhất 2 milestone, trong đó ít nhất 1 lỗi ban đầu do kiểm tra tự động phát hiện. Với mỗi lỗi, trích đầu ra hoặc log gốc, nơi phát hiện, triệu chứng, commit sửa, kết quả kiểm chứng và quy tắc liên quan hoặc lý do không cần thêm quy tắc. Có thể bắt đầu từ review PA3 PR #4 và các lần chạy CI PA4. Ghi rõ mục nào thiếu bằng chứng. Các thử nghiệm có kiểm soát và RED dự kiến trong quy trình test-first không được tính là lỗi thực tế của trợ lý.
+
+Chỉ sửa lỗi test/harness đã xác minh trong phạm vi ghi của Học ở issue #38. Nếu cần sửa, dùng quy trình RED/GREEN theo AGENTS.md và chạy lại kiểm tra liên quan. Với lỗi sản phẩm, cấu hình hoặc contract, gửi Huy vị trí, hành vi mong đợi và bằng chứng tái hiện, rồi tiếp tục phần việc độc lập.
+
+5. Bàn giao
+
+Viết `checks/pa5-test-evidence.md` bằng tiếng Anh, gồm bảng test, kết quả chạy bản gốc, bảng lỗi thực tế và các giới hạn còn lại. Lưu nguyên văn prompt và follow-up thực tế trong `docs/ai-prompts/hoc.md`. Ghi kết quả thực tế trong `docs/ai-logs/hoc.md` theo các trường Tool, Asked for, Kept, Changed và Rejected. Kiểm tra toàn bộ diff, file mới, staged diff, `git diff -- server/test` và `git diff -- docs/api mock` trước bàn giao.
+
+Xin duyệt riêng theo AGENTS.md trước khi commit, push hoặc mở PR. Sau khi có phép, mở PR từ feat/pa5-hoc vào main, ghi `Refs #38`, đính kèm SHA đã test, lệnh và kết quả, ngoại lệ khi chạy test gốc, bảng lỗi và giới hạn còn lại. Kiểm tra CI trên đúng head và xử lý phản hồi của Huy. Huy duyệt và merge. Khi báo cáo, nêu rõ bằng chứng đã xác minh và, nếu còn chờ, quyết định cụ thể cần để tiếp tục.
+```
+
+### Issue #38 · Worktree approval · 2026-12-07
+
+```text
+pull main về chưa, sao lại sửa dở ? Được phép tạo worktree nhưng phải dọn dẹp sạch sau khi xong việc
+```
+
+### Issue #38 · Local evidence commit approval · 2026-12-07
+
+```text
+Duyệt commit local
+```
