@@ -8,3 +8,4 @@ node_modules/
 *.zip
 /.pa4-validation/
 /.pa5-validation/
+/.pa6-validation/
