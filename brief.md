@@ -3982,3 +3982,1695 @@ Không yêu cầu tôi tự điền placeholder hoặc ghép nhiều prompt.
 Không tuyên bố bản nộp đã hoàn thành khi chưa kiểm chứng tag final và ZIP thực tế.
 
 Thực hiện công việc ngay, không chỉ trả về kế hoạch.</pre>
+
+
+<a id="pa6-execution-brief"></a>
+
+## PA6 execution brief
+
+For the ClubFlow team (`24127044-24127177-24127505`). After Huy publishes and merges the PA6 setup ([Issue #45](https://github.com/ThaiQuangHuy2906/clubflow/issues/45)) onto `main`, verifies post-merge `main` CI, closes `#45`, and confirms the integrated PA6 setup SHA, each member copies the **single standalone English prompt under their own name** into their chosen AI coding agent in their existing primary checkout.
+
+- **Important distinction:** The three fenced `text` blocks below are **prepared execution prompts**, **not** evidence of already-executed member work. Actual invocations and follow-ups belong chronologically in each member's `docs/ai-prompts/<member>.md` and under [PA6 execution record](#pa6-execution-record) once actually sent.
+- **Non-cyclic 5-checkpoint flow (`P02`):** Native GitHub dependencies remain strictly acyclic (`#45` -> `#46`, `#47`, `#48` -> `#49`). Each member executes independently from the integrated `#45` setup SHA and opens a **Draft PR (`Refs #N`, never `Closes #N`) immediately at Checkpoint A with zero waiting on teammates**. Peer cross-reviews and W1 cross-reference alignment happen asynchronously on open Draft PRs (Checkpoint B), followed by remediation & Ready-for-Review (Checkpoint C), and Huy's exact-head merge + post-merge `main` CI + manual per-issue closure **within each member issue's Checkpoint D (completing BEFORE `#49` starts)**. Only after `#46`, `#47`, and `#48` are all closed does `#49` (Checkpoint E) verify the integrated `main` state, run final integrated acceptance, finalize deliverables, verify green immutable CI on the pushed submission/demo-candidate SHA **before** claiming `W2.1`, confirm manual submission, and run Meet rehearsal (re-verifying `W2.1` + changed-row disclosure if any post-submission commit lands).
+- **Candidate vs final deliverables (`P03` / `P16`):** `#46–#48` produce draft/candidate slides, video script/dry-run, demo runbook, and `W2.1` procedure; final verified slides, final integrated `<= 4-min` main-flow video, final runbook, and final `SELF_ASSESSMENT_REPORT.pdf` are produced/verified on the integrated `#49` `main` build, with an **existing** immutable green CI URL on the actual pushed submission/demo-candidate SHA backing any `W2.1` claim before hand-in (and post-submission re-verification + changed-row disclosure if the demo SHA changes before the slot).
+- **Authoritative references:** [PA6_Todo.md](PA6_Todo.md) · [Undated PA6 Milestone (#3)](https://github.com/ThaiQuangHuy2906/clubflow/milestone/3) · [Active PA6 Self-Assessment Draft](SELF_ASSESSMENT_REPORT.md#pa6-self-assessment) · [AGENTS.md](AGENTS.md).
+
+| Member | Verified Identity & Branch | Assigned GitHub Issues | Rubric Coverage | Start, Checkpoints & `#49` Supporting Role |
+|---|---|---|---:|---|
+| Thái Quang Huy | `24127177` · `@ThaiQuangHuy2906` · `feat/pa6-huy` | [#45](https://github.com/ThaiQuangHuy2906/clubflow/issues/45), [#46](https://github.com/ThaiQuangHuy2906/clubflow/issues/46), [#49](https://github.com/ThaiQuangHuy2906/clubflow/issues/49) | **33 / 100** (`15` build + `18` workflow) | Publish `#45` -> execute `#46` + Draft PR (`Refs #46`) -> merge & close `#46/#47/#48` in Checkpoint D -> lead `#49` integrated verification, final slides, `SELF_ASSESSMENT_REPORT.pdf` & Form payload. |
+| Lê Nguyễn Quốc Học | `24127044` · `@KoKoNutKing` · `feat/pa6-hoc` | [#47](https://github.com/ThaiQuangHuy2906/clubflow/issues/47) | **34 / 100** (`22` build + `12` workflow + W1 lead) | Start from `#45` `main` SHA -> execute `#47` + Draft PR (`Refs #47`) -> cross-review `#48` -> co-own `#49` final integrated `<= 4-min` main-flow video & W1 sign-off. |
+| Trần Hoàng Phúc | `24127505` · `@thphuc06` · `feat/pa6-phuc` | [#48](https://github.com/ThaiQuangHuy2906/clubflow/issues/48) | **33 / 100** (`23` build + `10` workflow) | Start from `#45` `main` SHA -> execute `#48` + Draft PR (`Refs #48`) -> cross-review `#46/#47` -> co-own `#49` pre-submission & demo-SHA `W2.1` CI, Meet rehearsal & fallback proof. |
+
+### 1. Huy — PA6 Lead, Campaign/Auth, W1.2/W2.3/W3/W4, Shared Infrastructure and Final Integration
+
+```text
+# ClubFlow PA6 — Execution Prompt for Thái Quang Huy (Lead, Campaign/Auth, W1.2/W2.3/W3/W4, Slides & Final Integration)
+
+1. Verified Member Identity & GitHub Issues
+- Name & Student ID: Thái Quang Huy — 24127177
+- GitHub Account: ThaiQuangHuy2906 (sole integrator and merger to `main`)
+- Assigned Milestone & Issues: Undated PA6 Milestone (#3, https://github.com/ThaiQuangHuy2906/clubflow/milestone/3) — no internal deadlines or due dates
+  * Setup publication (if not yet merged & closed): Issue #45 (https://github.com/ThaiQuangHuy2906/clubflow/issues/45)
+  * Parallel member execution (33 rubric points + candidate 3-slide deck + Oral A pack): Issue #46 (https://github.com/ThaiQuangHuy2906/clubflow/issues/46)
+  * Final integration, 25-row acceptance, final deliverables, self-assessment PDF/Form, rehearsal & release: Issue #49 (https://github.com/ThaiQuangHuy2906/clubflow/issues/49)
+
+2. Baseline vs Integrated Setup Starting Point
+- Immutable PA5 submitted baseline & `final` tag SHA: `576fe5a61d5df8f41153e597cebecbce79ad5ce0` (PA5 archive `.pa5-validation/release/24127044-24127177-24127505_99.zip`, SHA-256 `6e9681e6d3db6df16286fbbde7adcbc400a28016a4747cbbab2797dd4d3ef1f9`; PA4 archive `.pa4-validation/24127044-24127177-24127505_97.zip`, SHA-256 `159479b48d191044d484264904e3d508d356a67ee64261033d87d384353532a3`). Never move, delete or alter `git tag final` or either archive.
+- Before beginning #46 execution: verify `git status -sb`, `git config user.name`, `git config user.email`, and `gh auth status`. If Issue #45 setup is still local or open on `feat/pa6-huy`, complete its human-approved commit, push, PR (`Refs #45` — never `Closes #45`), green CI (`verify` + `marking`), exact-head merge to `main`, post-merge `main` CI verification, and manual closure of #45 first. Then confirm the actual integrated PA6 setup SHA (`git fetch origin && git rev-parse origin/main`), record it in `PA6_Todo.md`, and share that exact SHA with Học (#47) and Phúc (#48). Never invent an unpublished setup SHA.
+- Branch `feat/pa6-huy` from (or fast-forward to) the verified integrated PA6 setup SHA on `main`. On resume, inspect actual files, commits, PRs, CI runs and logs and continue only unfinished items without duplicating commits or log entries.
+
+3. Assigned Rubric Coverage (33 / 100 Points) & Complete Responsibilities
+- Final Build (15 points — live real-browser & real-DB verification required; do not assume zero defects from historical PA4/PA5 CI alone):
+  * F1 (3 pts): Published campaign page (Visitor) — description, UTC+7 dates, instructions, departments, positions with quotas & requirements, `Apply` redirecting Visitor to `/sign-in` and returning after Applicant login.
+  * F2 (6 pts, S4): Sign-in and roles (Everyone) — 5 demo accounts across 3 roles, role-specific homes (`/executive/campaign`, `/me/applications`, `/interviewer/interviews`), role-only screens & `403 FORBIDDEN` isolation, sign-out clearing `sessionStorage`, signed-out protected route -> `/sign-in` -> return, and `401` expiry/key-rotation redirect with message.
+  * F3 (6 pts, R1): Create and publish a campaign (Executive) — details, UTC+7 opening/closing dates, instructions, adding/removing department & position rows with quotas/descriptions/requirements, `Save as Draft`, `Preview Campaign`, `Publish Campaign`, per-field `400 VALIDATION` refusal preserving draft/published snapshots, and `Begin creation walkthrough` behavior (opening date `<= 2026-11-16 < closesAt`).
+- LLM Workflow (18 points):
+  * W1.2 (2 pts, binary `2 / 0` — candidates pending true pre-handoff chronology audit): Strictly verify which commit genuinely existed **before the prompt was handed to the assistant** (NEVER assume a commit created after receiving the prompt is pre-handoff!): check Candidate A (PA3 PR #4: branch head `aea32f5e` before Học's prompt `hoc.md:328` vs post-prompt merge `80db1d0d` -> `ecb10408`), Candidate B (PA4 Issue #11 / PR #33 `screening.js` slice ONLY: `b49ffa9d` before Học's continuation prompt vs post-prompt RED `19a0ae06` -> `66c6b2aa`, and true pre-review `73730841` before Huy's review prompt `brief.md:2588–2597` -> `e9ece55d`/`e2e82a35`, strictly excluding unrelated `ba1b588`/`a1f0bde4`), and Alternate C (true pre-review `fe2ab65d` before Huy's review prompt vs post-prompt RED `d24301c6` -> `395e516a`), then align with Học's (#47) locked single selection.
+  * W2.3 (4 pts — accurate scope boundaries, no overstatement): Demonstrate layered anti-tampering controls without claiming any single automated check catches every weakened assertion: (1) ESLint `no-restricted-syntax` in `server/eslint.config.js:26–38` (probe `E3`) catches static `.only/.skip/.todo/runOnly` markers; (2) runtime `server/test/helpers/required-tap.js:4–30` catches `0`-test/empty/dynamic-skip/`todo`/`cancelled` runs; (3) 40-file first-committed test-blob replay (`checks/pa5-test-evidence.md`) detects post-commit drift in pre-existing test files vs their first committed blob (catching R6 `83e23c4b` -> `3b850f28`), not weak brand-new tests; and (4) human review across working-tree (`git diff`), staged (`git diff --cached`), approved RED-to-GREEN (`git diff <red-sha>..<green-sha>`), and PR baseline-to-head (`git diff <base-main-sha>..<pr-head-sha>`) diffs on `server/test docs/api mock`, distinguishing legitimate approved test additions/corrections from unauthorized weakening. Do not add new CI jobs or Git hooks where this diff review suffices.
+  * W3.1–W3.3 (6 pts): Project-specific `AGENTS.md` (`W3.1`, stack/ports `3001`/`5173`/`4173`, `R1–R8`/`S1–S5`, verbatim CI commands, exclusive paths, never-list); incident-driven change `6d3e393` (`W3.2`, binary `2 / 0`, `git show 6d3e393 -- AGENTS.md` + `docs/ai-prompts/huy.md:1784`, plus `742740c`); and **causal audit for `W3.3`** (never claim generic clean diffs as proof — verify verbatim whether `git show 7a2413a` + `docs/ai-logs/huy.md:1206` prove the `6d3e393` rule actively caught/stripped incoming transport escapes, and whether `docs/ai-logs/phuc.md:208` / `docs/ai-logs/hoc.md:785` prove the exclusive-path rule stopped live cross-owner edits; record any remaining causal gap honestly).
+  * W4.1–W4.3 (6 pts): Concrete `Changed`/`Rejected` lines matching commits across all 3 members (`W4.1`); traced human gates & approvers (`W4.2`, SQL schema lock, blank `.env.example` secrets, exact-SHA merges); and **`W4.3` kept strictly PENDING until a genuine human-only PA6 task is actually performed without any AI assistant** — never write `Tool: none` in advance, never reinterpret AI-executed work as human-only, and never edit PA2–PA5 entries.
+- Additional Lead Responsibilities (balanced with Học & Phúc supporting `#49`):
+  * Shared architecture, auth, PostgreSQL 17 transactions/locks, `S1–S4`, and official `contract-check.mjs` verification.
+  * **Candidate** 3-slide English deck draft in `#46` -> **Final** verified `24127044-24127177-24127505_slides.pdf` on integrated `main` in `#49` (strictly 3 slides by default unless authoritative instructor clarification supports the optional 4th workflow slide).
+  * Code-linked Vietnamese/English Oral Level A study pack for Architecture, Routing/Auth, DB/Transactions, Campaign (`F1–F3`, `R1`), `S1–S4`, and Harness/Workflow (`checks/pa6-huy-campaign-and-workflow.md`).
+  * Independent exact-head PR review, merge, post-merge CI verification, and manual closure of `#46`, `#47`, and `#48` in Checkpoint D (before `#49` starts); then in `#49`: integrated `main` verification (rebuilding official `client/dist/` if needed), root `AI-LOG.md` & `brief.md` consolidation, team-approved `SELF_ASSESSMENT_REPORT.md` -> English `SELF_ASSESSMENT_REPORT.pdf` export & Google Form payload verification, and final release coordination, with Học owning final integrated video/W1 sign-off and Phúc owning pre-submission & demo-SHA `W2.1` CI, Meet rehearsal choreography, and cold-start fallback proof.
+
+4. Exact Allowed and Forbidden Writable Paths (Tracked, Prospective & Local-Only)
+- Unconditional tracked PA6 writable paths: `PA6_Todo.md`, `AGENTS.md`, `HARNESS.md` (only if synchronizing committed PA6 `AGENTS.md` SHA or verified gate evidence), `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `brief.md`, `BACKEND.md`, `FRONTEND.md`, `.gitignore`, `.gitattributes`, `checks/pa6-huy-*.md` (primary: `checks/pa6-huy-campaign-and-workflow.md`), `checks/pa6-final-*.md` (in `#49` only, if needed), `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`, plus `SELF_ASSESSMENT_REPORT.pdf` **only if** the team explicitly approves hosting the PDF via the public GitHub repository instead of a scoped Google Drive `"anyone with the link"` URL.
+- Ignored local-only workspace (create only when needed and approved; never pre-create empty folders): `.pa6-validation/huy/` (during `#45/#46`, incl. candidate 3-slide PDF draft) and `.pa6-validation/final/` (shared final staging during `#49`, single writer at a time, incl. final `24127044-24127177-24127505_slides.pdf` & `SELF_ASSESSMENT_REPORT.pdf` exports).
+- Conditional product/test paths (ONLY if a genuine defect is reproduced and an approved RED regression test is committed separately first): `server/src/{index,app,config}.js`, `server/src/{db,middleware,auth,demo,campaign}/**`, `server/test/{helpers,foundation,campaign,integration}/**`, `server/{package*.json,.env.example,eslint.config.js,.prettierrc.json,.prettierignore}`, `client/{package*.json,vite.config.js,index.html,.gitignore,dist/**}`, `client/src/{main.jsx,api.js,auth.jsx,router.jsx,ui.jsx,styles.css}`, `client/src/features/campaign/**` **EXCEPT Phúc's 6 named C4 files** (`InterviewSetupPage.jsx`, `InterviewSetupFields.jsx`, `interviewSetupForm.js`, `interviewSetupForm.test.js`, `interview-setup.css`, `checks/verify_interview_setup.py`), `.github/workflows/pa4.yml`, `checks/pa4-{foundation.mjs,marking.sh}`, `mock/**`, and `docs/api/**` (requires explicit prior contract decision). **Do NOT modify `checks/pa4-rules.mjs`** to adapt to wrong CLI usage.
+- Strictly forbidden (read-only): Học's tracked & local paths (`server/{src,test}/applications/**`, `client/src/features/applications/**`, `checks/pa6-hoc-*.md`, `docs/ai-{prompts,logs}/hoc.md`, `.pa6-validation/hoc/`), Phúc's tracked & local paths (`server/{src,test}/scheduling/**`, `client/src/features/scheduling/**`, the 6 C4 files, `checks/verify_schedule_generation.py`, `checks/pa6-phuc-*.md`, `docs/ai-{prompts,logs}/phuc.md`, `.pa6-validation/phuc/`), and all immutable PA2–PA5 historical files, tags and archives (`PA2_CLUBFLOW_SOURCE_OF_TRUTH.md`, `PA3_PLAN.md`, `PA4_Todo.md`, `PA5_Todo.md`, `PROTOTYPE.md`, `docs/SHARED_CSS_CONTRACT.md`, `index.html`, `review.html`, `schedule.html`, `css/**`, `screenshots/**`, `checks/QA.md`, `checks/PA3_*`, `checks/pa4-{foundation,acceptance}.md`, `checks/pa5-*`, `checks/ci-runs.png`, `.pa4-validation/**`, `.pa5-validation/**`, `course-materials/**`).
+
+5. Non-Cyclic 5-Checkpoint Workflow & Exact Verification Commands
+- Follow `Reuse -> Verify -> Repair when necessary -> Re-verify`. Do not refactor working PA4/PA5 modules.
+- **Checkpoint A (Independent Work & Draft PR — ZERO waiting on teammates):** Once `#45` is merged and closed, run all #46 verification and author `checks/pa6-huy-campaign-and-workflow.md` + candidate 3-slide draft, then open a **Draft PR (`Refs #46`)** immediately so Phúc can review `#46` and Học can consume your verified `W1.2` `git diff` SHAs asynchronously without circular waits.
+- **Checkpoint B (Async Peer Cross-Review & W1 Alignment):** Address Phúc's cross-review on `#46`; confirm `W1.2` alignment on Học's Draft PR (`#47`).
+- **Checkpoint C (Remediation & Ready-for-Review):** Fix any genuine review findings, re-verify all suites, and mark `#46` Ready for Review (`Refs #46`).
+- **Checkpoint D (Per-Issue Review, Exact-Head Merge, Post-Merge `main` CI & Manual Closure — completes BEFORE `#49` starts):** Within each member issue (`#46`, `#47`, `#48`), independently review the Ready PR exact head (including baseline-to-head and RED-to-GREEN diffs on `server/test docs/api mock`), confirm green PR CI (`verify` + `marking`), merge via `--match-head-commit`, verify post-merge `main` CI, and **manually close** `#46`, `#47`, and `#48`.
+- **Checkpoint E (`#49` Final Integrated Acceptance, Deliverables & Demo — starts ONLY AFTER `#46`, `#47`, and `#48` are all closed):** Confirm all three issues are closed and integrated on `origin/main` (rebuilding official tracked `client/dist/` via Huy's `(cd client && npm run build)` if any merged client fix requires it; consolidating root `AI-LOG.md` & `brief.md`), run full integrated real-product acceptance on `main` (mandatory full rubric main flow starting from `Begin creation walkthrough` -> Executive publishes campaign -> two new applications created live -> conflict/refuse/resolve/confirm -> assessment -> `Pass`/`Fail` + notices -> reload persistence; Direct Seed strictly supplemental/fallback), finalize 3-slide PDF and Học's final integrated video, push the integrated submission/demo-candidate SHA to `origin/main` and have Phúc verify an **already-green immutable GitHub Actions CI URL (`W2.1`) BEFORE claiming `W2.1`** in `SELF_ASSESSMENT_REPORT.pdf` & Google Form (avoiding self-referential SHA loops), confirm manual submission, and complete Meet rehearsal + post-submission `W2.1` re-verification & changed-row disclosure if any later commit updates the demo SHA before the slot. Keep `#49` open until all three gates pass: (1) Submission Readiness, (2) Submission Confirmation, (3) Demo & Oral Readiness.
+- **Dynamic full-suite verification (`P06` — PA5 `576fe5a6` baseline counts were `72` server tests, `14` client/mock tests, `119` contract examples, `13` rules; PA6 requires ALL current suites to pass with `0` fail/skip/todo/cancelled, original assertions intact, and every count delta explained):**
+  * Root: `node checks/pa4-foundation.mjs` and `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`
+  * Backend (`server/`, Node `22.23.5`, dedicated PostgreSQL 17 DB, `DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`, random `JWT_SECRET`): `npm run format:check`, `npm run lint`, `npm test`
+  * Frontend (`client/`, `P13`): Huy owns official tracked `client/dist/**` — use `npm run build -- --outDir ../.pa6-validation/huy/client-dist --emptyOutDir` + `npm run preview -- --outDir ../.pa6-validation/huy/client-dist --host 127.0.0.1 --port 4173 --strictPort` for non-destructive build/preview verification (preserving `client/vite.config.js` `/api -> http://localhost:3001` proxy), and run official `npm run build` ONLY when intentionally updating tracked `client/dist/` after an approved client fix.
+  * Official contract checker (stop Express -> `npm run seed` in `server/` with `DEMO_ENABLED=true` -> start `npm start` BEFORE the full run AND before EACH `--only <file.md>` run): `node course-materials/contract-check.mjs --repo . --base http://localhost:3001` (and `--only <file.md>` for each spec file).
+  * **Single-rule business/security verification (`P01` — `checks/pa4-rules.mjs` accepts ONE rule ID + optional URL; NEVER pass multiple rule IDs!):** For EACH rule in `R1`, `S1`, `S2`, `S3`, `S4`, execute a fresh cycle: stop Express -> run `npm run seed` in `server/` (`DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`) -> start `npm start` in `server/` -> run `node checks/pa4-rules.mjs <RULE_ID> http://localhost:3001` from repo root.
+  * Real-browser verification (`client/dist/` via `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` -> Express `:3001`): test `F1–F3` including `Begin creation walkthrough`, reload persistence, Visitor `Apply -> /sign-in`, 3 role tabs, cross-role `403`, and rotated-key `401`.
+
+6. Mandatory 14-Step RED/GREEN Protocol & Test Protection
+- If (and only if) verification exposes a genuine product defect inside your writable scope: (1) inspect requirement & code, (2) reproduce failure, (3) establish expected behavior & positive control, (4) write a meaningful failing regression test, (5) verify it fails for the intended reason, (6) obtain human approval and commit the RED test separately, (7) apply the minimal production fix (rebuilding `client/dist/` if `client/` changed), (8) verify the unchanged test turns GREEN, (9) rerun full regressions, (10) inspect working-tree (`git diff`), staged (`git diff --cached`), approved RED-to-GREEN (`git diff <red-sha>..<green-sha>`), and baseline-to-head (`git diff <base-main-sha>..<head-sha>`) diffs on `server/test docs/api mock`, (11) sync affected specs & docs (`docs/api/`, `BACKEND.md`, `FRONTEND.md`, `HARNESS.md`, `PA6_Todo.md`), (12) log AI evidence, (13) obtain push/PR approval, (14) update PR. Never weaken tests, skip assertions, silence lint, or stage artificial defects.
+
+7. AI Evidence, Deliverables & Human Approval Gates
+- Record this actual prompt and all follow-ups verbatim (no transport escapes; keep literal backslashes) in `docs/ai-prompts/huy.md` and append dated `Tool`, `Asked for`, `Kept`, `Changed`, `Rejected` entries in `docs/ai-logs/huy.md`. Never pre-log `Tool: none`.
+- Obtain explicit human approval before creating any new directory/disposable DB, committing, pushing, opening/marking a PR ready, merging to `main`, creating/moving release tags, publishing external links, or submitting. Do not self-approve your own PR on GitHub. Always use `Refs #N` (never `Closes #N`).
+- External course obligations (not internal deadlines): hand-in Sunday, 27 December 2026, 22:00 ICT; Meet demo Tuesday, 29 December 2026, 13:30–17:10 ICT (expected 14:00 ICT with MSc. Mai Anh Tuấn; assistant closed during workflow & oral). Understand exact scoring rules: fractional `Partial` values (`1.5`/`3.5`/`2.5`), binary `W1.2`/`W3.2`, honesty adjustment, `factor = min(1.2, 3 * c / 100, oral_level_cap)` (`±5%` equal-share treatment; caps `A=1.2, B=1.0, C=0.75, D=0.5, E=0`).
+
+8. Objective Acceptance Criteria & Safe Stopping Conditions
+- Stop safely and ask for approval at every protected human gate (new disposable DB/folder, commit, push, PR ready/merge, score/share agreement, external upload, manual Classroom/Form hand-in), or after opening Draft PR `Refs #46` while waiting for peer review / `#47` & `#48` PR handoffs. Never claim 100/100 or mark checkboxes done before verified live evidence exists.
+```
+
+### 2. Học — Application Lifecycle, W1 Case Coordination and Main-flow Recording
+
+```text
+# ClubFlow PA6 — Execution Prompt for Lê Nguyễn Quốc Học (Application Lifecycle, Coherent W1 Case Coordination & Main-Flow Video)
+
+1. Verified Member Identity & GitHub Issue
+- Name & Student ID: Lê Nguyễn Quốc Học — 24127044
+- GitHub Account: KoKoNutKing
+- Assigned Milestone & Issue: Undated PA6 Milestone (#3, https://github.com/ThaiQuangHuy2906/clubflow/milestone/3) — no internal deadlines or due dates -> Issue #47 (`[PA6] Verify F5–F7 & F11 application lifecycle, coordinate W1 dossier, cross-review scheduling, and prepare main-flow video`, https://github.com/ThaiQuangHuy2906/clubflow/issues/47).
+
+2. Baseline vs Integrated Setup Starting Point
+- Pre-setup PA5 immutable baseline & `final` tag SHA: `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. Never move or alter `git tag final` or prior archives.
+- Prerequisite: Wait until Huy merges the PA6 setup PR (Issue #45, https://github.com/ThaiQuangHuy2906/clubflow/issues/45) into `main`, verifies post-merge `main` CI, closes `#45`, and announces the integrated PA6 setup SHA.
+- Before editing in your primary checkout: verify `git config user.name`, `git config user.email`, and `gh auth status` (`KoKoNutKing`); run `git fetch origin`, `git switch main`, `git pull --ff-only origin main`, confirm `git rev-parse HEAD` matches the integrated PA6 setup SHA on `origin/main` (descended from `576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and create or safely resume `feat/pa6-hoc` (`git switch -c feat/pa6-hoc`). All required specifications, contracts, guides and Git history are tracked in the repository; private `course-materials/` PDFs are not required.
+
+3. Assigned Rubric Coverage (34 / 100 Points) & Complete Responsibilities
+- Final Build (22 points — live real-browser & real-DB verification required; do not assume zero defects from historical PA4/PA5 CI alone):
+  * F5 (7 pts, R2, R3, S5): Apply (Applicant) — fixed prefilled profile (read-only name/student ID/faculty from session, per-application editable email/phone), PDF CV `<= 5 MB` (`5,242,880` B, `%PDF-` magic bytes, generated UUID storage outside served trees), motivation statement `<= 300` words, `>= 3` distinct offered availability windows (PO Ruling #2), second distinct position creating a separate application, same position returning `409 DUPLICATE_APPLICATION` and opening the existing application, and closed campaign (`409 APPLICATIONS_CLOSED`) showing the error while retaining all entered form values and attached file.
+  * F6 (4 pts, S4): My applications (Applicant) — one row per owned application showing screening status (`Submitted`, then `Shortlisted` or `Rejected at CV screening` + optional reason once screening is published), confirmed interview date/time/room after schedule confirmation, final `Pass`/`Fail` once campaign results are published, and strict owner isolation (`403 FORBIDDEN` cross-applicant).
+  * F7 (7 pts, R4, S1, S4): Application review (Executive) — statistics, debounced literal search (`'`/`%` safe), status & position filters, sort, pagination clamping, formula-safe CSV export without private notes, readable side-by-side drawer beside the list (`>= 1280px` CSS viewport width) displaying statement and inline/downloadable PDF CV, Executive-only `privateNote` (`PA4 internal: verify the Content writing sample.` never exposed to Applicants/Interviewers), sibling independence (`Shortlist`/`Reject` on `A01` leaves `A02` unchanged), two-step `Save screening` + `Publish saved screening`, and filter preservation when closing the drawer.
+  * F11 (4 pts, R8, S4): Results (Executive, then Applicant) — per-application `Pass`/`Fail` + explicit `Attended`/`Absent` handling for unassessed interviews (PO Ruling #2), single revision-checked campaign-wide `Publish campaign results`, owner-only visibility, and one `resultPublished` in-app notification per shortlisted application (`2` for `studentA` with `A01`/`A02`, `0` for rejected `studentB`).
+- LLM Workflow (12 points + Accountable Lead for Complete 5-Row Coherent W1 Case):
+  * W1.1 (4 pts), W1.3 (4 pts), W1.4 (4 pts), coordinating Huy (`W1.2`, #46) and Phúc (`W1.5`, #48) so all five rows describe **strictly ONE coherent real change without conflating unrelated PR commits (`P09`)**:
+    - **Candidate A (Candidate — PA3 PR #4 Review Fix):** `docs/ai-prompts/hoc.md:328` + A3/A4 constraints (`brief.md:832–850, 1153–1183`, `AGENTS.md@521f3a9` protecting `docs/api/` & `mock/`) -> verify true pre-handoff branch head **`aea32f5e`** (existed *before* prompt `hoc.md:328`) vs post-prompt merge `80db1d0d` -> `ecb10408` (`ReviewPage.jsx`, `ReviewDetail.jsx`, `ResultsPage.jsx`; `0` B in tests/contracts/mock) after Huy's Chrome review `6044796865` -> `npm run build` + `14` Node tests + 2-tab Chrome check (`docs/ai-logs/hoc.md:601–616`) + PR #4 approval `6091596055` -> `AI-LOG.md:243–250, 285–293` (literal `Rejected`). *Honest nuance:* predates PA4 GitHub Actions CI.
+    - **Candidate B (Candidate — PA4 Issue #11 / PR #33 `screening.js` Slice ONLY):** `brief.md:1401–1417` (explicit `"Do not alter ... test expectations to get a pass"`) + `docs/ai-prompts/hoc.md:333–372, 416–424` + `brief.md:2588–2597` -> verify true pre-handoff commit **`b49ffa9d`** (before Học's continuation prompt; post-prompt RED `19a0ae06` -> `66c6b2aa` is the RED-to-GREEN boundary, NOT pre-handoff!) and true pre-review head **`73730841`** (before Huy's review prompt) -> Huy PR #33 review REDs `93f476ba`/`4a6f89bd` -> `screening.js` fixes `e9ece55d`/`e2e82a35` -> Actions CI `#34/#35` (`47396728953`, `47397089317`) -> `AI-LOG.md:451–458`. **Strictly EXCLUDE unrelated PR #33 commits `ba1b588` (storage) and `a1f0bde4` (read-scope)** — never combine separate PR slices into one change! Document true pre-handoff chronology, multi-slice continuation prompt (`hoc.md:419`), Huy-authored review-fix commits (`brief.md:2592–2594`), and `Changed:`-vs-`Rejected:` wording (`AI-LOG.md:455`) transparently.
+    - *(Alternate C candidate verified separately: PA4 PR #32 `scheduling/router.js` — true pre-review `fe2ab65d` before Huy's review prompt -> post-prompt RED `d24301c6` -> fix `395e516a`.)*
+    - Evaluate Candidate A vs Candidate B honestly against W1.1–W1.5 and recommend ONE single primary case (keeping the other strictly as a clean alternate).
+- Additional Responsibilities (Candidate in `#47` -> Final on Integrated Build in `#49`):
+  * **In `#47` (Candidate):** Prepare main-flow shot list/script and optional dry-run recording inside ignored `.pa6-validation/hoc/` proving timing (`<= 4 minutes`) and legibility across the **full mandatory rubric main flow** (`Begin creation walkthrough` -> Executive publishes campaign -> Interview setup -> Applicant creates two new applications live -> screening & publish -> close -> draft schedule + genuine applicant conflict + refused confirm -> resolve & confirm -> lock -> interviews & assessment -> `Pass`/`Fail` + publish -> Applicant result & notices; Direct Seed is NEVER the default substitute for mandatory campaign-publish steps).
+  * **In `#49` (Final Co-Owner):** Record and verify the **final** `24127044-24127177-24127505_main-flow.mp4` (`<= 4 minutes`) on the **integrated `main` build** (re-recording if any integrated change affects visible screens/flows), compute SHA-256 inside `.pa6-validation/hoc/` or `.pa6-validation/final/`, and prepare the examiner-accessible YouTube link ONLY after explicit human approval.
+  * Author code-linked Vietnamese/English Oral Level A study guide for `applications` client/server modules (`F5–F7, F11`, `R2–R4, R8, S1, S4, S5`) in `checks/pa6-hoc-applications-and-w1.md`.
+  * Post independent technical cross-review on Phúc's scheduling, confirmation, assessment, and demo-runbook PR (#48, https://github.com/ThaiQuangHuy2906/clubflow/issues/48).
+
+4. Exact Allowed and Forbidden Writable Paths (Tracked, Prospective & Local-Only)
+- Unconditional tracked PA6 writable paths: `checks/pa6-hoc-*.md` (primary: `checks/pa6-hoc-applications-and-w1.md`), `docs/ai-prompts/hoc.md`, `docs/ai-logs/hoc.md`.
+- Ignored local-only workspace (create only when needed and approved; never pre-create empty folders): `.pa6-validation/hoc/` (store `.pa6-validation/hoc/client-dist/` local Vite build/preview output, local `24127044-24127177-24127505_main-flow.mp4`, and validation artifacts here — `.gitignore` ignores `/.pa6-validation/`; NEVER modify tracked `client/dist/**` or `client/vite.config.js`, and NEVER commit `.mp4` files, generated `client-dist/`, or uploads!).
+- Conditional product/test paths (ONLY if a genuine defect in `F5, F6, F7, F11` is reproduced and an approved RED regression test is committed separately first): `server/src/applications/**`, `server/test/applications/**`, `client/src/features/applications/**`.
+- Strictly forbidden (read-only): All root documents (`PA6_Todo.md`, `AGENTS.md`, `HARNESS.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `brief.md`, `BACKEND.md`, `FRONTEND.md`), `docs/api/**`, `mock/**`, `.github/workflows/**`, `checks/pa4-*`, `client/dist/**`, shared/campaign/scheduling modules, Huy's and Phúc's personal registers/evidence/local folders (`docs/ai-{prompts,logs}/{huy,phuc}.md`, `checks/pa6-{huy,phuc}-*.md`, `.pa6-validation/{huy,phuc}/`), and all immutable PA2–PA5 historical files and archives. Report any cross-owner defect or `client/dist/` rebuild need to Huy with path, symbol, reproduction, expected behavior and failing check while continuing independent work.
+
+5. Non-Cyclic 5-Checkpoint Workflow & Exact Verification Commands
+- Follow `Reuse -> Verify -> Repair when necessary -> Re-verify`.
+- **Checkpoint A (Independent Work & Draft PR — ZERO waiting on Huy or Phúc):** Once `#45` is merged and closed, run all `#47` checks, author `checks/pa6-hoc-applications-and-w1.md` (with your independent `W1.1/W1.3/W1.4` verification and Candidate A vs B analysis + candidate main-flow video script/dry-run), and open a **Draft PR (`Refs #47` — never `Closes #47`) immediately** without waiting for `#46` or `#48`.
+- **Checkpoint B (Async Cross-Review & W1 Alignment):** Post your cross-review on Phúc's open Draft PR (`#48`), address Phúc's cross-review on `#47`, and merge Huy's (`W1.2`) and Phúc's (`W1.5`) verified references into the single locked W1 table in `checks/pa6-hoc-applications-and-w1.md`.
+- **Checkpoint C (Remediation & Ready-for-Review):** Resolve any findings, verify working-tree (`git diff`), staged (`git diff --cached`), RED-to-GREEN (`git diff <red-sha>..<green-sha>`), and baseline-to-head (`git diff <base-main-sha>..<head-sha>`) diffs on `server/test docs/api mock` plus clean `git status -- client/dist client/vite.config.js`, re-verify all suites, and mark your PR Ready for Review (`Refs #47`).
+- **Checkpoint D (Exact-Head Merge, Post-Merge `main` CI & Manual Closure of `#47` — completes BEFORE `#49` starts):** Huy reviews exact PR head, merges `#47` to `main` via `--match-head-commit`, verifies post-merge `main` CI, and manually closes `#47`.
+- **Checkpoint E (`#49` Final Integrated Video & Rehearsal — starts ONLY AFTER `#46`, `#47`, and `#48` are all closed):** Record/verify the final integrated `<= 4-min` main-flow video on the integrated `main` build (never pre-finalizing before integration), confirm YouTube accessibility after approval, and join team share agreement and Meet rehearsal.
+- **Dynamic full-suite verification (`P06` — PA5 `576fe5a6` baseline counts were `72` server tests, `14` client/mock tests, `13` rules; PA6 requires ALL current suites to exit `0` with `0` fail/skip/todo/cancelled, original assertions intact, and any count delta explained):**
+  * Install locks if needed: `(cd server && npm ci --ignore-scripts)` and `(cd client && npm ci --ignore-scripts)` (Node `22.23.5`).
+  * Backend (`server/`, dedicated PostgreSQL 17 DB, `PORT=3001`, `DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`, random `JWT_SECRET`): `npm run format:check`, `npm run lint`, `npm test`.
+  * Root & Owner-Scoped Frontend Build/Preview (`P13` — NEVER modify tracked `client/dist/**` or `client/vite.config.js`!): `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`, `(cd client && npm run build -- --outDir ../.pa6-validation/hoc/client-dist --emptyOutDir)`, and `(cd client && npm run preview -- --outDir ../.pa6-validation/hoc/client-dist --host 127.0.0.1 --port 4173 --strictPort)` (retains `/api -> http://localhost:3001` proxy; read-only `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` on tracked `client/dist/` is also valid when no client file changed). Never commit `.pa6-validation/hoc/client-dist/`; if an approved client fix merges, Huy rebuilds official `client/dist/`.
+  * **Single-rule business/security verification (`P01` — `checks/pa4-rules.mjs` accepts ONE rule ID + optional URL; NEVER pass multiple rule IDs! Do NOT edit `checks/pa4-rules.mjs`):** For EACH rule in `R2`, `R3`, `R4`, `R8`, `S1`, `S4`, `S5`, execute a fresh cycle: stop Express -> run `npm run seed` in `server/` (`DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`) -> start `npm start` in `server/` -> run `node checks/pa4-rules.mjs <RULE_ID> http://localhost:3001` from repo root.
+  * Real-browser verification (owner-scoped `.pa6-validation/hoc/client-dist/` or read-only `client/dist/` via Vite preview `:4173` -> Express `:3001`) across separate `exec`, `studentA`, and `studentB` windows with page reloads after every write: explicitly test closed-campaign input retention (`409 APPLICATIONS_CLOSED` alert + intact inputs/file), duplicate-position `409` redirect, `>= 1280px` side-by-side drawer readability, two-step `Save screening` + `Publish saved screening`, and post-`Advance past interviews` `Pass`/`Fail` + `Absent` handling and owner notifications.
+
+6. Mandatory 14-Step RED/GREEN Protocol, AI Evidence & Human Gates
+- If a genuine defect in `applications` is reproduced, follow the full 14-step RED/GREEN procedure in `AGENTS.md` / `PA6_Todo.md` (reproduce -> positive control -> separate human-approved RED test commit -> minimal fix -> unchanged GREEN -> full regression & 4-layer diff checks (`git diff`, `git diff --cached`, `git diff <red-sha>..<green-sha>`, `git diff <base-main-sha>..<head-sha>` on `server/test docs/api mock`) + sync affected docs). Never weaken tests or stage artificial bugs.
+- Record this actual prompt and all follow-ups verbatim in `docs/ai-prompts/hoc.md` (no transport escapes; preserve literal backslashes) and append dated `Tool`, `Asked for`, `Kept`, `Changed`, `Rejected` entries in `docs/ai-logs/hoc.md` (never pre-write `Tool: none`).
+- Obtain explicit approval from Học before creating new directories/disposable DBs, committing, pushing `feat/pa6-hoc`, opening/marking PR ready (`Refs #47`), or uploading any video to YouTube. Never merge into `main` (Huy alone merges).
+- Study Huy's and Phúc's modules alongside your own for Oral Level A (`cap = 1.2`, `factor = min(1.2, 3 * c / 100, oral_level_cap)` with `±5%` equal-share rule; external hand-in Sunday, 27 December 2026, 22:00 ICT; Meet slot Tuesday, 29 December 2026, expected 14:00 ICT, assistant closed).
+
+7. Objective Acceptance Criteria & Safe Stopping Conditions
+- Stop safely at any human approval boundary (new validation directory/DB, commit, push, PR publication, external YouTube upload) or after opening Draft PR `Refs #47` while waiting on Phúc's PR for cross-review / Huy's `#49` integration. Never close `#47` via PR keyword, never merge into `main`, and never claim unverified scores.
+```
+
+### 3. Phúc — Scheduling/Assessments, W1.5/W2.1/W2.2, CI and Demo Readiness
+
+```text
+# ClubFlow PA6 — Execution Prompt for Trần Hoàng Phúc (Setup/Scheduling/Assessments, W1.5/W2.1/W2.2, CI Gates & Live Demo/Fallback Readiness)
+
+1. Verified Member Identity & GitHub Issue
+- Name & Student ID: Trần Hoàng Phúc — 24127505
+- GitHub Account: thphuc06
+- Assigned Milestone & Issue: Undated PA6 Milestone (#3, https://github.com/ThaiQuangHuy2906/clubflow/milestone/3) — no internal deadlines or due dates -> Issue #48 (`[PA6] Verify F4 & F8–F10 scheduling/assessments, W1.5/W2.1/W2.2 CI gates, cross-review F1–F3/F5–F11, and deliver demo & fallback runbook`, https://github.com/ThaiQuangHuy2906/clubflow/issues/48).
+
+2. Baseline vs Integrated Setup Starting Point
+- Pre-setup PA5 immutable baseline & `final` tag SHA: `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. Never move or alter `git tag final` or prior archives.
+- Prerequisite: Wait until Huy merges the PA6 setup PR (Issue #45, https://github.com/ThaiQuangHuy2906/clubflow/issues/45) into `main`, verifies post-merge `main` CI, closes `#45`, and announces the integrated PA6 setup SHA.
+- Before editing in your primary checkout: verify `git config user.name`, `git config user.email`, and `gh auth status` (`thphuc06`); run `git fetch origin`, `git switch main`, `git pull --ff-only origin main`, confirm `git rev-parse HEAD` matches the integrated PA6 setup SHA on `origin/main` (descended from `576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and create or safely resume `feat/pa6-phuc` (`git switch -c feat/pa6-phuc`). All required contracts, guides, workflows and Git history are tracked in the repository.
+
+3. Assigned Rubric Coverage (33 / 100 Points) & Complete Responsibilities
+- Final Build (23 points — live real-browser & real-DB verification required; do not assume zero defects from historical PA4/PA5 CI alone):
+  * F4 (4 pts): Interview setup (Executive) — interviewers assigned to `1+` qualified positions, non-overlapping availability slots, rooms chosen from seeded list (`Room A`, `Room B`, `Room C`), one campaign-wide slot duration (`15`, `20`, or `30` minutes), and offered-window freeze (`409 AVAILABILITY_LOCKED`) after the first accepted application while duration/rooms/interviewers stay editable until confirmation (PO Ruling #1 & #2).
+  * F8 (8 pts, R5, R6): Draft schedule (Executive) — date, time window & duration, `Generate Draft` first-fit (`submitted_at ASC, id ASC` among `Shortlisted` only), row states (`Proposed`, `Unassigned` with deterministic reason, `Conflict` naming both overlapping application IDs and shared applicant/interviewer/room resource while permitting adjacent half-open slots), `Edit` / `Resolve` / `+ Assign Slot` -> `Check and apply` -> `Save Changes`, and `Export CSV` (`schedule.csv`).
+  * F9 (6 pts, R7): Confirm the schedule (Executive) — pre-confirmation summary, `409 CONFIRMATION_BLOCKED` refusal across all 4 independent conditions (intake still open before `Advance past close`, unreviewed `Submitted` application, `Unassigned`/ineligible shortlisted row, or `Conflict` overlap) naming offending IDs, atomic `IV-<id>` interview creation, and confirmed read-only UI + server-side `409 LOCKED` across campaign, setup, intake, screening and schedule writes.
+  * F10 (5 pts, R8, S4): Interviews and assessments (Interviewer) — assigned interviews and PDF CVs of those applications only (`403 FORBIDDEN` for unassigned interviewers even if qualified for the position; zero `privateNote` leakage), post-confirmation & post-interview timing gate (`Advance past interviews`, `409 INTERVIEW_NOT_ENDED` before end), and one immutable assessment per interview (`201` then `409 ALREADY_ASSESSED`).
+- LLM Workflow (10 points):
+  * W1.5 (2 pts): Independently verify the matching root `AI-LOG.md` `Changed`/`Rejected` entries against exact Git commit SHAs and diffs for ALL W1 candidates — Candidate A (`AI-LOG.md:243–250, 285–293` matching `ecb10408`, verifying pre-prompt `aea32f5e` vs post-prompt merge `80db1d0d`), Candidate B (`AI-LOG.md:451–458` matching `screening.js` fixes `e9ece55d`, `e2e82a35`, `e424e99c`, verifying pre-prompt `b49ffa9d` vs post-prompt RED `19a0ae06` and pre-review `73730841`, strictly excluding unrelated `ba1b588`/`a1f0bde4` and noting `Changed:`-vs-`Rejected:` wording accurately), and Alternate C (`AI-LOG.md:443–446` matching `395e516a` from pre-review `fe2ab65d`), supplying the verified mapping to Học (#47) without editing another member's personal logs.
+  * W2.1 (4 pts — **evidence-before-claim & non-circular ownership, `P03` / `P16`**):
+    - **In `#48` (Candidate Procedure & Branch CI):** Prepare the exact `W2.1` verification procedure and verify green `verify` + `marking` CI on `feat/pa6-phuc` (building on immutable PA5 `576fe5a6` baseline runs `#70` `47765589264` & `#71` `47767019349`).
+    - **In `#49` Gate 1 (Pre-Submission Evidence BEFORE Claiming `W2.1`):** After the integrated submission/demo-candidate commit is pushed to `origin/main`, verify an **already-green immutable external GitHub Actions `verify` + `marking` run URL** for that exact pushed SHA so the `W2.1` claim in `SELF_ASSESSMENT_REPORT.pdf` rests strictly on existing verified evidence (avoiding self-referential SHA loops).
+    - **In `#49` Gate 3 (Post-Submission Demo SHA Check):** If any legitimate improvement commit advances `origin/main` after submission and before the live slot, independently re-verify a green immutable GitHub Actions run URL for the new exact pushed demo SHA and prepare the changed-row examiner disclosure.
+  * W2.2 (4 pts): Genuine assistant-caused failing automated checks and their repair commits — primary cases: (1) `39e9dd45` failing Actions `marking` job `145267696692` (run `#36` `47397749966`, Docker `exit 125` read-only `tmpfs` mount, captured in `checks/ci-runs.png`) -> fixed in `15cd992b` (green run `#38` `47398388842`); (2) `4eee5995` failing `npm run lint` (`no-undef` on `FormData`/`Blob`) -> fixed in `ba1b5889` — clearly distinguished from intentional TDD RED (`#22` `47350399765`) and labelled PA5 synthetic probes (`L1..B1`).
+- Additional Responsibilities (Candidate in `#48` -> Final Certification in `#49`):
+  * **In `#48` (Candidate):** Author the integrated 15-minute live demo runbook (`checks/pa6-phuc-demo-and-ci.md`) making the **full mandatory rubric main flow** (`Begin creation walkthrough` -> Executive publishes campaign -> Interview setup -> Applicant creates two new applications live -> independent screening + publish -> `Advance past close` -> draft schedule + genuine applicant conflict + refused confirm -> resolve & confirm + lock -> Applicant/Interviewer views -> `Advance past interviews` -> assessment -> `Pass`/`Fail` + publish -> Applicant result & 2 notices + reload persistence) the **Primary path**, while restricting Direct Seed (`A04`/`A05`) strictly to supplemental feature checks or documented fallback (`P04`). Run initial cold-start verification on your machine.
+  * **In `#49` (Final Co-Owner):** Lead the full-team cold-start Meet rehearsal on the **integrated `main` commit**, finalize the runbook if any integrated change affected steps/UI, and certify second-computer `< 3-minute` cold-start fallback proof on the exact integrated demo commit.
+  * Author code-linked Vietnamese/English Oral Level A study guide for C4 Setup, Scheduling/First-fit, Conflict Detection, Confirmation Lock, Assessments & CI Gates (`checks/pa6-phuc-demo-and-ci.md`).
+  * Post independent technical cross-reviews on BOTH Huy's (`#46`) and Học's (`#47`) PRs.
+
+4. Exact Allowed and Forbidden Writable Paths (Tracked, Prospective & Local-Only)
+- Unconditional tracked PA6 writable paths: `checks/pa6-phuc-*.md` (primary: `checks/pa6-phuc-demo-and-ci.md`), `docs/ai-prompts/phuc.md`, `docs/ai-logs/phuc.md`.
+- Ignored local-only workspace (create only when needed and approved; never pre-create empty folders): `.pa6-validation/phuc/` (store `.pa6-validation/phuc/client-dist/` local Vite build/preview output and local cold-start/Docker/fallback logs here — NEVER modify tracked `client/dist/**` or `client/vite.config.js`, and NEVER commit `.pa6-validation/`).
+- Conditional product/test paths (ONLY if a genuine defect in `F4, F8, F9, F10` is reproduced and an approved RED regression test is committed separately first):
+  * `server/src/scheduling/**`, `server/test/scheduling/**`, `client/src/features/scheduling/**`, `checks/verify_schedule_generation.py`.
+  * **Wildcard exception — ONLY the 6 named PA4 C4 files** under `client/src/features/campaign/`: `InterviewSetupPage.jsx`, `InterviewSetupFields.jsx`, `interviewSetupForm.js`, `interviewSetupForm.test.js`, `interview-setup.css`, `checks/verify_interview_setup.py`.
+- Strictly forbidden (read-only): All root documents (`PA6_Todo.md`, `AGENTS.md`, `HARNESS.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `brief.md`, `BACKEND.md`, `FRONTEND.md`), `.github/workflows/pa4.yml`, `checks/pa4-*`, `server/{package*.json,eslint.config.js,.prettierrc.json,.prettierignore}`, `client/{package*.json,vite.config.js,dist/**}`, all other `client/src/features/campaign/**` files outside the 6 named C4 files, `applications` modules, `docs/api/**`, `mock/**`, Huy's and Học's personal registers/evidence/local folders (`docs/ai-{prompts,logs}/{huy,hoc}.md`, `checks/pa6-{huy,hoc}-*.md`, `.pa6-validation/{huy,hoc}/`), and all immutable PA2–PA5 historical files/archives. If shared CI or test-infrastructure changes are needed, report exact path, symbol, reproduction, expected behavior and evidence to Huy rather than editing shared files.
+
+5. Non-Cyclic 5-Checkpoint Workflow & Exact Verification Commands
+- Follow `Reuse -> Verify -> Repair when necessary -> Re-verify`.
+- **Checkpoint A (Independent Work & Draft PR — ZERO waiting on Huy or Học):** Once `#45` is merged and closed, run all `#48` checks, author `checks/pa6-phuc-demo-and-ci.md` (with `F4/F8–F10` live checks, `W1.5/W2.2` verification, `W2.1` procedure, candidate 15-minute runbook, initial cold-start check, and Oral A guide), and open a **Draft PR (`Refs #48` — never `Closes #48`) immediately** without waiting for `#46` or `#47`.
+- **Checkpoint B (Async Cross-Review & W1 Alignment):** Post independent cross-reviews on Huy's open Draft PR (`#46`) and Học's open Draft PR (`#47`); supply your verified `W1.5` mapping to Học; address Học's cross-review on `#48`.
+- **Checkpoint C (Remediation & Ready-for-Review):** Resolve any findings, verify working-tree (`git diff`), staged (`git diff --cached`), RED-to-GREEN (`git diff <red-sha>..<green-sha>`), and baseline-to-head (`git diff <base-main-sha>..<head-sha>`) diffs on `server/test docs/api mock` plus clean `git status -- client/dist client/vite.config.js`, re-verify all suites, and mark your PR Ready for Review (`Refs #48`).
+- **Checkpoint D (Exact-Head Merge, Post-Merge `main` CI & Manual Closure of `#48` — completes BEFORE `#49` starts):** Huy reviews exact PR head, merges `#48` to `main` via `--match-head-commit`, verifies post-merge `main` CI, and manually closes `#48`.
+- **Checkpoint E (`#49` Final Integrated Verification & Rehearsal — starts ONLY AFTER `#46`, `#47`, and `#48` are all closed):** Verify an already-green immutable CI URL on the pushed submission/demo-candidate SHA **before** claiming `W2.1` in `SELF_ASSESSMENT_REPORT.pdf`, certify cold-start fallback & rehearsal on the integrated build, and re-verify exact-demo-SHA CI + changed-row disclosure if any legitimate post-submission commit lands before the live slot.
+- **Dynamic full-suite verification (`P06` — PA5 `576fe5a6` baseline counts were `72` server tests, `14` client/mock tests, `13` rules; PA6 requires ALL current suites to exit `0` with `0` fail/skip/todo/cancelled, original assertions intact, and any count delta explained):**
+  * Backend (`server/`, Node `22.23.5`, dedicated PostgreSQL 17 DB, `DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`, random `JWT_SECRET`): `npm run format:check`, `npm run lint`, `npm test`.
+  * Root & Owner-Scoped Frontend Build/Preview (`P13` — NEVER modify tracked `client/dist/**` or `client/vite.config.js`!): `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`, `(cd client && npm run build -- --outDir ../.pa6-validation/phuc/client-dist --emptyOutDir)`, and `(cd client && npm run preview -- --outDir ../.pa6-validation/phuc/client-dist --host 127.0.0.1 --port 4173 --strictPort)` (retains `/api -> http://localhost:3001` proxy; read-only `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` on tracked `client/dist/` is also valid when no client file changed). Never commit `.pa6-validation/phuc/client-dist/`; if an approved client fix merges, Huy rebuilds official `client/dist/`.
+  * Isolated Docker marking (root, Windows Git Bash): `MSYS_NO_PATHCONV=1 bash checks/pa4-marking.sh`.
+  * **Single-rule business/security verification (`P01` — `checks/pa4-rules.mjs` accepts ONE rule ID + optional URL; NEVER pass multiple rule IDs! Do NOT edit `checks/pa4-rules.mjs`):** For EACH rule in `R5`, `R6`, `R7`, `R8`, `S4`, execute a fresh cycle: stop Express -> run `npm run seed` in `server/` (`DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`) -> start `npm start` in `server/` -> run `node checks/pa4-rules.mjs <RULE_ID> http://localhost:3001` from repo root.
+  * Real-browser verification (owner-scoped `.pa6-validation/phuc/client-dist/` or read-only `client/dist/` via Vite preview `:4173` -> Express `:3001`, `DEMO_ENABLED=true`, PostgreSQL 17) across `exec`, `studentA`, `int-content`, and `int-comms` tabs with reload persistence after every write.
+  * Official Meet slot limits (not internal task deadlines): Tuesday, 29 December 2026, 13:30–17:10 ICT (expected 14:00 ICT, MSc. Mai Anh Tuấn; join `>= 15 min` early; physical student IDs, cameras/mics, entire-screen sharing, **all AI assistants closed on all 3 computers**): `30s` commit check, `30s` 3-slide overview, `5m` full mandatory main flow + remaining callouts, `4m` workflow evidence (`W1–W4`), `3 x 1.5m` Vietnamese oral Q&A; verified 3-tier recovery drill (`< 3 min` Tier-1 machine switch -> Tier-2 code walkthrough + end-of-session retry -> Tier-3 recording fallback noting `1/2` partial recording-only scoring rule).
+
+6. Mandatory 14-Step RED/GREEN Protocol, AI Evidence & Human Gates
+- If a genuine defect in C4/`scheduling` is reproduced, follow the full 14-step RED/GREEN procedure in `AGENTS.md` / `PA6_Todo.md` (reproduce -> positive control -> separate human-approved RED test commit -> minimal fix -> unchanged GREEN -> full regression & 4-layer diff checks (`git diff`, `git diff --cached`, `git diff <red-sha>..<green-sha>`, `git diff <base-main-sha>..<head-sha>` on `server/test docs/api mock`) + sync affected docs). Never edit tests to go green or stage artificial failures.
+- Record this actual prompt and all follow-ups verbatim in `docs/ai-prompts/phuc.md` (no transport escapes; preserve literal backslashes) and append dated `Tool`, `Asked for`, `Kept`, `Changed`, `Rejected` entries in `docs/ai-logs/phuc.md` (never pre-write `Tool: none`).
+- Obtain explicit approval from Phúc before creating local validation folders/DBs, committing, pushing `feat/pa6-phuc`, or opening/marking PR ready (`Refs #48`). Never merge into `main` (Huy alone merges). Study Huy's and Học's modules alongside your own for Oral Level A (`cap = 1.2`, `factor = min(1.2, 3 * c / 100, oral_level_cap)`).
+
+7. Objective Acceptance Criteria & Safe Stopping Conditions
+- Stop safely at every human approval gate (new validation folder/DB, commit, push, PR publication) or after opening Draft PR `Refs #48` while waiting on Huy's (#46) / Học's (#47) PRs for cross-review or `#49` integration. Never close `#48` via PR keyword, never merge into `main`, and never claim unverified scores.
+```
+
+<a id="pa6-execution-record"></a>
+
+### PA6 execution record
+
+Only requests actually sent to an assistant appear below. Prepared prompts above carry zero execution claim until invoked and logged by their accountable member.
+
+<details>
+<summary>12 December 2026 · Huy’s actual PA6 setup request (#45)</summary>
+
+<pre># ClubFlow PA6 — Master Setup, Balanced Team Execution & Final Acceptance
+
+Act as a Principal Software Engineer, Software Architect, QA Lead, Security Reviewer, Release Engineer, GitHub Project Maintainer and exceptionally rigorous academic rubric auditor.
+
+Repository:
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Course: CSC13008 — 24KTPM1.
+Assignment: PA#6 — Final Demo and Individual Oral.
+
+## 1. Mission
+
+Continue the team's actual PA4 and PA5 operating model for PA6.
+
+PA6 is the final verification, remediation, demonstration and individual defense of the existing ClubFlow project, not a new development project.
+
+Objectives:
+
+- Maximize the legitimately achievable team score toward 100/100.
+- Prepare all three members for Oral Level A.
+- Balance rubric responsibilities approximately 33–34–33 and balance actual remaining workload.
+- Preserve established PA4 functional ownership wherever appropriate.
+- Reuse valid implementation, tests, infrastructure, documentation and evidence from PA2–PA5.
+- Fix every legitimate remaining deficiency without unnecessary scope expansion.
+- Maintain academic honesty, reproducibility, independent verification and human control.
+
+Follow this principle:
+
+Reuse → Verify → Repair when necessary → Re-verify.
+
+Execute the actual PA6 setup now.
+
+Do not begin the three members' full implementation assignments during this session.
+
+## 2. Read authoritative materials from the existing repository
+
+The required course materials are already available locally under:
+
+course-materials/ClubFlow-final-project-brief.pdf
+course-materials/PA6-rubric-final-demo-and-oral.pdf
+
+Read both PDFs completely, including all pages, tables, scoring criteria, exceptions, submission requirements and oral assessment rules.
+
+Also inspect relevant existing materials:
+
+course-materials/PA4-rubric-express-back-end.pdf
+course-materials/PA5-rubric-harness-and-ai-dossier.pdf
+course-materials/contract-check-README.md
+course-materials/contract-check.mjs
+
+Use the actual current PA6 rubric as the primary grading authority.
+
+The obsolete build-40/explanation-60 scoring scheme no longer applies.
+
+The current scoring scheme is:
+
+- Final Build: 60 points.
+- LLM Workflow: 40 points.
+- Individual oral: determines the cap on each member's individual factor.
+
+PA6 may continue improving the submitted PA5 product until the actual demo slot, provided the demonstrated commit is pushed before that slot.
+
+Official supplementary references:
+
+Examiner schedule:
+https://docs.google.com/spreadsheets/d/1_9NGEeyAkCaiHyMNVPhp4eQ2qOWIzvCxfG3i2qmNtu0/edit
+
+Self-assessment template:
+https://drive.google.com/open?id=1Wl2sqJvz_zk0h7rZc7_zpXH1Pb9yGOkH
+
+Team self-assessment form:
+https://docs.google.com/forms/d/e/1FAIpQLSce0a9DVxhWa6JSFBE7LOvG1inrBg1V40jVO90cH2HS502YKA/viewform
+
+Inspect these references where accessible through authorized means.
+
+Do not invent information from inaccessible sources.
+
+Do not require inaccessible supplementary references to block independent setup work unless they are genuinely necessary for a specific decision.
+
+Reconcile conflicting instructions explicitly, including the slide-count wording that specifies at most three slides while also mentioning an optional fourth workflow slide. Default to three slides unless authoritative clarification supports the fourth.
+
+Verify actual applicable product-owner decisions before interpreting feature requirements or exclusions.
+
+Keep course-materials and other private course files out of Git, public artifacts and external disclosures.
+
+## 3. No internal deadlines or calendar-based work restrictions
+
+Do not create internal deadlines, target completion dates, sprint schedules, calendar-based milestones, time estimates or daily execution plans.
+
+Do not assign due dates to individual members or GitHub Issues.
+
+If a GitHub PA6 milestone is used to group related issues, leave its due date unset.
+
+Do not create unnecessary GitHub Projects boards, sprint boards or additional scheduling infrastructure.
+
+Organize execution exclusively through:
+
+- Logical phases.
+- Ownership.
+- Actual dependencies.
+- Readiness conditions.
+- Acceptance criteria.
+- Verification gates.
+- Human approvals.
+
+Members should be able to progress at their own pace and work concurrently whenever dependencies permit.
+
+Official course submission and demo deadlines remain authoritative external obligations. Record them accurately where necessary for submission compliance, but do not convert them into internal task deadlines.
+
+The team prioritizes correctness, completeness and quality rather than artificial internal scheduling restrictions.
+
+## 4. Recover the actual PA4 and PA5 workflow
+
+Read and inspect the existing:
+
+- PA3_PLAN.md.
+- PA4_Todo.md.
+- PA5_Todo.md.
+- PA2_CLUBFLOW_SOURCE_OF_TRUTH.md.
+- AGENTS.md.
+- brief.md.
+- AI-LOG.md.
+- HARNESS.md.
+- SELF_ASSESSMENT_REPORT.md.
+- BACKEND.md.
+- FRONTEND.md.
+- docs/api/.
+- docs/ai-prompts/.
+- docs/ai-logs/.
+- checks/.
+- Existing CI configuration.
+- Relevant Git commits, branches, tags, issues, milestones and PRs.
+
+Recover the team's actual PA4/PA5 practices:
+
+- Shared foundation and contract checkpoints.
+- Functional ownership.
+- Exclusive writable paths.
+- Parallel member execution.
+- GitHub issue assignments and dependencies.
+- Prepared and actually executed prompts.
+- RED/GREEN regression testing.
+- Independent PR reviews.
+- Exact-head approvals.
+- Evidence preservation.
+- Human gates.
+- Maximum-score remediation.
+- Final acceptance and release procedures.
+
+Do not replace this established workflow without a verified reason.
+
+## 5. Verify the immutable PA5 baseline
+
+Before editing:
+
+- Verify the existing repository, remote URL, branch, HEAD, origin/main and working-tree state.
+- Verify Git identity and authenticated GitHub permissions.
+- Inspect current tags, issues, branches, PRs and CI.
+- Locate the actual submitted PA5 archive, final tag, final gate evidence and submission receipt where available.
+- Verify archive integrity, SHA-256, Git history, tracked contents and compiled distribution as applicable.
+- Establish the actual PA5 submitted baseline and PA6 starting SHA.
+
+Historical reference information only:
+
+- PA5 PR #42 merged at 576fe5a6 in the previously inspected repository.
+- PA5 projected self-assessment was 99/100.
+- The previously inspected PA5_Todo.md still contained pending release-verification tasks.
+
+Verify the current reality rather than assuming these historical observations remain accurate.
+
+Distinguish verified repository state, verified submission evidence and unverified historical claims.
+
+Preserve all previous submissions, archives, tags, logs, original tests, prompts, commits and documentation.
+
+Never modify or overwrite the PA5 submission archive or move an existing final tag.
+
+Preserve existing uncommitted user work.
+
+Never fabricate or retrospectively rewrite earlier evidence.
+
+If a baseline discrepancy blocks dependent operations, document it and continue independent safe setup work.
+
+## 6. Construct the complete PA6 rubric matrix
+
+Cover all 25 scoring rows.
+
+Final Build — 60 points:
+
+F1  Published campaign page — 3.
+F2  Sign-in and roles — 6.
+F3  Create and publish a campaign — 6.
+F4  Interview setup — 4.
+F5  Apply — 7.
+F6  My applications — 4.
+F7  Application review — 7.
+F8  Draft schedule — 8.
+F9  Confirm the schedule — 6.
+F10 Interviews and assessments — 5.
+F11 Results — 4.
+
+LLM Workflow — 40 points:
+
+W1.1 Actual assistant brief and constraints — 4.
+W1.2 Commit before assistant handoff — 2.
+W1.3 Actual post-change check and result — 4.
+W1.4 Human modification/rejection, rationale and commit — 4.
+W1.5 Matching Changed/Rejected AI-LOG entry — 2.
+
+W2.1 Test run on the actual demo commit — 4.
+W2.2 Genuine assistant-caused failing check and repair — 4.
+W2.3 Effective protection against assistant manipulation of tests — 4.
+
+W3.1 Project-specific assistant instructions — 2.
+W3.2 Instructions changed after an incident — 2.
+W3.3 A specific instruction preventing a subsequent actual mistake — 2.
+
+W4.1 Actual Changed/Rejected entries matching commits — 2.
+W4.2 Actual human gate and identified approver — 2.
+W4.3 Genuine human-only task, Tool: none, with rationale — 2.
+
+For every scoring row, identify:
+
+- Exact authoritative requirement.
+- Applicable scoring levels.
+- Applicable product-owner decisions.
+- Current implementation.
+- Relevant file paths, functions, endpoints and database entities.
+- Applicable PA4 rules R1–R8 and security checks S1–S5.
+- Existing tests, commits, CI, prompts and AI logs.
+- Missing behavior or evidence.
+- Required acceptance checks.
+- Positive and negative controls.
+- Responsible member.
+- Dependencies.
+- Live demonstration procedure.
+- Current verification and acceptance status.
+
+Preserve actual Full, Partial and None scoring rules, including legitimate fractional feature scores.
+
+Do not award full points solely because implementation exists or unit tests pass.
+
+Do not claim 100/100 before final verification.
+
+## 7. Perform a rigorous initial product audit
+
+Inspect existing frontend, backend, database, specifications, tests, CI and historical evidence.
+
+Verify actual technology versions, package manifests, lockfiles, ports, environment variables and startup commands.
+
+Audit all F1–F11 requirements, including:
+
+F1:
+Published campaign information, dates, instructions, departments, positions, quotas, requirements and Apply sign-in redirection.
+
+F2:
+Three roles, correct role-specific home, protected routes, role isolation, sign-out and redirect-return behavior.
+
+F3:
+Campaign creation, required fields, date validation, department/position operations, draft saving, preview and publication.
+
+F4:
+Interviewer-to-position assignments, availability, existing rooms and campaign-wide duration of 15, 20 or 30 minutes.
+
+F5:
+Student information, PDF CV maximum 5 MB, statement maximum 300 words, availability, distinct applications, duplicate-position handling, closed-campaign refusal and retention of entered values.
+
+F6:
+Application-specific statuses, confirmed interviews, published results and applicant ownership isolation.
+
+F7:
+Statistics, search, filters, sort, pagination, CSV export, readable review drawer, private CV access, statements, internal notes and independent screening decisions.
+
+F8:
+Draft scheduling, first-fit generation, Proposed/Unassigned/Conflict states, meaningful reasons, applicant/interviewer/room conflict detection, editing, resolution, assignment, saving and export.
+
+F9:
+Confirmation summary, prerequisites, unresolved-application refusal, confirmed read-only state and server-side mutation protection.
+
+F10:
+Assigned interviews, authorized CV access and one assessment per interview after confirmation.
+
+F11:
+Application-specific Pass/Fail, result publication, applicant visibility and in-app notifications.
+
+Audit cross-cutting concerns:
+
+- Authentication and authorization.
+- Private resources and internal-note confidentiality.
+- Upload validation.
+- Database integrity and transactions.
+- Relevant concurrency risks.
+- State transitions.
+- Date/time consistency.
+- Confirmation locking.
+- Error handling.
+- Persistence.
+- Export correctness.
+- Secrets and privacy.
+- Startup and recovery.
+- Genuine frontend/API integration.
+
+Distinguish:
+
+- Already verified functionality.
+- Functionality requiring current re-verification.
+- Confirmed defects.
+- Suspected defects.
+- Accepted limitations.
+- Missing evidence.
+- Missing PA6-specific deliverables.
+
+Do not redesign or refactor working functionality merely to create work.
+
+Perform read-only inspection and appropriately approved non-destructive baseline checks during setup.
+
+Defer full implementation and remediation to the assigned member execution phase.
+
+## 8. Audit the actual LLM workflow evidence
+
+Reuse valid PA2–PA5 evidence instead of unnecessarily recreating it.
+
+Inspect original prompts, commits, diffs, AI logs, CI runs, test results, rules-file changes, PR discussions and actual human decisions.
+
+For W1, identify one coherent real change:
+
+Actual brief
+→ Pre-handoff commit
+→ Assistant-generated change
+→ Actual check
+→ Human modification or rejection
+→ Corresponding correction commit
+→ Matching AI-LOG entry.
+
+All five W1 rows must describe the same real change.
+
+Học is accountable for assembling and verifying the entire W1 case. Huy and Phúc supply their assigned supporting evidence.
+
+Prepare an alternate real case where supported by the existing history.
+
+For W2:
+
+- Identify genuine assistant-caused failures and their repair commits.
+- Verify original detectors and actual results.
+- Distinguish genuine incidents from intentional TDD RED tests, synthetic gate probes and controlled sensitivity experiments.
+- Verify effective protection against unauthorized test weakening.
+- Plan exact-demo-SHA verification.
+
+For W3:
+
+- Verify the project-specific instructions.
+- Trace an actual incident-driven rules change.
+- Identify a subsequent actual case demonstrating that a specific instruction prevented a mistake.
+
+For W4:
+
+- Verify real Changed/Rejected entries against commits.
+- Verify the actual human decision and approver.
+- Verify at least one genuine human-only task with Tool: none and its rationale.
+
+Do not stage artificial incidents or falsely describe assistant-executed work as human-only.
+
+If historical evidence is insufficient, document the limitation and plan legitimate prospective improvements where appropriate.
+
+Never fabricate or rewrite the past.
+
+## 9. Establish balanced team ownership
+
+Verify actual member identities and GitHub permissions.
+
+Thái Quang Huy — 24127177.
+GitHub: ThaiQuangHuy2906.
+
+Lê Nguyễn Quốc Học — 24127044.
+GitHub: KoKoNutKing.
+
+Trần Hoàng Phúc — 24127505.
+GitHub: thphuc06.
+
+Use the following target allocation.
+
+### Huy — 33 rubric points
+
+Final Build:
+F1, F2, F3 = 15.
+
+LLM Workflow:
+W1.2 = 2.
+W2.3 = 4.
+W3.1–W3.3 = 6.
+W4.1–W4.3 = 6.
+Total workflow = 18.
+
+Additional responsibilities:
+
+- Team leadership and final integration.
+- Shared architecture, authentication, database and security.
+- Shared contracts and infrastructure.
+- Independent final PR acceptance.
+- Architecture diagram and slides.
+- Consolidated self-assessment.
+- Final release and submission coordination.
+
+### Học — 34 rubric points
+
+Final Build:
+F5, F6, F7, F11 = 22.
+
+LLM Workflow:
+W1.1 = 4.
+W1.3 = 4.
+W1.4 = 4.
+Total workflow = 12.
+
+Additional responsibilities:
+
+- Complete W1 evidence-case coordination.
+- Application lifecycle demonstration.
+- Main-flow video preparation, recording coordination and verification.
+- Independent cross-review of Phúc's scheduling and assessment work.
+
+### Phúc — 33 rubric points
+
+Final Build:
+F4, F8, F9, F10 = 23.
+
+LLM Workflow:
+W1.5 = 2.
+W2.1 = 4.
+W2.2 = 4.
+Total workflow = 10.
+
+Additional responsibilities:
+
+- Scheduling and assessment demonstration.
+- CI and quality-gate evidence.
+- Integrated demo runbook and rehearsal coordination.
+- Startup and fallback verification.
+- Independent cross-review of Huy's and Học's functional work.
+
+For W1.5, verify the matching AI-LOG entry belonging to the same selected W1 change.
+
+Do not rewrite another member's personal records.
+
+All members contribute evidence for their own actual work and learn the entire project.
+
+## 10. Balance actual remaining workload
+
+The 33–34–33 allocation is rubric responsibility coverage, not individual marks or contribution shares.
+
+Assess actual remaining work using:
+
+- Existing functional completeness.
+- Confirmed defect complexity.
+- Verification effort.
+- Evidence-reconciliation effort.
+- Documentation responsibilities.
+- Cross-review effort.
+- Integration and release responsibilities.
+- Demo preparation.
+- Oral preparation.
+- Dependencies and risks.
+
+Do not recreate completed work merely to make workloads appear equal.
+
+Avoid assigning most shared documentation, integration and preparation work to Huy by default.
+
+Delegate supporting work appropriately.
+
+Preserve functional ownership where practical.
+
+Prefer balancing supplementary tasks before transferring established feature modules.
+
+Maintain 33–34–33 where feasible. If exact numerical allocation conflicts with coherent evidence, actual workload balance or safe ownership, propose the smallest justified adjustment for Huy's approval.
+
+Never infer contribution shares from rubric weights, issue counts or Git commit counts.
+
+Actual contribution shares must be agreed by the team based on genuine work.
+
+## 11. Define exclusive writable paths and dependencies
+
+Recover PA4's actual module ownership and verify it against the current repository.
+
+Huy retains ownership of shared infrastructure, root documents, database interfaces, API contracts, shared configuration, authentication infrastructure, final distribution and integration.
+
+Học owns application lifecycle modules, CV handling, screening, results, notifications, associated feature tests and personal records.
+
+Phúc owns interview setup, scheduling, conflict handling, confirmation, assessments, associated feature tests and personal records.
+
+Preserve the six specifically assigned PA4 C4 files under client/src/features/campaign/ where still applicable:
+
+- InterviewSetupPage.jsx.
+- InterviewSetupFields.jsx.
+- interviewSetupForm.js.
+- interviewSetupForm.test.js.
+- interview-setup.css.
+- checks/verify_interview_setup.py.
+
+Verify actual paths before assigning them.
+
+Assign exactly one writer to every shared file within each execution phase.
+
+Where Phúc requires shared CI or test-infrastructure changes, establish an explicit ownership handoff or request the change from Huy.
+
+Define precise allowed and forbidden paths for each member.
+
+No concurrent overlapping writes.
+
+Cross-owner defects must be reported with affected path, symbol, reproduction, expected behavior, evidence and requested dependency.
+
+Continue independent work while dependencies are resolved.
+
+## 12. Create actual GitHub Issues
+
+You are explicitly authorized to create and configure actual PA6 GitHub Issues, assignments, labels, issue dependencies and one undated PA6 milestone for grouping issues.
+
+Do not merely draft issue descriptions.
+
+Before modifying GitHub:
+
+- Verify authentication and repository permissions.
+- Inspect existing issues, milestones, labels, collaborators, branches and PRs.
+- Reuse appropriate existing resources.
+- Avoid duplicate or redundant issues.
+- Preserve all historical PA2–PA5 resources.
+
+Create a minimal, meaningful issue structure covering:
+
+- Baseline verification and PA6 setup.
+- Shared foundation or contract blockers, only if needed.
+- Huy's assigned responsibilities.
+- Học's assigned responsibilities.
+- Phúc's assigned responsibilities.
+- Independent integration and full-product verification.
+- Maximum-score remediation and final acceptance.
+- Submission artifacts and self-assessment.
+- Demo rehearsal and fallback readiness.
+- Individual oral preparation and final release.
+
+Combine or split issues according to actual dependencies and meaningful acceptance boundaries.
+
+Do not create unnecessary micro-issues.
+
+Every issue must have:
+
+- One accountable assignee.
+- Relevant rubric IDs.
+- Concrete scope and exclusions.
+- Exact writable paths.
+- Read-only dependencies.
+- Required work and evidence.
+- Objective acceptance criteria.
+- Tests and negative controls.
+- AI evidence requirements.
+- Human approval boundaries.
+- Branch and PR handoff requirements.
+- Actual dependency links.
+
+Create native blocked-by relationships where supported.
+
+Verify dependency direction and ensure the graph is acyclic.
+
+Where native dependencies are unavailable, record explicit linked dependencies in issue bodies and PA6_Todo.md.
+
+Do not set issue or milestone due dates.
+
+Do not create calendar schedules or sprint deadlines.
+
+Do not close issues solely because an assistant claims completion.
+
+Return actual GitHub issue numbers, links, assignees and dependencies.
+
+## 13. Continue the existing documentation system
+
+Use the existing root files as the continuing source of truth.
+
+Create only the new central execution checklist:
+
+PA6_Todo.md
+
+Follow the actual PA4_Todo.md and PA5_Todo.md structure.
+
+Include:
+
+- Authority and requirements reconciliation.
+- Verified PA5 baseline.
+- Actual PA6 starting SHA.
+- Team identities and balanced responsibilities.
+- Exact exclusive writable paths.
+- Actual GitHub issue links and dependencies.
+- Complete 25-row rubric matrix.
+- Existing completed work and reusable evidence.
+- Confirmed defects and evidence gaps.
+- Member execution checklists.
+- Test and verification requirements.
+- Integration and independent review.
+- Final acceptance.
+- Submission requirements.
+- Demo and fallback readiness.
+- Oral preparation.
+
+Every checkbox must have an accountable owner and objectively verifiable completion conditions.
+
+Mark only genuinely completed and verified work.
+
+Continue directly in the existing:
+
+AI-LOG.md
+
+Append a clearly separated PA6 section while preserving all previous milestone entries verbatim.
+
+SELF_ASSESSMENT_REPORT.md
+
+Add the active PA6 self-assessment section to the existing file.
+
+Keep all previous PA2–PA5 assessments unchanged in clearly separated historical sections.
+
+The PA6 section must contain the required contribution information, all 25 scoring rows, concrete evidence and honest limitations.
+
+Do not prematurely finalize numerical claims or contribution shares during setup.
+
+brief.md
+
+Append the PA6 setup and execution sections. Preserve all prior prompts and actual historical requests.
+
+AGENTS.md
+
+Update active project-specific instructions for PA6. Preserve applicable rules, actual commands, stack, ports, ownership, business constraints, security requirements, test protections and human gates.
+
+HARNESS.md
+
+Update only when actual gates, instructions or verified workflow evidence require synchronization.
+
+BACKEND.md and FRONTEND.md
+
+Update when implementation or behavior actually changes.
+
+Continue using the existing personal registers:
+
+docs/ai-prompts/huy.md
+docs/ai-prompts/hoc.md
+docs/ai-prompts/phuc.md
+
+docs/ai-logs/huy.md
+docs/ai-logs/hoc.md
+docs/ai-logs/phuc.md
+
+Do not create redundant files such as AI-LOG-PA6.md, SELF_ASSESSMENT_PA6.md or brief-PA6.md.
+
+Do not create empty placeholder documents.
+
+Additional PA6-specific evidence or deliverable files are permitted only when they serve a necessary distinct purpose.
+
+## 14. Generate exactly three complete English execution prompts
+
+Append exactly three primary standalone member execution prompts to the existing brief.md.
+
+1. Huy — PA6 Lead, Campaign/Auth, W1.2/W2.3/W3/W4, Shared Infrastructure and Final Integration.
+
+2. Học — Application Lifecycle, W1 Case Coordination and Main-flow Recording.
+
+3. Phúc — Scheduling/Assessments, W1.5/W2.1/W2.2, CI and Demo Readiness.
+
+Each prompt must contain:
+
+- Verified member identity.
+- Actual GitHub issue IDs.
+- Verified baseline and shared starting-point instructions.
+- Assigned rubric rows.
+- Complete responsibilities.
+- Exact allowed and forbidden paths.
+- Actual dependencies.
+- Reusable completed work.
+- Required implementation and evidence.
+- Test and RED/GREEN requirements.
+- Human approval boundaries.
+- Git and PR procedure.
+- Required documentation updates.
+- Cross-review responsibilities.
+- Deliverable and demo responsibilities.
+- Oral preparation requirements.
+- Objective acceptance criteria.
+- Safe stopping conditions.
+
+Distinguish the pre-setup baseline from the future integrated setup SHA.
+
+Do not invent a SHA for an unpublished setup commit. The common execution SHA must be confirmed after setup publication and integration.
+
+Each member must be able to copy their own complete prompt and execute it using their existing checkout and chosen AI Agent.
+
+Do not hardcode a particular agent, model or reasoning effort.
+
+Do not include internal deadlines or calendar-based restrictions.
+
+Prepared prompts are not evidence of actual execution.
+
+## 15. Preserve RED/GREEN and test protection
+
+For each confirmed legitimate product defect:
+
+1. Inspect the authoritative requirement and existing implementation.
+2. Reproduce the failure.
+3. Establish correct expected behavior and a positive control.
+4. Prepare a meaningful failing regression test.
+5. Verify that the test fails for the intended reason.
+6. Obtain required approval and checkpoint the regression separately.
+7. Apply the smallest correct production repair.
+8. Verify the unchanged regression test becomes GREEN.
+9. Run affected and broader regression checks.
+10. Review the complete diff.
+11. Synchronize affected specifications and documentation.
+12. Record actual AI evidence and decisions.
+13. Obtain required publication approval.
+14. Open or update the assigned PR.
+
+Never weaken tests, skip failures, loosen assertions, manipulate fixtures, silence lint, bypass authorization or modify contracts solely to obtain green results.
+
+If an existing test genuinely contradicts an authoritative requirement, preserve the original evidence and obtain separate approval for the smallest legitimate correction.
+
+Use controlled failure probes only when useful and accurately label them.
+
+Do not create artificial product defects to manufacture workflow evidence.
+
+## 16. Preserve the actual Git and human-approval workflow
+
+Proposed member branches:
+
+feat/pa6-huy
+feat/pa6-hoc
+feat/pa6-phuc
+
+Verify existing branches and ancestry before reuse or creation.
+
+Members must start from the verified integrated setup SHA using their own Git identity and authenticated account.
+
+Use:
+
+- Clean checkpoints.
+- Separate meaningful commits.
+- Traceable issue references.
+- Independently reviewable PRs.
+- Exact-head approvals.
+- Required CI.
+- Merge commits preserving evidence history.
+- Post-merge main verification.
+- Evidence-backed issue closure.
+
+Huy retains final integration authority.
+
+Cross-review does not authorize teammates to merge into main.
+
+Do not self-approve author-owned PRs through GitHub. Record actual manual review and satisfy repository requirements.
+
+Require explicit human approval for:
+
+- Sensitive contract, schema, role and security decisions.
+- Cross-owner changes.
+- Commits and pushes.
+- PR publication and ready-for-review transitions.
+- Merges.
+- New validation areas and disposable databases where required.
+- Destructive actions.
+- Release tags.
+- Final packaging.
+- External artifact publication.
+- Submission.
+
+The present request authorizes the specified PA6 GitHub coordination operations and necessary setup-document edits.
+
+It does not authorize arbitrary future commits, pushes, merges, tagging or submission.
+
+Never force-push, backdate, rewrite or squash evidence-bearing history.
+
+Do not weaken repository protections.
+
+## 17. Preserve actual AI evidence
+
+Continue recording actual prompts and follow-ups verbatim and chronologically in the existing registers.
+
+Use the course AI-LOG format:
+
+Tool:
+Asked for:
+Kept:
+Changed:
+Rejected:
+
+Record actual dates, decisions, checks, results, commits and limitations.
+
+Each member edits only their own personal records.
+
+Huy consolidates verified evidence into the root AI-LOG.md and brief.md.
+
+Clearly distinguish:
+
+- Prepared prompts.
+- Actually executed prompts.
+- Assistant-generated work.
+- Human review.
+- Human modifications.
+- Automated verification.
+- Human decisions and approvals.
+
+Use Tool: none only for genuine human-only work.
+
+Do not invent Changed/Rejected entries, incidents, approvals or evidence.
+
+Record the actual PA6 setup execution, including this request and any real follow-ups.
+
+Do not record the three prepared member prompts as already executed.
+
+## 18. Define complete Final Build acceptance
+
+The final product must work through the real frontend, real API and real PostgreSQL database.
+
+The mandatory demonstration journey must cover, subject to verified product-owner decisions:
+
+- Executive creates and publishes a campaign.
+- Applicant applies for two different positions with a PDF CV.
+- Two distinct applications are created during the demonstration.
+- Executive reviews and shortlists both independently.
+- Applications close through a legitimate supported mechanism.
+- Executive generates a draft schedule.
+- A genuine applicant scheduling conflict is demonstrated.
+- Confirmation is refused while the conflict remains.
+- Executive resolves the conflict and confirms.
+- Confirmed read-only protections are verified.
+- Applicant and Interviewer see their authorized interviews.
+- Interviewer submits an assessment.
+- Executive records and publishes Pass/Fail.
+- Applicant sees the result and in-app notification.
+
+Use separate authenticated role windows or browser contexts.
+
+Use only permitted seed data.
+
+Do not pre-create the two target applications.
+
+Use synthetic student data and synthetic PDF CVs.
+
+Never use mocks, manual database edits, fake frontend state or simulated success as evidence of working features.
+
+Cover remaining rubric requirements through additional acceptance scenarios.
+
+Verify actual HTTP behavior, role/resource isolation, positive and negative controls, persistence after reload, business-rule boundaries, confirmation locks, startup and recovery.
+
+Re-run applicable existing PA4/PA5 checks and official checker.
+
+Expected historical gates to verify include:
+
+- node checks/pa4-foundation.mjs
+- npm run format:check in server/
+- npm run lint in server/
+- npm test in server/
+- node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs
+- npm run build in client/
+- bash checks/pa4-marking.sh
+- Official contract checker.
+- Independent business-rule checks.
+- Real browser acceptance journeys.
+
+Verify current commands and prerequisites rather than assuming historical commands are unchanged.
+
+Record exact commit, command, cwd, versions, exit status, counts and evidence.
+
+Do not claim unavailable or skipped checks as PASS.
+
+Reuse immutable historical evidence without unnecessary expensive replays.
+
+Run current final-build verification on the exact demo commit.
+
+## 19. Define examiner-facing workflow evidence
+
+Create a compact evidence index using existing documents where practical.
+
+Map every rubric claim to actual:
+
+- File paths and functions.
+- Relevant line ranges.
+- Commits and diffs.
+- Tests and results.
+- CI runs.
+- Prompt and AI-log entries.
+- Human approvals.
+- Live demonstration actions.
+
+Prepare one coherent primary W1 case and an alternate case where available.
+
+Organize W1–W4 so they can be presented within the official four-minute workflow segment.
+
+Use screenshots only as supplemental evidence.
+
+Every claim must be demonstrable and explainable by the team.
+
+For W2.1, use actual exact-demo-SHA test evidence, such as an immutable CI run URL.
+
+Avoid self-referential Git commit or test-log claims.
+
+## 20. Define submission deliverables
+
+Plan and assign the actual required PA6 deliverables.
+
+### A. Slides PDF
+
+Owner: Huy.
+Supporting members: Học and Phúc.
+
+Filename:
+24127044-24127177-24127505_slides.pdf
+
+English.
+
+Default to three slides:
+
+1. Built scope and applicable product-owner decisions.
+2. One accurate architecture diagram covering frontend, API, database, sign-in and roles.
+3. Honest remaining limitations.
+
+Use an optional fourth workflow slide only if supported by authoritative clarification.
+
+Design for the official 30-second slide presentation.
+
+### B. Main-flow video
+
+Owner: Học.
+Supporting members: Huy and Phúc.
+
+Filename:
+24127044-24127177-24127505_main-flow.mp4
+
+Or the permitted link.
+
+Maximum four minutes.
+
+Record the actual product running through the real API and database.
+
+Verify content, readability, duration, playback and examiner accessibility.
+
+Prepare the required YouTube link.
+
+Do not fabricate functionality or use deceptive editing.
+
+Do not publish externally without approval.
+
+### C. Self-assessment report
+
+Owner: Huy.
+Supporting members: Học and Phúc.
+
+Continue directly in the existing SELF_ASSESSMENT_REPORT.md.
+
+Preserve all previous milestone assessments.
+
+The active PA6 section must include:
+
+1. Who did what, with genuinely agreed contribution shares.
+2. Claimed scores for F1–F11.
+3. Claimed scores for W1.1–W4.3.
+4. What does not work yet.
+
+Include concrete evidence for each claim.
+
+Use valid rubric scoring levels and current honesty-adjustment rules.
+
+After final team approval, export the PA6 report as:
+
+SELF_ASSESSMENT_REPORT.pdf
+
+Write the official report in English.
+
+Do not export unrelated historical PA2–PA5 sections into the PA6 submission unless explicitly required.
+
+### D. Team self-assessment form
+
+Owner: Huy or another explicitly authorized team member.
+
+Prepare exact form-entry data:
+
+- Student IDs in ascending order.
+- Agreed contribution shares.
+- All 11 feature scores.
+- All 14 workflow scores.
+- YouTube demo link.
+- Accessible SELF_ASSESSMENT_REPORT.pdf link.
+
+Verify complete consistency with the approved PDF.
+
+Only one member submits.
+
+The last submitted form response counts.
+
+Do not automatically submit the Classroom assignment or form.
+
+Do not create a new PA6 source ZIP merely because PA4/PA5 required one.
+
+Preserve the original PA5 submission archive for historical and fallback use.
+
+## 21. Define live demo and fallback readiness
+
+Phúc owns the integrated demo runbook and rehearsal coordination.
+
+Official slot structure:
+
+- Commit check: 30 seconds.
+- Slides: 30 seconds.
+- Main flow and remaining features: 5 minutes.
+- Workflow evidence: 4 minutes.
+- Individual questions: approximately 1.5 minutes per member.
+
+These are official presentation duration limits, not internal task deadlines.
+
+Prepare exact presenter responsibilities, browser windows, demo accounts, terminal commands, repository tabs, evidence navigation, data and transitions.
+
+Before the actual slot:
+
+- Product already running.
+- Database appropriately seeded.
+- Frontend and backend started.
+- Role windows signed in.
+- All members have the demonstrated commit.
+- Demonstrated code committed and pushed.
+- Each member ready for entire-screen sharing.
+- Student ID, camera and microphone ready.
+- Join the examiner's Meet as required by the official rubric.
+
+Rehearse genuine cold startup and the complete main flow.
+
+Verify another member's computer can run the same commit.
+
+Prepare fallback according to the official recovery, retry and recording rules.
+
+Do not assume recording-only evidence earns full live-demo credit.
+
+Do not run the assistant during workflow presentation.
+
+Keep the assistant closed on all members' computers during individual oral assessment.
+
+## 22. Prepare all members for Oral Level A
+
+Every member must understand the entire project, including teammates' code and assistant-written code.
+
+Prepare code-linked oral study and mock-viva material covering:
+
+- Architecture.
+- Frontend routing and state.
+- API and database.
+- Authentication and authorization.
+- Campaign lifecycle.
+- Applications and CV privacy.
+- Screening.
+- Scheduling algorithm.
+- Applicant/interviewer/room conflict detection.
+- Confirmation locking.
+- Assessments, results and notifications.
+- Business rules R1–R8.
+- Security checks S1–S5.
+- Error handling and persistence.
+- Dependencies.
+- Tests, CI and Git.
+- Actual AI workflow, incidents and human gates.
+
+For each important topic, provide:
+
+- Exact folder, file and function.
+- Relevant source excerpt.
+- What the code does.
+- Why it exists.
+- How it was tested.
+- What would break if changed.
+- Likely follow-up questions.
+
+Use Vietnamese for oral preparation with English technical terminology when appropriate.
+
+Require independent understanding, not memorized answers.
+
+Teach navigation with git log --author, git show, git blame, editor search, tests and DevTools.
+
+Preserve the actual scoring model:
+
+factor = min(1.2, n × c / 100, oral_level_cap)
+
+individual_mark = min(100, team_mark × factor)
+
+Apply the rubric's equal-share treatment within five percentage points of 100/n.
+
+Oral caps:
+A = 1.2.
+B = 1.0.
+C = 0.75.
+D = 0.5.
+E = 0.
+
+The oral is not a separate points category.
+
+Never manipulate declared contribution shares.
+
+## 23. Define maximum-score final acceptance
+
+After member execution:
+
+- Independently review each PR and exact head.
+- Resolve legitimate review findings.
+- Obtain Huy's approval before integration.
+- Verify main and CI after integration.
+- Execute the integrated real-product acceptance.
+- Independently verify all 25 rubric rows.
+- Challenge unsupported deductions and unsupported full-score claims equally.
+- Remediate every legitimate actionable deficiency.
+- Re-run affected and full regression checks.
+- Verify security, persistence, startup and reproducibility.
+- Synchronize affected specifications and documentation.
+- Verify evidence and submission artifact consistency.
+- Rehearse demo and fallback.
+- Approve the maximum defensible self-assessment.
+- Establish actual submission and demo readiness.
+
+Do not freeze prematurely when legitimate deficiencies remain fixable.
+
+Do not claim unsupported points to reach 100/100.
+
+Preserve the PA5 archive and existing final tag.
+
+PA6 may legitimately modify production code and produce a new distribution.
+
+Do not require PA6 build hashes to match the historical PA5 build after legitimate changes.
+
+Distinguish PA5 submitted SHA, PA6 starting SHA, PA6 submission SHA and actual PA6 demo SHA.
+
+If improvements occur after submission but before the demo:
+
+- Preserve the submitted artifacts.
+- Verify the new demo commit.
+- Identify changed rubric rows.
+- Prepare the required disclosure to examiners.
+
+Do not silently alter submitted evidence.
+
+## 24. Maintain minimal scope and disk efficiency
+
+Use existing primary checkouts, tools, tests and infrastructure.
+
+Do not create unnecessary clones, worktrees, ZIPs, dependency installations, database copies, duplicated logs or screenshots.
+
+Do not introduce unnecessary frameworks, services, dependencies, agents, plugins or hooks.
+
+Avoid speculative refactoring and unnecessary UI redesign.
+
+Use a narrowly scoped ignored PA6 validation area only when necessary and approved.
+
+Preserve essential evidence.
+
+Inventory and clean up only authorized disposable task resources after verification, ensuring no active process or unresolved investigation requires them.
+
+Never delete prior submissions, required evidence, backups, project data, shared resources or unrelated files without explicit approval.
+
+## 25. Execute the actual PA6 setup now
+
+Complete:
+
+1. Read the actual authoritative course materials.
+2. Recover the actual PA4/PA5 workflow.
+3. Verify the PA5 baseline and current repository.
+4. Audit current product implementation and historical evidence.
+5. Construct the complete 25-row rubric matrix.
+6. Identify reusable completed work, confirmed defects and evidence gaps.
+7. Validate the proposed 33–34–33 allocation.
+8. Balance actual remaining workload.
+9. Define exclusive writable paths and dependencies.
+10. Create actual GitHub PA6 issues and coordination resources without due dates.
+11. Create PA6_Todo.md.
+12. Append exactly three primary English execution prompts to brief.md.
+13. Update AGENTS.md.
+14. Continue the existing AI-LOG.md and personal evidence registers.
+15. Prepare the PA6 section in the existing SELF_ASSESSMENT_REPORT.md without premature claims.
+16. Prepare the proposed setup publication sequence.
+17. Independently review and correct all legitimate setup deficiencies.
+
+Use subagents only where they materially improve accuracy or productivity.
+
+Prefer independent, non-overlapping read-only evidence research.
+
+Do not execute the three member assignments.
+
+Do not begin bulk product modifications or create final submission artifacts.
+
+Do not create internal deadlines, timelines or calendar schedules.
+
+Do not perform unapproved commits, pushes, PR publication, merges, tagging or submission.
+
+Stop at the independently reviewed local setup checkpoint, ready for Huy's publication approval.
+
+## 26. Independent setup acceptance gate
+
+Verify:
+
+- All official PA6 requirements are represented.
+- All 11 feature rows and 14 workflow rows exist.
+- Final Build totals 60.
+- LLM Workflow totals 40.
+- Total rubric weight is 100.
+- Every scoring row has one accountable owner.
+- Target responsibility allocation is 33–34–33 or an explicitly justified adjustment.
+- Actual remaining workload is reasonably balanced.
+- W1 is based on one coherent real change.
+- Writable paths are non-overlapping.
+- Dependencies are valid and acyclic.
+- Actual GitHub issues match PA6_Todo.md.
+- No internal deadlines or issue/milestone due dates exist.
+- Exactly three primary execution prompts exist.
+- Existing AI-LOG.md and SELF_ASSESSMENT_REPORT.md are continued.
+- Earlier milestone content and evidence remain intact.
+- No redundant documentation or unnecessary infrastructure exists.
+- No unsupported score claims exist.
+- No fabricated evidence exists.
+- No private course materials or secrets were added.
+- Human approval boundaries remain effective.
+- The setup diff remains within authorized scope.
+
+Correct legitimate setup defects before reporting readiness.
+
+Do not confuse setup publication readiness with final product, submission or demo readiness.
+
+## 27. Final response contract
+
+Report in Vietnamese using Tôi–Bạn.
+
+Provide:
+
+1. Overall status:
+   READY FOR SETUP PUBLICATION,
+   READY WITH DOCUMENTED LIMITATIONS,
+   or BLOCKED.
+2. Verified PA5 baseline and actual repository state.
+3. Authority reconciliation and unresolved questions.
+4. Reusable completed implementation and evidence.
+5. Confirmed defects and evidence gaps.
+6. Complete rubric coverage summary.
+7. Balanced responsibilities and actual workload comparison.
+8. Exclusive file ownership.
+9. Actual GitHub issue and milestone URLs.
+10. Verified dependencies.
+11. Created and updated files.
+12. Exact locations of the three member execution prompts.
+13. Actual verification commands and results.
+14. Remaining blockers, limitations and risks.
+15. Proposed setup publication sequence.
+16. Explicit statement of prohibited operations not performed.
+17. Đề xuất nên làm tiếp theo, including concise copyable prompts.
+
+Do not repeat entire documents when their exact paths and headings are available.
+
+Be exceptionally rigorous, evidence-driven, practical, precise and academically honest.
+
+Prioritize the maximum genuinely achievable PA6 result rather than superficial completion, artificial scheduling, unnecessary work or unsupported claims.
+
+Proceed with the actual PA6 setup now.</pre>
+
+</details>
+
+<a id="pa6-setup-remediation"></a>
+<details>
+<summary>13 December 2026 · Huy’s actual PA6 independent setup review remediation &amp; evidence handoff request (#45)</summary>
+
+<pre># ClubFlow PA6 — Independent Setup Review Remediation & Evidence Handoff
+
+Tiếp tục trực tiếp từ checkpoint PA6 Master Setup hiện tại trên feat/pa6-huy. Không thực hiện lại toàn bộ setup, không tạo lại milestone/issues, không bắt đầu ba nhiệm vụ thành viên.
+
+Kết quả independent review:
+HOLD — chưa phê duyệt publication.
+
+Giữ nguyên baseline PA5, tag final, milestone PA6 #3, Issues #45–#49, native dependency graph, phân bổ rubric 33–34–33, functional ownership PA4 và tám file setup hiện tại.
+
+Hãy rà soát, xác minh độc lập và khắc phục toàn bộ các phát hiện sau:
+
+P01 — Invalid business-rule commands.
+Kiểm tra checks/pa4-rules.mjs và toàn bộ command trong Issues, PA6_Todo.md, brief.md cùng ba Execution Prompts. Script nhận một rule và một server URL tùy chọn, không nhận nhiều rule IDs. Sửa mọi command sai. Quy định seed/reset phù hợp trước mỗi invocation. Không sửa script đang hoạt động để thích ứng với hướng dẫn sai.
+
+P02 — Hidden execution dependency cycles.
+Giữ native DAG #45 -> #46/#47/#48 -> #49. Tách rõ các checkpoint: independent work, Draft PR/evidence handoff, cross-review, remediation, final acceptance. Không để điều kiện cross-review hoặc W1 evidence khiến các thành viên chờ nhau trước khi mở Draft PR. Kiểm tra cả dependency logic trong Issues và prompts, không chỉ native blocked_by.
+
+P03 — Premature final deliverables and exact-demo-SHA evidence.
+Phân biệt draft/candidate deliverables tại #46–#48 với final acceptance tại #49. Phúc chuẩn bị và sở hữu W2.1, nhưng exact-demo-SHA test evidence chỉ được chốt khi demo SHA thực sự tồn tại. Video, slides, runbook và self-assessment phải được xác minh trên integrated build; cập nhật hoặc quay lại khi thay đổi ảnh hưởng nội dung. Không tạo vòng phụ thuộc với commit cuối.
+
+P04 — Main-flow completeness.
+Primary live demo và video phải bao phủ main flow bắt buộc trong rubric, bao gồm Executive publish campaign và hai application mới được tạo trong journey. Direct seed chỉ dùng cho supplemental testing hoặc documented fallback, không mặc định thay thế các bước bắt buộc. Kiểm tra tính hợp lệ của demo controls, seed, state transitions và giới hạn chính thức.
+
+P05 — Issue closure.
+Thay các hướng dẫn Closes #N bằng Refs #N nếu auto-close xảy ra trước khi acceptance hoàn tất. Huy chỉ đóng từng issue sau khi kiểm định đúng SHA, merge, main CI và toàn bộ acceptance tương ứng. Không đóng #49 chỉ vì final integration PR đã merge. Phân biệt submission readiness, submission confirmation và demo readiness.
+
+P06 — Dynamic test counts.
+72/72, 14/14, 119/119 và 13/13 là historical baseline evidence, không phải giới hạn cố định của PA6. Final acceptance phải kiểm tra toàn bộ current suites, bảo toàn original tests/assertions, giải thích mọi count change và xác minh exact SHA. Không làm yếu hoặc bỏ test để đạt green. Kiểm tra mọi command, cwd, prerequisite và expected result.
+
+P07 — Exclusive ownership.
+Phân biệt tracked writable paths với ignored local-only resources. Kiểm tra quyền sở hữu .pa6-validation/ giữa Huy, Học, Phúc và final integration. Định nghĩa phạm vi riêng theo owner khi cần, không tạo trước thư mục dư thừa. Kiểm tra cả prospective new paths, generated artifacts và wildcard exceptions. Không chỉ partition danh sách 227 path cố định.
+
+P08 — Minimal gitignore scope.
+Kiểm tra sự cần thiết của quy tắc *.mp4 toàn repository khi recording đã lưu trong ignored .pa6-validation/. Giữ phạm vi ignore tối thiểu phù hợp và không làm ảnh hưởng legitimate project assets.
+
+P09 — W1 coherent evidence.
+Independently verify the selected PA4 Issue #11 / PR #33 case. Identify the exact single real change, actual invoked prompt, pre-handoff SHA, assistant change, actual check, genuine human modification/rejection and rationale, corresponding commit, and matching AI-LOG entry. Do not combine unrelated changes or treat all events within one PR as one coherent case. Verify alternate cases similarly. Record genuine evidence gaps without fabrication.
+
+P10 — W3.3 and W2.3 evidence strength.
+Distinguish W3.2 incident-driven instruction changes from W3.3 actual subsequent mistake prevention. Clean diffs alone do not automatically prove a specific rule prevented a mistake. Verify the causal evidence or mark it pending. For W2.3, demonstrate an effective mechanism against unauthorized test weakening, not merely generic rules or passing tests. Prefer existing valid controls and minimal prospective improvements if needed.
+
+P11 — W4.3.
+Keep W4.3 pending until a genuine human-only task is actually performed. Do not write Tool: none in advance or reinterpret AI-executed work as human-only. Preserve all historical evidence.
+
+P12 — Actual workload balance.
+Keep target rubric ownership 33–34–33. Produce a concise workload comparison using low/medium/high effort, actual remaining defects, verification, evidence, artifacts, cross-review and integration. Balance supplementary tasks and #49 supporting responsibilities without changing PA4 functional ownership unnecessarily. No internal deadlines, calendar schedules, sprints or time estimates.
+
+Additionally:
+
+- Replace any overconfident claim of zero blocking product defects with an accurate statement limited to completed inspection and checks. Distinguish historical CI from current runtime verification.
+- Confirm all 25 rubric rows, exact scoring levels, fractional Partial values and binary W1.2/W3.2.
+- Verify actual official requirements, including examiner slot, slide-count ambiguity, self-assessment template, honesty adjustment and recording fallback. Do not expose reports or personal information more broadly than required; ensure authorized examiner accessibility.
+- Keep current AI-LOG.md and SELF_ASSESSMENT_REPORT.md; preserve earlier milestone sections verbatim.
+- Keep exactly three standalone English execution prompts in brief.md.
+- Maintain no internal deadlines or due dates.
+- Update the existing GitHub Issues #45–#49 in place where required; do not recreate them.
+- Synchronize PA6_Todo.md, AGENTS.md, brief.md, existing self-assessment, AI evidence and relevant issue bodies.
+- Record this actual remediation prompt and its real execution outcome in the existing evidence registers.
+- Re-run the existing setup verification gate and extend its checks to cover every independent-review finding. Do not weaken existing checks.
+
+Perform a final independent self-review. Inspect the actual full content of all eight setup files, not just filenames or summaries.
+
+For review handoff, prepare one minimal review ZIP containing:
+
+1. Full contents of the eight current setup files, preserving relative paths.
+2. Complete baseline-to-working-tree diff, including the new untracked PA6_Todo.md.
+3. Actual GitHub metadata and issue bodies for #45–#49, milestone #3 and native dependencies.
+4. Setup verification script or actual reproducible verification commands and results.
+5. A finding-by-finding remediation ledger for P01–P12.
+6. A concise manifest with baseline SHA and file hashes.
+
+You are authorized to create this review-only ZIP in the existing ignored .pa6-validation/ area, if safe. Do not include .git, node_modules, previous submission ZIPs, private course PDFs, real .env files, credentials, uploads or unrelated project files. Preserve original evidence. Avoid unnecessary copies.
+
+Provide exact local ZIP path, byte size and SHA-256 so Huy can upload it to ChatGPT for independent review.
+
+Do not commit, push, open PR, merge, tag, close issues, submit or begin member execution.
+
+Stop at the reviewed local remediation checkpoint.
+
+Report in Vietnamese:
+- Overall status.
+- P01–P12 disposition and actual evidence.
+- All files/issues updated.
+- Verification results.
+- Remaining blockers and limitations.
+- Review ZIP path, size and SHA-256.
+- Đề xuất nên làm tiếp theo.
+
+Prioritize correctness and actual evidence over superficial completion.</pre>
+
+</details>
+
+<a id="pa6-setup-remediation-p13-p16"></a>
+<details>
+<summary>13 December 2026 · Huy’s actual PA6 final targeted setup remediation request (P13–P16, #45)</summary>
+
+<pre># ClubFlow PA6 — Final Targeted Setup Remediation
+
+Tiếp tục từ checkpoint PA6 setup đã remediation P01–P12 trên feat/pa6-huy.
+
+Independent Review đã trực tiếp xác minh:
+- Review ZIP và manifest hợp lệ.
+- Reverse patch khôi phục chính xác cả 7 file baseline PA5.
+- Git blob SHA 7/7 khớp GitHub.
+- Nội dung lịch sử PA2–PA5 được bảo toàn.
+- GitHub Issues #45–#49, Milestone #3, native DAG, phân bổ 33–34–33 và toàn bộ 25 rubric rows hợp lệ.
+
+Không làm lại các phần đã được chấp nhận.
+
+Chỉ xử lý bốn phát hiện còn lại:
+
+P13 — Generated build vs exclusive ownership.
+Học và Phúc bị cấm ghi client/dist/** nhưng Execution Prompts vẫn yêu cầu npm run build và kiểm thử bản build tại client/dist/.
+Xác minh và quy định chính xác cách build/preview từ ignored owner-specific validation output, giữ nguyên API proxy và không sửa shared Vite configuration.
+Huy sở hữu client/dist/ chính thức. Học và Phúc không commit generated distribution của mình.
+Đồng bộ checklist, prompts và Issues bị ảnh hưởng.
+
+P14 — Remaining semantic dependency contradiction.
+#49 bị block bởi #46/#47/#48 nhưng PA6_Todo.md §8 và Issue #49 vẫn giao nhiệm vụ merge và đóng chính các Issue này.
+Đưa việc review, merge, post-merge main CI và manual closure về Checkpoint D của từng member issue.
+#49 chỉ bắt đầu sau khi cả ba Issue đã được nghiệm thu và đóng, xác minh trạng thái tích hợp rồi thực hiện integrated final acceptance.
+Giữ nguyên 5 Issues và native DAG.
+
+P15 — Effective committed/staged diff protection.
+Không sử dụng git diff -- server/test docs/api mock như bằng chứng duy nhất vì lệnh này không bao phủ staged hoặc already committed changes.
+Bổ sung kiểm tra working tree, staged diff, reviewed baseline-to-head diff và approved RED-to-GREEN diff phù hợp với từng checkpoint.
+Phân biệt legitimate approved test additions/corrections với unauthorized test weakening.
+Chỉnh lại mọi nhận định quá rộng rằng original-blob replay, ESLint hoặc TAP gate phát hiện được mọi assertion bị làm yếu.
+Không thêm CI, hook hoặc infrastructure mới nếu cơ chế diff review hiện tại đủ hiệu quả.
+
+P16 — Evidence before submission claims.
+Trước khi chốt W2.1 trong self-assessment, phải có test/CI evidence trên pushed submission/demo candidate SHA thực tế.
+Chốt claim dựa trên bằng chứng đã tồn tại.
+Sau khi nộp bài, nếu demo SHA thay đổi hợp lệ, Phúc xác minh lại exact-demo-SHA CI và chuẩn bị disclosure các rubric rows thay đổi.
+Dùng immutable external CI URLs/release evidence để tránh self-referential SHA loops.
+
+Additional consistency checks:
+- W1 Candidate A/B/C vẫn là ứng viên. Xác minh mốc pre-handoff thực sự trước khi claim W1.2; không mặc định một commit tạo sau khi nhận prompt là pre-handoff commit.
+- W3.3 và W4.3 tiếp tục pending đến khi có bằng chứng thực tế.
+- Giữ đúng 33–34–33, 25 rubric rows, 3 English Execution Prompts và PA4 ownership.
+- Không thêm deadline nội bộ, sprint, timeline hoặc issue due date.
+- AGENTS.md phải giữ explicit approval cho release tags và yêu cầu đồng bộ affected specifications/documentation.
+- Duy trì đúng existing AI-LOG.md, SELF_ASSESSMENT_REPORT.md, brief.md và personal registers.
+- Không sửa production code, historical evidence hoặc PA5 final tag trong lượt setup này.
+
+Cập nhật đồng bộ các file và GitHub Issues hiện tại ở những đoạn bị ảnh hưởng.
+
+Kiểm định lại đúng các phát hiện P13–P16 và regression-check P01–P12. Không thay thế semantic review bằng việc chỉ tìm từ khóa.
+
+Record actual remediation prompt and execution outcome in existing evidence registers.
+
+Cập nhật review handoff ZIP hiện có trong ignored .pa6-validation/huy/, gồm tám file setup mới nhất, full patch, GitHub metadata, verification results và remediation ledger. Không tạo nhiều ZIP dư thừa.
+
+Báo cáo kết quả, đường dẫn và SHA-256 mới.
+
+Dừng trước commit, push, PR, merge, tag hoặc issue closure. Chờ publication approval.
+
+Không mở rộng phạm vi ngoài những phát hiện cụ thể trên.</pre>
+
+</details>
+
+<a id="pa6-setup-publication-approval"></a>
+<details>
+<summary>13 December 2026 · Huy’s actual PA6 setup publication approval (#45)</summary>
+
+<pre># ClubFlow PA6 — Approved Setup Publication
+
+Tôi phê duyệt xuất bản PA6 Setup cho Issue #45.
+
+ChatGPT Independent Setup Review đã trả về APPROVE, xác nhận P01–P16 được xử lý, 25 rubric rows, phân bổ 33–34–33, 3 Execution Prompts, 5 GitHub Issues, native DAG và lịch sử PA2–PA5 đạt yêu cầu setup.
+
+Approved review ZIP SHA-256:
+0562a01cc01b7b19cb99a0122300c61adc3993aa0982b753327c369c2661736b
+
+Immutable PA5 baseline:
+576fe5a61d5df8f41153e597cebecbce79ad5ce0
+
+Tiếp tục session hiện tại trên feat/pa6-huy.
+
+1. Xác minh working tree khớp đúng 8 file setup đã được phê duyệt trong review ZIP. Kiểm tra git status, git diff --check, baseline, remote main, tag final, Git identity và GitHub authentication. Không có source code, tests, contracts, private materials hoặc .pa6-validation/ bị stage ngoài phạm vi.
+
+2. Ghi nhận nguyên văn yêu cầu phê duyệt này và quyết định independent review vào các prompt/log registers hiện có. Chỉ cho phép những bổ sung evidence trung thực cần thiết cho publication.
+
+3. Tôi cho phép tạo các commit tách bạch:
+   - AGENTS.md và .gitignore.
+   - PA6_Todo.md và SELF_ASSESSMENT_REPORT.md.
+   - brief.md và personal prompt/log registers của Huy.
+   - AI-LOG.md.
+
+4. Push feat/pa6-huy và mở PR vào main sử dụng Refs #45, không sử dụng Closes #45.
+
+5. Kiểm tra toàn bộ PR diff, exact head SHA và hai CI jobs verify + marking. Nếu tất cả đạt, tôi cho phép merge bằng merge commit với --match-head-commit.
+
+6. Xác minh post-merge main CI xanh, tag final và các archive PA4/PA5 nguyên vẹn. Chỉ sau khi toàn bộ acceptance criteria của #45 đạt mới đóng Issue #45.
+
+7. Đồng bộ checkout local an toàn, xác nhận exact integrated PA6 setup SHA trên origin/main.
+
+8. Cung cấp ba Execution Prompt locations và hai tin nhắn riêng, có thể copy gửi trực tiếp cho Học và Phúc, bao gồm exact shared starting SHA, Issue, branch và hướng dẫn bắt đầu đúng phạm vi.
+
+Không tạo deadline nội bộ, không thay đổi phân bổ 33–34–33, không sửa lịch sử, không bắt đầu triển khai #46–#48, không chạy final acceptance #49.
+
+Không bypass bất kỳ gate nào. Nếu phát hiện lỗi hoặc CI thất bại, dừng thao tác phụ thuộc và báo cáo chính xác.
+
+Kết thúc bằng báo cáo publication, PR URL, commit SHAs, CI URLs, trạng thái #45 và Đề xuất nên làm tiếp theo.</pre>
+
+</details>
