@@ -300,3 +300,38 @@ ok nha, và đồng thời xem coi có branch nào trên github thừa không th
 ```
 
 Gloss: OK; also check whether any branches on GitHub are redundant and delete the extra ones; when done, give me a short message I can send to Huy as the handoff. This approves the two commits and the push. For the branch cleanup the assistant must first list which branches are fully merged and not in use by someone else.
+
+## PA#6
+
+### PA6-1 · Find Huy's PA6 assignment, then execute #48 Checkpoint A
+
+Date: 2026-12-13. Clean checkpoint `0db4695f022c7a79010bc6e972da049347657f89` (`main` = `origin/main`, integrated PA6 setup from PR #50; `main` push run `49009010128` succeeded). Working branch `feat/pa6-phuc`, created from that SHA. Tool: Claude Code desktop app (Claude Opus 5.5, `claude-opus-5-5`).
+
+First message:
+
+```text
+Bạn xem coi hiện tại hình như HUy có phân công việc cho tôi làm gì á phải không check thử xem
+```
+
+Gloss: check whether Huy has assigned me something to do right now. Answer given: yes, issue [#48](https://github.com/ThaiQuangHuy2906/clubflow/issues/48) (`F4`, `F8`–`F10`, `W1.5`, `W2.1`, `W2.2`, demo runbook, cold-start, cross-review of #46 and #47), with the checklist in `PA6_Todo.md` §7 and the prepared prompt in `brief.md` ("3. Phúc — Scheduling/Assessments, W1.5/W2.1/W2.2, CI and Demo Readiness"). No file changed.
+
+Second message:
+
+```text
+nhớ viết ai log này nọ giống tôi đã từng làm nha, bạn rõ hết chưa, có thể hỏi tôi nếu chưa chắc nhé, được thì tiến hành luôn đi
+```
+
+Gloss: remember to write the AI log and the rest the way I did before; is everything clear? You can ask me if unsure; if it is fine, go ahead.
+
+Provenance: as in PA5, the prepared "Execution Prompt for Trần Hoàng Phúc" block in `brief.md` was not pasted; the assistant read it from `main` at `0db4695` and treated it as the assignment. That block is a prepared prompt, not a record of what was sent.
+
+Answers to the assistant's four approval questions (multiple choice in the app; the third answer was typed):
+
+```text
+Máy bạn chưa có PostgreSQL 17, Node là 22.15.1 (cần 22.23.5) và Docker Desktop đang tắt. ... Bạn duyệt cách này không? -> Duyệt, tôi bật Docker (Recommended)
+Khi xong Checkpoint A, mình commit trên feat/pa6-phuc, push và mở Draft PR (Refs #48) luôn, hay dừng lại để bạn xem trước? -> commit push nhưng đừng ghi coauthor gì nhé
+Giống PA5, commit có bỏ dòng Co-Authored-By không? -> Bỏ Co-Authored-By
+Phần cross-review PR #51 (Huy) và #52 (Học): mình đăng review lên GitHub dưới tài khoản của bạn, hay viết nháp vào file để bạn tự đăng? -> Đăng luôn lên GitHub
+```
+
+Gloss: approves the ignored `.pa6-validation/phuc/` workspace with disposable `postgres:17` and `node:22` containers (Phúc started Docker Desktop); approves committing on `feat/pa6-phuc`, pushing it and opening the Draft PR `Refs #48`, without any `Co-Authored-By` trailer; approves posting the cross-reviews of PR #51 (#46) and PR #52 (#47) on GitHub as `thphuc06`. It does not approve marking the PR ready, merging or closing any issue.
