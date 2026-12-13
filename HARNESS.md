@@ -99,6 +99,7 @@ Dates are ICT. The rows reflect file diffs in the accessible Git history. Integr
 | 2026-12-05 | `28c2574` | Activated the PA5 command list, exclusive writable scopes, chronological evidence, controlled experiment labels and human approval gates. Kept PA3/PA4 rules in a historical disclosure. [PA5 setup log](docs/ai-logs/huy.md#pa5-setup) |
 | 2026-12-05 | `eb83095` | PR #41 entered main with the rules blob from `28c2574` via its feature parent. The merge adds no wording. [PR #41](https://github.com/ThaiQuangHuy2906/clubflow/pull/41) |
 | 2026-12-07 | `742740c` | Streamlined active PA5/PA6 rules to 359 visible words (~1.8 min read), replacing the legacy ~1,100-word PA3/PA4 `<details>` block with immutable Git pointers (`481144c`, `505bf94`, `6918986`), verbatim `HARNESS.md`/CI commands and an explicit ClubFlow never-list while preserving anchor `#pa4-backend-work`. Traced directly to Huy’s PA5 rubric audit. [Audit log](AI-LOG.md#2026-12-07--huy-maximum-score-rubric-audit-and-local-remediation-40) |
+| 2026-12-13 | `45dbfc3` | Updated active rules for PA6 (`#45`, merged via PR `#50` at `0db4695f`), explicitly documenting literal ports (`3001`, `5173`, `4173`), `R1–R8`/`S1–S5` business and security invariants, owner-scoped `.pa6-validation/<owner>/` workspaces and Vite `--outDir`, 4-layer test-diff protection, `Refs #N` closure discipline, and explicit release-tag approval for `W3.1`. [PA6 setup log](AI-LOG.md#pa6-setup-publication-approval-entry) |
 
 ## Self-review
 
