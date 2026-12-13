@@ -236,3 +236,11 @@ Mistake and correction 2: The marking script failed on CRLF line endings from th
 Mistake and correction 3: My cold-start timer hung because `curl` had no timeout; I stopped it and reran with `--max-time 2`. In the oral guide I first wrote that `assessment-race.test.js` covers two concurrent submissions; reading the test showed it covers an assessment racing an absence or the release, and I corrected the sentence before committing.
 Found for others: `brief.md` maps Alternate C to `AI-LOG.md:443–446`, but the repair is described at 455; Học's handoff calls `InterviewSetupPage.jsx` Huy's file, but it is one of my C4 files. Both were reported in the reviews, not edited.
 Limits: The Draft PR run ID is listed in the PR, not in the file, because a file cannot name the run of its own commit. Not covered: 360/768 px layouts and a CV chosen through the UI. Cold start was measured with images already pulled.
+
+## PA6-2 — Branch CI evidence for W2.1 on PR #53
+Tool: Claude Code desktop app (Claude Opus 5.5); GitHub CLI. Date: 2026-12-13. Prompt: [PA6-2](../ai-prompts/phuc.md#pa6-2--post-the-branch-ci-evidence-then-record-and-push). Issue: [#48](https://github.com/ThaiQuangHuy2906/clubflow/issues/48). Head: `20166a9`.
+Asked for: Post the CI run of the PR head once it is green, then record these messages and push.
+Kept: The evidence file unchanged. It says the branch run is listed in the PR, because a file cannot name the run of its own commit.
+Changed: Checked that `origin/feat/pa6-phuc` equals `20166a977303905eb80f9276475b7dad0e5d5195`, then read both runs with `gh run view --json headSha,conclusion,jobs`: push run #79 `49135415527` (`verify` `151147934276`, `marking` `151147934570`) and pull-request run #80 `49135466158` (`verify` `151148095035`, `marking` `151148095222`), all success. Posted them on PR #53 ([comment 7676213522](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#issuecomment-7676213522)) with the note that the `W2.1` claim still needs the green run of the submission/demo SHA on `main` in #49.
+Rejected: Treating this branch run as the `W2.1` claim for the self-assessment. Polling CI: it was read once, after it had already finished.
+Limits: This log commit moves the PR head past `20166a9`, so the comment names an earlier SHA of the same branch. The new head gets its own CI run.

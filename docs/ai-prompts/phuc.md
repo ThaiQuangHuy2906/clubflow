@@ -335,3 +335,31 @@ Phần cross-review PR #51 (Huy) và #52 (Học): mình đăng review lên GitHu
 ```
 
 Gloss: approves the ignored `.pa6-validation/phuc/` workspace with disposable `postgres:17` and `node:22` containers (Phúc started Docker Desktop); approves committing on `feat/pa6-phuc`, pushing it and opening the Draft PR `Refs #48`, without any `Co-Authored-By` trailer; approves posting the cross-reviews of PR #51 (#46) and PR #52 (#47) on GitHub as `thphuc06`. It does not approve marking the PR ready, merging or closing any issue.
+
+### PA6-2 · Post the branch CI evidence, then record and push
+
+Date: 2026-12-13. Branch `feat/pa6-phuc` at `20166a977303905eb80f9276475b7dad0e5d5195` (Draft PR #53). Tool: Claude Code desktop app (Claude Opus 5.5, `claude-opus-5-5`).
+
+Sent after the assistant asked whether to post a comment with the run ID on PR #53 once CI turned green:
+
+```text
+Đăng khi CI xanh
+```
+
+Gloss: post it when CI is green. CI was already green on `20166a9` (push run `49135415527`, pull-request run `49135466158`, `verify` and `marking` success in both), so the assistant posted the comment on PR #53.
+
+Sent after the assistant asked whether to record this message now and push, or fold it into the fixes after Học's review:
+
+```text
+Ghi và push luôn
+```
+
+Gloss: record it and push now. This approves one log commit on `feat/pa6-phuc` and its push, without a `Co-Authored-By` trailer. It does not approve marking the PR ready or merging.
+
+Sent while the assistant was preparing this log commit:
+
+```text
+vậy tôi đã xong hết việc để đợi HUy review chưa
+```
+
+Gloss: so have I finished everything and can now wait for Huy's review? Answer given after the push: Checkpoint A is done; Học's review of PR #53 (Checkpoint B) comes before Huy's merge review, and the PR is still a Draft.
