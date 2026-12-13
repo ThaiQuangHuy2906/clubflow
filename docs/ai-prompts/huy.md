@@ -4611,3 +4611,162 @@ Không tạo deadline nội bộ, không thay đổi phân bổ 33–34–33, kh
 Không bypass bất kỳ gate nào. Nếu phát hiện lỗi hoặc CI thất bại, dừng thao tác phụ thuộc và báo cáo chính xác.
 
 Kết thúc bằng báo cáo publication, PR URL, commit SHAs, CI URLs, trạng thái #45 và Đề xuất nên làm tiếp theo.</pre>
+
+
+<a id="pa6-huy-execution-46"></a>
+
+### 2026-12-13 — PA6 Huy execution request (#46 Checkpoint A)
+
+<pre># ClubFlow PA6 — Huy Execution
+
+PA6 Master Setup (#45) has been independently approved, published, merged and verified.
+
+Repository:
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Integrated setup SHA:
+0db4695f022c7a79010bc6e972da049347657f89
+
+Immutable PA5 final SHA:
+576fe5a61d5df8f41153e597cebecbce79ad5ce0
+
+Execute Issue #46 for Thái Quang Huy.
+
+Read AGENTS.md, PA6_Todo.md, the actual GitHub Issue #46, both official PA6 PDFs in course-materials/, and the complete Huy Execution Prompt in brief.md, lines 4006–4069, at the integrated setup SHA.
+
+Treat that execution prompt as the primary task specification. Follow it completely.
+
+Verify the existing feat/pa6-huy branch and safely fast-forward it to the integrated setup SHA. Do not recreate the branch unnecessarily.
+
+Complete all independent Checkpoint A responsibilities without waiting for Học or Phúc.
+
+Reuse verified PA2–PA5 implementation and evidence. Re-verify actual behavior, remediate genuine defects using the approved RED/GREEN workflow, and maximize defensible rubric coverage.
+
+Respect exclusive ownership, test protections, human approval gates, documentation synchronization and authentic AI evidence requirements.
+
+Do not fabricate W1, W3.3 or W4.3 evidence.
+
+Do not introduce internal deadlines or unnecessary infrastructure.
+
+Minimize temporary disk usage. Clean up authorized disposable resources once their evidence has been preserved and verified.
+
+Prepare the required candidate slides, workflow dossier and code-linked oral material.
+
+Stop at the appropriate approval gates and prepare the Draft PR using Refs #46.
+
+Do not merge into main, close #46 or begin final integrated acceptance #49 prematurely.
+
+Report in Vietnamese using Tôi–Bạn, including actual evidence, remaining findings, verification results and Đề xuất nên làm tiếp theo.</pre>
+
+<a id="pa6-huy-runtime-approval-46"></a>
+
+### 2026-12-13 — PA6 Huy continuation authorizing disposable PostgreSQL 17 runtime checks (#46)
+
+<pre>Tiếp tục</pre>
+
+
+<a id="pa6-huy-checkpoint-a-publication-approval"></a>
+
+### 2026-12-13 — PA6 Huy #46 Checkpoint A publication and scoped cleanup approval (#46)
+
+<pre># ClubFlow PA6 — Issue #46 Checkpoint A Publication
+
+Tôi phê duyệt commit, push và mở Draft PR cho Checkpoint A của Issue #46, dựa trên báo cáo kiểm chứng hiện tại.
+
+Tiếp tục trên feat/pa6-huy tại repository ClubFlow.
+
+Integrated setup baseline:
+0db4695f022c7a79010bc6e972da049347657f89
+
+Immutable PA5 final:
+576fe5a61d5df8f41153e597cebecbce79ad5ce0
+
+## 1. Pre-publication verification
+
+Kiểm tra lại:
+- Git identity, authenticated GitHub account, branch, HEAD và git status.
+- Full diff của đúng 8 file Checkpoint A.
+- git diff --check.
+- Exclusive writable paths.
+- Bốn lớp diff protection, bao gồm Backend Tests, Client Tests, test helpers, CI gates, contracts và mock liên quan.
+- Không có thay đổi production code, original tests, client/dist hoặc shared configuration ngoài phạm vi đã duyệt.
+- Bảo toàn toàn bộ lịch sử PA2–PA5 và PA6 Setup.
+- Không có secrets, private course materials hoặc ignored validation resources bị stage.
+
+Chỉ ghi nhận các kết quả thực sự có bằng chứng.
+
+Giữ W1.2 ở trạng thái chờ đối chiếu coherent W1 case với Học; W3.3 phải công khai mọi giới hạn của causal evidence; W4.3 tiếp tục PENDING cho đến khi có công việc human-only thực sự.
+
+Không tự chốt điểm PA6 hoặc contribution shares.
+
+## 2. Approved commits
+
+Ghi nguyên văn yêu cầu phê duyệt này vào các evidence registers hiện có.
+
+Tôi cho phép tạo đúng 3 commit tách bạch theo kế hoạch:
+
+Commit 1 — Dossier & Checklist:
+- checks/pa6-huy-campaign-and-workflow.md
+- PA6_Todo.md
+- HARNESS.md
+- SELF_ASSESSMENT_REPORT.md
+
+Commit 2 — Prompt & Personal Log:
+- brief.md
+- docs/ai-prompts/huy.md
+- docs/ai-logs/huy.md
+
+Commit 3 — Root AI-LOG:
+- AI-LOG.md
+
+Sử dụng Git identity thực tế của Thái Quang Huy. Không squash, force-push hoặc viết lại lịch sử.
+
+Không đánh dấu checkbox Draft PR hoàn thành trước khi PR thực sự tồn tại. Có thể cập nhật checkbox đó trong Checkpoint B để tránh tạo commit dư thừa.
+
+## 3. Push and Draft PR
+
+Tôi cho phép push feat/pa6-huy lên origin và mở Draft PR vào main.
+
+Sử dụng Refs #46, không dùng Closes #46.
+
+Kiểm tra toàn bộ PR diff, exact head SHA và hai GitHub Actions jobs verify + marking.
+
+Nếu phát hiện lỗi hoặc CI thất bại, ghi nhận nguyên nhân và dừng tại cổng phê duyệt phù hợp.
+
+Không tự approve PR, không chuyển Ready for Review, không merge main và không đóng #46.
+
+## 4. Scoped cleanup
+
+Tôi cho phép xóa duy nhất file review setup cũ:
+
+.pa6-validation/huy/clubflow-pa6-setup-review-handoff.zip
+
+Trước khi xóa:
+- Xác minh đường dẫn tuyệt đối nằm đúng trong checkout ClubFlow.
+- Xác minh đúng file review setup #45 đã hoàn thành.
+- Kiểm tra SHA-256 và bảo đảm không có tiến trình hoặc công việc đang phụ thuộc vào file.
+
+Giữ nguyên candidate slides PDF, nguồn tạo slides cần thiết, hồ sơ bằng chứng Checkpoint A và tất cả ZIP bài nộp PA4–PA5.
+
+Không xóa thư mục cha hoặc các tài nguyên khác.
+
+Báo cáo dung lượng thu hồi thực tế và inventory còn lại trong .pa6-validation/huy/.
+
+## 5. Cross-review handoff
+
+Sau khi Draft PR và CI hoàn tất, cung cấp:
+- Ba commit SHA.
+- Draft PR URL.
+- Exact PR head SHA.
+- Full diff summary.
+- CI URLs và kết quả thực tế.
+- Tin nhắn ngắn gửi Phúc để cross-review #46.
+- Tin nhắn ngắn gửi Học để đối chiếu W1.2.
+- Đường dẫn PDF candidate slides để tôi kiểm tra trực tiếp.
+- Các evidence gaps và pending tasks còn lại.
+
+Dừng tại Checkpoint B, chờ cross-review.
+
+Không bắt đầu #49, không tạo deadline nội bộ và không làm lại công việc đã xác minh thành công.
+
+Báo cáo bằng tiếng Việt, Tôi–Bạn, kèm Đề xuất nên làm tiếp theo.</pre>
