@@ -44,7 +44,7 @@ Chromium 156.0.8078.4 via Playwright on the built preview. Independent contexts 
 
 ## One change across all five W1 rows
 
-**Provisional selection for #47 A — Học's PR #4 repair of the reviewed application UI.** One repair instruction, one owner and one repair commit cover three explicitly enumerated findings. The surrounding API implementation belongs to PR #5 and is excluded. This case has a named human rejection and a subsequent approval on the precise heads. B has better CI coverage but a weaker prompt boundary and mixed authorship. C is a narrower integration change by another author. Alignment with Huy (#46) and Phúc (#48) remains pending.
+**Provisional selection for #47 A — Học's PR #4 repair of the reviewed application UI.** One repair instruction, one owner and one repair commit cover three explicitly enumerated findings. The surrounding API implementation belongs to PR #5 and is excluded. This case has a named human rejection and a subsequent approval on the precise heads. B has better CI coverage but a weaker prompt boundary and mixed authorship. C is a narrower integration change by another author. Phúc confirmed W1.5 in [his review](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022). Huy's W1.2 response on #52 remains pending.
 
 | Row | Evidence for the same PR #4 repair |
 | --- | --- |
@@ -102,7 +102,7 @@ Paths below are relative to [client/src/features/applications](../client/src/fea
 
 [ResultsPage.jsx:136–190](../client/src/features/applications/ResultsPage.jsx#L136-L190) → [PUT result and POST release](../docs/api/07-results.md#L16-L31) → [results.js:72–190](../server/src/applications/results.js#L72-L190) → `decisions`, `campaigns`, `notifications` → [GET /api/notifications](../docs/api/08-notifications.md#L3). Show `results.test.js:5` and `publication-validation.test.js:5`.
 
-**Team handoffs / Điểm nối.** Huy's [campaign and setup](../client/src/features/campaign/InterviewSetupPage.jsx#L115) supply the offered times. Phúc's [confirmation](../client/src/features/scheduling/ConfirmPanel.jsx#L80-L95) checks saved assignments before locking the schedule and [assessment](../client/src/features/scheduling/AssessmentSection.jsx#L44) supplies feedback. Khi demo, giữ hai phòng và hai người phỏng vấn khác nhau để chứng minh lỗi trùng do chính ứng viên. Explain why changing only A02's time removes the conflict. Close the assistant for the actual oral.
+**Team handoffs / Điểm nối.** Huy owns the [campaign editor](../client/src/features/campaign/CampaignEditorPage.jsx). Phúc owns [interview setup](../client/src/features/campaign/InterviewSetupPage.jsx#L115), which supplies the offered times. His [confirmation UI](../client/src/features/scheduling/ConfirmPanel.jsx#L80-L95) presents the summary. On the server, [readBlockers](../server/src/scheduling/confirmation.js#L10) checks the deadline, screening and saved assignments. [confirmSchedule](../server/src/scheduling/confirmation.js#L59) creates the interviews and locks the schedule in the transaction. Phúc's [assessment](../client/src/features/scheduling/AssessmentSection.jsx#L44) supplies feedback. Khi demo, giữ hai phòng và hai người phỏng vấn khác nhau để chứng minh lỗi trùng do chính ứng viên. Explain why changing only A02's time removes the conflict. Close the assistant for the actual oral.
 
 ## Candidate recording and spoken cues
 
@@ -123,3 +123,13 @@ The first rehearsal left a clock control near the bottom edge. Repeated the whol
 | 03:08–03:26 | Publish once. Show the release timestamp, then the owner's two decisions and two corresponding notices. |
 
 V/take2/audit.log records responses. V/scenes.json maps screen frames to video times. No Direct Seed shortcut replaced publication or either application. No upload, database, recording or built assets belong in the PR.
+
+## Checkpoint B · cross-review alignment · 14 December 2026
+
+Phúc's [review 6320943022](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022) independently maps A, B and C to the root log and commits and agrees with selecting A. Recomputed the three diffs and checked the cited log entries. For A, the human rejection is the original review at lines 243–250. The later “Rejected and corrected” bullet describes repair and checks. For B and C, line 455 describes Huy's integration repairs. The dossier already preserves these distinctions.
+
+Accepted the C4 ownership correction and linked the server confirmation checks in the oral guide. For the final #49 video, use a real screen recording at normal speed of a person operating the verified integrated build. The screenshot-based candidate above remains a disclosed rehearsal.
+
+Huy has not yet posted W1.2 feedback on #52 at this check. His [#51 dossier](https://github.com/ThaiQuangHuy2906/clubflow/blob/4a0891ceb05d02208ae1ea1bbd202340d46ad897/checks/pa6-huy-campaign-and-workflow.md#L81-L83) agrees on A's pre-handoff head and the post-merge repair boundary. The B1 continuation already appears in b49ffa9d, so that commit remains the coding-start marker without a claimed message-send time. W1 alignment awaits Huy's response. #52 remains Draft.
+
+Posted [cross-review 6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) on Phúc's head b18cfa719d969d1ed213145760805b8614fc1f2a. Standards had zero findings. Spec had two P2 findings: add Check and apply after Resolve in the runbook (line 122), and record the Unassigned/+ Assign Slot browser path missing from the live evidence (lines 68–69). Both head CI runs, 49136312651 and 49136316301, passed verify and marking. The review inspected source, tests, history and CI without replaying Phúc's local browser or cold-start timer. Await Phúc's corrections and Huy's W1.2 feedback.

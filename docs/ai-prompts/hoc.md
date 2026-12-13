@@ -597,3 +597,39 @@ Selection after the official attachment left the stored chat cwd unchanged.
 ````text
 Duyệt ngoại lệ cwd cho riêng worktree pa6-hoc phiên này
 ````
+
+## Issue #47 · Checkpoint B requests and peer handoff
+
+Tool: Codex. Revision: `0db4695f:brief.md`, #47 Checkpoint B. Actual messages in order follow.
+
+```text
+Tiếp tục Checkpoint B của #47. Kiểm tra Phúc đã mở Draft PR cho #48 chưa, nếu có thì review kỹ và đăng cross-review. Đối chiếu phản hồi của Huy và Phúc về W1 trên PR #52. Giữ PR ở Draft.
+```
+
+```text
+Okay nhắc Phúc hoặc huy về thứ tôi cần làm đi
+```
+
+```text
+Sau khi Phúc hoàn tất thì tôi cần làm gì ta. Phúc là chuyển PR đó sang Ready hả ta
+```
+
+```text
+Check lại coi cần đợi ai không. Nếu có hãy viết 1 câu nhắn mess cho người cần thiết
+```
+
+The following message includes a peer handoff pasted by Học. It is quoted material, not a direct instruction from Phúc to this assistant.
+
+````text
+Học ơi, mình xong Checkpoint A của #48 rồi nha. Draft PR #53: [**https://github.com/ThaiQuangHuy2906/clubflow/pull/53**](https://github.com/ThaiQuangHuy2906/clubflow/pull/53)  Theo PA6_Todo thì Học là người cross-review #48, nhờ Học review giúp mình (Checkpoint B) nhé: - File chính: checks/pa6-phuc-demo-and-ci.md (F4, F8–F10 chạy thật trên PostgreSQL 17, R5–R8/S4, W1.5, W2.1, W2.2, runbook demo 15 phút, cold start, Oral guide) - Chỉ đổi 3 file của mình (file bằng chứng + 2 file AI log), không đụng code/test/dist. CI verify + marking đều xanh.  Mình cũng review PR #52 của Học rồi: [**https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022**](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022) Trong đó có bảng đối chiếu W1.5 (AI-LOG [↔](https://static.xx.fbcdn.net/images/emoji.php/v9/tc3/1/16/2194.png) commit) cho case A/B/C để Học dùng cho hồ sơ W1. Mình đồng ý chọn case A (PR #4). Có 2 chỗ nhỏ: InterviewSetupPage.jsx là file C4 của mình chứ không phải của Huy, và video cuối cho #49 nên quay màn hình thật thay vì ghép ảnh.  Học review xong thì báo mình để mình sửa rồi chuyển PR sang Ready for Review nha. Cảm ơn Học! &#x20;
+
+Đây nha, Phúc đã làm xong
+````
+
+Earlier reminder: comment 7671308676 on #52. Cross-review after this handoff: review 6321008742 on #53. Read Phúc's full published review, including the server confirmation-link correction.
+
+### Issue #47 · Checkpoint B publication follow-up · 14 December 2026
+
+```text
+Check lại, sau đó duyệt commit, push tạo PR nếu cần hoặc báo teamate nếu cần
+```

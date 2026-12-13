@@ -823,3 +823,27 @@ Lê Nguyễn Quốc Học (24127044, @KoKoNutKing) · `feat/pa6-hoc` · [Actual 
 **Changed.** Added the verification report and appended these two registers. The first login selector assumed an explicit submit type and one Executive session needed a fresh sign-in. Corrected the local driver and waited for navigation. A missing statement separator prevented one local script from running. Reran it after correction. Foundation, format, lint, 72 server tests, 14 client/mock tests and the scoped build passed. Both suites had zero failures, skips, cancellations or todos. Each of R2, R3, R4, R8, S1, S4 and S5 passed independently. Confirmed the actual conflict, refusal, repair, lock, assessment, result release and notices. Repeated the capture to keep demo controls in view. The report records timing and the local review method.
 
 **Rejected.** Excluded Direct Seed as a substitute for campaign creation. Excluded the claim that the screening coding start proves pre-message timing, since the continuation already appears in `b49ffa9d`. Chose the reviewed PA3 repair and retained integration repairs separately with their authors and limits. No product defect triggered RED/GREEN. No claim of team alignment, cross-review, final video, release or merge.
+
+## Issue #47 · Checkpoint B · PR #53 cross-review
+
+**Tool.** Codex, code-review skill with separate read-only Standards and Spec workers, Git, GitHub connector and CLI. CLI authenticated as KoKoNutKing. Applied #47 Checkpoint B at the pinned brief revision.
+
+**Asked for.** Review Phúc's Draft PR, post cross-review and reconcile W1 while keeping #52 Draft. Học supplied Phúc's handoff and review link. Actual messages are appended in Học's prompt register.
+
+**Kept.** #52 at dc2b0fd and #53 at b18cfa719d969d1ed213145760805b8614fc1f2a remained Draft. No product, test, contract, mock or tracked build changes. Reidentified the worktree and common Git directory. The helper again returned exit 1 because the stored chat cwd remains PA3. Used the approved session exception and fetched Phúc's branch without switching.
+
+**Changed.** Posted [COMMENT review 6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) at b18cfa7 after rechecking head before posting. Standards had zero findings. Spec had two P2 findings: add Check and apply after Resolve in the runbook, and record the missing Unassigned/+ Assign Slot browser path. Verified Save is disabled while editorDirty. Both head CI runs (49136312651, 49136316301) passed verify and marking. Read logs showing 72 server and 14 client/mock passes. Recomputed W1 diffs and root log mapping. Checked the historical marking failure and unchanged storage assertions. Accepted Phúc's W1.5 mapping, corrected C4 ownership and linked server confirmation checks in the local oral guide. Recorded a real human-operated screen recording as the #49 plan.
+
+**Rejected.** Did not claim a replay of Phúc's local browser or cold-start timer. Discarded a preliminary concern about independent confirmation controls after reading confirmation.test.js, which tests the gates separately. Green CI does not prove the missing UI path. Huy's W1.2 response on #52 remains pending. The first review pass left these changes local pending approval.
+
+### 14 December 2026 · #47 Checkpoint B follow-up
+
+**Tool.** Codex, Git and GitHub CLI. [Request](../ai-prompts/hoc.md#issue-47--checkpoint-b-publication-follow-up--14-december-2026).
+
+**Asked for.** Recheck the reviews, commit and push the documentation, and contact teammates if needed.
+
+**Kept.** Verified that #52 was still Draft at dc2b0fd and #53 remained at the reviewed b18cfa7. The worktree helper again rejected the stored PA3 cwd with exit 1. Used the session exception and verified the Git paths directly.
+
+**Changed.** Updated the W1 selection paragraph to reflect Phúc's confirmed W1.5 mapping and linked Huy's pinned #51 dossier. Học authorized publishing the three evidence files on the existing branch.
+
+**Rejected.** No duplicate PR or claim that Huy had confirmed W1.2 on #52. The two review findings on #53 still awaited a response when checked.
