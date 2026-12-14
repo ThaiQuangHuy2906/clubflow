@@ -1614,3 +1614,18 @@ Kept: Every file and ref (`git status` clean; only `FETCH_HEAD` and the objects 
 Changed: Re-ran the two `S2` Git checks of `checks/pa4-rules.mjs` (`0` live `.env` paths, `0` `-G` matches) and scanned all 2,277 objects (897 blobs, 335 unreachable objects included) of 45 local refs and 43 distinct GitHub tips: `0` secrets, `0` forbidden paths. Classified the 17 pattern hits (variable names, runtime-random keys, code, placeholders and the throwaway marking-container password) with equality checks that print no value. Recorded the scan in the dossier §8 and in `SELF_ASSESSMENT_REPORT.md` §4.
 
 Rejected: Printing any matched value; treating the 17 pattern hits as findings without checking them; claiming that the PA5 scan script was reused (the repository records only its categories); rewriting history or creating refs.
+
+
+<a id="pa6-huy-acceptance-tick-log"></a>
+
+### 2026-12-14 — Tick the #49 integrated acceptance checkbox (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Tick the `#49` 25-row integrated acceptance checkbox in `PA6_Todo.md` §8 after the gates, the browser main flow and the all-ref zero-secret scan had passed. [Actual requests](../ai-prompts/huy.md#pa6-huy-acceptance-tick-49)
+
+Kept: The precondition checkbox unticked, because Phúc's two verbatim prompts are still pending; all product, test, contract, seed and `client/dist/` files.
+
+Changed: Ticked the checkbox and added one evidence sentence with the three `§8` links, stating that the browser main flow ran on `136ce76` (product code identical to `a8185ed`), not on a `main` commit, and that the run was made by Huy's agent rather than by all three members.
+
+Rejected: Ticking without stating where the walkthrough ran; ticking the precondition checkbox.
