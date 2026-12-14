@@ -106,7 +106,6 @@ The follow-up audit used the working tree based on `a9b9893`. Chrome passed the 
 ## Not done
 
 - **No unsaved-change prompt on the schedule screen.** Leaving `/executive/schedule` drops edits that were not saved. The screen says so while a preview is shown.
-- **Final packaged-build verification is pending.** The creation-to-release run and rendered HTML checks above used a local production build. The submission archive still needs creation and extraction verification.
 
 ## PA4 backend integration
 

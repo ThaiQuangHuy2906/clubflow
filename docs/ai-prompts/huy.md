@@ -4846,3 +4846,169 @@ Chạy `git diff --check` và xác nhận diff so với `origin/main` không ch�
 ### 2026-12-14 — PA6 Huy approval to commit and push the #51 item-3 changes (#46)
 
 <pre>duyệt commit và push</pre>
+
+
+<a id="pa6-huy-pr51-ready-merge-46"></a>
+
+### 2026-12-14 — PA6 Huy approvals: reply to Phúc and mark #51 Ready, merge #51, close #46, status question and #53 reminder (#46, #48)
+
+Recovered from the agent’s local continuity record written in the same session, in order.
+
+<pre>duyệt đăng reply cho Phúc và chuyển #51 sang Ready</pre>
+
+<pre>duyệt merge #51</pre>
+
+<pre>duyệt đóng #46</pre>
+
+<pre>là giờ cần làm gì?</pre>
+
+<pre>soạn tin nhắn nhắc Phúc chuyển #53 sang Ready</pre>
+
+<pre>duyệt đăng comment nhắc Phúc lên #53</pre>
+
+
+<a id="pa6-huy-pr53-acceptance-48"></a>
+
+### 2026-12-14 — PA6 Huy status check, Checkpoint D request for PR #53, merge and closure approvals, team message (#48)
+
+The second message was drafted by the assistant and pasted by Huy unchanged.
+
+<pre>Kiểm tra trạng thái hiện tại trên repo, các issue, các PR,..... Xem thử tôi có cần làm gì không?</pre>
+
+<pre>Mục tiêu: hoàn tất Checkpoint D cho issue #48 của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow). Tôi là Huy, người duy nhất được merge vào main.
+
+Bối cảnh đã kiểm chứng ngày 2026-12-14: PR #53 (nhánh feat/pa6-phuc, tác giả thphuc06) đã Ready ở head be291947db033b1d278a11740c08de8301fe56c6. Học đã re-review đúng SHA này và không còn finding. PR chỉ đổi 3 file của Phúc (checks/pa6-phuc-demo-and-ci.md, docs/ai-logs/phuc.md, docs/ai-prompts/phuc.md). Không có diff trong server, client, mock, docs/api và .github. CI push 49191779031 và pull_request 49191780595 có verify + marking success. Merge-tree với origin/main 35d3b56 sạch.
+
+Việc cần làm:
+1. Xác nhận head của PR #53 vẫn là be29194. Nếu head đã đổi thì dừng và báo lại.
+2. Review độc lập nội dung checks/pa6-phuc-demo-and-ci.md: đối chiếu các SHA, run ID, số test (72 server, 14 client/mock) và tham chiếu file:line với repo và GitHub Actions. Kiểm tra W2.1 không tự tham chiếu vòng. Kiểm tra prompt trong docs/ai-prompts/phuc.md có đầy đủ entry Tool/Asked for/Kept/Changed/Rejected trong docs/ai-logs/phuc.md tương ứng. Báo finding theo mức độ, kèm file:line.
+3. Dừng lại và hỏi tôi duyệt merge. Chỉ khi tôi duyệt mới chạy: gh pr merge 53 --merge --match-head-commit be291947db033b1d278a11740c08de8301fe56c6. Sau đó kiểm tra CI push trên main (verify + marking) cho merge commit.
+4. Chỉ khi tôi duyệt riêng: đóng #48 với comment chấp nhận, ghi merge commit, run CI trên main và các mục còn hoãn sang #49 (W2.1 trên SHA nộp bài/demo, cold start, rehearsal). Dùng "Refs", không dùng "Closes".
+
+Ràng buộc: không push, không sửa file, không động vào tag final (576fe5a6). Không ghi gì vào AI-LOG hay register ở bước này. Ghi lại nguyên văn các prompt duyệt của tôi để đưa vào commit register của #49.</pre>
+
+<pre>Là giờ cần làm gì?</pre>
+
+<pre>duyệt merge #53</pre>
+
+<pre>duyệt đóng #48</pre>
+
+<pre>soạn tin nhắn báo Học và Phúc</pre>
+
+
+<a id="pa6-huy-issue49-start-49"></a>
+
+### 2026-12-14 — PA6 Huy #49 start request, approval to edit files for the consolidation, and commit, push and Draft PR approval (#49)
+
+The first message was drafted by the assistant and pasted by Huy unchanged.
+
+<pre>Mục tiêu: bắt đầu issue #49 (Final Integration) của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow). Tôi là Huy, chủ #49 và là người duy nhất merge vào main. Đọc AGENTS.md, PA6_Todo.md §8 và body của issue #49 trước khi làm.
+
+Trạng thái đã kiểm chứng ngày 2026-12-14: #46, #47, #48 đã đóng. origin/main ở a8185ed5a69a417c6f045534686c21246e14751e (merge PR #53), CI push run #95 49250382081 có verify + marking success (72/72 server, 14/14 client/mock). Các merge trước đó: 439a0a6 (PR #52) và 35d3b56 (PR #51). Tag final phải giữ nguyên ở 576fe5a61d5df8f41153e597cebecbce79ad5ce0.
+
+Việc cần làm (chỉ phần precondition của #49 trong PA6_Todo.md §8):
+1. Tạo nhánh làm việc cho #49 từ origin/main mới nhất theo quy ước repo (feat/pa6-huy). Không rewrite history. Cập nhật nhánh bằng merge hoặc fast-forward từ origin/main.
+2. Xác minh trạng thái tích hợp: 3 issue đã đóng, 3 head của PR (fc45063, acf11d1, be29194) đều có trong origin/main, CI trên main xanh. Chạy git diff 576fe5a6..origin/main -- server/test docs/api mock và xác nhận không có test nào bị làm yếu. Ghi rõ từng thay đổi hợp lệ nếu có.
+3. Chạy acceptance đầy đủ theo lệnh trong AGENTS.md và HARNESS.md: format:check, lint, npm test trên PostgreSQL 17 riêng với JWT_SECRET ngẫu nhiên, test client/mock, checks/pa4-foundation.mjs, checks/pa4-marking.sh, contract checker và 13 single-rule pa4-rules.mjs (seed mới trước mỗi rule). Chỉ rebuild client/dist nếu có thay đổi source client đã merge.
+4. Lập kế hoạch gộp brief.md và AI-LOG.md (## PA#6), giữ nguyên byte phần PA2–PA5. Danh sách prompt duyệt của Huy chưa được ghi (phải ghi nguyên văn, theo thứ tự thời gian) nằm trong Project State. Lấy danh sách đó bằng: python -X utf8 "C:\Users\Quang Huy\agent-state\project_state.py" locate, rồi đọc file STATUS.md. Hai lần duyệt của Phúc (push 857633b/be29194 và chuyển Ready PR #53) phải xin Phúc nguyên văn; nếu chưa có thì để placeholder rõ ràng.
+5. Ghi lại 2 nit P3 để xử lý trong #49: checks/pa6-phuc-demo-and-ci.md:160 (câu trả lời oral số 2: chữ hiển thị trên UI đến từ client scheduleText.js:62, không phải describe.js), và các câu chữ lỗi thời trong SELF_ASSESSMENT_REPORT.md §4 dòng 87, FRONTEND.md:109, BACKEND.md:89, brief.md:3.
+
+Ràng buộc: không commit, push, mở PR, merge hoặc đăng gì lên GitHub khi tôi chưa duyệt rõ ràng. Không sửa test, contract hay seed. Trước mỗi lần merge, kiểm tra closingIssuesReferences của PR. Báo kết quả từng bước kèm lệnh và output thực tế, rồi dừng lại hỏi tôi trước khi sửa file.</pre>
+
+<pre>duyệt sửa file #49 theo kế hoạch</pre>
+
+<pre>duyệt commit và push #49</pre>
+
+
+<a id="pa6-huy-walkthrough-49"></a>
+
+### 2026-12-14 — PA6 Huy question about the remaining work, #49 browser main-flow walkthrough request and approval to record the results in PR #54 (#49)
+
+The second message was drafted by the assistant in its previous reply and pasted by Huy unchanged.
+
+<pre>Là giờ cần làm gì cho tốt nhất, 100/100?</pre>
+
+<pre>Mục tiêu: chạy walkthrough main-flow bắt buộc của PA6 trên browser cho repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow, nhánh feat/pa6-huy (Draft PR #54, Refs #49, head 136ce76). Kết quả là bằng chứng acceptance cho issue #49.
+
+Bối cảnh đã kiểm chứng ngày 2026-12-14: product code trên nhánh giống hệt origin/main a8185ed và tag final 576fe5a6. Các gate đã pass: 72/72, 14/14, 13/13 single rule, 119/119 contract. Máy không có Docker. Dùng Node 22.23.5 tại .pa4-validation/node-v22.23.5-win-x64 (chỉ đọc). Dùng PostgreSQL 17.12 tại .pa4-validation/postgres17, nhưng phải chép sang một thư mục có đường dẫn ASCII ngoài repo vì postgres.exe lỗi với đường dẫn tiếng Việt. Bản PostgreSQL này không có createdb/psql, nên tạo database bằng thư viện pg của server. Trong Git Bash, thêm Node vào PATH theo dạng /d/... chứ không dùng d:/... Biến môi trường truyền qua process, không tạo server/.env: DATABASE_URL tới database riêng, JWT_SECRET ngẫu nhiên, UPLOAD_DIR ngoài repo, APP_TODAY=2026-11-16T08:00:00+07:00, DEMO_ENABLED=true, PORT=3001.
+
+Việc cần làm: theo đúng PA6_Todo.md §6B. Chạy npm run seed, rồi npm start. Chạy client bằng npm run preview -- --host 127.0.0.1 --port 4173 --strictPort trên client/dist đã commit. Đi hết luồng trong các context browser riêng cho exec, studentA và int-content: Begin creation walkthrough, F3 publish, F4 setup, F1/F2/F5 nộp A01 Content và A02 Communications qua UI với file PDF giả bắt đầu bằng %PDF-, F7 rồi F6 shortlist, Save screening và Publish saved screening, Advance past close, F8 generate và tạo conflict cố ý, F9 xác nhận bị từ chối rồi resolve (Check and apply rồi Save Changes) và confirm, reload và kiểm tra 409 LOCKED, F10 phạm vi interviewer và 1 assessment, F11 Pass/Fail cùng 2 notice còn sau reload. Ghi lại từng bước với kết quả thực tế. Bước nào không làm được trên UI thì nói rõ, không được đánh dấu là đã pass. Nếu phát hiện lỗi sản phẩm, dừng lại và báo kèm cách tái hiện; không tự sửa.
+
+Ràng buộc: không sửa source, test, contract, seed hay client/dist. Không commit, push hay đăng gì lên GitHub khi Huy chưa duyệt. Không dùng dữ liệu cá nhân thật. Sau khi xong, dừng PostgreSQL, giải phóng port 3001/4173 và báo kết quả theo bảng, kèm đề xuất nội dung bổ sung vào checks/pa6-huy-campaign-and-workflow.md §8.</pre>
+
+<pre>duyệt ghi kết quả walkthrough vào #54</pre>
+
+
+<a id="pa6-huy-secret-scan-49"></a>
+
+### 2026-12-14 — PA6 Huy #49 all-ref zero-secret scan request, question about the next steps and approval to record the scan in PR #54 (#49)
+
+The first message was drafted by the assistant in its previous reply and pasted by Huy unchanged.
+
+<pre>Mục tiêu: chạy all-ref zero-secret scan cho issue #49 của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow), nhánh feat/pa6-huy, Draft PR #54 (Refs #49), head b913827. Đây là mục còn thiếu duy nhất của checkbox "Execute integrated 25-row maximum-score acceptance" trong PA6_Todo.md §8. Các phần khác đã pass: gates trên a8185ed và browser walkthrough trên 136ce76, xem checks/pa6-huy-campaign-and-workflow.md §8.
+
+Việc cần làm: đọc AGENTS.md (S2: zero committed secrets) và các tài liệu PA4/PA5 mô tả cách quét secret trước đây (tìm "secret" trong checks/ và HARNESS.md). Dùng lại đúng phương pháp đó nếu có. Nếu không có, quét toàn bộ lịch sử của mọi ref (git log --all -p, kèm tag) để tìm file .env đã commit, giá trị JWT_SECRET hoặc DATABASE_URL có mật khẩu, private key và token. Báo từng phát hiện kèm commit, file và dòng, không in giá trị secret. Phân biệt rõ placeholder hoặc giá trị test với secret thật.
+
+Ràng buộc: chỉ đọc. Không sửa file, không commit, không push, không rewrite history, không động vào tag final 576fe5a6. Báo lệnh đã chạy kèm kết quả thực tế, rồi dừng lại hỏi Huy trước khi ghi kết quả vào dossier §8.</pre>
+
+<pre>Là giờ cần làm gì tiếp?</pre>
+
+<pre>duyệt ghi kết quả secret scan vào #54</pre>
+
+
+<a id="pa6-huy-acceptance-tick-49"></a>
+
+### 2026-12-14 — PA6 Huy approval to tick the #49 integrated acceptance checkbox (#49)
+
+<pre>duyệt tick checkbox acceptance #49</pre>
+
+
+<a id="pa6-huy-phuc-approvals-49"></a>
+
+### 2026-12-14 — PA6 Huy message forwarding Phúc's two missing #48 approvals, and approval to commit, push and tick the #49 precondition checkbox (#49)
+
+<pre>Phúc gửi nè: 
+"
+
+Huy ơi, đây là nguyên văn 2 prompt mình đã gõ cho agent trong #48 (copy y nguyên):
+(1) Duyệt push 2 commit 857633b và be29194 lên feat/pa6-phuc:
+Push luôn
+(2) Duyệt chuyển PR #53 sang Ready for review (event ready_for_review lúc 2026-12-14T08:54:19Z = 15:54:19 giờ VN):
+Chuyển Ready luôn
+
+"</pre>
+
+<pre>duyệt commit, push và tick precondition #49</pre>
+
+
+<a id="pa6-huy-shares-49"></a>
+
+### 2026-12-14 — PA6 Huy report of the team's equal-share decision, share figures, request to write the Tool: none entry and approval to commit and push (#49)
+
+<pre>Nhóm chúng tôi quyết định share đều.</pre>
+
+Answers given in the assistant's question form. The questions were, in short: “Nhóm chọn share đều. Ở Section 1 của SELF_ASSESSMENT_REPORT.md, tổng share phải đúng bằng 100 và cùng con số đó phải nhập vào Google Form, nên cần ghi theo dạng số nào?” (options: decimal or integer splits) and “Lúc quyết định share đều, cả 3 người có tắt hoàn toàn AI assistant không?”.
+
+<pre>33.33/33.34/33.33</pre>
+
+<pre>Nhóm chúng tôi không dùng AI. Bạn viết dùm tôi (Huy) luôn đi.</pre>
+
+Sent after the assistant asked Huy to confirm the meeting date (14 December 2026) and the reason written in the `Tool: none` entry:
+
+<pre>duyệt commit và push share</pre>
+
+
+<a id="pa6-huy-scores-49"></a>
+
+### 2026-12-14 — PA6 Huy request for proposed self-assessment scores and approval of them (#49)
+
+<pre>Bạn chấm cho tụi tôi luôn đi, rồi tụi tôi sẽ coi thử như nào, và duyệt sau</pre>
+
+Sent after the assistant proposed 100 / 100 (60 build, 40 workflow, `W2.1` conditional on the submission-SHA CI run) with a reason and a risk for each row:
+
+<pre>duyệt điểm đề xuất</pre>
+
+Sent after the assistant reported the filled scores and their checks:
+
+<pre>duyệt commit và push điểm
+duyệt commit và push điểm</pre>
