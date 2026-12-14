@@ -257,7 +257,7 @@ Run on 2026-12-14 (ICT) against `feat/pa6-huy` fast-forwarded to `origin/main` =
 
 Discarded attempts, not results: the first lock audit and installs ran on Node 24 because a `d:/` `PATH` entry was split at `:`; the first `npm test` failed 60 of 72 tests with `database "clubflow_test" does not exist`, because the trimmed PostgreSQL folder has no `createdb` and the database had not been created yet.
 
-Still open in `#49`: the all-ref zero-secret scan, the `W2.1` run of the pushed submission/demo SHA, cold start and rehearsal. The browser main-flow walkthrough passed ([below](#pa6-huy-49-walkthrough)).
+Still open in `#49`: the `W2.1` run of the pushed submission/demo SHA, cold start and rehearsal. The browser main-flow walkthrough ([below](#pa6-huy-49-walkthrough)) and the all-ref zero-secret scan ([below](#pa6-huy-49-secret-scan)) passed.
 
 **Correction for the oral (Phúc's guide, answer 2).** [checks/pa6-phuc-demo-and-ci.md](checks/pa6-phuc-demo-and-ci.md) §9 answer 2 says that `describe.js` turns the code into the sentence shown in the table. The table text comes from the client, `client/src/features/scheduling/scheduleText.js:62` (`NO_FREE_COMBINATION` → "Every suitable slot, interviewer and room is already taken."). `describeIssue` in `server/src/scheduling/describe.js` builds the field messages of `409 CONFIRMATION_BLOCKED` (`confirmation.js:38`) and the `reasons` column of the CSV export (`schedule.js:175`).
 
@@ -279,3 +279,17 @@ Run on 2026-12-14 (ICT) following `PA6_Todo.md` §6B on `feat/pa6-huy` at `136ce
 | F11 | UI: A01 `Pass`; A02 `Fail` + `Absent` → `Publish campaign results` `200`. Before publication `studentA` saw no result and no notice; after reload both results and two notices ("Final result for Content · Pass", "Final result for Communications · Fail"). API: `/api/notifications` `total: 2` (`resultPublished`), no assessment or note text; `PUT /api/applications/A01/result` after release `409 RESULTS_PUBLISHED` | Pass |
 
 No product defect found; the Express log (start-up lines only, no request logging) has no error. Not results: five exploratory probes first used a wrong path or body (`/api/me/applications` `404`; `/api/applications?limit=10`, a screening `PATCH` with `revision`, an assessment with `text` and `POST /api/results/publication` with `{}` all `400 VALIDATION`); the screening and assessment probes were re-run with the contract shapes above. A first scripted attempt to remove a department timed out because a new campaign has no rows yet; the step was done through `Add department` and `Add position`. Afterwards Express, `vite preview` (including an orphaned child process) and PostgreSQL were stopped, and ports `3001`, `4173` and `55432` were free.
+
+<a id="pa6-huy-49-secret-scan"></a>
+
+### `#49` all-ref zero-secret scan at `b913827`
+
+Run on 2026-12-14 (ICT), read-only; matched values were never printed. `HARNESS.md` records the PA5 scan categories but no committed script, so the same categories were scanned again. Scope: 45 local refs; 63 advertised GitHub ref entries (43 distinct tips), all present locally after `refs/pull/54/merge` (`4863a6a4`, tree identical to `b913827`) was fetched into `FETCH_HEAD` only; every object in the local store, including 335 unreachable ones (2,277 objects: 241 commits, 897 blobs = 861 text + 36 binary).
+
+| Check | Result |
+|---|---|
+| Committed live `.env` paths (the `S2` path rule of `checks/pa4-rules.mjs`, `git log --all --name-only`) | `0`; the only `.env*` path in history is `server/.env.example` |
+| `S2` history pattern (`git log --all -G`: long `JWT_SECRET`, private keys, GitHub and AWS tokens) | `0` commits |
+| All-object scan: private keys; GitHub, AWS, OpenAI, Slack, Google, npm and GitLab tokens; bearer JWTs; credential-bearing database URIs; `JWT_SECRET=` and `PASSWORD=` assignments; forbidden paths `.env`, `course-materials/`, `server/uploads/`, `node_modules/` | `0` secrets, `0` forbidden paths; 17 pattern hits, classified below |
+
+The 17 hits are not secrets: variable names (`account.password`, `applicant.password`, `credentials.password` in `server/test`); runtime-random keys (`randomBytes(32)` in `server/test/helpers/seed-fixture.js`); code (`page.get_by_label` in `client/src/features/campaign/checks/verify_role_navigation.py` and in one unreachable older copy of it; minified React in `client/dist/`); the `<role>:<password>` placeholder and the blank `DATABASE_URL=` and `JWT_SECRET=` in `server/.env.example`; and the fixed password of the throwaway PostgreSQL container in `checks/pa4-marking.sh` (`--rm`, `--internal` network, host `database` only, equal to the container's own `POSTGRES_PASSWORD`). Each classification was confirmed by an equality check that does not print the value. The demo account passwords in `FRONTEND.md` and `BACKEND.md` are synthetic and published by design.
