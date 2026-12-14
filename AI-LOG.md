@@ -667,3 +667,94 @@ Kept: Immutable PA5 baseline and `git tag final` (`576fe5a61d5df8f41153e597cebec
 Changed: Verified `8/8` working-tree files matched approved ZIP `0562a01cc01b7b19cb99a0122300c61adc3993aa0982b753327c369c2661736b` and created separated commits on `feat/pa6-huy` under `Thái Quang Huy <24127177@student.hcmus.edu.vn>`: `45dbfc3` (`AGENTS.md`, `.gitignore`), `6a7022b` (`PA6_Todo.md`, `SELF_ASSESSMENT_REPORT.md`), and `4fb4d1f` (`brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`), followed by this standalone root `AI-LOG.md` commit prior to pushing `feat/pa6-huy`, opening the `Refs #45` PR, verifying CI (`verify` + `marking`), and merging to `main`.
 
 Rejected: Altering approved setup content beyond publication-approval evidence; staging `.pa6-validation/` or any out-of-scope file; using `Closes #45` auto-close; self-approving the author's PR via GitHub review API; squashing commits; bypassing CI; moving `git tag final`; or beginning member execution `#46–#48` or final acceptance `#49`.
+
+
+<a id="pa6-huy-checkpoint-a-entry"></a>
+
+### 2026-12-13 — Huy, verify F1–F3 & S1–S4 runtime, audit W1.2/W2.3/W3/W4, draft candidate 3-slide deck and Oral A guide (#46)
+
+Tool: Antigravity (Gemini), Git, GitHub CLI, Node v22.23.5 (npm 10.9.9), PostgreSQL 17.12, Vite 8.3.8, Playwright + Chrome, Typst 0.15.1, Poppler (`pdfinfo`, `pdftoppm`), and Python 3.
+
+Asked for: Execute Issue `#46` Checkpoint A on `feat/pa6-huy` fast-forwarded to integrated PA6 setup SHA `0db4695f022c7a79010bc6e972da049347657f89`: re-verify `F1–F3`, `R1`, `S1–S4`, full current suites, `contract-check.mjs`, and real Chrome browser behavior on PostgreSQL 17, audit `W1.2`, `W2.3`, `W3.1–W3.3` (strict causal audit), and `W4.1–W4.3`, prepare `checks/pa6-huy-campaign-and-workflow.md` and the candidate 3-slide English PDF in `.pa6-validation/huy/`, clean up disposable runtime directories, synchronize Huy-owned docs and AI registers, and pause at the commit/push/Draft PR (`Refs #46`) human approval gate. [Actual request](brief.md#pa6-huy-execution-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-checkpoint-a-log)
+
+Kept: Immutable PA5 `final` tag (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`) and PA4/PA5 archives, all production/test/contract/mock/CI/dist files (`0` genuine defects reproduced -> `0` edits), `TBD` shares/points and historical PA5/PA4/PA3 sections in `SELF_ASSESSMENT_REPORT.md`, verbatim PA2–PA5 and earlier PA6 `AI-LOG.md` prefixes, `W4.3` strictly `PENDING` (zero fabricated `Tool: none`), and teammates' exclusive paths.
+
+Changed: Fast-forwarded `feat/pa6-huy` to `0db4695f` and completed full Checkpoint A runtime verification on Node `v22.23.5` + PostgreSQL `17.12` + Vite `8.3.8` + Chrome: `pa4-foundation.mjs` (`179` packages), Prettier/ESLint (exit `0`), server `npm test` (`72/72`, `0` skip, `0` leftover schemas), client/mock tests (`14/14`), non-destructive Vite build (`3/3` SHA-256 parity with tracked `client/dist/`), all 5 single-rule `pa4-rules.mjs` checks (`R1`, `S1`, `S2`, `S3`, `S4` PASS after per-rule stop/seed/restart), `contract-check.mjs` (`119/119` full across `27/27` operations + all `11/11` `--only` files PASS), and real Chrome `F1–F3`/`S4`/`R1` (`52` API requests, `0` foreign/errors, `0` overflow `360/768/1280px`, all 5 demo accounts/3 roles, `Begin creation walkthrough`, reload & Express restart persistence, and rotated-key `401` expiry redirect). Authored [checks/pa6-huy-campaign-and-workflow.md](checks/pa6-huy-campaign-and-workflow.md) (runtime proof, `W1.2` true pre-handoff chronology audit, `W2.3` 4-layer anti-tampering boundaries, `W3.3` causal audit `6d3e393`->`7a2413a`/`huy.md:1206` & `599f028`->`phuc.md:208`/`hoc.md:785`, `W4.1–W4.2` tables, `W4.3` `PENDING`, and Vietnamese/English code-linked Oral Level A guide), compiled and visually verified `.pa6-validation/huy/24127044-24127177-24127505_slides.pdf` (`3` pages, `205,904` B, SHA-256 `3ab5a1f8...657d`), synced `PA6_Todo.md`, `HARNESS.md` (`45dbfc3` timeline row), `SELF_ASSESSMENT_REPORT.md`, `brief.md`, and `docs/ai-{prompts,logs}/huy.md`, and cleaned up `~178.6 MiB` of disposable runtime folders.
+
+Rejected: Editing any production/test/contract/mock/dist file without a reproduced defect; treating a disposable Playwright selector timeout (`button[type="submit"]` on native default submit button) as a product defect; keeping an overflowing slide draft or mislabelled DB arrow (`JSON / PDF` -> `SQL / fs`); fabricating `W4.3` `Tool: none` or premature PA6 scores/shares; checking the Draft PR checkbox before opening the PR; or committing, pushing, opening Draft PR, merging, or closing `#46` prior to explicit human approval.
+
+
+<a id="pa6-huy-checkpoint-a-publication-entry"></a>
+
+### 2026-12-13 — Huy, approve and publish #46 Checkpoint A commits, Draft PR (`Refs #46`), and scoped setup-ZIP cleanup (#46)
+
+Tool: Antigravity (Gemini), Git, and GitHub CLI.
+
+Asked for: Re-verify pre-publication Git/GitHub identity, 8-file exclusive scope, 4-layer test/contract/mock diff protection, and PA2–PA5 history preservation; record Huy's verbatim approval; create exactly three separated commits on `feat/pa6-huy`; push and open a Draft PR into `main` using `Refs #46` (never `Closes #46`); verify PR diff and GitHub Actions `verify` + `marking` CI; delete only the obsolete `#45` review archive `.pa6-validation/huy/clubflow-pa6-setup-review-handoff.zip` after path/SHA-256 verification; and stop at Checkpoint B awaiting cross-review without merging or closing `#46`. [Actual approval](brief.md#pa6-huy-checkpoint-a-publication-approval) · [Personal log](docs/ai-logs/huy.md#pa6-huy-checkpoint-a-publication-log)
+
+Kept: Immutable PA5 `final` tag (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), PA4/PA5 archives, all production/test/contract/mock/CI/`client/dist/` files (`0` diff across all 4 layers), `TBD` PA6 scores/shares in `SELF_ASSESSMENT_REPORT.md`, `W4.3` strictly `PENDING`, unchecked Draft PR checkbox in `PA6_Todo.md`, candidate 3-slide PDF `.pa6-validation/huy/24127044-24127177-24127505_slides.pdf`, and open Draft PR / Issue `#46` state.
+
+Changed: Verified pre-publication identity, boundaries, and 4-layer clean diffs (`git diff --check` exit `0`), then created separated commits on `feat/pa6-huy` under `Thái Quang Huy <24127177@student.hcmus.edu.vn>`: `2d2601c` (`checks/pa6-huy-campaign-and-workflow.md`, `PA6_Todo.md`, `HARNESS.md`, `SELF_ASSESSMENT_REPORT.md`) and `d54353e` (`brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`), followed by this standalone root `AI-LOG.md` commit prior to pushing `feat/pa6-huy`, opening Draft PR (`Refs #46`), verifying CI (`verify` + `marking`), and removing only the verified obsolete `#45` archive `.pa6-validation/huy/clubflow-pa6-setup-review-handoff.zip` (`509,149` B, SHA-256 `0562a01c...6736b`).
+
+Rejected: Checking the Draft PR checkbox before opening the PR; using `Closes #46`; squashing or rewriting history; self-approving, marking Ready for Review, merging to `main`, or closing `#46`; altering any path outside the 8 approved Checkpoint A files; deleting `.pa6-validation/huy/`, the candidate 3-slide PDF, or PA4/PA5 archives; or beginning `#49`.
+
+
+<a id="pa6-huy-w12-confirmation-entry"></a>
+
+### 2026-12-14 — Huy, check Checkpoint B status and post the W1.2 confirmation on PR #52 (#46, #47)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Report the repository, issue and PR state and Huy's open actions; then post a comment on PR `#52` confirming Học's `W1.2` boundaries. [Actual requests](brief.md#pa6-huy-checkpoint-b-status-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-w12-confirmation-log)
+
+Kept: All tracked files during the status check; Draft state of `#51`–`#53`; open issues `#46`–`#49`; Học's W1 table and logs.
+
+Changed: Re-ran the evidence before posting: `80db1d0d..ecb10408` is 5 files, +217/−42; `aea32f5e..80db1d0d` changes nothing under `client/src/features/applications/`; `54f9bfd..b49ffa9d` adds 10 lines to `docs/ai-prompts/hoc.md`. All match the `#51` dossier lines 81–89. Posted [the confirmation](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#issuecomment-7684910085) on unchanged head `e517eeb2` and read it back.
+
+Rejected: Posting before Huy's explicit approval; approving, merging or editing `#52`.
+
+
+<a id="pa6-huy-checkpoint-c-review-entry"></a>
+
+### 2026-12-14 — Huy, address Phúc's #51 cross-review and record the #52 confirmation (#46)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Record the prompts and the `#52` confirmation; fix the two wrong references from Phúc's `#51` review; link Phúc's evidence into the `F4`, `F8–F10`, `W1.5`, `W2.1`, `W2.2` rows only once `#53` is stable; verify no product diff; stop before commit, push, Ready for Review or any PR reply. [Actual request](brief.md#pa6-huy-checkpoint-c-review-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-checkpoint-c-review-log)
+
+Kept: Product, test, contract, mock, CI and `client/dist/` files (`0` diff); the `F4`, `F8–F10`, `W1.5`, `W2.1`, `W2.2` rows; PA6 scores and shares `TBD`; `W4.3` `PENDING`.
+
+Changed: Corrected the Alternate C reference from `AI-LOG.md:443–446` to `AI-LOG.md:455` in `brief.md:4156` and in `SELF_ASSESSMENT_REPORT.md:41`, after checking that line 455 names the `395e516` repair. Rewrote the Oral A note on interviewer scope (`checks/pa6-huy-campaign-and-workflow.md:240`) from the code: only the list filters in SQL; detail and assessment return `404` for a missing interview and `403` for another interviewer's, before validation (`interviews.js:65–76`); `395e516` moved the GET detail check ahead of query validation (`router.js:85–94`), while the POST assessment route already checked scope before the body (`router.js:96–112`). Recorded the prompts verbatim in `brief.md` and `docs/ai-prompts/huy.md`. After Huy's [commit, push and reply approval](brief.md#pa6-huy-checkpoint-c-review-46), created separated commits `0291cb5` (dossier and `SELF_ASSESSMENT_REPORT.md`) and `f7e9f45` (`brief.md` and Huy's prompt and personal logs), followed by this standalone `AI-LOG.md` commit, the push, PR `#51` CI and the reply to Phúc.
+
+Rejected: Linking Phúc's evidence while `#53` still awaits Học's re-check of `857633b7`/`be291947`; fixing unrelated stale wording outside this request; committing, pushing, marking Ready for Review or replying to Phúc before approval.
+
+
+
+<a id="pa6-huy-pr52-acceptance-entry"></a>
+
+### 2026-12-14 — Huy, exact-head review and merge of PR #52 and closure of #47 (#46, #47)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Report the current state and Huy's open actions; review PR `#52` at `fc45063` for scope, W1 evidence, `#47` acceptance and CI; merge and close only after Huy's explicit approvals. [Actual requests](brief.md#pa6-huy-pr52-acceptance-47) · [Personal log](docs/ai-logs/huy.md#pa6-huy-pr52-acceptance-log)
+
+Kept: All tracked files; Học's W1 table and logs; the reviewed head; no comment on `#52`.
+
+Changed: Reproduced every W1 SHA, stat and cited line, and confirmed `verify` and `marking` success on `fc45063`; found only two cosmetic nits (dossier line 95 link range, heading levels at `docs/ai-logs/hoc.md:839,851`). After approval, merged with `--match-head-commit` as `439a0a6` (tree identical to the reviewed head); `main` run #91 `49225648567` green; after a second approval, closed `#47` as completed.
+
+Rejected: Returning the two nits to Học before the merge, which would move the reviewed head; merging, commenting or closing without explicit approval; claiming a replay of Học's local runs.
+
+
+<a id="pa6-huy-item3-links-entry"></a>
+
+### 2026-12-14 — Huy, link Học's merged evidence and Phúc's #53 evidence into the rubric rows (#46)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Item 3 of Phúc's `#51` review, plus links from the W1, `F5–F7` and `F11` rows to Học's merged dossier; separate commits; ask before commit, push and Ready. [Actual request and approval](brief.md#pa6-huy-item3-links-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-item3-links-log)
+
+Kept: Product, test, contract, mock, CI and `client/dist/` files (`0` diff); scores and shares `TBD`; `W2.1` and `W4.3` `PENDING`; `F4`, `F8–F10`, `W1.5`, `W2.2` pending the `#53` merge; append-only edits to `brief.md` and `AI-LOG.md`.
+
+Changed: Rewrote the affected status and evidence cells in `PA6_Todo.md` §5 and `SELF_ASSESSMENT_REPORT.md` in place, recorded case A as Primary, and corrected the two §4 lines that the update would otherwise contradict. Phúc's evidence is linked by permalink to `be29194`; Học's by relative path on `main`. After Huy's approval, committed the rows as `22af7d3`, then the registers and this entry separately.
+
+Rejected: Relative links to Phúc's unmerged file; claiming Phúc's rows before `#53` merges; treating the `W2.1` procedure as the claim; fixing unrelated stale wording outside this request.
