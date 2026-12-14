@@ -727,3 +727,34 @@ Kept: Product, test, contract, mock, CI and `client/dist/` files (`0` diff); the
 Changed: Corrected the Alternate C reference from `AI-LOG.md:443–446` to `AI-LOG.md:455` in `brief.md:4156` and in `SELF_ASSESSMENT_REPORT.md:41`, after checking that line 455 names the `395e516` repair. Rewrote the Oral A note on interviewer scope (`checks/pa6-huy-campaign-and-workflow.md:240`) from the code: only the list filters in SQL; detail and assessment return `404` for a missing interview and `403` for another interviewer's, before validation (`interviews.js:65–76`); `395e516` moved the GET detail check ahead of query validation (`router.js:85–94`), while the POST assessment route already checked scope before the body (`router.js:96–112`). Recorded the prompts verbatim in `brief.md` and `docs/ai-prompts/huy.md`. After Huy's [commit, push and reply approval](brief.md#pa6-huy-checkpoint-c-review-46), created separated commits `0291cb5` (dossier and `SELF_ASSESSMENT_REPORT.md`) and `f7e9f45` (`brief.md` and Huy's prompt and personal logs), followed by this standalone `AI-LOG.md` commit, the push, PR `#51` CI and the reply to Phúc.
 
 Rejected: Linking Phúc's evidence while `#53` still awaits Học's re-check of `857633b7`/`be291947`; fixing unrelated stale wording outside this request; committing, pushing, marking Ready for Review or replying to Phúc before approval.
+
+
+
+<a id="pa6-huy-pr52-acceptance-entry"></a>
+
+### 2026-12-14 — Huy, exact-head review and merge of PR #52 and closure of #47 (#46, #47)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Report the current state and Huy's open actions; review PR `#52` at `fc45063` for scope, W1 evidence, `#47` acceptance and CI; merge and close only after Huy's explicit approvals. [Actual requests](brief.md#pa6-huy-pr52-acceptance-47) · [Personal log](docs/ai-logs/huy.md#pa6-huy-pr52-acceptance-log)
+
+Kept: All tracked files; Học's W1 table and logs; the reviewed head; no comment on `#52`.
+
+Changed: Reproduced every W1 SHA, stat and cited line, and confirmed `verify` and `marking` success on `fc45063`; found only two cosmetic nits (dossier line 95 link range, heading levels at `docs/ai-logs/hoc.md:839,851`). After approval, merged with `--match-head-commit` as `439a0a6` (tree identical to the reviewed head); `main` run #91 `49225648567` green; after a second approval, closed `#47` as completed.
+
+Rejected: Returning the two nits to Học before the merge, which would move the reviewed head; merging, commenting or closing without explicit approval; claiming a replay of Học's local runs.
+
+
+<a id="pa6-huy-item3-links-entry"></a>
+
+### 2026-12-14 — Huy, link Học's merged evidence and Phúc's #53 evidence into the rubric rows (#46)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Item 3 of Phúc's `#51` review, plus links from the W1, `F5–F7` and `F11` rows to Học's merged dossier; separate commits; ask before commit, push and Ready. [Actual request and approval](brief.md#pa6-huy-item3-links-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-item3-links-log)
+
+Kept: Product, test, contract, mock, CI and `client/dist/` files (`0` diff); scores and shares `TBD`; `W2.1` and `W4.3` `PENDING`; `F4`, `F8–F10`, `W1.5`, `W2.2` pending the `#53` merge; append-only edits to `brief.md` and `AI-LOG.md`.
+
+Changed: Rewrote the affected status and evidence cells in `PA6_Todo.md` §5 and `SELF_ASSESSMENT_REPORT.md` in place, recorded case A as Primary, and corrected the two §4 lines that the update would otherwise contradict. Phúc's evidence is linked by permalink to `be29194`; Học's by relative path on `main`. After Huy's approval, committed the rows as `22af7d3`, then the registers and this entry separately.
+
+Rejected: Relative links to Phúc's unmerged file; claiming Phúc's rows before `#53` merges; treating the `W2.1` procedure as the claim; fixing unrelated stale wording outside this request.
