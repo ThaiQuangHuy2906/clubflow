@@ -6122,3 +6122,24 @@ Ràng buộc: không commit, push, mở PR, merge hoặc đăng gì lên GitHub 
 <pre>duyệt commit và push #49</pre>
 
 </details>
+
+
+<a id="pa6-huy-walkthrough-49"></a>
+<details>
+<summary>14 December 2026 · Huy’s question about the remaining work, his actual #49 browser main-flow walkthrough request and the approval to record the results in PR #54 (#49)</summary>
+
+The second message was drafted by the assistant in its previous reply and pasted by Huy unchanged.
+
+<pre>Là giờ cần làm gì cho tốt nhất, 100/100?</pre>
+
+<pre>Mục tiêu: chạy walkthrough main-flow bắt buộc của PA6 trên browser cho repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow, nhánh feat/pa6-huy (Draft PR #54, Refs #49, head 136ce76). Kết quả là bằng chứng acceptance cho issue #49.
+
+Bối cảnh đã kiểm chứng ngày 2026-12-14: product code trên nhánh giống hệt origin/main a8185ed và tag final 576fe5a6. Các gate đã pass: 72/72, 14/14, 13/13 single rule, 119/119 contract. Máy không có Docker. Dùng Node 22.23.5 tại .pa4-validation/node-v22.23.5-win-x64 (chỉ đọc). Dùng PostgreSQL 17.12 tại .pa4-validation/postgres17, nhưng phải chép sang một thư mục có đường dẫn ASCII ngoài repo vì postgres.exe lỗi với đường dẫn tiếng Việt. Bản PostgreSQL này không có createdb/psql, nên tạo database bằng thư viện pg của server. Trong Git Bash, thêm Node vào PATH theo dạng /d/... chứ không dùng d:/... Biến môi trường truyền qua process, không tạo server/.env: DATABASE_URL tới database riêng, JWT_SECRET ngẫu nhiên, UPLOAD_DIR ngoài repo, APP_TODAY=2026-11-16T08:00:00+07:00, DEMO_ENABLED=true, PORT=3001.
+
+Việc cần làm: theo đúng PA6_Todo.md §6B. Chạy npm run seed, rồi npm start. Chạy client bằng npm run preview -- --host 127.0.0.1 --port 4173 --strictPort trên client/dist đã commit. Đi hết luồng trong các context browser riêng cho exec, studentA và int-content: Begin creation walkthrough, F3 publish, F4 setup, F1/F2/F5 nộp A01 Content và A02 Communications qua UI với file PDF giả bắt đầu bằng %PDF-, F7 rồi F6 shortlist, Save screening và Publish saved screening, Advance past close, F8 generate và tạo conflict cố ý, F9 xác nhận bị từ chối rồi resolve (Check and apply rồi Save Changes) và confirm, reload và kiểm tra 409 LOCKED, F10 phạm vi interviewer và 1 assessment, F11 Pass/Fail cùng 2 notice còn sau reload. Ghi lại từng bước với kết quả thực tế. Bước nào không làm được trên UI thì nói rõ, không được đánh dấu là đã pass. Nếu phát hiện lỗi sản phẩm, dừng lại và báo kèm cách tái hiện; không tự sửa.
+
+Ràng buộc: không sửa source, test, contract, seed hay client/dist. Không commit, push hay đăng gì lên GitHub khi Huy chưa duyệt. Không dùng dữ liệu cá nhân thật. Sau khi xong, dừng PostgreSQL, giải phóng port 3001/4173 và báo kết quả theo bảng, kèm đề xuất nội dung bổ sung vào checks/pa6-huy-campaign-and-workflow.md §8.</pre>
+
+<pre>duyệt ghi kết quả walkthrough vào #54</pre>
+
+</details>

@@ -1584,3 +1584,18 @@ Kept: Product, test, contract, seed, CI and `client/dist/` files (`576fe5a6..a81
 Changed: Fast-forwarded `feat/pa6-huy` to `a8185ed`. Verified `#46`–`#48` closed and the three heads on `main`. On `a8185ed`: lock audit 179, Prettier, ESLint, `72/72` server (0 fail, skip, todo, cancelled), `14/14` client/mock, `13/13` single-rule checks with a fresh seed and Express each, contract checker `119/119` (27/27 operations, 0 FAIL, 0 NOTE) plus `11/11` per-file runs, build byte-identical to `client/dist/`; marking from [`main` CI #95](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49250382081) job `151518664917`. Appended Học's and Phúc's PA6 prompts and Huy's unrecorded approvals to `brief.md`, these entries to `AI-LOG.md`, updated the rows that waited for the `#53` merge and removed the stale `W3.3` and packaged-build items. The browser main-flow walkthrough is still open.
 
 Rejected: Counting the first two attempts (gates on Node 24 because a `d:/` `PATH` entry split at `:`; `npm test` with 60 failures because the database was not created yet) as results; running `pa4-marking.sh` without Docker; editing Phúc's file or inserting lines into `brief.md`; placeholders presented as Phúc's words.
+
+
+<a id="pa6-huy-walkthrough-log"></a>
+
+### 2026-12-14 — #49 browser main-flow walkthrough on 136ce76 (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Playwright browser automation, Git, GitHub CLI, Node 22.23.5 and PostgreSQL 17.12 from the ignored `.pa4-validation/` toolchain (PostgreSQL copied to an ASCII-only scratch path).
+
+Asked for: A plan for the remaining work towards the maximum score; the mandatory PA6 browser main-flow walkthrough (`PA6_Todo.md` §6B) on the committed `client/dist/` in three isolated browser contexts, with a result per step and no product fixes; then, after approval, recording the results in PR `#54`. [Actual requests](../ai-prompts/huy.md#pa6-huy-walkthrough-49)
+
+Kept: Source, tests, contract, seed and `client/dist/` (no repository file changed during the run; environment through process variables, no `server/.env`); the walkthrough database and uploads outside the repository; both §8 `#49` checkboxes unticked, because the all-ref zero-secret scan, `W2.1` and Phúc's two pending prompts are still open.
+
+Changed: Ran the full flow on `136ce76` (product code identical to `a8185ed`): Begin, F3 publish, F4 setup, A01/A02 through the UI, screening save and publication, `Advance past close`, a deliberate applicant conflict, `409 CONFIRMATION_BLOCKED`, resolve and confirm, `409 LOCKED` after reload, interviewer scope with one assessment and `409 ALREADY_ASSESSED`, Pass/Fail release with two notices after reload; `0` product defects. Recorded the run in the dossier §8 and replaced the pending walkthrough status in `PA6_Todo.md` and `SELF_ASSESSMENT_REPORT.md`. Stopped Express, `vite preview` (including an orphaned child process) and PostgreSQL; ports `3001`/`4173` free.
+
+Rejected: Counting five exploratory probes with a wrong path or body (`404`/`400 VALIDATION`) as results; claiming that a second results publication was refused (not tested; only the result edit `409 RESULTS_PUBLISHED` was); claiming full F2 or F11 rubric coverage from main-flow steps alone; ticking the §8 `#49` boxes.
