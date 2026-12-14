@@ -1674,3 +1674,18 @@ Kept: The scoring decision with the team (Huy approved the proposal for the team
 Changed: Proposed full marks on all 25 rows from the `#46`–`#49` evidence, with a reason and a risk for each row; flagged `W1.1`, `W3.3` and `W4.3` as medium risk (at most 4 points, inside the ±10 honesty band) and `W2.1` as claimable only after a green CI run on the submission SHA. After Huy's approval, filled the points, the build, workflow and team totals (`100 / 100`) and the conditional `W2.1` note into `SELF_ASSESSMENT_REPORT.md`, and removed the scores from the pending list in §4.
 
 Rejected: Claiming `W2.1` without stating its condition; presenting the scores as decided by the team without the assistant (the proposal came from the assistant and Huy approved it).
+
+
+<a id="pa6-huy-final-docs-log"></a>
+
+### 2026-12-14 — Merge PR #54 and record the team's AI-free score review (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Mark PR #54 Ready and merge it, list the remaining `#49` steps, then record the team's AI-free review of the scores and prepare the last documentation change. [Actual requests](../ai-prompts/huy.md#pa6-huy-final-docs-49)
+
+Kept: The 25 scores and the team total as the members decided; `W2.1` as a conditional claim; issue `#49` open; product, test, contract, seed and `client/dist/` files; tag `final`.
+
+Changed: Checked `closingIssuesReferences` (empty) and merged PR #54 at the exact head `398859f` as `036c521`; `main` CI [run #110](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49278580540) passed. Pointed out that the scores did not yet meet `PA6_Todo.md` Gate 1 item 3 (all three members, no assistant). After Huy reported the team's review, asked for the date, the participants and the branch, wrote the [`Tool: none` entry](../../AI-LOG.md#pa6-team-scores-tool-none-entry), and changed the `W2.1` cell to say that the submission SHA's run is named in the PDF because a commit cannot cite its own CI run.
+
+Rejected: Treating Huy's approval alone as the team's approval; writing the `Tool: none` entry before Huy confirmed that all three members took part with no assistant; citing the run of a SHA in the commit that creates it.
