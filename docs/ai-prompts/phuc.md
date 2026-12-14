@@ -300,3 +300,102 @@ ok nha, và đồng thời xem coi có branch nào trên github thừa không th
 ```
 
 Gloss: OK; also check whether any branches on GitHub are redundant and delete the extra ones; when done, give me a short message I can send to Huy as the handoff. This approves the two commits and the push. For the branch cleanup the assistant must first list which branches are fully merged and not in use by someone else.
+
+## PA#6
+
+### PA6-1 · Find Huy's PA6 assignment, then execute #48 Checkpoint A
+
+Date: 2026-12-13. Clean checkpoint `0db4695f022c7a79010bc6e972da049347657f89` (`main` = `origin/main`, integrated PA6 setup from PR #50; `main` push run `49009010128` succeeded). Working branch `feat/pa6-phuc`, created from that SHA. Tool: Claude Code desktop app (Claude Opus 5.5, `claude-opus-5-5`).
+
+First message:
+
+```text
+Bạn xem coi hiện tại hình như HUy có phân công việc cho tôi làm gì á phải không check thử xem
+```
+
+Gloss: check whether Huy has assigned me something to do right now. Answer given: yes, issue [#48](https://github.com/ThaiQuangHuy2906/clubflow/issues/48) (`F4`, `F8`–`F10`, `W1.5`, `W2.1`, `W2.2`, demo runbook, cold-start, cross-review of #46 and #47), with the checklist in `PA6_Todo.md` §7 and the prepared prompt in `brief.md` ("3. Phúc — Scheduling/Assessments, W1.5/W2.1/W2.2, CI and Demo Readiness"). No file changed.
+
+Second message:
+
+```text
+nhớ viết ai log này nọ giống tôi đã từng làm nha, bạn rõ hết chưa, có thể hỏi tôi nếu chưa chắc nhé, được thì tiến hành luôn đi
+```
+
+Gloss: remember to write the AI log and the rest the way I did before; is everything clear? You can ask me if unsure; if it is fine, go ahead.
+
+Provenance: as in PA5, the prepared "Execution Prompt for Trần Hoàng Phúc" block in `brief.md` was not pasted; the assistant read it from `main` at `0db4695` and treated it as the assignment. That block is a prepared prompt, not a record of what was sent.
+
+Answers to the assistant's four approval questions (multiple choice in the app; the third answer was typed):
+
+```text
+Máy bạn chưa có PostgreSQL 17, Node là 22.15.1 (cần 22.23.5) và Docker Desktop đang tắt. ... Bạn duyệt cách này không? -> Duyệt, tôi bật Docker (Recommended)
+Khi xong Checkpoint A, mình commit trên feat/pa6-phuc, push và mở Draft PR (Refs #48) luôn, hay dừng lại để bạn xem trước? -> commit push nhưng đừng ghi coauthor gì nhé
+Giống PA5, commit có bỏ dòng Co-Authored-By không? -> Bỏ Co-Authored-By
+Phần cross-review PR #51 (Huy) và #52 (Học): mình đăng review lên GitHub dưới tài khoản của bạn, hay viết nháp vào file để bạn tự đăng? -> Đăng luôn lên GitHub
+```
+
+Gloss: approves the ignored `.pa6-validation/phuc/` workspace with disposable `postgres:17` and `node:22` containers (Phúc started Docker Desktop); approves committing on `feat/pa6-phuc`, pushing it and opening the Draft PR `Refs #48`, without any `Co-Authored-By` trailer; approves posting the cross-reviews of PR #51 (#46) and PR #52 (#47) on GitHub as `thphuc06`. It does not approve marking the PR ready, merging or closing any issue.
+
+### PA6-2 · Post the branch CI evidence, then record and push
+
+Date: 2026-12-13. Branch `feat/pa6-phuc` at `20166a977303905eb80f9276475b7dad0e5d5195` (Draft PR #53). Tool: Claude Code desktop app (Claude Opus 5.5, `claude-opus-5-5`).
+
+Sent after the assistant asked whether to post a comment with the run ID on PR #53 once CI turned green:
+
+```text
+Đăng khi CI xanh
+```
+
+Gloss: post it when CI is green. CI was already green on `20166a9` (push run `49135415527`, pull-request run `49135466158`, `verify` and `marking` success in both), so the assistant posted the comment on PR #53.
+
+Sent after the assistant asked whether to record this message now and push, or fold it into the fixes after Học's review:
+
+```text
+Ghi và push luôn
+```
+
+Gloss: record it and push now. This approves one log commit on `feat/pa6-phuc` and its push, without a `Co-Authored-By` trailer. It does not approve marking the PR ready or merging.
+
+Sent while the assistant was preparing this log commit:
+
+```text
+vậy tôi đã xong hết việc để đợi HUy review chưa
+```
+
+Gloss: so have I finished everything and can now wait for Huy's review? Answer given after the push: Checkpoint A is done; Học's review of PR #53 (Checkpoint B) comes before Huy's merge review, and the PR is still a Draft.
+
+### PA6-3 · Message for Học, then fix Học's review of PR #53
+
+Dates: 2026-12-13 and 2026-12-14. Branch `feat/pa6-phuc` at `b18cfa719d969d1ed213145760805b8614fc1f2a` (Draft PR #53). Tool: Claude Code desktop app (Claude Opus 5.5, `claude-opus-5-5`).
+
+Sent after the assistant explained that Học reviews PR #53 before Huy:
+
+```text
+cho tôi đoạn tin nhắn để nhắn Học đi
+```
+
+Gloss: give me a message to send to Học. The assistant drafted a Vietnamese message asking Học to cross-review PR #53; Phúc sent it.
+
+Pasted from Học's reply, without other words of Phúc's:
+
+```text
+Phúc ơi, mình review PR #53 xong rồi nha. Có 2 chỗ cần bổ sung về bước Check and apply trong kịch bản demo và bằng chứng F8, mình ghi cụ thể trên GitHub rồi. Bạn sửa xong báo mình check lại để chuyển Ready nha. Cảm ơn Phúc!
+```
+
+Gloss: Học finished reviewing PR #53; two additions are needed, the Check and apply step in the demo script and the F8 evidence, detailed on GitHub; tell Học after fixing so Học can recheck before the PR goes Ready. The assistant read Học's review 6321008742, fixed the runbook and asked Phúc to start Docker for a supplemental browser run.
+
+Sent after Docker Desktop was found stopped:
+
+```text
+tôi mở docker rồi
+```
+
+Gloss: I have started Docker. The assistant ran the supplemental F8 browser check and recorded it.
+
+Sent after the assistant asked whether to commit, push and draft a message for Học:
+
+```text
+Commit the working tree changes with a sensible message.
+```
+
+Gloss: approves committing the three changed files on `feat/pa6-phuc` (no `Co-Authored-By` trailer). It does not approve pushing, marking the PR ready or merging.
