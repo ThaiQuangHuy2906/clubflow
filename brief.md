@@ -6210,3 +6210,21 @@ Sent after the assistant asked Huy to confirm the meeting date (14 December 2026
 <pre>duyệt commit và push share</pre>
 
 </details>
+
+
+<a id="pa6-huy-scores-49"></a>
+<details>
+<summary>14 December 2026 · Huy’s request for proposed self-assessment scores and Huy’s approval of them (#49)</summary>
+
+<pre>Bạn chấm cho tụi tôi luôn đi, rồi tụi tôi sẽ coi thử như nào, và duyệt sau</pre>
+
+Sent after the assistant proposed 100 / 100 (60 build, 40 workflow, `W2.1` conditional on the submission-SHA CI run) with a reason and a risk for each row:
+
+<pre>duyệt điểm đề xuất</pre>
+
+Sent after the assistant reported the filled scores and their checks:
+
+<pre>duyệt commit và push điểm
+duyệt commit và push điểm</pre>
+
+</details>
