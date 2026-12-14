@@ -919,3 +919,18 @@ Kept: The 25 claimed scores and the team total as `TBD` (not decided yet); every
 Changed: Asked how to write the equal split and whether the decision was made without an assistant; Huy answered 33.33 / 33.34 / 33.33 and that the team used no AI. Wrote the shares into `SELF_ASSESSMENT_REPORT.md` Section 1, updated the `W4.3` rows in `SELF_ASSESSMENT_REPORT.md` and `PA6_Todo.md`, and wrote the [`Tool: none` entry](AI-LOG.md#pa6-team-shares-tool-none-entry), stating that its text was written by the assistant after the human-only decision.
 
 Rejected: Choosing the split without Huy; presenting the entry text as written by Huy; inventing details of the meeting (place, time, discussion) that Huy did not report; claiming `W4.3` points before the team scores the rows.
+
+
+<a id="pa6-huy-scores-entry"></a>
+
+### 2026-12-14 — Huy, propose and record the PA6 self-assessment scores (#49)
+
+Tool: Claude Code (Claude Opus 5.5) and Git.
+
+Asked for: Propose the 25 self-assessment scores for the team to review, then fill them in after Huy's approval. [Actual requests](brief.md#pa6-huy-scores-49) · [Personal log](docs/ai-logs/huy.md#pa6-huy-scores-log)
+
+Kept: The scoring decision with the team (Huy approved the proposal for the team); the Section 1 shares; `W2.1` marked as conditional; product, test, contract, seed and `client/dist/` files.
+
+Changed: Proposed full marks on all 25 rows from the `#46`–`#49` evidence, with a reason and a risk for each row; flagged `W1.1`, `W3.3` and `W4.3` as medium risk (at most 4 points, inside the ±10 honesty band) and `W2.1` as claimable only after a green CI run on the submission SHA. After Huy's approval, filled the points, the build, workflow and team totals (`100 / 100`) and the conditional `W2.1` note into `SELF_ASSESSMENT_REPORT.md`, and removed the scores from the pending list in §4.
+
+Rejected: Claiming `W2.1` without stating its condition; presenting the scores as decided by the team without the assistant (the proposal came from the assistant and Huy approved it).
