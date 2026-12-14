@@ -878,3 +878,18 @@ Kept: The precondition checkbox unticked, because Phúc's two verbatim prompts a
 Changed: Ticked the checkbox and added one evidence sentence with the three `§8` links, stating that the browser main flow ran on `136ce76` (product code identical to `a8185ed`), not on a `main` commit, and that the run was made by Huy's agent rather than by all three members.
 
 Rejected: Ticking without stating where the walkthrough ran; ticking the precondition checkbox.
+
+
+<a id="pa6-huy-phuc-approvals-entry"></a>
+
+### 2026-12-14 — Huy, record Phúc's two missing #48 approvals and tick the #49 precondition (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Replace the two placeholders for Phúc's later `#48` approvals in `brief.md` with the exact text Phúc sent to Huy; then commit, push and tick the `#49` precondition checkbox. [Actual requests](brief.md#pa6-huy-phuc-approvals-49) · [Personal log](docs/ai-logs/huy.md#pa6-huy-phuc-approvals-log)
+
+Kept: Phúc's own registers (`docs/ai-prompts/phuc.md`, `docs/ai-logs/phuc.md`), which are his files; every other line of `brief.md` (same line count; lines 1–3984 still equal `final`).
+
+Changed: Replaced the two `[PENDING …]` blocks with `Push luôn` (push of `857633b` and `be29194`) and `Chuyển Ready luôn` (Ready for Review), and rewrote the sentence above them to say that Phúc supplied the text. Verified on GitHub what can be verified: the PR `#53` timeline records `ready_for_review` by `thphuc06` at 2026-12-14T08:54:19Z, and both commits are on `origin/feat/pa6-phuc`. The wording itself rests on Phúc's statement. After re-checking the closed issues, the three merge commits on `origin/main`, the empty test-weakening diff and the byte-intact prefixes, ticked the `#49` precondition checkbox in `PA6_Todo.md` with one evidence sentence that also states that GitHub, not Huy, closed `#48`.
+
+Rejected: Editing Phúc's register files; presenting the wording as checked against Phúc's agent transcript, which Huy does not have.
