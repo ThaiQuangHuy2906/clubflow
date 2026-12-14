@@ -848,3 +848,18 @@ Kept: Source, tests, contract, seed and `client/dist/` (no repository file chang
 Changed: Ran the full flow on `136ce76` (product code identical to `a8185ed`): Begin, F3 publish, F4 setup, A01/A02 through the UI, screening save and publication, `Advance past close`, a deliberate applicant conflict, `409 CONFIRMATION_BLOCKED`, resolve and confirm, `409 LOCKED` after reload, interviewer scope with one assessment and `409 ALREADY_ASSESSED`, Pass/Fail release with two notices after reload; `0` product defects. Recorded the run in the dossier §8 and replaced the pending walkthrough status in `PA6_Todo.md` and `SELF_ASSESSMENT_REPORT.md`. Stopped Express, `vite preview` (including an orphaned child process) and PostgreSQL; ports `3001`/`4173` free.
 
 Rejected: Counting five exploratory probes with a wrong path or body (`404`/`400 VALIDATION`) as results; claiming that a second results publication was refused (not tested; only the result edit `409 RESULTS_PUBLISHED` was); claiming full F2 or F11 rubric coverage from main-flow steps alone; ticking the §8 `#49` boxes.
+
+
+<a id="pa6-huy-secret-scan-entry"></a>
+
+### 2026-12-14 — Huy, #49 all-ref zero-secret scan at b913827 (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Git, GitHub CLI and Python (read-only redacted scan scripts kept outside the repository).
+
+Asked for: The all-ref zero-secret scan still missing from the `#49` integrated acceptance, reusing the earlier method where one is recorded, with each finding reported by commit, file and line and no value printed; a summary of the remaining `#49` work; then, after approval, recording the scan in PR `#54`. [Actual requests](brief.md#pa6-huy-secret-scan-49) · [Personal log](docs/ai-logs/huy.md#pa6-huy-secret-scan-log)
+
+Kept: Every file and ref (`git status` clean; only `FETCH_HEAD` and the objects of `refs/pull/54/merge` were added to `.git`); tag `final`; history unchanged; the 25-row acceptance checkbox in `PA6_Todo.md` §8 unticked, because Huy's approval did not say to tick it.
+
+Changed: Re-ran the two `S2` Git checks of `checks/pa4-rules.mjs` (`0` live `.env` paths, `0` `-G` matches) and scanned all 2,277 objects (897 blobs, 335 unreachable objects included) of 45 local refs and 43 distinct GitHub tips: `0` secrets, `0` forbidden paths. Classified the 17 pattern hits (variable names, runtime-random keys, code, placeholders and the throwaway marking-container password) with equality checks that print no value. Recorded the scan in the dossier §8 and in `SELF_ASSESSMENT_REPORT.md` §4.
+
+Rejected: Printing any matched value; treating the 17 pattern hits as findings without checking them; claiming that the PA5 scan script was reused (the repository records only its categories); rewriting history or creating refs.
