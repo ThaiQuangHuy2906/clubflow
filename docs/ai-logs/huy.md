@@ -1474,3 +1474,37 @@ Kept: Immutable `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), PA
 Changed: Re-verified pre-publication identity (`Thái Quang Huy <24127177@student.hcmus.edu.vn>`, `ThaiQuangHuy2906`), `git diff --check` exit `0`, 8-file boundary, and `0` diff across protected paths; created Commit 1 `2d2601cd8e4b934e33976a440be7e037f5f20c3b` (`checks/pa6-huy-campaign-and-workflow.md`, `PA6_Todo.md`, `HARNESS.md`, `SELF_ASSESSMENT_REPORT.md`); appended Huy's verbatim approval and this log entry for Commit 2 (`brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`), followed by Commit 3 (`AI-LOG.md`), push, Draft PR (`Refs #46`), CI verification, and scoped removal of obsolete `.pa6-validation/huy/clubflow-pa6-setup-review-handoff.zip` (`509,149` B, SHA-256 `0562a01c...6736b`, `ReparsePoint=False`).
 
 Rejected: Checking the Draft PR checkbox before the PR exists; using `Closes #46`; squashing or rewriting history; self-approving or marking Ready for Review; touching any file outside the 8 approved Checkpoint A paths; deleting `.pa6-validation/huy/`, the candidate 3-slide PDF, or any PA4/PA5 archive; or starting `#49`.
+
+
+<a id="pa6-huy-w12-confirmation-log"></a>
+
+### 2026-12-14 — Check Checkpoint B status and post Huy's W1.2 confirmation on PR #52 (#46, #47)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Report the current repository, issue and PR state and what Huy still has to do; then post a comment on PR `#52` confirming Học's `W1.2` boundaries. [Status request](../ai-prompts/huy.md#pa6-huy-checkpoint-b-status-46) · [Posting approval](../ai-prompts/huy.md#pa6-huy-w12-confirmation-52)
+
+Kept: All tracked files during the status check (`0` edits); Draft state of PRs `#51`, `#52`, `#53`; open issues `#46`–`#49`; Học's and Phúc's paths and personal logs.
+
+Changed: Found Phúc's `COMMENTED` cross-review on `#51` (no blocking defect, 3 small requests) and Học's two requests on `#52` for Huy's `W1.2` confirmation. Re-ran the evidence before posting: `git diff --shortstat 80db1d0d ecb10408` gave 5 files, +217/−42; `git diff --stat aea32f5e 80db1d0d -- client/src/features/applications/` was empty; `git diff --shortstat 54f9bfd b49ffa9d -- docs/ai-prompts/hoc.md` gave 1 file, +10. These match [the #51 dossier](../../checks/pa6-huy-campaign-and-workflow.md) lines 81–89. Confirmed that `#52` head was still `e517eeb2` with no newer comment, posted [the confirmation](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#issuecomment-7684910085) as `ThaiQuangHuy2906`, and read it back from GitHub.
+
+Rejected: Posting before Huy's explicit approval; approving, merging or editing `#52`; editing Học's W1 table or logs.
+
+
+<a id="pa6-huy-checkpoint-c-review-log"></a>
+
+### 2026-12-14 — Address Phúc's #51 cross-review and record the #52 confirmation (#46)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Record the two earlier prompts and the `#52` confirmation; fix the two wrong references Phúc found on `#51`; link Phúc's `checks/pa6-phuc-demo-and-ci.md` evidence into the `F4`, `F8–F10`, `W1.5`, `W2.1`, `W2.2` rows only once PR `#53` is stable; run `git diff --check` and confirm no product diff; stop before commit, push, Ready for Review or any PR reply. [Actual request](../ai-prompts/huy.md#pa6-huy-checkpoint-c-review-46)
+
+Kept: `server/`, `client/`, `mock/`, `docs/api/`, `.github/` and `client/dist/` (`0` diff); the `F4`, `F8–F10`, `W1.5`, `W2.1`, `W2.2` rows of `PA6_Todo.md` §5 and `SELF_ASSESSMENT_REPORT.md`; all PA6 scores and shares `TBD`; `W4.3` `PENDING`; Draft state of `#51`.
+
+Changed:
+- Checked `AI-LOG.md:455` first: it is the integration entry that names "interview scope before query validation" (`395e516`). Changed the Alternate C reference in `brief.md:4156` from `AI-LOG.md:443–446` (Phúc's PA4 implementation entry) to `AI-LOG.md:455`. The same wrong reference was in `SELF_ASSESSMENT_REPORT.md:41`, which Phúc did not list, and was corrected the same way.
+- Rewrote Phúc's paragraph in the Oral A guide (`checks/pa6-huy-campaign-and-workflow.md:240`) from the code: only `GET /interviews` filters in SQL (`interview.interviewer_id = $2`); detail and assessment use `readAssigned` (`server/src/scheduling/interviews.js:65–76`), which returns `404 NOT_FOUND` for a missing interview and `403 FORBIDDEN` for one assigned to someone else; the GET detail route runs that check before query validation since `395e516` (`router.js:85–94`), and the POST assessment route already ran it before body parsing (`router.js:96–112`; `git show 395e516` changes only the GET route); CV access is checked separately in `server/src/applications/cv-download.js` (locked schedule and own assignment, else `403`).
+- Recorded the three prompts verbatim in `docs/ai-prompts/huy.md` and `brief.md`, and added these two entries here and in `AI-LOG.md`.
+- After Huy's [commit, push and reply approval](../ai-prompts/huy.md#pa6-huy-checkpoint-c-publication-46), recorded it verbatim, re-checked identity (`Thái Quang Huy`, `ThaiQuangHuy2906`), `git diff --check` and the empty protected-path diff, and created Commit 1 `0291cb5` (`checks/pa6-huy-campaign-and-workflow.md`, `SELF_ASSESSMENT_REPORT.md`). This register commit (`brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`) and a standalone `AI-LOG.md` commit follow, then the push, PR `#51` CI and the reply to Phúc.
+
+Rejected: Linking Phúc's evidence now, because `#53` is not stable: Học reviewed `b18cfa71`, Phúc then pushed `857633b7` and `be291947`, and Học has not re-checked. Fixing the other tracked-doc discrepancies found during the earlier presentation review (stale pending wording in `SELF_ASSESSMENT_REPORT.md:87` and `PA6_Todo.md`, `FRONTEND.md:109`, `BACKEND.md:89`, `brief.md:3`), which are outside this request. Committing, pushing, marking Ready for Review or replying to Phúc before Huy approves.

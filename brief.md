@@ -4153,7 +4153,7 @@ For the ClubFlow team (`24127044-24127177-24127505`). After Huy publishes and me
   * F9 (6 pts, R7): Confirm the schedule (Executive) — pre-confirmation summary, `409 CONFIRMATION_BLOCKED` refusal across all 4 independent conditions (intake still open before `Advance past close`, unreviewed `Submitted` application, `Unassigned`/ineligible shortlisted row, or `Conflict` overlap) naming offending IDs, atomic `IV-<id>` interview creation, and confirmed read-only UI + server-side `409 LOCKED` across campaign, setup, intake, screening and schedule writes.
   * F10 (5 pts, R8, S4): Interviews and assessments (Interviewer) — assigned interviews and PDF CVs of those applications only (`403 FORBIDDEN` for unassigned interviewers even if qualified for the position; zero `privateNote` leakage), post-confirmation & post-interview timing gate (`Advance past interviews`, `409 INTERVIEW_NOT_ENDED` before end), and one immutable assessment per interview (`201` then `409 ALREADY_ASSESSED`).
 - LLM Workflow (10 points):
-  * W1.5 (2 pts): Independently verify the matching root `AI-LOG.md` `Changed`/`Rejected` entries against exact Git commit SHAs and diffs for ALL W1 candidates — Candidate A (`AI-LOG.md:243–250, 285–293` matching `ecb10408`, verifying pre-prompt `aea32f5e` vs post-prompt merge `80db1d0d`), Candidate B (`AI-LOG.md:451–458` matching `screening.js` fixes `e9ece55d`, `e2e82a35`, `e424e99c`, verifying pre-prompt `b49ffa9d` vs post-prompt RED `19a0ae06` and pre-review `73730841`, strictly excluding unrelated `ba1b588`/`a1f0bde4` and noting `Changed:`-vs-`Rejected:` wording accurately), and Alternate C (`AI-LOG.md:443–446` matching `395e516a` from pre-review `fe2ab65d`), supplying the verified mapping to Học (#47) without editing another member's personal logs.
+  * W1.5 (2 pts): Independently verify the matching root `AI-LOG.md` `Changed`/`Rejected` entries against exact Git commit SHAs and diffs for ALL W1 candidates — Candidate A (`AI-LOG.md:243–250, 285–293` matching `ecb10408`, verifying pre-prompt `aea32f5e` vs post-prompt merge `80db1d0d`), Candidate B (`AI-LOG.md:451–458` matching `screening.js` fixes `e9ece55d`, `e2e82a35`, `e424e99c`, verifying pre-prompt `b49ffa9d` vs post-prompt RED `19a0ae06` and pre-review `73730841`, strictly excluding unrelated `ba1b588`/`a1f0bde4` and noting `Changed:`-vs-`Rejected:` wording accurately), and Alternate C (`AI-LOG.md:455` matching `395e516a` from pre-review `fe2ab65d`), supplying the verified mapping to Học (#47) without editing another member's personal logs.
   * W2.1 (4 pts — **evidence-before-claim & non-circular ownership, `P03` / `P16`**):
     - **In `#48` (Candidate Procedure & Branch CI):** Prepare the exact `W2.1` verification procedure and verify green `verify` + `marking` CI on `feat/pa6-phuc` (building on immutable PA5 `576fe5a6` baseline runs `#70` `47765589264` & `#71` `47767019349`).
     - **In `#49` Gate 1 (Pre-Submission Evidence BEFORE Claiming `W2.1`):** After the integrated submission/demo-candidate commit is pushed to `origin/main`, verify an **already-green immutable external GitHub Actions `verify` + `marking` run URL** for that exact pushed SHA so the `W2.1` claim in `SELF_ASSESSMENT_REPORT.pdf` rests strictly on existing verified evidence (avoiding self-referential SHA loops).
@@ -5831,5 +5831,33 @@ Dừng tại Checkpoint B, chờ cross-review.
 Không bắt đầu #49, không tạo deadline nội bộ và không làm lại công việc đã xác minh thành công.
 
 Báo cáo bằng tiếng Việt, Tôi–Bạn, kèm Đề xuất nên làm tiếp theo.</pre>
+
+</details>
+
+
+<a id="pa6-huy-checkpoint-b-status-46"></a>
+<details>
+<summary>14 December 2026 · Huy’s actual PA6 Checkpoint B status check and approval to post the W1.2 confirmation on PR #52 (#46, #47)</summary>
+
+<pre>Kiểm tra trạng thái hiện tại trên repo, các issue, các PR,..... Xem thử tôi có cần làm gì không?</pre>
+
+<pre>Đăng comment xác nhận W1.2 lên PR #52 đi</pre>
+
+</details>
+
+
+<a id="pa6-huy-checkpoint-c-review-46"></a>
+<details>
+<summary>14 December 2026 · Huy’s actual PA6 Checkpoint C request to record the #52 confirmation and address Phúc’s #51 review, and the commit, push and reply approval (#46)</summary>
+
+<pre>Trong repo ClubFlow tại "D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow", nhánh `feat/pa6-huy` (Draft PR #51, Refs #46), làm hai việc theo đúng AGENTS.md. Chỉ sửa file thuộc quyền Huy; không đụng server/, client/, mock/, docs/api/, .github/.
+
+(A) Ghi log cho comment xác nhận W1.2 Huy đã đăng lên PR #52 ngày 2026-12-14 (https://github.com/ThaiQuangHuy2906/clubflow/pull/52#issuecomment-7684910085). Ghi nguyên văn hai prompt của người dùng theo thứ tự thời gian vào `docs/ai-prompts/huy.md`: "Kiểm tra trạng thái hiện tại trên repo, các issue, các PR,..... Xem thử tôi có cần làm gì không?" và "Đăng comment xác nhận W1.2 lên PR #52 đi". Thêm entry Tool/Asked for/Kept/Changed/Rejected có ngày vào `docs/ai-logs/huy.md` và `AI-LOG.md`, theo định dạng các entry PA6 hiện có. Tool là Claude Code và gh CLI. Bằng chứng: `git diff --shortstat 80db1d0d ecb10408` cho 5 file, +217/−42; `aea32f5e..80db1d0d` không sửa `client/src/features/applications/`; `54f9bfd..b49ffa9d` thêm 10 dòng vào `docs/ai-prompts/hoc.md`.
+
+(B) Xử lý review của Phúc trên PR #51 (đọc bằng `gh pr view 51 --json reviews`): (1) trong `brief.md` dòng khoảng 4156, sửa tham chiếu Alternate C từ `AI-LOG.md:443–446` thành `AI-LOG.md:455`, kiểm tra nội dung dòng 455 trước khi sửa; (2) trong `checks/pa6-huy-campaign-and-workflow.md` dòng khoảng 240, thay câu "interviewer_id = req.user.id" bằng mô tả đúng với `readAssigned` trong `server/src/scheduling/interviews.js`: đọc interview theo ID, trả 404 nếu không tồn tại, 403 nếu được gán cho người khác, và router kiểm tra quyền trước khi validate query (commit `395e516`); (3) chỉ khi PR #53 của Phúc đã ổn định, thêm link tới `checks/pa6-phuc-demo-and-ci.md` vào các dòng F4, F8–F10, W1.5, W2.1, W2.2 trong `PA6_Todo.md` §5 và `SELF_ASSESSMENT_REPORT.md`, giữ trạng thái pending nếu bằng chứng chưa merge. Ghi log cho cả phần (B) theo cùng quy ước.
+
+Chạy `git diff --check` và xác nhận diff so với `origin/main` không chạm thư mục product. Hỏi người dùng trước khi commit, push, chuyển PR sang Ready for Review hoặc đăng reply lên PR. Khi xong, báo lại diff, kết quả kiểm tra và bản nháp reply gửi Phúc.</pre>
+
+<pre>Commit, push rồi đăng reply cho Phúc đi</pre>
 
 </details>
