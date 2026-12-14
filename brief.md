@@ -5861,3 +5861,29 @@ Chạy `git diff --check` và xác nhận diff so với `origin/main` không ch�
 <pre>Commit, push rồi đăng reply cho Phúc đi</pre>
 
 </details>
+
+
+<a id="pa6-huy-pr52-acceptance-47"></a>
+<details>
+<summary>14 December 2026 · Huy’s actual status check, exact-head review request for PR #52, and the merge and closure approvals for #47 (#46, #47)</summary>
+
+<pre>Kiểm tra trạng thái hiện tại trên repo, các issue, các PR,..... Xem thử tôi có cần làm gì không?</pre>
+
+<pre>Trong repo ClubFlow tại "D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow" (đọc AGENTS.md và PA6_Todo.md trước), hãy review PR #52 (issue #47, tác giả Học) ở đúng head fc450635afc47364ec5b8936064d594447129a4a so với base main 0db4695f022c7a79010bc6e972da049347657f89. PR chỉ đổi 3 file của Học: checks/pa6-hoc-applications-and-w1.md, docs/ai-logs/hoc.md, docs/ai-prompts/hoc.md. Kiểm tra: (a) diff không chạm server, client, mock, docs/api, .github, checks/pa4-*; (b) mọi SHA, số dòng và thống kê diff trong bảng W1 (ca A = PA3 PR #4: aea32f5e là mốc trước bàn giao, 80db1d0d..ecb10408 = 5 file +217/−42) tái lập được bằng git; (c) tiêu chí nghiệm thu của issue #47 đã đạt hoặc được ghi rõ là chưa đạt; (d) CI verify + marking xanh trên chính SHA đó. Báo cáo finding theo mức độ, có file:line. Không merge, không comment lên GitHub, không đóng issue khi chưa được Huy duyệt rõ ràng. Nếu Huy duyệt: merge bằng gh pr merge 52 --merge --match-head-commit fc450635afc47364ec5b8936064d594447129a4a, chờ CI push trên main xanh, rồi mới hỏi Huy trước khi đóng #47.</pre>
+
+<pre>duyệt merge #52</pre>
+
+<pre>duyệt đóng #47</pre>
+
+</details>
+
+
+<a id="pa6-huy-item3-links-46"></a>
+<details>
+<summary>14 December 2026 · Huy’s actual request to link Học’s merged evidence and Phúc’s #53 evidence into the rubric rows, and the commit and push approval (#46)</summary>
+
+<pre>Trong repo ClubFlow tại "D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow", nhánh feat/pa6-huy (PR #51 Draft, Refs #46; main hiện ở 439a0a60ffb7390145d4674a65e01594adffb155 sau khi merge PR #52, issue #47 đã đóng), hãy làm mục 3 trong review của Phúc trên #51: liên kết bằng chứng trong checks/pa6-phuc-demo-and-ci.md (PR #53, head be291947db033b1d278a11740c08de8301fe56c6, Học đã re-check, không còn finding) vào các dòng F4, F8–F10, W1.5, W2.1, W2.2 của PA6_Todo.md §5 và SELF_ASSESSMENT_REPORT.md. Các dòng này vẫn giữ trạng thái pending đến khi #53 merge. Dùng permalink tới be29194 để không có link hỏng trên main. Đồng thời trỏ các dòng W1 và F5–F7, F11 tới checks/pa6-hoc-applications-and-w1.md, file này đã có trên main. Trước khi sửa, cập nhật feat/pa6-huy từ origin/main nếu cần và kiểm tra không có conflict. Chỉ sửa file thuộc quyền của Huy theo AGENTS.md và PA6_Todo.md §4A. Ghi prompt nguyên văn vào brief.md và docs/ai-prompts/huy.md, ghi log Tool/Asked for/Kept/Changed/Rejected vào docs/ai-logs/huy.md và AI-LOG.md, mỗi loại một commit riêng có "Refs #46". Hỏi Huy trước mỗi lần commit, push và trước khi chuyển #51 sang Ready. Sau khi push, xác nhận CI verify + marking xanh trên head mới.</pre>
+
+<pre>duyệt commit và push</pre>
+
+</details>
