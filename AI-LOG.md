@@ -758,3 +758,78 @@ Kept: Product, test, contract, mock, CI and `client/dist/` files (`0` diff); sco
 Changed: Rewrote the affected status and evidence cells in `PA6_Todo.md` §5 and `SELF_ASSESSMENT_REPORT.md` in place, recorded case A as Primary, and corrected the two §4 lines that the update would otherwise contradict. Phúc's evidence is linked by permalink to `be29194`; Học's by relative path on `main`. After Huy's approval, committed the rows as `22af7d3`, then the registers and this entry separately.
 
 Rejected: Relative links to Phúc's unmerged file; claiming Phúc's rows before `#53` merges; treating the `W2.1` procedure as the claim; fixing unrelated stale wording outside this request.
+
+
+<a id="pa6-hoc-47-entry"></a>
+
+### 2026-12-13 to 2026-12-14 — Hoc, verify the application lifecycle and coordinate the W1 case (#47)
+
+Tool: Codex, Git, GitHub CLI and connector, PowerShell, Node 22.23.5, npm 10.9.9, PostgreSQL 17.12, Playwright with Chromium 156 and FFmpeg.
+
+Asked for: `#47` Checkpoints A–C: verify `F5–F7` and `F11` with `R2–R4`, `R8`, `S1`, `S4`, `S5` on Express 5 and PostgreSQL 17, audit one W1 change across all five rows with two alternates, write the bilingual Oral A guide, review a full trial capture, cross-review `#53` and hand the exact head to Huy. [Actual requests](brief.md#pa6-hoc-execution-47) · [Personal log](docs/ai-logs/hoc.md#issue-47--pa6-checkpoint-a--2026-12-13)
+
+Kept: Product, test, contract, mock, CI, `client/dist/` and Vite config unchanged; Học's PA3 checkout untouched (a separate worktree, with an explicitly approved cwd exception after the metadata helper returned exit 1); no RED/GREEN, because no defect was reproduced.
+
+Changed: Added [checks/pa6-hoc-applications-and-w1.md](checks/pa6-hoc-applications-and-w1.md) and the two personal registers. Foundation, Prettier, ESLint, `72` server and `14` client/mock tests and the scoped build passed; `R2`, `R3`, `R4`, `R8`, `S1`, `S4` and `S5` passed one at a time. Selected case A (PR #4 review fixes, `80db1d0..ecb1040`) for all five W1 rows, with B and C as alternates. Posted cross-reviews [6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) (two P2 findings) and [6325042585](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6325042585) (both resolved) on `#53`. PR `#52` merged at `fc45063` as `439a0a6`.
+
+Rejected: Direct Seed as a substitute for campaign creation; the screening coding start as proof of pre-message timing (the continuation is already in `b49ffa9d`); claiming a replay of Phúc's browser session or cold-start timer; claiming the final video or the integration.
+
+
+<a id="pa6-phuc-48-entry"></a>
+
+### 2026-12-13 to 2026-12-14 — Phuc, verify scheduling, CI evidence and the demo runbook (#48)
+
+Tool: Claude Code desktop app (Claude Opus 5.5); Docker Desktop with `node:22.23.5-slim`, `node:22-slim` and `postgres:17` (17.12); the app's built-in browser; GitHub CLI.
+
+Asked for: `#48` Checkpoints A–C: verify `F4` and `F8–F10` with `R5–R8` and `S4`, map W1.5, write the non-circular W2.1 procedure, the W2.2 cases, the 15-minute Meet runbook, the cold start and the oral guide, cross-review `#51` and `#52`, then fix Học's review. [Actual requests](brief.md#pa6-phuc-execution-48) · [Personal log](docs/ai-logs/phuc.md#pa6-1--checkpoint-a-of-48-scheduling-checks-ci-evidence-runbook-and-cross-reviews)
+
+Kept: Product, test, contract, mock, CI and `client/dist/` files unchanged; no RED/GREEN, because no defect in `F4` or `F8–F10` was reproduced.
+
+Changed: Added [checks/pa6-phuc-demo-and-ci.md](checks/pa6-phuc-demo-and-ci.md) and the two personal registers. On `0db4695`: lock audit 179, Prettier, ESLint, `72/72`, `14/14`, a build byte-identical to `client/dist/`, Docker marking, and `R5`, `R6`, `R7`, `R8`, `S4` one at a time. Recorded the live `F4`/`F8–F10` check (with the §3a generated `Unassigned` → `+ Assign Slot` run), the W1.5 mapping for cases A, B and C, the W2.2 cases (`39e9dd4` → `15cd992`, `4eee599` → `ba1b588`) and a 12 s cold start with cached images. Posted reviews 6320942926 on `#51` and 6320943022 on `#52`, then fixed both P2 findings from Học. PR `#53` merged at `be29194` as `a8185ed`.
+
+Rejected: Changing a test or the marking script to make the Windows runs pass; claiming the API-driven `F3`/`F5`/`F7`/`F11` steps as UI checks; claiming the final W2.1 URL or the `#49` cold start; editing Huy's or Học's files.
+
+
+<a id="pa6-huy-pr51-ready-merge-entry"></a>
+
+### 2026-12-14 — Huy, mark #51 Ready, merge it and close #46; remind Phúc on #53 (#46, #48)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Post the reply to Phúc and mark `#51` Ready; merge `#51` at its exact head; close `#46`; report the next action; draft and post a reminder asking Phúc to mark `#53` Ready. [Actual requests](brief.md#pa6-huy-pr51-ready-merge-46) · [Personal log](docs/ai-logs/huy.md#pa6-huy-pr51-ready-merge-log)
+
+Kept: The reviewed head `acf11d1`; scores and shares `TBD`; `W2.1` and `W4.3` `PENDING`; no product, test, contract, mock, CI or `client/dist/` change.
+
+Changed: Posted [the reply to Phúc](https://github.com/ThaiQuangHuy2906/clubflow/pull/51#issuecomment-7689870934) and marked `#51` Ready (06:32Z). Merged with `--match-head-commit acf11d1` as `35d3b56` (06:35Z); [`main` CI #94](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49228234832) `verify` + `marking` success. Closed `#46` as completed with an acceptance comment that moves `W4.3` to `#49`. Posted [the reminder on #53](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#issuecomment-7690054745).
+
+Rejected: Merging, closing or commenting without an explicit approval for each action; recording these approvals in a separate commit before `#49` (they are recorded here, recovered from the agent's continuity record).
+
+
+<a id="pa6-huy-pr53-acceptance-entry"></a>
+
+### 2026-12-14 — Huy, exact-head review and merge of PR #53 and closure of #48 (#48)
+
+Tool: Claude Code (Claude Opus 5.5), Git and GitHub CLI.
+
+Asked for: Report Huy's open actions; review PR `#53` at `be29194` (SHAs, run IDs, test counts, `file:line` references, `W2.1` circularity, register completeness); merge and close `#48` only after separate approvals; draft a message to Học and Phúc. [Actual requests](brief.md#pa6-huy-pr53-acceptance-48) · [Personal log](docs/ai-logs/huy.md#pa6-huy-pr53-acceptance-log)
+
+Kept: Phúc's head `be29194` and files unchanged: two P3 nits go to `#49` instead of a new commit on `#53`, which would need a new review and CI run.
+
+Changed: Confirmed the 8 cited Actions runs, about 25 `file:line` references at `0db4695`, the W1.5 ancestry and diffs, the `client/dist/` hashes and the `Tool`/`Asked for`/`Kept`/`Changed`/`Rejected` fields of PA6-1 to PA6-3. Merged with `--match-head-commit be29194` as `a8185ed` (09:04:40Z); [`main` CI #95](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49250382081) `verify` + `marking` success (`72/72`, `14/14`). GitHub closed `#48` at the merge because the PR body sentence "Do not close #48 from this PR" contains a closing keyword; after Huy's closure approval, [the acceptance comment](https://github.com/ThaiQuangHuy2906/clubflow/issues/48#issuecomment-7693315209) states this.
+
+Rejected: Merging or closing without approval; describing the closure as Huy's manual action. Missed before the merge: checking `closingIssuesReferences`, now a required pre-merge step.
+
+
+<a id="pa6-huy-issue49-start-entry"></a>
+
+### 2026-12-14 — Huy, start #49: integrated acceptance on main@a8185ed and register consolidation (#49)
+
+Tool: Claude Code (Claude Opus 5.5), Git, GitHub CLI, Node 22.23.5 / npm 10.9.9 and PostgreSQL 17.12 from the ignored `.pa4-validation/` toolchain (PostgreSQL copied to an ASCII-only scratch path, because `postgres.exe` rejects the repository path).
+
+Asked for: The `#49` precondition: fast-forward `feat/pa6-huy`, verify the integrated state and the test-weakening diff, run the full acceptance, plan the register consolidation and list the stale wording; then, after approval, make the consolidation edits. [Actual requests](brief.md#pa6-huy-issue49-start-49) · [Personal log](docs/ai-logs/huy.md#pa6-huy-issue49-start-log)
+
+Kept: Product, test, contract, seed, CI and `client/dist/` files (`576fe5a6..a8185ed` has `0` diff under `server`, `client`, `.github`, `docs/api`, `mock` and the check scripts); tag `final`; `brief.md` lines 1–3984 and `AI-LOG.md` lines 1–611, which equal the `final` blobs; `brief.md:3`, because the PA2–PA5 part stays byte-intact and Học's register links `brief.md#L4073-L4132`, so no line is inserted mid-file; Phúc's file (the oral correction is in Huy's dossier); `BACKEND.md:89`, whose text is still accurate.
+
+Changed: Fast-forwarded `feat/pa6-huy` to `a8185ed`. Verified `#46`–`#48` closed and the three heads on `main`. On `a8185ed`: lock audit 179, Prettier, ESLint, `72/72` server (0 fail, skip, todo, cancelled), `14/14` client/mock, `13/13` single-rule checks with a fresh seed and Express each, contract checker `119/119` (27/27 operations, 0 FAIL, 0 NOTE) plus `11/11` per-file runs, build byte-identical to `client/dist/`; marking from [`main` CI #95](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49250382081) job `151518664917`. Appended Học's and Phúc's PA6 prompts and Huy's unrecorded approvals to `brief.md`, these entries to `AI-LOG.md`, updated the rows that waited for the `#53` merge and removed the stale `W3.3` and packaged-build items. The browser main-flow walkthrough is still open.
+
+Rejected: Counting the first two attempts (gates on Node 24 because a `d:/` `PATH` entry split at `:`; `npm test` with 60 failures because the database was not created yet) as results; running `pa4-marking.sh` without Docker; editing Phúc's file or inserting lines into `brief.md`; placeholders presented as Phúc's words.
