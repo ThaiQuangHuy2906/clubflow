@@ -4937,3 +4937,20 @@ Việc cần làm: theo đúng PA6_Todo.md §6B. Chạy npm run seed, rồi npm 
 Ràng buộc: không sửa source, test, contract, seed hay client/dist. Không commit, push hay đăng gì lên GitHub khi Huy chưa duyệt. Không dùng dữ liệu cá nhân thật. Sau khi xong, dừng PostgreSQL, giải phóng port 3001/4173 và báo kết quả theo bảng, kèm đề xuất nội dung bổ sung vào checks/pa6-huy-campaign-and-workflow.md §8.</pre>
 
 <pre>duyệt ghi kết quả walkthrough vào #54</pre>
+
+
+<a id="pa6-huy-secret-scan-49"></a>
+
+### 2026-12-14 — PA6 Huy #49 all-ref zero-secret scan request, question about the next steps and approval to record the scan in PR #54 (#49)
+
+The first message was drafted by the assistant in its previous reply and pasted by Huy unchanged.
+
+<pre>Mục tiêu: chạy all-ref zero-secret scan cho issue #49 của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow), nhánh feat/pa6-huy, Draft PR #54 (Refs #49), head b913827. Đây là mục còn thiếu duy nhất của checkbox "Execute integrated 25-row maximum-score acceptance" trong PA6_Todo.md §8. Các phần khác đã pass: gates trên a8185ed và browser walkthrough trên 136ce76, xem checks/pa6-huy-campaign-and-workflow.md §8.
+
+Việc cần làm: đọc AGENTS.md (S2: zero committed secrets) và các tài liệu PA4/PA5 mô tả cách quét secret trước đây (tìm "secret" trong checks/ và HARNESS.md). Dùng lại đúng phương pháp đó nếu có. Nếu không có, quét toàn bộ lịch sử của mọi ref (git log --all -p, kèm tag) để tìm file .env đã commit, giá trị JWT_SECRET hoặc DATABASE_URL có mật khẩu, private key và token. Báo từng phát hiện kèm commit, file và dòng, không in giá trị secret. Phân biệt rõ placeholder hoặc giá trị test với secret thật.
+
+Ràng buộc: chỉ đọc. Không sửa file, không commit, không push, không rewrite history, không động vào tag final 576fe5a6. Báo lệnh đã chạy kèm kết quả thực tế, rồi dừng lại hỏi Huy trước khi ghi kết quả vào dossier §8.</pre>
+
+<pre>Là giờ cần làm gì tiếp?</pre>
+
+<pre>duyệt ghi kết quả secret scan vào #54</pre>
