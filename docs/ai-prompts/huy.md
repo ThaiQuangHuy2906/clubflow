@@ -4846,3 +4846,75 @@ Chạy `git diff --check` và xác nhận diff so với `origin/main` không ch�
 ### 2026-12-14 — PA6 Huy approval to commit and push the #51 item-3 changes (#46)
 
 <pre>duyệt commit và push</pre>
+
+
+<a id="pa6-huy-pr51-ready-merge-46"></a>
+
+### 2026-12-14 — PA6 Huy approvals: reply to Phúc and mark #51 Ready, merge #51, close #46, status question and #53 reminder (#46, #48)
+
+Recovered from the agent’s local continuity record written in the same session, in order.
+
+<pre>duyệt đăng reply cho Phúc và chuyển #51 sang Ready</pre>
+
+<pre>duyệt merge #51</pre>
+
+<pre>duyệt đóng #46</pre>
+
+<pre>là giờ cần làm gì?</pre>
+
+<pre>soạn tin nhắn nhắc Phúc chuyển #53 sang Ready</pre>
+
+<pre>duyệt đăng comment nhắc Phúc lên #53</pre>
+
+
+<a id="pa6-huy-pr53-acceptance-48"></a>
+
+### 2026-12-14 — PA6 Huy status check, Checkpoint D request for PR #53, merge and closure approvals, team message (#48)
+
+The second message was drafted by the assistant and pasted by Huy unchanged.
+
+<pre>Kiểm tra trạng thái hiện tại trên repo, các issue, các PR,..... Xem thử tôi có cần làm gì không?</pre>
+
+<pre>Mục tiêu: hoàn tất Checkpoint D cho issue #48 của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow). Tôi là Huy, người duy nhất được merge vào main.
+
+Bối cảnh đã kiểm chứng ngày 2026-12-14: PR #53 (nhánh feat/pa6-phuc, tác giả thphuc06) đã Ready ở head be291947db033b1d278a11740c08de8301fe56c6. Học đã re-review đúng SHA này và không còn finding. PR chỉ đổi 3 file của Phúc (checks/pa6-phuc-demo-and-ci.md, docs/ai-logs/phuc.md, docs/ai-prompts/phuc.md). Không có diff trong server, client, mock, docs/api và .github. CI push 49191779031 và pull_request 49191780595 có verify + marking success. Merge-tree với origin/main 35d3b56 sạch.
+
+Việc cần làm:
+1. Xác nhận head của PR #53 vẫn là be29194. Nếu head đã đổi thì dừng và báo lại.
+2. Review độc lập nội dung checks/pa6-phuc-demo-and-ci.md: đối chiếu các SHA, run ID, số test (72 server, 14 client/mock) và tham chiếu file:line với repo và GitHub Actions. Kiểm tra W2.1 không tự tham chiếu vòng. Kiểm tra prompt trong docs/ai-prompts/phuc.md có đầy đủ entry Tool/Asked for/Kept/Changed/Rejected trong docs/ai-logs/phuc.md tương ứng. Báo finding theo mức độ, kèm file:line.
+3. Dừng lại và hỏi tôi duyệt merge. Chỉ khi tôi duyệt mới chạy: gh pr merge 53 --merge --match-head-commit be291947db033b1d278a11740c08de8301fe56c6. Sau đó kiểm tra CI push trên main (verify + marking) cho merge commit.
+4. Chỉ khi tôi duyệt riêng: đóng #48 với comment chấp nhận, ghi merge commit, run CI trên main và các mục còn hoãn sang #49 (W2.1 trên SHA nộp bài/demo, cold start, rehearsal). Dùng "Refs", không dùng "Closes".
+
+Ràng buộc: không push, không sửa file, không động vào tag final (576fe5a6). Không ghi gì vào AI-LOG hay register ở bước này. Ghi lại nguyên văn các prompt duyệt của tôi để đưa vào commit register của #49.</pre>
+
+<pre>Là giờ cần làm gì?</pre>
+
+<pre>duyệt merge #53</pre>
+
+<pre>duyệt đóng #48</pre>
+
+<pre>soạn tin nhắn báo Học và Phúc</pre>
+
+
+<a id="pa6-huy-issue49-start-49"></a>
+
+### 2026-12-14 — PA6 Huy #49 start request, approval to edit files for the consolidation, and commit, push and Draft PR approval (#49)
+
+The first message was drafted by the assistant and pasted by Huy unchanged.
+
+<pre>Mục tiêu: bắt đầu issue #49 (Final Integration) của repo ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (GitHub ThaiQuangHuy2906/clubflow). Tôi là Huy, chủ #49 và là người duy nhất merge vào main. Đọc AGENTS.md, PA6_Todo.md §8 và body của issue #49 trước khi làm.
+
+Trạng thái đã kiểm chứng ngày 2026-12-14: #46, #47, #48 đã đóng. origin/main ở a8185ed5a69a417c6f045534686c21246e14751e (merge PR #53), CI push run #95 49250382081 có verify + marking success (72/72 server, 14/14 client/mock). Các merge trước đó: 439a0a6 (PR #52) và 35d3b56 (PR #51). Tag final phải giữ nguyên ở 576fe5a61d5df8f41153e597cebecbce79ad5ce0.
+
+Việc cần làm (chỉ phần precondition của #49 trong PA6_Todo.md §8):
+1. Tạo nhánh làm việc cho #49 từ origin/main mới nhất theo quy ước repo (feat/pa6-huy). Không rewrite history. Cập nhật nhánh bằng merge hoặc fast-forward từ origin/main.
+2. Xác minh trạng thái tích hợp: 3 issue đã đóng, 3 head của PR (fc45063, acf11d1, be29194) đều có trong origin/main, CI trên main xanh. Chạy git diff 576fe5a6..origin/main -- server/test docs/api mock và xác nhận không có test nào bị làm yếu. Ghi rõ từng thay đổi hợp lệ nếu có.
+3. Chạy acceptance đầy đủ theo lệnh trong AGENTS.md và HARNESS.md: format:check, lint, npm test trên PostgreSQL 17 riêng với JWT_SECRET ngẫu nhiên, test client/mock, checks/pa4-foundation.mjs, checks/pa4-marking.sh, contract checker và 13 single-rule pa4-rules.mjs (seed mới trước mỗi rule). Chỉ rebuild client/dist nếu có thay đổi source client đã merge.
+4. Lập kế hoạch gộp brief.md và AI-LOG.md (## PA#6), giữ nguyên byte phần PA2–PA5. Danh sách prompt duyệt của Huy chưa được ghi (phải ghi nguyên văn, theo thứ tự thời gian) nằm trong Project State. Lấy danh sách đó bằng: python -X utf8 "C:\Users\Quang Huy\agent-state\project_state.py" locate, rồi đọc file STATUS.md. Hai lần duyệt của Phúc (push 857633b/be29194 và chuyển Ready PR #53) phải xin Phúc nguyên văn; nếu chưa có thì để placeholder rõ ràng.
+5. Ghi lại 2 nit P3 để xử lý trong #49: checks/pa6-phuc-demo-and-ci.md:160 (câu trả lời oral số 2: chữ hiển thị trên UI đến từ client scheduleText.js:62, không phải describe.js), và các câu chữ lỗi thời trong SELF_ASSESSMENT_REPORT.md §4 dòng 87, FRONTEND.md:109, BACKEND.md:89, brief.md:3.
+
+Ràng buộc: không commit, push, mở PR, merge hoặc đăng gì lên GitHub khi tôi chưa duyệt rõ ràng. Không sửa test, contract hay seed. Trước mỗi lần merge, kiểm tra closingIssuesReferences của PR. Báo kết quả từng bước kèm lệnh và output thực tế, rồi dừng lại hỏi tôi trước khi sửa file.</pre>
+
+<pre>duyệt sửa file #49 theo kế hoạch</pre>
+
+<pre>duyệt commit và push #49</pre>
