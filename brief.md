@@ -6035,15 +6035,15 @@ Sent after the assistant asked whether to commit, push and draft a message for H
 
 <pre>Commit the working tree changes with a sensible message.</pre>
 
-Two later approvals are not in Phúc’s register, because they were given after its last commit (`be29194`). Huy asked Phúc for their exact text on 14 December 2026.
+Two later approvals are not in Phúc’s register, because they were given after its last commit (`be29194`). Phúc sent their exact text to Huy on 14 December 2026; the PR #53 timeline records the Ready for Review event by `thphuc06` at 2026-12-14T08:54:19Z.
 
 Approval to push `857633b` and `be29194`:
 
-<pre>[PENDING — verbatim text to be supplied by Phúc]</pre>
+<pre>Push luôn</pre>
 
 Checkpoint C approval to mark PR #53 Ready for Review (before 2026-12-14 08:54Z):
 
-<pre>[PENDING — verbatim text to be supplied by Phúc]</pre>
+<pre>Chuyển Ready luôn</pre>
 
 
 <a id="pa6-huy-pr51-ready-merge-46"></a>
@@ -6169,5 +6169,25 @@ Ràng buộc: chỉ đọc. Không sửa file, không commit, không push, khôn
 <summary>14 December 2026 · Huy’s approval to tick the #49 integrated acceptance checkbox (#49)</summary>
 
 <pre>duyệt tick checkbox acceptance #49</pre>
+
+</details>
+
+
+<a id="pa6-huy-phuc-approvals-49"></a>
+<details>
+<summary>14 December 2026 · Huy’s message forwarding Phúc’s two missing #48 approvals, and his approval to commit, push and tick the #49 precondition checkbox (#49)</summary>
+
+<pre>Phúc gửi nè: 
+"
+
+Huy ơi, đây là nguyên văn 2 prompt mình đã gõ cho agent trong #48 (copy y nguyên):
+(1) Duyệt push 2 commit 857633b và be29194 lên feat/pa6-phuc:
+Push luôn
+(2) Duyệt chuyển PR #53 sang Ready for review (event ready_for_review lúc 2026-12-14T08:54:19Z = 15:54:19 giờ VN):
+Chuyển Ready luôn
+
+"</pre>
+
+<pre>duyệt commit, push và tick precondition #49</pre>
 
 </details>
