@@ -473,3 +473,186 @@ pull main về chưa, sao lại sửa dở ? Được phép tạo worktree nhưn
 ```text
 Duyệt commit local
 ```
+
+## Issue #47 · PA6 Checkpoint A · 2026-12-13
+
+Lê Nguyễn Quốc Học (24127044, @KoKoNutKing) · Codex · `feat/pa6-hoc` · [brief.md at 0db4695f022c7a79010bc6e972da049347657f89](https://github.com/ThaiQuangHuy2906/clubflow/blob/0db4695f022c7a79010bc6e972da049347657f89/brief.md#L4073-L4132). Message times were not supplied.
+
+### Actual request received as pasted text
+
+````text
+Thực hiện trọn Checkpoint A của ClubFlow PA6 Issue #47 cho Lê Nguyễn Quốc Học (24127044, KoKoNutKing). Bàn giao Draft PR từ feat/pa6-hoc vào main với Refs #47 khi đủ bằng chứng và quyền.
+
+## Hoàn thành khi
+1. Xác minh nhánh xuất phát từ BASE = 0db4695f022c7a79010bc6e972da049347657f89, #45 đã đóng, verify và marking xanh tại BASE. Giữ nguyên checkout PA3 và tag final.
+2. Các suite hiện hành, build, bảy rule và kiểm thử trình duyệt F5–F7, F11 đạt tiêu chí #47 trên Express 5 + PostgreSQL 17. Có số đếm thực, không fail, skip, todo hoặc cancelled.
+3. checks/pa6-hoc-applications-and-w1.md có bằng chứng runtime, một ca W1 xuyên suốt năm dòng, hai phương án dự phòng, hướng dẫn Oral A Việt–Anh gắn với mã và kịch bản quay. Đã xem lại bản quay thử đầy đủ, dễ đọc, tối đa 4 phút.
+4. Hai sổ AI của Học ghi đúng diễn biến. Diff đúng phạm vi. Draft PR có URL, head SHA và trạng thái CI đã kiểm tra. Nếu thiếu quyền hoặc bằng chứng, báo chính xác phần còn thiếu.
+
+## Nguồn và quyền
+- Đọc https://github.com/ThaiQuangHuy2906/clubflow/issues/47 và https://github.com/ThaiQuangHuy2906/clubflow/blob/0db4695f022c7a79010bc6e972da049347657f89/brief.md#L4073-L4132. Trích nguyên khối Execution Prompt từ git show <BASE>:brief.md, dòng 4073–4132, kiểm tra đúng tên Học và áp dụng toàn văn. Trong PowerShell, thay <BASE> bằng SHA thật và dùng Select-Object -Skip 4072 -First 60.
+- Theo AGENTS.md cấp máy và tại BASE, PA6_Todo.md, HARNESS.md, BACKEND.md, FRONTEND.md, docs/api/ và các nguồn W1 được dẫn. Rubric quyết định tiêu chí, hợp đồng và quyết định PO quyết định hành vi. Làm bản quay thử vì #47 yêu cầu dù brief gọi là tùy chọn.
+- Chỉ ghi ba tệp đã nêu gồm báo cáo trên, docs/ai-prompts/hoc.md và docs/ai-logs/hoc.md. Dữ liệu tạm chỉ ở .pa6-validation/hoc/ đã duyệt và bị Git bỏ qua. Giữ nguyên tài liệu gốc, mock, hợp đồng, CI, thư mục thành viên khác, client/dist và client/vite.config.js. Ngoại lệ sửa lỗi ở bước 5.
+- Kiểm tra quyền đã cấp rõ ràng trong phiên. Nếu thiếu, hỏi Học gộp một lần về worktree mới, thư mục validation, DB riêng được phép seed/reset, commit tài liệu, push nhánh và mở Draft PR. Không suy diễn quyền từ prompt bàn giao. Tiếp tục mọi việc độc lập đã được phép.
+
+## Thực hiện
+1. Dùng cwd thật và workdir tường minh. Theo AGENTS.md cấp máy, kiểm tra root, git-dir, common-dir, branch, HEAD, status, worktree list, remote, Git identity và gh auth status. Đồng bộ metadata bằng codex_git_context.py --sync theo quy định trước thao tác Git, sau đổi nhánh hoặc commit. Kiểm tra lại sau attach. Ngoại lệ quyền helper ở chat cũ chỉ áp dụng cho phiên đó. Nếu sai repo hoặc bị chặn, dừng thao tác phụ thuộc và báo lỗi thực.
+2. Checkout D:\Projects\School Project\clubflow lần trước có sửa đổi PA3. Không stash, reset, clean hay switch trên checkout bẩn. Fetch origin, xác minh BASE và quan hệ với final. Dùng worktree sạch riêng tại C:\Users\CYBORG\.codex\worktrees\pa6-hoc\clubflow nếu cần, attach vào chat bằng công cụ chính thức và dùng đường dẫn trả về. Trong checkout sạch, cập nhật main bằng git pull --ff-only origin main, đối chiếu HEAD và origin/main với BASE, rồi tạo feat/pa6-hoc. Nếu nhánh đã có, xác minh lịch sử và tiếp tục an toàn. Nếu main đã tiến, giữ BASE và hỏi Học khi chỉ dẫn về SHA xung đột. Không ghi đè nhánh.
+3. Dùng Node 22.23.5, DB PostgreSQL 17 riêng và biến môi trường đúng mục 5 của Execution Prompt. Xác minh đích DB trước khi seed. Cài npm ci --ignore-scripts ở server và client nếu cần. Chạy node checks/pa4-foundation.mjs ở root, npm run format:check, npm run lint, npm test ở server và node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs ở root. Build và preview từ client theo đúng lệnh --outDir ../.pa6-validation/hoc/client-dist trong brief. Với từng ID R2, R3, R4, R8, S1, S4, S5, dừng Express của phiên, npm run seed, npm start trong server, chờ sẵn sàng rồi chạy node checks/pa4-rules.mjs <ID> http://localhost:3001 từ root. Một ID mỗi lần. Giải thích chênh lệch số test so với PA5.
+4. Lập bảng đối chiếu từng điều kiện #47 với bước thử, kỳ vọng, thực tế và bằng chứng. Dùng trình duyệt thật qua preview :4173, phiên riêng cho từng vai trò, reload sau mỗi lần ghi thành công. Kiểm tra đủ biên PDF, số từ, lịch rảnh, hai vị trí, trùng hồ sơ, giữ dữ liệu và file khi đóng đơn, phân quyền, thống kê, tìm kiếm, lọc, CSV, drawer ở 1280px, phân trang, ghi chú riêng, lưu rồi công bố, xung đột revision, điểm danh, kết quả và số thông báo từng chủ hồ sơ. Quay thử từ Begin creation walkthrough đến kết quả và thông báo theo toàn bộ chuỗi #47, gồm xung đột thật, từ chối xác nhận, sửa, khóa và góc nhìn Interviewer. Dùng dữ liệu giả. Direct Seed chỉ cho kiểm tra phụ. Đo thời lượng, xem lại và ghi mốc cảnh, giữ MP4 ngoài Git.
+5. Nếu lỗi chưa rõ, dùng diagnosing-bugs hoặc tái hiện và kiểm chứng từng giả thuyết. Nếu xác nhận lỗi thuộc Học, dùng tdd hoặc làm thủ công đủ 14 bước RED/GREEN của PA6_Todo.md. Chỉ thêm test trong server/test/applications/** theo quy trình, có đối chứng dương và xin duyệt riêng commit RED trước khi sửa tối thiểu trong server/src/applications/** hoặc client/src/features/applications/**. Chạy lại nguyên test và toàn bộ hồi quy. Không làm yếu assertion. Lỗi ngoài phạm vi thì ghi đường dẫn, symbol, cách tái hiện, kỳ vọng và check thất bại để Huy xử lý.
+6. Tự đối chiếu Git, review, Actions, brief.md, sổ Học và AI-LOG.md cho A/B/C. Kiểm tra A bằng aea32f5e trước bàn giao và 80db1d0d..ecb10408 để cô lập sửa lỗi. Với B, git diff 54f9bfd b49ffa9d -- docs/ai-prompts/hoc.md cho thấy chính b49ffa9d đã ghi prompt tiếp tục. Phân biệt mốc bắt đầu code với thời điểm gửi, kiểm tra riêng 73730841 trước review, chỉ xét screening.js. Với C, kiểm tra fe2ab65d → d24301c6 → 395e516a. Chọn một ca có bằng chứng mạnh nhất, ghi giới hạn về thời gian, tác giả, CI và Changed/Rejected. Không ghép ca hay giả định Huy và Phúc đã xác nhận. Viết Oral A theo luồng UI → API → DB → kiểm thử, dẫn file và dòng.
+7. Ghi bằng tiếng Anh theo mẫu PA5, giữ nguyên văn yêu cầu thực nhận, các follow-up và khối gốc đã áp dụng, phân biệt nguồn trích với tin nhắn thật. Ghi ngày, #47, revision, Tool, Asked for, Kept, Changed, Rejected và kết quả thật. Kiểm tra git diff, git diff --cached, git diff --check, các diff giới hạn server/test docs/api mock ở working tree, staged, RED..GREEN nếu có và BASE..HEAD sau commit. Kiểm tra git status -- client/dist client/vite.config.js và toàn bộ danh sách file. Không stage secret, upload, dữ liệu cá nhân, MP4 hay build.
+8. Khi đạt A và đã được duyệt, commit đúng danh tính Học, push feat/pa6-hoc. Dùng pr hoặc tự viết mô tả gồm mục tiêu, thay đổi, cách kiểm tra, giới hạn và Refs #47. Mở hoặc cập nhật đúng Draft PR, kiểm tra head và CI. Không chờ #46/#48 để mở Draft. Dừng tại Draft, chưa đăng cross-review, chuyển Ready, merge, đóng issue hay upload video. B–E và video chính thức #49 thuộc giai đoạn sau.
+
+## Cách phối hợp
+Chỉ tải từng skill đã nêu tại bước cần dùng. Nếu môi trường hỗ trợ subagent, có thể giao một agent chỉ đọc lịch sử W1 và một agent chỉ đọc mã Applications cùng test để tìm khoảng trống kiểm chứng. Yêu cầu trả về kết luận ngắn kèm SHA hoặc file:dòng. Tự kiểm chứng và tích hợp. Không giao quyền ghi hoặc dùng chung DB kiểm thử cho agent phụ.
+
+Báo cáo bằng tiếng Việt theo bốn tiêu chí hoàn thành, kèm lệnh và kết quả, file thay đổi, đường dẫn bản quay cục bộ, URL PR, SHA, CI và phần chưa xác minh. Không tự chấm điểm.
+````
+
+### Source invoked by the request
+
+The following block is quoted from the pinned revision, lines 4073–4132. It was applied to Checkpoint A. Later checkpoints remain outside this invocation.
+
+```text
+# ClubFlow PA6 — Execution Prompt for Lê Nguyễn Quốc Học (Application Lifecycle, Coherent W1 Case Coordination & Main-Flow Video)
+
+1. Verified Member Identity & GitHub Issue
+- Name & Student ID: Lê Nguyễn Quốc Học — 24127044
+- GitHub Account: KoKoNutKing
+- Assigned Milestone & Issue: Undated PA6 Milestone (#3, https://github.com/ThaiQuangHuy2906/clubflow/milestone/3) — no internal deadlines or due dates -> Issue #47 (`[PA6] Verify F5–F7 & F11 application lifecycle, coordinate W1 dossier, cross-review scheduling, and prepare main-flow video`, https://github.com/ThaiQuangHuy2906/clubflow/issues/47).
+
+2. Baseline vs Integrated Setup Starting Point
+- Pre-setup PA5 immutable baseline & `final` tag SHA: `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. Never move or alter `git tag final` or prior archives.
+- Prerequisite: Wait until Huy merges the PA6 setup PR (Issue #45, https://github.com/ThaiQuangHuy2906/clubflow/issues/45) into `main`, verifies post-merge `main` CI, closes `#45`, and announces the integrated PA6 setup SHA.
+- Before editing in your primary checkout: verify `git config user.name`, `git config user.email`, and `gh auth status` (`KoKoNutKing`); run `git fetch origin`, `git switch main`, `git pull --ff-only origin main`, confirm `git rev-parse HEAD` matches the integrated PA6 setup SHA on `origin/main` (descended from `576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and create or safely resume `feat/pa6-hoc` (`git switch -c feat/pa6-hoc`). All required specifications, contracts, guides and Git history are tracked in the repository; private `course-materials/` PDFs are not required.
+
+3. Assigned Rubric Coverage (34 / 100 Points) & Complete Responsibilities
+- Final Build (22 points — live real-browser & real-DB verification required; do not assume zero defects from historical PA4/PA5 CI alone):
+  * F5 (7 pts, R2, R3, S5): Apply (Applicant) — fixed prefilled profile (read-only name/student ID/faculty from session, per-application editable email/phone), PDF CV `<= 5 MB` (`5,242,880` B, `%PDF-` magic bytes, generated UUID storage outside served trees), motivation statement `<= 300` words, `>= 3` distinct offered availability windows (PO Ruling #2), second distinct position creating a separate application, same position returning `409 DUPLICATE_APPLICATION` and opening the existing application, and closed campaign (`409 APPLICATIONS_CLOSED`) showing the error while retaining all entered form values and attached file.
+  * F6 (4 pts, S4): My applications (Applicant) — one row per owned application showing screening status (`Submitted`, then `Shortlisted` or `Rejected at CV screening` + optional reason once screening is published), confirmed interview date/time/room after schedule confirmation, final `Pass`/`Fail` once campaign results are published, and strict owner isolation (`403 FORBIDDEN` cross-applicant).
+  * F7 (7 pts, R4, S1, S4): Application review (Executive) — statistics, debounced literal search (`'`/`%` safe), status & position filters, sort, pagination clamping, formula-safe CSV export without private notes, readable side-by-side drawer beside the list (`>= 1280px` CSS viewport width) displaying statement and inline/downloadable PDF CV, Executive-only `privateNote` (`PA4 internal: verify the Content writing sample.` never exposed to Applicants/Interviewers), sibling independence (`Shortlist`/`Reject` on `A01` leaves `A02` unchanged), two-step `Save screening` + `Publish saved screening`, and filter preservation when closing the drawer.
+  * F11 (4 pts, R8, S4): Results (Executive, then Applicant) — per-application `Pass`/`Fail` + explicit `Attended`/`Absent` handling for unassessed interviews (PO Ruling #2), single revision-checked campaign-wide `Publish campaign results`, owner-only visibility, and one `resultPublished` in-app notification per shortlisted application (`2` for `studentA` with `A01`/`A02`, `0` for rejected `studentB`).
+- LLM Workflow (12 points + Accountable Lead for Complete 5-Row Coherent W1 Case):
+  * W1.1 (4 pts), W1.3 (4 pts), W1.4 (4 pts), coordinating Huy (`W1.2`, #46) and Phúc (`W1.5`, #48) so all five rows describe **strictly ONE coherent real change without conflating unrelated PR commits (`P09`)**:
+    - **Candidate A (Candidate — PA3 PR #4 Review Fix):** `docs/ai-prompts/hoc.md:328` + A3/A4 constraints (`brief.md:832–850, 1153–1183`, `AGENTS.md@521f3a9` protecting `docs/api/` & `mock/`) -> verify true pre-handoff branch head **`aea32f5e`** (existed *before* prompt `hoc.md:328`) vs post-prompt merge `80db1d0d` -> `ecb10408` (`ReviewPage.jsx`, `ReviewDetail.jsx`, `ResultsPage.jsx`; `0` B in tests/contracts/mock) after Huy's Chrome review `6044796865` -> `npm run build` + `14` Node tests + 2-tab Chrome check (`docs/ai-logs/hoc.md:601–616`) + PR #4 approval `6091596055` -> `AI-LOG.md:243–250, 285–293` (literal `Rejected`). *Honest nuance:* predates PA4 GitHub Actions CI.
+    - **Candidate B (Candidate — PA4 Issue #11 / PR #33 `screening.js` Slice ONLY):** `brief.md:1401–1417` (explicit `"Do not alter ... test expectations to get a pass"`) + `docs/ai-prompts/hoc.md:333–372, 416–424` + `brief.md:2588–2597` -> verify true pre-handoff commit **`b49ffa9d`** (before Học's continuation prompt; post-prompt RED `19a0ae06` -> `66c6b2aa` is the RED-to-GREEN boundary, NOT pre-handoff!) and true pre-review head **`73730841`** (before Huy's review prompt) -> Huy PR #33 review REDs `93f476ba`/`4a6f89bd` -> `screening.js` fixes `e9ece55d`/`e2e82a35` -> Actions CI `#34/#35` (`47396728953`, `47397089317`) -> `AI-LOG.md:451–458`. **Strictly EXCLUDE unrelated PR #33 commits `ba1b588` (storage) and `a1f0bde4` (read-scope)** — never combine separate PR slices into one change! Document true pre-handoff chronology, multi-slice continuation prompt (`hoc.md:419`), Huy-authored review-fix commits (`brief.md:2592–2594`), and `Changed:`-vs-`Rejected:` wording (`AI-LOG.md:455`) transparently.
+    - *(Alternate C candidate verified separately: PA4 PR #32 `scheduling/router.js` — true pre-review `fe2ab65d` before Huy's review prompt -> post-prompt RED `d24301c6` -> fix `395e516a`.)*
+    - Evaluate Candidate A vs Candidate B honestly against W1.1–W1.5 and recommend ONE single primary case (keeping the other strictly as a clean alternate).
+- Additional Responsibilities (Candidate in `#47` -> Final on Integrated Build in `#49`):
+  * **In `#47` (Candidate):** Prepare main-flow shot list/script and optional dry-run recording inside ignored `.pa6-validation/hoc/` proving timing (`<= 4 minutes`) and legibility across the **full mandatory rubric main flow** (`Begin creation walkthrough` -> Executive publishes campaign -> Interview setup -> Applicant creates two new applications live -> screening & publish -> close -> draft schedule + genuine applicant conflict + refused confirm -> resolve & confirm -> lock -> interviews & assessment -> `Pass`/`Fail` + publish -> Applicant result & notices; Direct Seed is NEVER the default substitute for mandatory campaign-publish steps).
+  * **In `#49` (Final Co-Owner):** Record and verify the **final** `24127044-24127177-24127505_main-flow.mp4` (`<= 4 minutes`) on the **integrated `main` build** (re-recording if any integrated change affects visible screens/flows), compute SHA-256 inside `.pa6-validation/hoc/` or `.pa6-validation/final/`, and prepare the examiner-accessible YouTube link ONLY after explicit human approval.
+  * Author code-linked Vietnamese/English Oral Level A study guide for `applications` client/server modules (`F5–F7, F11`, `R2–R4, R8, S1, S4, S5`) in `checks/pa6-hoc-applications-and-w1.md`.
+  * Post independent technical cross-review on Phúc's scheduling, confirmation, assessment, and demo-runbook PR (#48, https://github.com/ThaiQuangHuy2906/clubflow/issues/48).
+
+4. Exact Allowed and Forbidden Writable Paths (Tracked, Prospective & Local-Only)
+- Unconditional tracked PA6 writable paths: `checks/pa6-hoc-*.md` (primary: `checks/pa6-hoc-applications-and-w1.md`), `docs/ai-prompts/hoc.md`, `docs/ai-logs/hoc.md`.
+- Ignored local-only workspace (create only when needed and approved; never pre-create empty folders): `.pa6-validation/hoc/` (store `.pa6-validation/hoc/client-dist/` local Vite build/preview output, local `24127044-24127177-24127505_main-flow.mp4`, and validation artifacts here — `.gitignore` ignores `/.pa6-validation/`; NEVER modify tracked `client/dist/**` or `client/vite.config.js`, and NEVER commit `.mp4` files, generated `client-dist/`, or uploads!).
+- Conditional product/test paths (ONLY if a genuine defect in `F5, F6, F7, F11` is reproduced and an approved RED regression test is committed separately first): `server/src/applications/**`, `server/test/applications/**`, `client/src/features/applications/**`.
+- Strictly forbidden (read-only): All root documents (`PA6_Todo.md`, `AGENTS.md`, `HARNESS.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`, `brief.md`, `BACKEND.md`, `FRONTEND.md`), `docs/api/**`, `mock/**`, `.github/workflows/**`, `checks/pa4-*`, `client/dist/**`, shared/campaign/scheduling modules, Huy's and Phúc's personal registers/evidence/local folders (`docs/ai-{prompts,logs}/{huy,phuc}.md`, `checks/pa6-{huy,phuc}-*.md`, `.pa6-validation/{huy,phuc}/`), and all immutable PA2–PA5 historical files and archives. Report any cross-owner defect or `client/dist/` rebuild need to Huy with path, symbol, reproduction, expected behavior and failing check while continuing independent work.
+
+5. Non-Cyclic 5-Checkpoint Workflow & Exact Verification Commands
+- Follow `Reuse -> Verify -> Repair when necessary -> Re-verify`.
+- **Checkpoint A (Independent Work & Draft PR — ZERO waiting on Huy or Phúc):** Once `#45` is merged and closed, run all `#47` checks, author `checks/pa6-hoc-applications-and-w1.md` (with your independent `W1.1/W1.3/W1.4` verification and Candidate A vs B analysis + candidate main-flow video script/dry-run), and open a **Draft PR (`Refs #47` — never `Closes #47`) immediately** without waiting for `#46` or `#48`.
+- **Checkpoint B (Async Cross-Review & W1 Alignment):** Post your cross-review on Phúc's open Draft PR (`#48`), address Phúc's cross-review on `#47`, and merge Huy's (`W1.2`) and Phúc's (`W1.5`) verified references into the single locked W1 table in `checks/pa6-hoc-applications-and-w1.md`.
+- **Checkpoint C (Remediation & Ready-for-Review):** Resolve any findings, verify working-tree (`git diff`), staged (`git diff --cached`), RED-to-GREEN (`git diff <red-sha>..<green-sha>`), and baseline-to-head (`git diff <base-main-sha>..<head-sha>`) diffs on `server/test docs/api mock` plus clean `git status -- client/dist client/vite.config.js`, re-verify all suites, and mark your PR Ready for Review (`Refs #47`).
+- **Checkpoint D (Exact-Head Merge, Post-Merge `main` CI & Manual Closure of `#47` — completes BEFORE `#49` starts):** Huy reviews exact PR head, merges `#47` to `main` via `--match-head-commit`, verifies post-merge `main` CI, and manually closes `#47`.
+- **Checkpoint E (`#49` Final Integrated Video & Rehearsal — starts ONLY AFTER `#46`, `#47`, and `#48` are all closed):** Record/verify the final integrated `<= 4-min` main-flow video on the integrated `main` build (never pre-finalizing before integration), confirm YouTube accessibility after approval, and join team share agreement and Meet rehearsal.
+- **Dynamic full-suite verification (`P06` — PA5 `576fe5a6` baseline counts were `72` server tests, `14` client/mock tests, `13` rules; PA6 requires ALL current suites to exit `0` with `0` fail/skip/todo/cancelled, original assertions intact, and any count delta explained):**
+  * Install locks if needed: `(cd server && npm ci --ignore-scripts)` and `(cd client && npm ci --ignore-scripts)` (Node `22.23.5`).
+  * Backend (`server/`, dedicated PostgreSQL 17 DB, `PORT=3001`, `DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`, random `JWT_SECRET`): `npm run format:check`, `npm run lint`, `npm test`.
+  * Root & Owner-Scoped Frontend Build/Preview (`P13` — NEVER modify tracked `client/dist/**` or `client/vite.config.js`!): `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`, `(cd client && npm run build -- --outDir ../.pa6-validation/hoc/client-dist --emptyOutDir)`, and `(cd client && npm run preview -- --outDir ../.pa6-validation/hoc/client-dist --host 127.0.0.1 --port 4173 --strictPort)` (retains `/api -> http://localhost:3001` proxy; read-only `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort` on tracked `client/dist/` is also valid when no client file changed). Never commit `.pa6-validation/hoc/client-dist/`; if an approved client fix merges, Huy rebuilds official `client/dist/`.
+  * **Single-rule business/security verification (`P01` — `checks/pa4-rules.mjs` accepts ONE rule ID + optional URL; NEVER pass multiple rule IDs! Do NOT edit `checks/pa4-rules.mjs`):** For EACH rule in `R2`, `R3`, `R4`, `R8`, `S1`, `S4`, `S5`, execute a fresh cycle: stop Express -> run `npm run seed` in `server/` (`DEMO_ENABLED=true`, `APP_TODAY=2026-11-16T08:00:00+07:00`) -> start `npm start` in `server/` -> run `node checks/pa4-rules.mjs <RULE_ID> http://localhost:3001` from repo root.
+  * Real-browser verification (owner-scoped `.pa6-validation/hoc/client-dist/` or read-only `client/dist/` via Vite preview `:4173` -> Express `:3001`) across separate `exec`, `studentA`, and `studentB` windows with page reloads after every write: explicitly test closed-campaign input retention (`409 APPLICATIONS_CLOSED` alert + intact inputs/file), duplicate-position `409` redirect, `>= 1280px` side-by-side drawer readability, two-step `Save screening` + `Publish saved screening`, and post-`Advance past interviews` `Pass`/`Fail` + `Absent` handling and owner notifications.
+
+6. Mandatory 14-Step RED/GREEN Protocol, AI Evidence & Human Gates
+- If a genuine defect in `applications` is reproduced, follow the full 14-step RED/GREEN procedure in `AGENTS.md` / `PA6_Todo.md` (reproduce -> positive control -> separate human-approved RED test commit -> minimal fix -> unchanged GREEN -> full regression & 4-layer diff checks (`git diff`, `git diff --cached`, `git diff <red-sha>..<green-sha>`, `git diff <base-main-sha>..<head-sha>` on `server/test docs/api mock`) + sync affected docs). Never weaken tests or stage artificial bugs.
+- Record this actual prompt and all follow-ups verbatim in `docs/ai-prompts/hoc.md` (no transport escapes; preserve literal backslashes) and append dated `Tool`, `Asked for`, `Kept`, `Changed`, `Rejected` entries in `docs/ai-logs/hoc.md` (never pre-write `Tool: none`).
+- Obtain explicit approval from Học before creating new directories/disposable DBs, committing, pushing `feat/pa6-hoc`, opening/marking PR ready (`Refs #47`), or uploading any video to YouTube. Never merge into `main` (Huy alone merges).
+- Study Huy's and Phúc's modules alongside your own for Oral Level A (`cap = 1.2`, `factor = min(1.2, 3 * c / 100, oral_level_cap)` with `±5%` equal-share rule; external hand-in Sunday, 27 December 2026, 22:00 ICT; Meet slot Tuesday, 29 December 2026, expected 14:00 ICT, assistant closed).
+
+7. Objective Acceptance Criteria & Safe Stopping Conditions
+- Stop safely at any human approval boundary (new validation directory/DB, commit, push, PR publication, external YouTube upload) or after opening Draft PR `Refs #47` while waiting on Phúc's PR for cross-review / Huy's `#49` integration. Never close `#47` via PR keyword, never merge into `main`, and never claim unverified scores.
+```
+
+### Actual replies in order
+
+The first three selections covered the worktree and validation directory, the dedicated database, then the conditional documentation commit, push and Draft PR.
+
+````text
+Cho phép toàn bộ nhóm này
+Cho phép DB mới riêng clubflow_pa6_hoc
+Duyệt cả commit, push và Draft PR khi đạt A
+````
+
+Follow-up after the escalation request was denied.
+
+````text
+Mình duyệt ngoại lệ riêng cho phiên này để chạy codex_git_context.py --sync với quyền hiện tại vì sandbox đã tắt. Tiếp tục hoàn thành Checkpoint A #47 và mở Draft PR khi đủ bằng chứng.
+````
+
+Selection after the official attachment left the stored chat cwd unchanged.
+
+````text
+Duyệt ngoại lệ cwd cho riêng worktree pa6-hoc phiên này
+````
+
+## Issue #47 · Checkpoint B requests and peer handoff
+
+Tool: Codex. Revision: `0db4695f:brief.md`, #47 Checkpoint B. Actual messages in order follow.
+
+```text
+Tiếp tục Checkpoint B của #47. Kiểm tra Phúc đã mở Draft PR cho #48 chưa, nếu có thì review kỹ và đăng cross-review. Đối chiếu phản hồi của Huy và Phúc về W1 trên PR #52. Giữ PR ở Draft.
+```
+
+```text
+Okay nhắc Phúc hoặc huy về thứ tôi cần làm đi
+```
+
+```text
+Sau khi Phúc hoàn tất thì tôi cần làm gì ta. Phúc là chuyển PR đó sang Ready hả ta
+```
+
+```text
+Check lại coi cần đợi ai không. Nếu có hãy viết 1 câu nhắn mess cho người cần thiết
+```
+
+The following message includes a peer handoff pasted by Học. It is quoted material, not a direct instruction from Phúc to this assistant.
+
+````text
+Học ơi, mình xong Checkpoint A của #48 rồi nha. Draft PR #53: [**https://github.com/ThaiQuangHuy2906/clubflow/pull/53**](https://github.com/ThaiQuangHuy2906/clubflow/pull/53)  Theo PA6_Todo thì Học là người cross-review #48, nhờ Học review giúp mình (Checkpoint B) nhé: - File chính: checks/pa6-phuc-demo-and-ci.md (F4, F8–F10 chạy thật trên PostgreSQL 17, R5–R8/S4, W1.5, W2.1, W2.2, runbook demo 15 phút, cold start, Oral guide) - Chỉ đổi 3 file của mình (file bằng chứng + 2 file AI log), không đụng code/test/dist. CI verify + marking đều xanh.  Mình cũng review PR #52 của Học rồi: [**https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022**](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022) Trong đó có bảng đối chiếu W1.5 (AI-LOG [↔](https://static.xx.fbcdn.net/images/emoji.php/v9/tc3/1/16/2194.png) commit) cho case A/B/C để Học dùng cho hồ sơ W1. Mình đồng ý chọn case A (PR #4). Có 2 chỗ nhỏ: InterviewSetupPage.jsx là file C4 của mình chứ không phải của Huy, và video cuối cho #49 nên quay màn hình thật thay vì ghép ảnh.  Học review xong thì báo mình để mình sửa rồi chuyển PR sang Ready for Review nha. Cảm ơn Học! &#x20;
+
+Đây nha, Phúc đã làm xong
+````
+
+Earlier reminder: comment 7671308676 on #52. Cross-review after this handoff: review 6321008742 on #53. Read Phúc's full published review, including the server confirmation-link correction.
+
+### Issue #47 · Checkpoint B publication follow-up · 14 December 2026
+
+```text
+Check lại, sau đó duyệt commit, push tạo PR nếu cần hoặc báo teamate nếu cần
+```
+
+### Issue #47 · Checkpoint C · 14 December 2026
+
+```text
+Soạn 1 mesage cho Phúc và huy
+```
+
+```text
+Học ơi, mình sửa xong 2 điểm Học review trên PR #53 rồi nha (head be29194):
+1. Kịch bản demo §7: thêm bước Check and apply trước Save Changes (Resolve → Check and apply → Save Changes → Confirm), kèm ghi chú cho người demo là Save Changes và Approve & Confirm bị khóa khi edit chưa apply.
+2. Bằng chứng F8 §3a: chạy thêm trên trình duyệt với seed mới. Generate Draft để A02 bị Unassigned ("Every suitable slot, interviewer and room is already taken."), rồi + Assign Slot → Check and apply → Save Changes (revision 1), reload vẫn còn lịch.
+Mục §11 có bảng ghi review của Học và cách sửa từng điểm. Học check lại giúp mình để chuyển Ready nha. Cảm ơn Học!
+```
+
+```text
+okay Thực hiện tiếp cho tôi đi
+```
+
+Approval for #52 after the W1 commit, push and green CI:
+
+```text
+Duyệt Ready và gửi SHA cho Huy khi CI xanh
+```
