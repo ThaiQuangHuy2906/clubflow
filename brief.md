@@ -6191,3 +6191,22 @@ Chuyển Ready luôn
 <pre>duyệt commit, push và tick precondition #49</pre>
 
 </details>
+
+
+<a id="pa6-huy-shares-49"></a>
+<details>
+<summary>14 December 2026 · Huy’s report of the team’s equal-share decision, the share figures, the request to write the Tool: none entry and the approval to commit and push (#49)</summary>
+
+<pre>Nhóm chúng tôi quyết định share đều.</pre>
+
+Answers given in the assistant's question form. The questions were, in short: “Nhóm chọn share đều. Ở Section 1 của SELF_ASSESSMENT_REPORT.md, tổng share phải đúng bằng 100 và cùng con số đó phải nhập vào Google Form, nên cần ghi theo dạng số nào?” (options: decimal or integer splits) and “Lúc quyết định share đều, cả 3 người có tắt hoàn toàn AI assistant không?”.
+
+<pre>33.33/33.34/33.33</pre>
+
+<pre>Nhóm chúng tôi không dùng AI. Bạn viết dùm tôi (Huy) luôn đi.</pre>
+
+Sent after the assistant asked Huy to confirm the meeting date (14 December 2026) and the reason written in the `Tool: none` entry:
+
+<pre>duyệt commit và push share</pre>
+
+</details>
