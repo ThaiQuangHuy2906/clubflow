@@ -893,3 +893,29 @@ Kept: Phúc's own registers (`docs/ai-prompts/phuc.md`, `docs/ai-logs/phuc.md`),
 Changed: Replaced the two `[PENDING …]` blocks with `Push luôn` (push of `857633b` and `be29194`) and `Chuyển Ready luôn` (Ready for Review), and rewrote the sentence above them to say that Phúc supplied the text. Verified on GitHub what can be verified: the PR `#53` timeline records `ready_for_review` by `thphuc06` at 2026-12-14T08:54:19Z, and both commits are on `origin/feat/pa6-phuc`. The wording itself rests on Phúc's statement. After re-checking the closed issues, the three merge commits on `origin/main`, the empty test-weakening diff and the byte-intact prefixes, ticked the `#49` precondition checkbox in `PA6_Todo.md` with one evidence sentence that also states that GitHub, not Huy, closed `#48`.
 
 Rejected: Editing Phúc's register files; presenting the wording as checked against Phúc's agent transcript, which Huy does not have.
+
+
+<a id="pa6-team-shares-tool-none-entry"></a>
+
+### 2026-12-14 — Team, agree the Section 1 contribution shares without an assistant (#49)
+
+Tool: none. Học, Huy and Phúc decided the shares among themselves with every AI assistant closed. Afterwards Huy reported the outcome to Claude Code (Claude Opus 5.5) and asked it to write this entry; the assistant took no part in the decision.
+
+Task kept human-only: Agree Section 1 `Share (%)` of `SELF_ASSESSMENT_REPORT.md`. Outcome: equal shares, written as Học 33.33, Huy 33.34 and Phúc 33.33 (total 100).
+
+Why: The shares set each member's individual factor (`min(1.2, 3 × c / 100, oral cap)`). They are a judgement of the members' own contribution that only the three members can make and must all accept, and the team's plan forbids inferring them from rubric weights or commit counts.
+
+
+<a id="pa6-huy-shares-entry"></a>
+
+### 2026-12-14 — Huy, record the equal shares and write the W4.3 Tool: none entry (#49)
+
+Tool: Claude Code (Claude Opus 5.5) and Git.
+
+Asked for: Record the team's equal-share decision, which was made without an AI assistant, and write the `Tool: none` entry for it on Huy's behalf; then, after Huy confirmed the date and the reason, commit and push. [Actual requests](brief.md#pa6-huy-shares-49) · [Personal log](docs/ai-logs/huy.md#pa6-huy-shares-log)
+
+Kept: The 25 claimed scores and the team total as `TBD` (not decided yet); every PA2–PA5 entry; product, test, contract, seed and `client/dist/` files.
+
+Changed: Asked how to write the equal split and whether the decision was made without an assistant; Huy answered 33.33 / 33.34 / 33.33 and that the team used no AI. Wrote the shares into `SELF_ASSESSMENT_REPORT.md` Section 1, updated the `W4.3` rows in `SELF_ASSESSMENT_REPORT.md` and `PA6_Todo.md`, and wrote the [`Tool: none` entry](AI-LOG.md#pa6-team-shares-tool-none-entry), stating that its text was written by the assistant after the human-only decision.
+
+Rejected: Choosing the split without Huy; presenting the entry text as written by Huy; inventing details of the meeting (place, time, discussion) that Huy did not report; claiming `W4.3` points before the team scores the rows.
