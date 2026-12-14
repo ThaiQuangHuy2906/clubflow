@@ -847,3 +847,15 @@ Lê Nguyễn Quốc Học (24127044, @KoKoNutKing) · `feat/pa6-hoc` · [Actual 
 **Changed.** Updated the W1 selection paragraph to reflect Phúc's confirmed W1.5 mapping and linked Huy's pinned #51 dossier. Học authorized publishing the three evidence files on the existing branch.
 
 **Rejected.** No duplicate PR or claim that Huy had confirmed W1.2 on #52. The two review findings on #53 still awaited a response when checked.
+
+### Issue #47 · Checkpoint C · 14 December 2026
+
+**Tool.** Codex, Git and GitHub CLI. [Requests and approval](../ai-prompts/hoc.md#issue-47--checkpoint-c--14-december-2026).
+
+**Asked for.** Draft messages, recheck Phúc’s corrections, finish W1 and hand the updated #52 head to Huy after green CI.
+
+**Kept.** Compared the scheduling guards and reason text with Phúc’s browser record. Verified both CI runs on be29194. Rechecked the five-file repair (+217/−42), empty Applications merge diff and ten-line B1 prompt addition. The metadata helper returned exit 1 for the stored cwd mismatch. Used the approved exception and verified the linked checkout with --git-only.
+
+**Changed.** Posted review 6325042585 on #53 resolving both P2 findings. Recorded Huy’s confirmation 7684910085 and Phúc’s review 6320943022 on #52. Selected A for all five W1 rows and retained B and C as alternatives.
+
+**Rejected.** No claim of independently replaying Phúc’s session, no change to #53 status, and no claim of integration or final video completion. Ready and handoff depend on CI for the new head.

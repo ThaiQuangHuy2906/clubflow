@@ -633,3 +633,26 @@ Earlier reminder: comment 7671308676 on #52. Cross-review after this handoff: re
 ```text
 Check lại, sau đó duyệt commit, push tạo PR nếu cần hoặc báo teamate nếu cần
 ```
+
+### Issue #47 · Checkpoint C · 14 December 2026
+
+```text
+Soạn 1 mesage cho Phúc và huy
+```
+
+```text
+Học ơi, mình sửa xong 2 điểm Học review trên PR #53 rồi nha (head be29194):
+1. Kịch bản demo §7: thêm bước Check and apply trước Save Changes (Resolve → Check and apply → Save Changes → Confirm), kèm ghi chú cho người demo là Save Changes và Approve & Confirm bị khóa khi edit chưa apply.
+2. Bằng chứng F8 §3a: chạy thêm trên trình duyệt với seed mới. Generate Draft để A02 bị Unassigned ("Every suitable slot, interviewer and room is already taken."), rồi + Assign Slot → Check and apply → Save Changes (revision 1), reload vẫn còn lịch.
+Mục §11 có bảng ghi review của Học và cách sửa từng điểm. Học check lại giúp mình để chuyển Ready nha. Cảm ơn Học!
+```
+
+```text
+okay Thực hiện tiếp cho tôi đi
+```
+
+Approval for #52 after the W1 commit, push and green CI:
+
+```text
+Duyệt Ready và gửi SHA cho Huy khi CI xanh
+```

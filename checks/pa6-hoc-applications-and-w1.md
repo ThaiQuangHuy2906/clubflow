@@ -1,10 +1,10 @@
 # Application lifecycle, W1 evidence and rehearsal
 
-Lê Nguyễn Quốc Học · 24127044 · @KoKoNutKing · 13 December 2026 · [Issue #47](https://github.com/ThaiQuangHuy2906/clubflow/issues/47) · Checkpoint A
+Lê Nguyễn Quốc Học · 24127044 · @KoKoNutKing · 13–14 December 2026 · [Issue #47](https://github.com/ThaiQuangHuy2906/clubflow/issues/47) · Checkpoints A–C
 
 ## What was tested
 
-The application flow passed on the integrated setup. The rehearsal starts with an empty campaign and uses two live submissions. A separate seeded run covers rejection, private notes, the stale release and the missing-assessment branches. The recommendation for W1 is the single PR #4 repair below. Team alignment and the integrated #49 recording remain open.
+The application flow passed on the integrated setup. The rehearsal starts with an empty campaign and uses two live submissions. A separate seeded run covers rejection, private notes, the stale release and the missing-assessment branches. The team selected the PR #4 repair for W1. The final recording belongs to #49 on the integrated build.
 
 **Baseline.** [#45](https://github.com/ThaiQuangHuy2906/clubflow/issues/45) closed. Fetch and `git pull --ff-only origin main` in a clean linked checkout gave `0db4695f022c7a79010bc6e972da049347657f89` for HEAD and origin/main before creating `feat/pa6-hoc`. [Run 74](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49009010128) passed verify and marking there. `git merge-base --is-ancestor final HEAD` succeeded. The PA5 tag remains `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. The PA3 checkout stayed on its original branch.
 
@@ -44,7 +44,7 @@ Chromium 156.0.8078.4 via Playwright on the built preview. Independent contexts 
 
 ## One change across all five W1 rows
 
-**Provisional selection for #47 A — Học's PR #4 repair of the reviewed application UI.** One repair instruction, one owner and one repair commit cover three explicitly enumerated findings. The surrounding API implementation belongs to PR #5 and is excluded. This case has a named human rejection and a subsequent approval on the precise heads. B has better CI coverage but a weaker prompt boundary and mixed authorship. C is a narrower integration change by another author. Phúc confirmed W1.5 in [his review](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022). Huy's W1.2 response on #52 remains pending.
+**Primary W1 case A — Học's PR #4 repair of the reviewed application UI.** One repair instruction, one owner and one repair commit cover three explicitly enumerated findings. The surrounding API implementation belongs to PR #5 and is excluded. This case has a named human rejection and a subsequent approval on the precise heads. B has better CI coverage but a weaker prompt boundary and mixed authorship. C is a narrower integration change by another author. Phúc confirmed W1.5 in [his review](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022). Huy [confirmed W1.2](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#issuecomment-7684910085).
 
 | Row | Evidence for the same PR #4 repair |
 | --- | --- |
@@ -130,6 +130,10 @@ Phúc's [review 6320943022](https://github.com/ThaiQuangHuy2906/clubflow/pull/52
 
 Accepted the C4 ownership correction and linked the server confirmation checks in the oral guide. For the final #49 video, use a real screen recording at normal speed of a person operating the verified integrated build. The screenshot-based candidate above remains a disclosed rehearsal.
 
-Huy has not yet posted W1.2 feedback on #52 at this check. His [#51 dossier](https://github.com/ThaiQuangHuy2906/clubflow/blob/4a0891ceb05d02208ae1ea1bbd202340d46ad897/checks/pa6-huy-campaign-and-workflow.md#L81-L83) agrees on A's pre-handoff head and the post-merge repair boundary. The B1 continuation already appears in b49ffa9d, so that commit remains the coding-start marker without a claimed message-send time. W1 alignment awaits Huy's response. #52 remains Draft.
+Huy confirmed that the merge left the Applications folder unchanged. His [#51 dossier](https://github.com/ThaiQuangHuy2906/clubflow/blob/4a0891ceb05d02208ae1ea1bbd202340d46ad897/checks/pa6-huy-campaign-and-workflow.md#L81-L89) agrees on A's pre-handoff head and the post-merge repair boundary. The B1 continuation already appears in b49ffa9d, so that commit remains the coding-start marker without a claimed message-send time. The team will use case A across W1.1–W1.5 and retain B and C as verified alternatives.
 
-Posted [cross-review 6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) on Phúc's head b18cfa719d969d1ed213145760805b8614fc1f2a. Standards had zero findings. Spec had two P2 findings: add Check and apply after Resolve in the runbook (line 122), and record the Unassigned/+ Assign Slot browser path missing from the live evidence (lines 68–69). Both head CI runs, 49136312651 and 49136316301, passed verify and marking. The review inspected source, tests, history and CI without replaying Phúc's local browser or cold-start timer. Await Phúc's corrections and Huy's W1.2 feedback.
+Posted [cross-review 6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) on Phúc's head b18cfa719d969d1ed213145760805b8614fc1f2a. Standards had zero findings. Spec had two P2 findings: add Check and apply after Resolve in the runbook (line 122), and record the Unassigned/+ Assign Slot browser path missing from the live evidence (lines 68–69). Both head CI runs, 49136312651 and 49136316301, passed verify and marking. The review inspected source, tests, history and CI without replaying Phúc's local browser or cold-start timer.
+
+## Checkpoint C · review follow-up · 14 December 2026
+
+[Follow-up review 6325042585](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6325042585) verified both fixes in [Phúc's evidence at be29194](https://github.com/ThaiQuangHuy2906/clubflow/blob/be291947db033b1d278a11740c08de8301fe56c6/checks/pa6-phuc-demo-and-ci.md). Section 7 applies the edit after Resolve and before Save Changes. Section 3a records the generated A02 Unassigned reason, moving A01 to free the slot, assigning A02 via + Assign Slot, applying and saving the changes, and both assignments surviving reload at revision 1. I compared the record with the scheduling source and checked [push CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49191779031) and [PR CI](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49191780595). Both passed verify and marking. The browser observations are Phúc's.
