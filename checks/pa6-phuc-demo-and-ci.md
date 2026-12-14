@@ -65,7 +65,7 @@ Path: fresh `npm run seed` → `exec` signs in → **Demo controls → Begin cre
 | Advance (UI) | **Demo controls → Advance past close** | Server time 21 Nov 2026 00:00 |
 | F8 conflict (UI) | A02 **Edit** → 09:00–09:20, Room B → **Check and apply** → **Save Changes** | Both rows `Conflict`: `Overlaps A02: same applicant (Student A).` / `Overlaps A01: …`; before saving: `Checked A02: Conflict. Not saved yet.` |
 | F9 gates 2 and 4 (UI) | **Approve & Confirm Schedule → Confirm schedule** | `A03 screening: A03 still needs screening.` `A01 assignment: Overlaps A02…` `A02 assignment: Overlaps A01…` |
-| F9 gate 3 (API) | A03 Rejected and published; saved A02 with no assignment; confirm | **`409 CONFIRMATION_BLOCKED`** `{"assignments.A02":"A02 has no assignment."}` |
+| F9 gate 3 (API) | A03 Rejected and published; saved A02 with no assignment; confirm | **`409 CONFIRMATION_BLOCKED`** `{"assignments.A02":"A02 has no assignment."}`. A row left Unassigned by the generator, and repaired with + Assign Slot in the UI, is in §3a |
 | F8 resolve (UI) | A02 **Resolve** → 09:20–09:40 → **Check and apply** → **Save Changes** | `Draft saved. Every row is proposed.` |
 | F9 confirm (UI) | **Approve & Confirm Schedule → Confirm schedule**, reload | `The schedule is confirmed. Editing and generation are closed.` 2 `Confirmed`; Generate, Edit, Save, Confirm, window and duration controls disabled (date read-only); Export CSV still enabled |
 | F9 lock (API) | `PUT /api/campaign/setup`, `PUT /api/schedule`, `POST /api/schedule/draft`, `PATCH /api/applications/A01/screening`, `POST /api/schedule/confirmation` | all **`409 LOCKED`** |
@@ -75,6 +75,20 @@ Path: fresh `npm run seed` → `exec` signs in → **Demo controls → Begin cre
 | F10 timing (API) | Assessment before the interview ended | **`409 INTERVIEW_NOT_ENDED`**; UI said the form opens after 2026-11-24 09:20 |
 | F10 assess (UI) | `exec`: **Advance past interviews**; `int-content`: type feedback → **Submit assessment**, reload | `Your assessment … Submitted 24 Nov 2026, 12:01 (UTC+7)`, form gone; a second submission returned **`409 ALREADY_ASSESSED`** |
 | Close of main flow (API) | A01 Pass/Attended, A02 Fail/Absent, publish results; read `studentA` notices | Publication `200`; `studentA` has 2 notices `N-A01 Pass`, `N-A02 Fail` |
+
+### 3a. Supplemental F8 run: generated Unassigned row and + Assign Slot (added after Học's review)
+
+Run on 2026-12-14 on the same `0db4695` stack after a fresh `npm run seed`, Executive in the browser at 1280 × 900. Setup is deliberately tight so the generator itself leaves a row Unassigned: one room (Room A), one Content interviewer `I01` free 09:00–12:00, windows 09:00, 09:20, 09:40 and 10:00 (20 min). Data steps went through the API (Begin creation, publish, setup `200`): `studentA` A01 Content with 09:00/09:20/09:40, `studentB` A02 Content with 09:00/09:40/10:00, both Shortlisted and published, then Advance past close.
+
+| Step | Action | Result shown in the UI |
+|---|---|---|
+| Generate (UI) | Window end set to **09:40** → **Generate Draft** | Preview, saved revision 0: Proposed 1, Unassigned 1. A01 09:00–09:20, Content Interviewer, Room A, `Proposed`. A02 `—`, `Unassigned`, **`Every suitable slot, interviewer and room is already taken.`** (client text for `NO_FREE_COMBINATION`, `scheduleText.js:62`; returned by `firstChoice`, `evaluate.js:61`). A02's only slot in the window, 09:00, is held by A01, and its 09:40/10:00 slots are outside the window |
+| Unapplied guard (UI) | A01 **Edit** → slot 09:20–09:40, not yet applied | Save Changes and Approve & Confirm **disabled**; note: `You changed the choices for A01 but have not applied them. Check and apply them, or Cancel the editor, before generating, saving or opening another row.` |
+| Move A01 (UI) | **Check and apply** | A01 09:20–09:40 `Proposed`, `Checked A01: Proposed. Not saved yet.` A02 still `Unassigned`, reason now `No interview slot is assigned yet.` (`NO_ASSIGNMENT` after the recheck) |
+| + Assign Slot (UI) | A02 **+ Assign Slot** → 09:00–09:20, Content Interviewer, Room A | The slot list marks `09:20–09:40 (applicant not available)`; the other choices mark Communications Interviewer `not qualified for Content` and Rooms B/C `not selected in setup`. Save Changes stays disabled until applied |
+| Apply (UI) | **Check and apply** | Proposed 2, Unassigned 0; `Checked A02: Proposed. Not saved yet.`; Save Changes enabled |
+| Save (UI) | **Save Changes** | `Draft saved. Every row is proposed.`, saved revision 1 |
+| Reload (UI) | Reload `/executive/schedule` | Saved revision 1: A01 09:20–09:40 and A02 09:00–09:20, both Content Interviewer, Room A, `Proposed`; no preview banner |
 
 Not covered here: the 360 px / 768 px layouts, a real CV file chosen in the UI, and screen-reader checks.
 
@@ -119,10 +133,12 @@ Run it on the integrated `main` commit at `#49`. All AI assistants are closed on
 |---|---|---|
 | 0:00–0:30 | Huy | Commit check: `git log -1`, `git status`, CI run URL for that SHA |
 | 0:30–1:00 | Huy | Three slides: scope and PO rulings, architecture, what does not work yet |
-| 1:00–6:00 | Huy → Học → Phúc | **Main flow (primary path, never the direct seed):** `exec` → Demo controls → **Begin creation walkthrough** → publish campaign (F3) → **Interview setup** (F4: date after close, 3 windows, rooms, qualifications, availability, 20 min, Save) → visitor `/` → Apply → `studentA` submits A01 Content and A02 Communications (F1, F2, F5) → `exec` reviews, Shortlisted, **Save screening** + **Publish saved screening** for both (F7 → F6) → **Advance past close** → **Generate Draft** (F8) → A02 Edit → 09:00–09:20 → Check and apply → Save Changes → show `Conflict` naming both → **Approve & Confirm** → show refusal → A02 Resolve → 09:20–09:40 → Save Changes → Confirm (F9) → reload: read-only → `studentA` and `int-content` see only their own interview and CV → **Advance past interviews** → `int-content` submits one assessment (F10) → `exec` Pass A01, Fail + Absent A02, **Publish campaign results** (F11) → `studentA`: both results and 2 notices, reload |
+| 1:00–6:00 | Huy → Học → Phúc | **Main flow (primary path, never the direct seed):** `exec` → Demo controls → **Begin creation walkthrough** → publish campaign (F3) → **Interview setup** (F4: date after close, 3 windows, rooms, qualifications, availability, 20 min, Save) → visitor `/` → Apply → `studentA` submits A01 Content and A02 Communications (F1, F2, F5) → `exec` reviews, Shortlisted, **Save screening** + **Publish saved screening** for both (F7 → F6) → **Advance past close** → **Generate Draft** (F8) → A02 Edit → 09:00–09:20 → Check and apply → Save Changes → show `Conflict` naming both → **Approve & Confirm** → show refusal → A02 Resolve → 09:20–09:40 → **Check and apply** → Save Changes → Confirm (F9) → reload: read-only → `studentA` and `int-content` see only their own interview and CV → **Advance past interviews** → `int-content` submits one assessment (F10) → `exec` Pass A01, Fail + Absent A02, **Publish campaign results** (F11) → `studentA`: both results and 2 notices, reload |
 | 6:00–10:00 | Học (W1), Huy (W2.3–W4), Phúc (W1.5, W2.1, W2.2) | Repository tabs: `AI-LOG.md`, the W1 commits, `checks/pa6-phuc-demo-and-ci.md` §4–§6, the Actions run of the demo SHA, `checks/ci-runs.png` |
 | 10:00–14:30 | each member alone | 3 × 1.5 min Vietnamese oral questions |
 | 14:30–15:00 | Huy | Buffer; disclose any row changed after the self-assessment hand-in |
+
+**Operator note for every schedule edit:** after Edit, Resolve or + Assign Slot, click **Check and apply** before **Save Changes**. While an edit is open and not applied, Save Changes and Approve & Confirm stay disabled (`client/src/features/scheduling/SchedulePage.jsx:247`) and the page says the change has not been applied.
 
 Direct seed (`npm run seed` without Begin creation) is only for an examiner's spot check of one feature (`checks/pa4-rules.mjs`, duplicate `A01`, `studentB` `A03` isolation) or the documented fallback.
 
@@ -168,4 +184,11 @@ Both reviews were posted as `COMMENT` reviews (no approval, no merge) on 2026-12
 | Huy's #51 (#46) | `4a0891c` | [6320942926](https://github.com/ThaiQuangHuy2906/clubflow/pull/51#pullrequestreview-6320942926) | Scope and CI clean; W1.2 diff sizes and W4.1 rows about Phúc recomputed and confirmed. Asked to fix the `AI-LOG.md:443–446` reference for Alternate C in `brief.md` (should be 455) and to describe the interviewer `403` path precisely in the oral guide; to link this file when the `F4`/`F8`–`F10`/`W1.5`/`W2.1`/`W2.2` root rows are updated |
 | Học's #52 (#47) | `dc2b0fd` | [6320943022](https://github.com/ThaiQuangHuy2906/clubflow/pull/52#pullrequestreview-6320943022) | Scope and CI clean; posted the W1.5 mapping (§4) and agreed with selecting case A. Asked to correct the owner of `InterviewSetupPage.jsx` (Phúc's C4 file, not Huy's), to link the server confirmation checks, and suggested a real-time screen recording for the final #49 video |
 
-Neither review found a blocking defect. Học's review of this PR (#48) is still to come.
+Neither review found a blocking defect.
+
+Học's review of this PR: [6321008742](https://github.com/ThaiQuangHuy2906/clubflow/pull/53#pullrequestreview-6321008742) on head `b18cfa7`, COMMENT. Standards: no findings. Spec: two P2 findings, both fixed in this file:
+
+| Finding | Fix |
+|---|---|
+| P2-1: the five-minute script went Resolve → Save Changes, but Save Changes is disabled until the edit is applied (`SchedulePage.jsx:247`) | §7 now reads Resolve → **Check and apply** → Save Changes → Confirm, with an operator note that every Edit, Resolve or + Assign Slot needs Check and apply first |
+| P2-2: no browser check of a generated Unassigned row with its reason and the + Assign Slot → Check and apply → Save Changes path | Supplemental browser run in §3a: generator reason `NO_FREE_COMBINATION` shown as text, the unapplied-edit guard, + Assign Slot, save and reload |
