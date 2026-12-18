@@ -7934,3 +7934,426 @@ Không làm đẹp bên ngoài bằng cách hy sinh tính đúng đắn hoặc c
 ~~~~
 
 </details>
+
+
+<a id="pa6-huy-ui-independent-review-2026-12-18"></a>
+<details>
+<summary>18 December 2026 · Huy’s request for independent UI/UX, source code, repository organization, legacy-check and final quality gate review on feat/ui-ux-redesign</summary>
+
+~~~~text
+# CLUBFLOW — INDEPENDENT REVIEW & FINAL QUALITY GATE
+
+## 1. Mission
+
+Hãy thực hiện một đợt independent review đối với phiên bản ClubFlow vừa được nâng cấp UI/UX và tổ chức lại repository.
+
+Đóng vai trò Senior Product Designer, Senior Frontend Engineer, Software Architect và QA Reviewer độc lập.
+
+Không mặc định rằng kết quả triển khai trước đó đã chính xác hoặc đạt chất lượng cao chỉ vì các báo cáo và tests có kết quả tích cực.
+
+Đánh giá bằng source code, Git diff, ứng dụng thực tế và bằng chứng kiểm thử.
+
+## 2. Project State
+
+Repository:
+
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Local workspace:
+
+D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow
+
+Trạng thái được agent trước báo cáo:
+
+- Baseline: a5204f55df578639bad95d007873e90370914979
+- Review branch: feat/ui-ux-redesign
+- Review HEAD: dee9ba3deaf35d1c6e3f6a26d4983870e427c860
+- 7 commits trên baseline
+- Working tree sạch
+- origin/main: a5204f55
+- Local main: 0db4695f
+- Immutable tag final: 576fe5a6
+
+Xác minh lại toàn bộ thông tin với trạng thái thực tế.
+
+Đọc AGENTS.md và các tài liệu hiện hành trước khi thực hiện.
+
+## 3. Scope & Constraints
+
+Giữ nguyên toàn bộ các constraints của nhiệm vụ redesign và repository restructuring trước đó.
+
+Đặc biệt bảo toàn:
+
+- F1–F11.
+- R1–R8.
+- S1–S5.
+- Product Owner Decisions.
+- API contracts.
+- Database schema và dữ liệu.
+- Security và authorization.
+- PA#6 rubric và demo flow.
+- Historical evidence.
+- Immutable Git tag final.
+- Công việc và ownership của các thành viên.
+
+Không thực hiện lại toàn bộ redesign.
+
+Không thêm tính năng nghiệp vụ.
+
+Không refactor những phần đang hoạt động tốt.
+
+Không tạo thêm tài liệu hoặc evidence dư thừa.
+
+Tập trung vào các vấn đề có giá trị thực tế.
+
+## 4. Independent Visual & UX Review
+
+Khởi chạy ứng dụng thực tế với Express, PostgreSQL và frontend production build.
+
+Sử dụng database kiểm thử độc lập.
+
+Không chạy seed/reset trên database chứa dữ liệu cần bảo toàn.
+
+Trực tiếp trải nghiệm và kiểm tra tất cả các màn hình của Visitor, Applicant, Executive và Interviewer.
+
+Đánh giá nghiêm khắc:
+
+- Visual hierarchy.
+- Layout and composition.
+- Typography.
+- Color harmony.
+- Alignment.
+- Spacing.
+- Visual rhythm.
+- Information density.
+- Brand identity.
+- Component consistency.
+- Navigation.
+- Discoverability.
+- Interaction feedback.
+- Error prevention and recovery.
+- Empty/loading/error states.
+- Accessibility.
+- Responsiveness.
+- Perceived product quality.
+- Professional appearance.
+- Portfolio readiness.
+- Presentation readiness.
+
+Đặc biệt rà soát:
+
+- Generic AI-generated UI patterns.
+- Các khu vực thiếu điểm nhấn thị giác.
+- Giao diện quá phẳng hoặc đơn điệu.
+- Các bố cục có nhiều khoảng trắng không cần thiết.
+- Các màn hình quá dày đặc thông tin.
+- Các thành phần thiếu tính nhất quán.
+- Typography hierarchy chưa rõ.
+- Các actions cạnh tranh thị giác.
+- Các interaction states bị bỏ sót.
+- Các vấn đề chỉ xuất hiện với dữ liệu dài.
+- Các vấn đề khi chia sẻ màn hình qua Google Meet.
+
+Không tự đặt thêm yêu cầu thẩm mỹ tùy tiện.
+
+Giữ lại những quyết định thiết kế tốt của phiên bản hiện tại.
+
+Chỉ thực hiện cải tiến khi có lý do và lợi ích rõ ràng.
+
+## 5. Independent Source Code Review
+
+Review toàn bộ diff từ baseline a5204f55 đến HEAD hiện tại.
+
+Tập trung vào:
+
+- Correctness.
+- Maintainability.
+- Code organization.
+- Component responsibilities.
+- Shared CSS architecture.
+- Design token consistency.
+- Duplicate code.
+- CSS specificity conflicts.
+- Unused code and assets.
+- Unnecessary complexity.
+- Frontend performance.
+- State synchronization.
+- Stale state.
+- Race conditions.
+- Request handling.
+- Error handling.
+- Accessibility semantics.
+- Authorization-sensitive UI.
+- Data privacy.
+
+Đặc biệt review kỹ:
+
+- Custom PDF dropzone:
+  keyboard, native file picker, drag-and-drop,
+  cancellation, invalid file, selected file,
+  duplicate submission và error recovery.
+
+- StatusBadge và semantic status mapping.
+
+- Campaign status synchronization.
+
+- campaignDraft.reload() sau schedule confirmation:
+  request failures, stale responses và trạng thái UI.
+
+- Review drawer:
+  keyboard focus, scrolling, close behavior,
+  filter/pagination preservation và private notes.
+
+- Schedule conflict resolution và confirmation.
+
+- Long forms, responsive tables và read-only states.
+
+Không làm suy yếu validation hoặc security để đơn giản hóa UI.
+
+## 6. Repository Organization Review
+
+Đánh giá kết quả restructuring trước đó.
+
+Xác minh:
+
+- README.md chính xác và có thể sử dụng.
+- Design system documentation đồng bộ implementation.
+- Naming conventions hợp lý.
+- File/folder responsibilities rõ ràng.
+- Không có redundant files hoặc unused assets đáng kể.
+- Không có broken references.
+- Không có duplicate sources of truth.
+- Không có dependency không cần thiết.
+- Không có local paths hoặc secrets trong tracked files.
+
+Đánh giá kích thước và giá trị thực tế của 23 PNG trong docs/presentation-assets/.
+
+Giữ các ảnh có giá trị cho presentation hoặc README.
+
+Không xóa historical screenshots và evidence.
+
+Chỉ tổ chức lại các file nếu có thể thực hiện an toàn và thực sự cải thiện maintainability.
+
+Không di chuyển tài liệu root chỉ để làm cây thư mục đẹp hơn nếu chúng còn liên quan đến rubric, CI hoặc historical evidence.
+
+## 7. Resolve Verification Gaps
+
+### 7.1. Legacy Playwright Failures
+
+Hai scripts được báo cáo FAILED:
+
+- client/src/features/campaign/checks/verify_role_navigation.py
+- client/src/features/campaign/checks/verify_campaign_editor.py
+
+Xác minh bằng isolated Git worktree hoặc môi trường độc lập:
+
+1. Chạy trên baseline a5204f55.
+2. Chạy trên HEAD hiện tại.
+3. So sánh failure messages và failure conditions.
+4. Xác định root cause.
+5. Phân biệt pre-existing failure, obsolete test
+   expectation và redesign regression.
+
+Nếu là regression thực sự, sửa root cause và kiểm thử lại.
+
+Nếu là historical test không còn phản ánh
+requirements hiện hành, giữ nguyên historical
+evidence và cung cấp verification thay thế phù hợp
+khi cần.
+
+Không sửa test chỉ để làm cho nó PASS.
+
+Không bỏ qua một failure khi chưa xác minh.
+
+### 7.2. Current Verification
+
+Chạy các checks cần thiết theo repository:
+
+- Frontend production build.
+- Client and mock tests.
+- Server tests.
+- Format and lint.
+- API contract verification.
+- R1–R8 và S1–S5.
+- Relevant responsive checks.
+- Relevant accessibility checks.
+- Complete real-backend main flow.
+- Relevant negative paths.
+- Reference integrity.
+- Sensitive data checks.
+
+Không cần lặp lại các tác vụ tốn tài nguyên không
+mang lại thêm giá trị.
+
+Không tuyên bố đạt WCAG AA hoàn toàn nếu chưa có
+đầy đủ bằng chứng.
+
+### 7.3. CI & Docker
+
+Kiểm tra khả năng chạy Docker marking tại local.
+
+Có thể sử dụng Docker hoặc thiết lập công cụ cần thiết
+nếu môi trường cho phép, việc cài đặt thực sự cần thiết
+và không gây ảnh hưởng ngoài phạm vi.
+
+Nếu GitHub Actions có thể chạy đầy đủ Linux marking,
+không bắt buộc cài Docker Desktop chỉ vì mục tiêu này.
+
+Phân biệt rõ local verification và actual GitHub CI.
+
+Không tuyên bố CI đã pass khi chưa chạy trên GitHub.
+
+## 8. Git Integrity
+
+Kiểm tra:
+
+- git status.
+- Current HEAD.
+- Remote branches.
+- Local main ancestry.
+- origin/main.
+- Immutable tag final.
+- Uncommitted changes.
+- Diff scope.
+- Commit history.
+
+Local main được báo cáo đang lệch origin/main.
+
+Xác minh nguyên nhân.
+
+Chỉ fast-forward local main nếu xác minh không có
+divergence, không mất commits hoặc dữ liệu và
+không ảnh hưởng công việc đang triển khai.
+
+Nếu không thể fast-forward an toàn, giữ nguyên và
+báo cáo.
+
+Không sử dụng reset --hard, force push, rewrite
+history hoặc destructive cleanup.
+
+Không merge vào main.
+
+Không tự ý thay đổi immutable tag final.
+
+## 9. Presentation Asset Finalization
+
+Sau khi hoàn thành các cải tiến có căn cứ:
+
+- Rebuild production artifacts.
+- Chụp lại các màn hình đã thay đổi.
+- Kiểm tra toàn bộ screenshots có phản ánh đúng
+  phiên bản cuối cùng.
+- Cập nhật contact sheets khi cần.
+- Đảm bảo dữ liệu minh họa không chứa thông tin
+  cá nhân thật hoặc secrets.
+- Không sử dụng fabricated screenshots.
+
+Cung cấp trực tiếp trong final report hoặc dưới
+dạng attachment có thể xem được:
+
+1. before-after-overview.png.
+2. visual-overview-contact-sheet.png.
+3. Public campaign desktop và mobile.
+4. Executive campaign editor.
+5. Application review và review drawer.
+6. Schedule conflict.
+7. Confirmed schedule.
+8. Interviewer assessment.
+9. Applicant results and notifications.
+
+Không chỉ báo cáo rằng ảnh đã được tạo.
+
+Tôi cần trực tiếp xem được kết quả thiết kế để
+nghiệm thu UI/UX.
+
+Chưa thực hiện thiết kế Final Project Slides.
+
+## 10. Review & Remediation Policy
+
+Phân loại findings:
+
+- P0: Critical.
+- P1: High.
+- P2: Medium.
+- P3: Low.
+- Suggestion: Optional improvement.
+
+Mỗi finding cần có:
+
+- Evidence.
+- Root cause.
+- Impact.
+- Recommended fix.
+- Actual remediation nếu đã sửa.
+- Verification result.
+
+Sửa các findings thực sự cần thiết trong phạm vi.
+
+Không tạo findings giả hoặc ép buộc phải tìm ra
+một số lượng lỗi nhất định.
+
+Không tiếp tục redesign vô hạn.
+
+Dừng khi các vấn đề đáng kể đã được xử lý và
+lợi ích của việc cải tiến tiếp không còn tương xứng.
+
+Nếu phát hiện vấn đề ngoài phạm vi, báo cáo riêng.
+
+## 11. Documentation & Cleanup
+
+Đồng bộ các tài liệu thực sự bị ảnh hưởng.
+
+Ghi lại AI workflow evidence trung thực theo
+quy định của repository.
+
+Không bịa human approval.
+
+Không làm thay đổi historical records.
+
+Dọn các temporary files, experimental artifacts
+và scratch resources không cần thiết do nhiệm vụ
+này tạo ra.
+
+Không xóa evidence hoặc dữ liệu có giá trị.
+
+Giữ working tree sạch sau khi hoàn thành các
+commits hợp lệ.
+
+## 12. Final Report
+
+Cung cấp:
+
+A. Independent review verdict.
+
+B. Findings và mức độ nghiêm trọng.
+
+C. Các cải tiến thực tế đã thực hiện.
+
+D. Before/After screenshots và contact sheets
+   có thể xem trực tiếp.
+
+E. Kết quả kiểm thử thực tế.
+
+F. Kết quả đối chiếu hai legacy Playwright failures.
+
+G. Repository integrity.
+
+H. Remaining limitations và blockers.
+
+I. PA#6 impact.
+
+J. Current branch, HEAD, commit history và Git status.
+
+K. Merge readiness.
+
+L. Đề xuất bước tiếp theo, chỉ những việc thực sự
+   cần thiết.
+
+Không tự ý push hoặc merge trước khi tôi phê duyệt.
+
+Không bắt đầu làm Slide.
+
+Bắt đầu thực hiện trực tiếp, không chỉ lập kế hoạch.
+~~~~
+
+</details>
