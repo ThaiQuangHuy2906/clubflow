@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "fonts_loaded": [
+      "Be Vietnam Pro:400",
+      "Be Vietnam Pro:500",
+      "Be Vietnam Pro:700",
+      "Be Vietnam Pro:800",
+      "JetBrains Mono:400",
+      "JetBrains Mono:600",
+      "JetBrains Mono:700"
+    ],
+    "slide1_packet_animated": true,
+    "slide2_packet_animated": true,
+    "slide2_trace_modes_verified": {
+      "api": true,
+      "auth": true,
+      "cv": true
+    },
+    "viewport_audit_passed": 15,
+    "readability_1280x720": [
+      {
+        "slide": 1,
+        "totalWords": 226,
+        "textNodes": 72,
+        "minRawFs": 15,
+        "minEff720FullscreenFs": 10,
+        "medianEff720FullscreenFs": 11.7,
+        "nodesUnder10pxAt720Fullscreen": 0
+      },
+      {
+        "slide": 2,
+        "totalWords": 298,
+        "textNodes": 86,
+        "minRawFs": 15,
+        "minEff720FullscreenFs": 10,
+        "medianEff720FullscreenFs": 11,
+        "nodesUnder10pxAt720Fullscreen": 0
+      },
+      {
+        "slide": 3,
+        "totalWords": 206,
+        "textNodes": 34,
+        "minRawFs": 15,
+        "minEff720FullscreenFs": 10,
+        "medianEff720FullscreenFs": 12.3,
+        "nodesUnder10pxAt720Fullscreen": 0
+      }
+    ],
+    "dist_console_errors": [],
+    "dist_page_errors": [],
+    "dist_external_requests": [],
+    "dist_failed_requests": [],
+    "preview_dimensions": {
+      "slide-01-scope.png": "1920x1080 (light lum=249)",
+      "slide-02-architecture.png": "1920x1080 (light lum=249)",
+      "slide-03-limitations.png": "1920x1080 (light lum=249)"
+    },
+    "os_dark_mode_immunity_lum": {
+      "slide_1": 248.5,
+      "slide_2": 248.5,
+      "slide_3": 248.5
+    },
+    "presenter_console": {
+      "timer_after_1s": "00:01 / 00:30",
+      "dual_window_sync_ok": true,
+      "errors": []
+    },
+    "offline_file_uri": {
+      "images_ok": true,
+      "errors": [],
+      "external_requests": []
+    },
+    "print_duplicate_ids": [],
+    "pdf": {
+      "path": "exports/24127044-24127177-24127505_slides.pdf",
+      "size_bytes": 1096303,
+      "page_count": 3,
+      "metadata_title": "ClubFlow Final Project Presentation (CSC13008 PA6)",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1440.0,
+          "height_pt": 810.0,
+          "aspect": 1.7778,
+          "extracted_chars": 1605,
+          "extracted_words": 225
+        },
+        {
+          "page": 2,
+          "width_pt": 1440.0,
+          "height_pt": 810.0,
+          "aspect": 1.7778,
+          "extracted_chars": 1878,
+          "extracted_words": 289
+        },
+        {
+          "page": 3,
+          "width_pt": 1440.0,
+          "height_pt": 810.0,
+          "aspect": 1.7778,
+          "extracted_chars": 1458,
+          "extracted_words": 206
+        }
+      ]
+    },
+    "contact_sheet": "previews/contact-sheet-3-slides.png"
+  },
+  "errors": [],
+  "warnings": []
+}

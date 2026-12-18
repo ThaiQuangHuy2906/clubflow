@@ -1,0 +1,105 @@
+/* ClubFlow Presentation Design System Tokens
+ * Unified Porcelain Daylight Editorial & Precision Engineering Blueprint language,
+ * aligned with ClubFlow's Sapphire Cobalt identity across all 3 official slides.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Canvas & Stage Geometry */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --stage-scale: 1;
+  --pad-top: 38px;
+  --pad-x: 72px;
+  --pad-bottom: 26px;
+
+  /* Self-Hosted Typography (OFL 1.1: Be Vietnam Pro 400-800, JetBrains Mono 400/600/700) */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, monospace;
+
+  /* Porcelain Daylight Editorial Surfaces */
+  --matte-bg: #e6edf6;
+  --matte-fullscreen: #0b1526;
+  --stage-bg-center: #ffffff;
+  --stage-bg-mid: #f8fafd;
+  --stage-bg-edge: #eef3fa;
+  --surface: #ffffff;
+  --surface-subtle: #f7faff;
+  --surface-muted: #f0f4fa;
+  --border: #dce4f0;
+  --border-strong: #c8d5e6;
+  --rule-hairline: #d4dfee;
+
+  /* Ink Hierarchy (WCAG AA >= 4.5:1 on white) */
+  --ink-950: #101828;
+  --ink-900: #122036;
+  --ink-800: #1e2d44;
+  --ink-700: #33455e;
+  --ink-600: #475569;
+  --ink-500: #5d6e86;
+  --ink-400: #8c9eb6;
+
+  /* Brand Sapphire Cobalt (aligned with ClubFlow client/src/styles/tokens.css) */
+  --brand-800: #13318c;
+  --brand-700: #183eb0;
+  --brand-600: #1e4fd6;
+  --brand-500: #2563eb;
+  --brand-400: #60a5fa;
+  --brand-200: #bfdbfe;
+  --brand-100: #dce8ff;
+  --brand-50: #eef4ff;
+
+  /* Semantic Functional Roles */
+  --emerald-700: #046c4e;
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-border: #86efac;
+  --emerald-soft: #d1fae5;
+  --emerald-bg: #ecfdf5;
+
+  --violet-700: #5b21b6;
+  --violet-600: #6d28d9;
+  --violet-500: #7c3aed;
+  --violet-border: #c4b5fd;
+  --violet-soft: #ede9fe;
+  --violet-bg: #f5f3ff;
+
+  --amber-700: #9a3412;
+  --amber-600: #c2410c;
+  --amber-500: #d97706;
+  --amber-border: #fcd34d;
+  --amber-soft: #fef3c7;
+  --amber-bg: #fffbeb;
+
+  --rose-700: #991b1b;
+  --rose-600: #be123c;
+  --rose-500: #f43f5e;
+  --rose-border: #fda4af;
+  --rose-bg: #fff1f2;
+
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-border: #cbd5e1;
+  --slate-bg: #f8fafc;
+
+  /* Geometry */
+  --radius-xl: 20px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 7px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-stage: 0 28px 72px -20px rgba(16, 24, 40, 0.16), 0 6px 18px -6px rgba(16, 24, 40, 0.08);
+  --shadow-hero: 0 28px 64px -18px rgba(30, 79, 214, 0.18), 0 8px 22px -8px rgba(16, 24, 40, 0.09);
+  --shadow-frame: 0 18px 42px -16px rgba(16, 24, 40, 0.14), 0 4px 12px -4px rgba(16, 24, 40, 0.05);
+  --shadow-subtle: 0 6px 18px -8px rgba(16, 24, 40, 0.08), 0 1px 3px rgba(16, 24, 40, 0.04);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 520ms;
+}

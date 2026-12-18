@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubFlow Final Project Presentation (CSC13008 PA6)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E4FD6'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff'%3ECF%3C/text%3E%3C/svg%3E" />
+  <!-- __STYLES__ -->
+</head>
+<body>
+  <!-- Audience 16:9 Scaled Stage -->
+  <main class="deck-viewport" aria-label="ClubFlow 3-slide presentation">
+    <div class="stage-shell" id="stage-shell">
+      <div class="slide-layer" id="slide-layer"></div>
+      <div class="stage-dots" id="stage-dots" role="navigation" aria-label="Slide selector"></div>
+      <div class="stage-progress-track" aria-hidden="true">
+        <div class="stage-progress-fill" id="stage-progress-fill"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Quiet Floating HUD Dock (Auto-hides in Fullscreen) -->
+  <div class="hud-zone">
+    <nav class="hud-dock" aria-label="Presentation controls">
+      <button type="button" class="hud-btn" id="hud-prev" title="Previous slide (Left arrow)">Prev</button>
+      <span class="hud-status" id="hud-status">01 / 03</span>
+      <button type="button" class="hud-btn" id="hud-next" title="Next slide (Right arrow or Space)">Next</button>
+      <span class="hud-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-btn" id="hud-replay" title="Replay slide animation (R)">Replay <span class="hud-kbd">R</span></button>
+      <button type="button" class="hud-btn" id="hud-static" aria-pressed="false" title="Toggle static mode (S)">Static <span class="hud-kbd">S</span></button>
+      <button type="button" class="hud-btn" id="hud-motion" aria-pressed="false" title="Toggle reduced motion (M)">Reduced <span class="hud-kbd">M</span></button>
+      <span class="hud-sep" aria-hidden="true"></span>
+      <button type="button" class="hud-btn" id="hud-presenter" title="Open Presenter Console with 30s timer (P)">Presenter <span class="hud-kbd">P</span></button>
+      <button type="button" class="hud-btn" id="hud-fullscreen" title="Toggle Fullscreen (F)">Fullscreen <span class="hud-kbd">F</span></button>
+      <button type="button" class="hud-btn" id="hud-help" title="Keyboard shortcuts (?)">?</button>
+    </nav>
+  </div>
+
+  <!-- Keyboard Shortcuts Overlay -->
+  <div class="overlay-backdrop" id="help-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="overlay-dialog">
+      <div class="overlay-head">
+        <h2 id="help-title">Presentation Controls &amp; Shortcuts</h2>
+        <button type="button" class="overlay-close" id="help-close">Close (Esc)</button>
+      </div>
+      <div class="shortcut-grid">
+        <div class="shortcut-row"><span>Next slide</span><kbd>Right / Space / PageDown</kbd></div>
+        <div class="shortcut-row"><span>Previous slide</span><kbd>Left / PageUp</kbd></div>
+        <div class="shortcut-row"><span>Jump to slide 1, 2, or 3</span><kbd>1 / 2 / 3</kbd></div>
+        <div class="shortcut-row"><span>First / Last slide</span><kbd>Home / End</kbd></div>
+        <div class="shortcut-row"><span>Replay current animation</span><kbd>R</kbd></div>
+        <div class="shortcut-row"><span>Toggle fullscreen</span><kbd>F</kbd></div>
+        <div class="shortcut-row"><span>Toggle static mode</span><kbd>S</kbd></div>
+        <div class="shortcut-row"><span>Toggle reduced motion</span><kbd>M</kbd></div>
+        <div class="shortcut-row"><span>Open Presenter Console (30s timer)</span><kbd>P</kbd></div>
+        <div class="shortcut-row"><span>Pin / Unpin bottom HUD dock</span><kbd>U</kbd></div>
+        <div class="shortcut-row"><span>Print / Export 3-page PDF</span><kbd>?print=1</kbd></div>
+      </div>
+      <div class="overlay-meta">
+        <strong>ClubFlow PA6 Presentation Candidate</strong><br />
+        Official format: 3 English slides (~30 seconds total), 16:9 widescreen, offline-capable with self-hosted OFL 1.1 fonts.<br />
+        Source candidate: branch <code>feat/ui-ux-redesign</code> at <code>9b67b7a</code> (Draft PR #56 open pending team review).
+      </div>
+    </div>
+  </div>
+
+  <!-- Presenter Console Host (?presenter=1) -->
+  <div class="presenter-shell" id="presenter-shell" aria-label="Presenter Console"></div>
+
+  <!-- 3-Page 16:9 Static Print/PDF Host (?print=1 or Ctrl+P) -->
+  <div class="print-deck" id="print-deck"></div>
+
+  <!-- __SCRIPTS__ -->
+</body>
+</html>
