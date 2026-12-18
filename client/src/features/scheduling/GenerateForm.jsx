@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Callout } from '../../components/Callout.jsx';
 import { Field } from './Field.jsx';
 import { windowFitsSlot } from './scheduleText.js';
 
@@ -25,7 +26,7 @@ function validate(values, settings) {
 
 // The page owns the typed values, so confirmation knows about settings that were not generated yet.
 // `onGenerate` resolves to the request error, or null on success.
-export function GenerateForm({ values, settings, disabled, busy, generating, blockedByEdit, onChange, onGenerate }) {
+export function GenerateForm({ values, settings, disabled, busy, generating, blockedByEdit, emphasize = false, onChange, onGenerate }) {
   const [tried, setTried] = useState(false);
   const [serverErrors, setServerErrors] = useState({});
   const [failure, setFailure] = useState(null);
@@ -60,33 +61,42 @@ export function GenerateForm({ values, settings, disabled, busy, generating, blo
     setFailure(error.message);
   }
 
-  return <form ref={form} className="schedule-form" noValidate onSubmit={submit} aria-labelledby="generate-title">
-    <h2 id="generate-title">Generate a draft</h2>
-    <div className="schedule-fields">
-      <Field id="schedule-date" label="Interview date" help="The campaign has one interview date, set in interview setup.">
-        <input type="date" value={settings.date} readOnly />
-      </Field>
-      <Field id={fieldIds.start} label="Window start" error={errors.start}>
-        <input type="time" step="60" value={values.start} disabled={disabled || busy} onChange={e => change('start', e.target.value)} />
-      </Field>
-      <Field id={fieldIds.end} label="Window end" error={errors.end}>
-        <input type="time" step="60" value={values.end} disabled={disabled || busy} onChange={e => change('end', e.target.value)} />
-      </Field>
-      <Field id={fieldIds.duration} label="Slot duration" error={errors.duration}
-        help="Changing the duration updates the interview setup for the whole campaign.">
-        <select value={values.duration} disabled={disabled || busy} onChange={e => change('duration', e.target.value)}>
-          {durations.map(d => <option key={d} value={d}>{d} minutes</option>)}
-        </select>
-      </Field>
-    </div>
-    <p className="field-help">Setup allows {settings.start}–{settings.end}. Generating replaces the preview. Use Save Changes to keep the assignments.</p>
-    <div className="actions">
-      <button type="submit" className="button primary" disabled={disabled || busy || blockedByEdit}
-        aria-describedby={blockedByEdit ? 'unapplied-help' : undefined}>
-        {generating ? 'Generating…' : 'Generate Draft'}
-      </button>
-    </div>
-    {generating && <p role="status" className="muted">Generating the draft…</p>}
-    {failure && <p role="alert">{failure}</p>}
-  </form>;
+  return (
+    <form ref={form} className="schedule-form" noValidate onSubmit={submit} aria-labelledby="generate-title">
+      <div className="schedule-form-head">
+        <div>
+          <h2 id="generate-title">Generate a draft</h2>
+          <p className="field-help">
+            Setup allows <span className="mono">{settings.start}–{settings.end}</span>. Generating replaces the preview. Use Save Changes to keep the assignments.
+          </p>
+        </div>
+        <button
+          type="submit"
+          className={'button' + (emphasize ? ' primary' : '')}
+          disabled={disabled || busy || blockedByEdit}
+          aria-describedby={blockedByEdit ? 'unapplied-help' : undefined}
+        >
+          {generating ? 'Generating…' : 'Generate Draft'}
+        </button>
+      </div>
+      <div className="schedule-fields">
+        <Field id="schedule-date" label="Interview date" help="Set in interview setup.">
+          <input type="date" value={settings.date} readOnly />
+        </Field>
+        <Field id={fieldIds.start} label="Window start" error={errors.start}>
+          <input type="time" step="60" value={values.start} disabled={disabled || busy} onChange={e => change('start', e.target.value)} />
+        </Field>
+        <Field id={fieldIds.end} label="Window end" error={errors.end}>
+          <input type="time" step="60" value={values.end} disabled={disabled || busy} onChange={e => change('end', e.target.value)} />
+        </Field>
+        <Field id={fieldIds.duration} label="Slot duration" error={errors.duration} help="Updates campaign setup.">
+          <select value={values.duration} disabled={disabled || busy} onChange={e => change('duration', e.target.value)}>
+            {durations.map(d => <option key={d} value={d}>{d} minutes</option>)}
+          </select>
+        </Field>
+      </div>
+      {generating && <p role="status" className="field-help">Generating the draft…</p>}
+      {failure && <Callout tone="danger" role="alert"><p>{failure}</p></Callout>}
+    </form>
+  );
 }

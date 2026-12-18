@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../../api.js';
+import { IconDownload, IconExternalLink } from '../../components/Icons.jsx';
 import { ErrorState, LoadingState } from '../../ui.jsx';
 
 // The CV needs the signed-in session, so it is fetched as a blob and shown from a local object URL.
@@ -29,16 +30,32 @@ export function InterviewCv({ applicationId }) {
     };
   }, [applicationId, attempt]);
 
-  return <section className="interview-cv" aria-labelledby="cv-title">
-    <h2 id="cv-title">CV</h2>
-    {cv.error ? <ErrorState message={cv.error} onRetry={() => setAttempt(n => n + 1)} />
-      : !cv.url ? <LoadingState />
-        : <>
+  return (
+    <section className="interview-cv" aria-labelledby="cv-title">
+      <div className="interview-cv-head">
+        <h2 id="cv-title">CV</h2>
+        {cv.url && (
           <div className="actions">
-            <a className="button" href={cv.url} target="_blank" rel="noopener">Open CV in a new tab</a>
-            <a className="button" href={cv.url} download={`cv-${applicationId}.pdf`}>Download CV PDF</a>
+            <a className="button button--sm" href={cv.url} target="_blank" rel="noopener">
+              <IconExternalLink size={14} />
+              <span>Open CV in a new tab</span>
+            </a>
+            <a className="button button--sm" href={cv.url} download={`cv-${applicationId}.pdf`}>
+              <IconDownload size={14} />
+              <span>Download CV PDF</span>
+            </a>
           </div>
+        )}
+      </div>
+      {cv.error ? (
+        <ErrorState message={cv.error} onRetry={() => setAttempt(n => n + 1)} />
+      ) : !cv.url ? (
+        <LoadingState label="Loading applicant CV…" />
+      ) : (
+        <div className="interview-cv-frame">
           <iframe title={'CV of application ' + applicationId} src={cv.url + '#view=FitH&toolbar=0&navpanes=0'} />
-        </>}
-  </section>;
+        </div>
+      )}
+    </section>
+  );
 }

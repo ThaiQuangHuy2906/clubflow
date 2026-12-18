@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../api.js';
+import { Callout } from '../../components/Callout.jsx';
+import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { Resource, useResource } from '../../ui.jsx';
 import { AssignmentEditor } from './AssignmentEditor.jsx';
 import { ConfirmPanel } from './ConfirmPanel.jsx';
@@ -12,6 +14,7 @@ import { useExclusiveRequest } from './useExclusiveRequest.js';
 import './scheduling.css';
 
 export function SchedulePage() {
+  const { campaignDraft } = useOutletContext() ?? {};
   const schedule = useResource('/api/schedule');
   const setup = useResource('/api/campaign/setup');
   // One loading/error state for both reads, so a single Retry reloads whichever request failed.
@@ -20,12 +23,22 @@ export function SchedulePage() {
     error: schedule.error ?? setup.error,
     reload: () => { if (schedule.error) schedule.reload(); if (setup.error) setup.reload(); }
   };
-  return <Resource title="Interview schedule" resource={both}>{({ saved, config }) =>
-    <ScheduleWorkspace saved={saved} config={config} reloadSchedule={schedule.reload} reloadSetup={setup.reload} />}
-  </Resource>;
+  return (
+    <Resource title="Interview schedule" resource={both}>
+      {({ saved, config }) => (
+        <ScheduleWorkspace
+          saved={saved}
+          config={config}
+          reloadSchedule={schedule.reload}
+          reloadSetup={setup.reload}
+          reloadCampaign={campaignDraft?.reload}
+        />
+      )}
+    </Resource>
+  );
 }
 
-function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup }) {
+function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup, reloadCampaign }) {
   // `record` is the latest saved schedule the API sent: the page read, then the answer of each successful write.
   const [record, setRecord] = useState(saved);
   const [lastRead, setLastRead] = useState(saved);
@@ -194,6 +207,7 @@ function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup }) {
     setFailure(null);
     setNotice('Schedule confirmed. It is now read-only.');
     setFocusId('confirm-title');
+    reloadCampaign?.();
   }
 
   function refused(error) {
@@ -208,59 +222,170 @@ function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup }) {
     }
   }
 
-  const heading = unsaved ? 'Unsaved changes' : record.state === 'Confirmed' ? 'Confirmed schedule'
-    : record.state === 'Draft' ? 'Saved draft' : 'Shortlisted applications';
+  const heading = unsaved
+    ? 'Unsaved changes'
+    : record.state === 'Confirmed'
+      ? 'Confirmed schedule'
+      : record.state === 'Draft'
+        ? 'Saved draft'
+        : 'Shortlisted applications';
 
-  return <section className="panel scheduling" aria-labelledby="schedule-title">
-    <h1 id="schedule-title">Interview schedule</h1>
-    <p className="muted">Generate a draft for shortlisted applications, adjust the rows, then save it.</p>
-    {locked && <p className="schedule-note confirmed-note">The schedule is confirmed. Editing and generation are closed.</p>}
-    {!settings
-      ? <div className="schedule-note">
-        <p>Interview setup is missing. Configure interviewers, rooms and the slot duration first.</p>
-        <Link className="button" to="/executive/interview-setup">Open interview setup</Link>
-      </div>
-      : <GenerateForm key={formVersion} values={formValues} settings={settings} disabled={locked || record.rows.length === 0}
-          busy={!!pending} generating={pending === 'generate'} blockedByEdit={editorDirty}
-          onChange={setFormEdits} onGenerate={generate} />}
+  const headerTone = locked ? 'success' : unsaved ? 'warning' : view.counts.conflict > 0 ? 'danger' : record.state === 'Draft' ? 'info' : 'neutral';
+  const headerBadge = locked
+    ? 'Confirmed · Read-only'
+    : unsaved
+      ? 'Unsaved preview'
+      : view.counts.conflict > 0
+        ? `${view.counts.conflict} conflict${view.counts.conflict === 1 ? '' : 's'}`
+        : record.state === 'Draft'
+          ? `Saved draft · Rev ${record.revision}`
+          : 'Awaiting draft';
 
-    <section className="schedule-result" aria-labelledby="schedule-table-title">
-      <h2 id="schedule-table-title">{heading}</h2>
-      {view.window && <p className="muted">Window {view.window.date} · {view.window.start}–{view.window.end} (UTC+7) · saved revision {record.revision}</p>}
-      {unsaved && <p className="schedule-note">These rows are a preview. The saved draft has not changed. Unsaved changes are lost if you leave this page.</p>}
-      <Counts counts={view.counts} />
-      {editingRow && <AssignmentEditor key={editingRow.applicationId} row={editingRow} view={view} config={config}
-        window={usableWindow(view.window, settings)} values={editing.values} busy={!!pending} checking={pending === 'check'}
-        onChange={values => setEditing({ id: editingRow.applicationId, values })} onCheck={checkChoice}
-        onCancel={() => { setEditing(null); setFocusId(rowActionId(editingRow.applicationId)); }} />}
-      {editorDirty && <p id="unapplied-help" className="schedule-note">
-        {unappliedChoice} Check and apply them, or Cancel the editor, before generating, saving or opening another row.
-      </p>}
-      {/* Opening another row would silently drop an unapplied choice, so row actions wait for it. */}
-      <ScheduleTable view={view} catalog={config.catalog} editable={!locked && !!settings} actionsDisabled={!!pending || editorDirty}
-        editingId={editingRow?.applicationId} labelledBy="schedule-table-title"
-        onEdit={id => {
-          setNotice('');
-          setEditing({ id, values: choicesOf(view.rows.find(row => row.applicationId === id)) });
-        }} />
-      <div className="actions">
-        <button type="button" className="button primary" disabled={!unsaved || editorDirty || !!pending} onClick={saveChanges}
-          aria-describedby={editorDirty ? 'unapplied-help' : undefined}>
-          {pending === 'save' ? 'Saving…' : 'Save Changes'}
-        </button>
-        {!!pendingChanges && <button type="button" className="button" disabled={!!pending} onClick={discard}>Discard changes</button>}
-      </div>
-      <p role="status" className="schedule-status">{notice}</p>
-      {failure && <div className="schedule-failure">
-        <p role="alert">{failure.message}</p>
-        {failure.details.length > 0 && <ul className="issue-list">{failure.details.map(text => <li key={text}>{text}</li>)}</ul>}
-        {failure.outdated && <button type="button" className="button" disabled={!!pending} onClick={loadCurrent}>
-          Load the current schedule and drop my changes
-        </button>}
-      </div>}
+  const emphasizeGenerate = !locked && record.state !== 'Draft' && !unsaved;
+
+  return (
+    <section className="panel scheduling" aria-labelledby="schedule-title">
+      <header className="panel-header">
+        <div className="panel-header-copy">
+          <p className="overline">Stage 4 · Scheduling &amp; Confirmation</p>
+          <h1 id="schedule-title">Interview schedule</h1>
+          <p className="muted">Generate a draft for shortlisted applications, adjust the rows, then save it.</p>
+        </div>
+        <StatusBadge tone={headerTone}>{headerBadge}</StatusBadge>
+      </header>
+
+      {locked && (
+        <Callout tone="success">
+          <p>The schedule is confirmed. Editing and generation are closed.</p>
+        </Callout>
+      )}
+
+      {!settings ? (
+        <Callout tone="warning" title="Interview setup required">
+          <p>Interview setup is missing. Configure interviewers, rooms and the slot duration first.</p>
+          <div><Link className="button button--sm" to="/executive/interview-setup">Open interview setup</Link></div>
+        </Callout>
+      ) : (
+        <GenerateForm
+          key={formVersion}
+          values={formValues}
+          settings={settings}
+          disabled={locked || record.rows.length === 0}
+          busy={!!pending}
+          generating={pending === 'generate'}
+          blockedByEdit={editorDirty}
+          emphasize={emphasizeGenerate}
+          onChange={setFormEdits}
+          onGenerate={generate}
+        />
+      )}
+
+      <section className="schedule-result" aria-labelledby="schedule-table-title">
+        <div className="schedule-result-head">
+          <div>
+            <h2 id="schedule-table-title">{heading}</h2>
+            {view.window && (
+              <p className="field-help tabular">
+                Window <span className="mono">{view.window.date}</span> · <span className="mono">{view.window.start}–{view.window.end}</span> (UTC+7) · saved revision <span className="mono">{record.revision}</span>
+              </p>
+            )}
+          </div>
+          <ExportButton unsaved={unsaved || editorDirty} />
+        </div>
+
+        {unsaved && (
+          <Callout tone="warning">
+            <p>These rows are a preview. The saved draft has not changed. Unsaved changes are lost if you leave this page.</p>
+          </Callout>
+        )}
+
+        <Counts counts={view.counts} />
+
+        {editingRow && (
+          <AssignmentEditor
+            key={editingRow.applicationId}
+            row={editingRow}
+            view={view}
+            config={config}
+            window={usableWindow(view.window, settings)}
+            values={editing.values}
+            busy={!!pending}
+            checking={pending === 'check'}
+            onChange={values => setEditing({ id: editingRow.applicationId, values })}
+            onCheck={checkChoice}
+            onCancel={() => { setEditing(null); setFocusId(rowActionId(editingRow.applicationId)); }}
+          />
+        )}
+
+        {editorDirty && (
+          <Callout tone="warning" id="unapplied-help">
+            <p>{unappliedChoice} Check and apply them, or Cancel the editor, before generating, saving or opening another row.</p>
+          </Callout>
+        )}
+
+        {/* Opening another row would silently drop an unapplied choice, so row actions wait for it. */}
+        <ScheduleTable
+          view={view}
+          catalog={config.catalog}
+          editable={!locked && !!settings}
+          actionsDisabled={!!pending || editorDirty}
+          editingId={editingRow?.applicationId}
+          labelledBy="schedule-table-title"
+          onEdit={id => {
+            setNotice('');
+            setEditing({ id, values: choicesOf(view.rows.find(row => row.applicationId === id)) });
+          }}
+        />
+
+        <div className="schedule-save-bar">
+          <div className="actions">
+            <button
+              type="button"
+              className={'button' + (unsaved && !editorDirty ? ' primary' : '')}
+              disabled={!unsaved || editorDirty || !!pending}
+              onClick={saveChanges}
+              aria-describedby={editorDirty ? 'unapplied-help' : undefined}
+            >
+              {pending === 'save' ? 'Saving…' : 'Save Changes'}
+            </button>
+            {!!pendingChanges && (
+              <button type="button" className="button" disabled={!!pending} onClick={discard}>
+                Discard changes
+              </button>
+            )}
+          </div>
+          <p role="status" className="schedule-status">{notice}</p>
+        </div>
+
+        {failure && (
+          <Callout tone="danger" role="alert" title="Schedule update failed">
+            <p>{failure.message}</p>
+            {failure.details.length > 0 && (
+              <ul className="issue-list">{failure.details.map(text => <li key={text}>{text}</li>)}</ul>
+            )}
+            {failure.outdated && (
+              <div>
+                <button type="button" className="button button--sm" disabled={!!pending} onClick={loadCurrent}>
+                  Load the current schedule and drop my changes
+                </button>
+              </div>
+            )}
+          </Callout>
+        )}
+      </section>
+
+      <ConfirmPanel
+        key={`${record.revision}-${!!pendingChanges}`}
+        record={record}
+        catalog={config.catalog}
+        locked={locked}
+        pendingChanges={pendingChanges}
+        busy={!!pending}
+        confirming={pending === 'confirm'}
+        run={run}
+        onConfirmed={confirmed}
+        onRefused={refused}
+      />
     </section>
-    <ExportButton unsaved={unsaved || editorDirty} />
-    <ConfirmPanel key={`${record.revision}-${!!pendingChanges}`} record={record} catalog={config.catalog} locked={locked}
-      pendingChanges={pendingChanges} busy={!!pending} confirming={pending === 'confirm'} run={run} onConfirmed={confirmed} onRefused={refused} />
-  </section>;
+  );
 }
