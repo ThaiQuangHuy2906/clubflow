@@ -960,3 +960,18 @@ Kept: The 25 scores and the team total as the members decided; `W2.1` as a condi
 Changed: Checked `closingIssuesReferences` (empty) and merged PR #54 at the exact head `398859f` as `036c521`; `main` CI [run #110](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49278580540) passed. Pointed out that the scores did not yet meet `PA6_Todo.md` Gate 1 item 3 (all three members, no assistant). After Huy reported the team's review, asked for the date, the participants and the branch, wrote the [`Tool: none` entry](#pa6-team-scores-tool-none-entry), and changed the `W2.1` cell to say that the submission SHA's run is named in the PDF because a commit cannot cite its own CI run.
 
 Rejected: Treating Huy's approval alone as the team's approval; writing the `Tool: none` entry before Huy confirmed that all three members took part with no assistant; citing the run of a SHA in the commit that creates it.
+
+
+<a id="pa6-huy-presentation-publish-entry"></a>
+
+### 2026-12-18 — Huy, freeze and publish ClubFlow PA#6 3-slide presentation (`feat/pa6-presentation`)
+
+Tool: Antigravity (Gemini), Node.js 22, Python 3, Playwright (Chromium), PyMuPDF, Pillow, Git, GitHub CLI (`gh`).
+
+Asked for: Complete final polish, technical/visual verification, and design freeze of the 3-slide English PA#6 presentation, then publish the portable `presentation/` package on dedicated branch `feat/pa6-presentation` (based on `origin/main`) without touching application code, PR `#56`, `main`, or `final`. [Actual requests](brief.md#pa6-huy-presentation-publish-2026-12-18) · [Personal log](docs/ai-logs/huy.md#pa6-huy-presentation-publish-log)
+
+Kept: Application code (`server/`, `client/`), API contract, mock, checks, self-assessment scores, `main`/`origin/main` (`a5204f55`), `feat/ui-ux-redesign` (`9b67b7a8`), Draft PR `#56`, and immutable `git tag final` (`576fe5a6`) untouched; Unified Light Theme (`Light -> Light -> Light`) and `Candidate` release status preserved.
+
+Changed: Resolved all independent-review typography, alignment, motion-overlap, and technical/content accuracy findings to `DESIGN FROZEN` (`0` nodes `< 10 px` at `720p` fullscreen, `720` PDF words, corridor-routed `api`/`auth`/`cv` traces with readable inactive context, `59`-word English script). Organized portable `presentation/` (`71` files, commit `a6049d95`) in an isolated worktree branched from `origin/main`, eliminated local absolute paths from scripts/`qa-results.json`, verified clean rebuild, offline HTML, 3-page 16:9 vector PDF, `15/15` viewports, OS dark-mode immunity, Presenter dual-window sync, `0` privacy/metadata leaks, and root CI gates (`179` server lock packages, `14/14` client/mock tests) before pushing `feat/pa6-presentation`.
+
+Rejected: Committing `.pa6-validation/`, `baseline/`, temporary QA screenshots, or duplicate ZIP archives; claiming official submission before exact demo SHA freeze; opening or merging a PR without explicit approval; or touching application code or protected refs.

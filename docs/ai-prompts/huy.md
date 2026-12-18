@@ -5037,3 +5037,1691 @@ Answers given in the assistant's question form. The questions were “Để ghi 
 Sent after the assistant reported the prepared changes and their checks:
 
 <pre>duyệt commit, push và mở PR bản cuối</pre>
+
+
+<a id="pa6-huy-presentation-freeze-2026-12-18"></a>
+
+### 2026-12-18 — Final polish, quality gate, and design freeze for ClubFlow PA#6 Presentation
+
+~~~~text
+# CLUBFLOW PA#6 - FINAL MASTERPIECE POLISH, QUALITY GATE & DESIGN FREEZE
+
+## 1. Ultimate Mission
+
+Đây là nhiệm vụ cuối cùng về thiết kế, phát triển và hoàn thiện ClubFlow PA#6 Final Project Presentation.
+
+Hãy đảm nhiệm đồng thời vai trò:
+
+- Executive Creative Director.
+- Senior Presentation Designer.
+- Senior Visual Communication Designer.
+- Senior Product Designer.
+- Typography and Layout Specialist.
+- Motion Designer.
+- Creative Frontend Engineer.
+- Software Architect.
+- Academic Presentation Reviewer.
+- Independent Quality Assurance Reviewer.
+
+Mục tiêu là đưa toàn bộ ClubFlow Presentation lên mức chất lượng cao nhất có thể đạt được một cách hợp lý, hướng tới tiêu chuẩn 10/10 trên mọi phương diện.
+
+Tôi muốn một bộ Slide thực sự xuất sắc, không chỉ đúng nội dung, sạch sẽ, chuyên nghiệp và không có lỗi hiển thị.
+
+Presentation phải đẹp, tinh tế, bắt mắt, có bản sắc, có câu chuyện, có chiều sâu thị giác, trực quan, dễ hiểu, chính xác về kỹ thuật và tạo ấn tượng tốt với giảng viên ngay từ cái nhìn đầu tiên.
+
+Hãy xem đây là sản phẩm trình chiếu cuối cùng mà tôi có thể tự tin sử dụng trong buổi báo cáo đại học và đưa vào portfolio cá nhân.
+
+Không tự giới hạn chất lượng ở mức vừa đủ để hoàn thành yêu cầu.
+
+Đồng thời, không chạy theo sự hoàn hảo hình thức, không overengineer, không lặp lại những vòng redesign vô ích và không tự tuyên bố đạt 10/10 nếu chưa có bằng chứng thuyết phục.
+
+Sau nhiệm vụ này, tôi muốn đóng băng thiết kế và không phải gửi thêm các prompt cải thiện Slide nữa, trừ khi có thay đổi yêu cầu chính thức hoặc phát hiện lỗi thực sự.
+
+## 2. Current State & Working Scope
+
+Repository:
+
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Presentation workspace:
+
+.pa6-validation/huy/clubflow-presentation/
+
+Phiên bản hiện tại đã hoàn thành:
+
+- Premium Web Presentation.
+- Independent Creative Review.
+- Creative Redesign.
+- Unified Light Theme.
+- Porcelain Daylight Editorial & Precision Engineering Blueprint.
+- Three-slide presentation.
+- Architecture trace visualizations.
+- Meaningful animations and transitions.
+- Presenter Console.
+- Offline single-file HTML.
+- Vector PDF export.
+- Responsive presentation scaling.
+- Automated verification.
+- 58-word English speaker script.
+
+Reference product version gần nhất:
+
+- Branch: feat/ui-ux-redesign.
+- HEAD: 9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8.
+- Pull Request: https://github.com/ThaiQuangHuy2906/clubflow/pull/56.
+- CI verify: PASS.
+- CI Docker marking: PASS.
+- Main reference: a5204f55df578639bad95d007873e90370914979.
+- Immutable tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0.
+
+Xác minh lại trạng thái thực tế khi bắt đầu.
+
+Không giả định rằng PR đã merge hoặc exact demo SHA đã được chốt.
+
+Chỉ sử dụng product version đã được xác minh.
+
+Toàn bộ công việc phải nằm trong presentation workspace độc lập.
+
+Không thay đổi source code ứng dụng ClubFlow, backend, database, API contracts, business logic, PR #56, Git history, protected references, historical evidence hoặc self-assessment scores.
+
+## 3. Official Requirements
+
+Đọc và đối chiếu tài liệu PA#6 chính thức, PA6_Todo.md, AGENTS.md, Product Owner Decisions, SELF_ASSESSMENT_REPORT.md và các nguồn liên quan.
+
+Bắt buộc bảo toàn:
+
+- Đúng 3 official slides.
+- Nội dung trình chiếu hoàn toàn bằng tiếng Anh.
+- Tỷ lệ 16:9.
+- Tổng thời lượng khoảng 30 giây.
+- Slide 1: Scope & Product-Owner Decisions.
+- Slide 2: One Architecture Diagram.
+- Slide 3: What Does Not Work Yet.
+- Official PDF filename: 24127044-24127177-24127505_slides.pdf.
+
+Không thêm cover slide, agenda slide, thank-you slide hoặc slide thứ tư.
+
+Không bỏ nội dung bắt buộc để đổi lấy tính thẩm mỹ.
+
+Không biến presentation thành một technical report hoặc thay thế phần live demo.
+
+Nếu tài liệu chính thức khác với giả định trong prompt, ưu tiên nguồn chính thức và báo cáo sự khác biệt.
+
+## 4. Non-negotiable Visual Direction
+
+Toàn bộ 3 slide phải sử dụng Light Theme.
+
+Light -> Light -> Light.
+
+Creative direction:
+
+"Porcelain Daylight Editorial & Precision Engineering Blueprint"
+
+Giữ và hoàn thiện phong cách này.
+
+Tuyệt đối không chuyển bất kỳ official slide nào sang Dark Theme, Midnight Theme, Black Theme hoặc nền navy chiếm phần lớn diện tích.
+
+Không tự động chuyển theme theo system preferences.
+
+Không bổ sung theme toggle.
+
+Presenter Console có thể giữ giao diện vận hành riêng hiện tại nếu không ảnh hưởng audience-facing presentation.
+
+Tiếp tục áp dụng các đặc trưng phong cách trình chiếu cá nhân của tôi đã được phân tích từ các presentation references:
+
+- UniSearch-SimCSE V5.
+- ReviewTrust-VN.
+- ClubFlow presentation references.
+- Các design references liên quan đã thực sự được xác minh.
+
+Không sao chép nội dung, context hoặc visual identity của dự án khác sang ClubFlow.
+
+Mục tiêu visual identity:
+
+- Premium.
+- Light.
+- Elegant.
+- Airy.
+- Editorial.
+- Modern.
+- Refined.
+- Precise.
+- Sophisticated.
+- Visually memorable.
+- Academic and professional.
+
+Không sử dụng Em Dash hoặc Middle Dot làm ký tự trang trí.
+
+Không ngắt dòng giữa các cụm từ quan trọng một cách vụng về.
+
+## 5. Independent External Review Findings
+
+Phiên bản Unified Light Theme đã được một AI độc lập trực tiếp mở, render bằng Chromium tại 1280x720, kiểm tra PDF, ZIP, HTML offline và thử ba architecture trace modes.
+
+Đánh giá chủ quan:
+
+- Slide 1: 8.8/10.
+- Slide 2: 9.0/10.
+- Slide 3: 8.7/10.
+- Overall presentation: 8.8/10.
+
+Các điểm số trên không phải điểm rubric chính thức.
+
+Phiên bản hiện tại đã tốt về creative direction, consistency và technical implementation.
+
+Tuy nhiên, vẫn có cơ hội cải thiện:
+
+- Readability khi chia sẻ màn hình.
+- Typography scale của supporting information.
+- Vertical balance.
+- Information density.
+- Visual focus.
+- Inactive architecture node and connector contrast.
+- Content precision.
+- English copywriting.
+- Speaker script.
+- Final visual craftsmanship.
+
+Hãy xác minh lại các nhận xét này trên artifacts thực tế.
+
+Không mặc định mọi nhận xét đều đúng nếu bằng chứng cho thấy điều ngược lại.
+
+Mục tiêu là nâng cao chất lượng thực sự, không phải thay đổi chỉ để tạo cảm giác có tiến triển.
+
+## 6. Final Creative Audit
+
+Trước khi chỉnh sửa, trực tiếp mở toàn bộ presentation hiện tại.
+
+Review:
+
+- Offline HTML.
+- Production web build.
+- Fullscreen presentation.
+- Từng slide.
+- Tất cả animations.
+- Tất cả architecture trace modes.
+- Slide transitions.
+- Presenter Console.
+- PDF.
+- Contact sheet.
+- Speaker notes.
+
+Quan sát tại 1920x1080, 1440x810 và 1280x720.
+
+Đánh giá bằng mắt thường ở kích thước thực tế.
+
+Không chỉ dựa vào automated tests, bounding boxes hoặc contrast metrics.
+
+Với mỗi slide, đặt các câu hỏi:
+
+1. Người xem nhìn vào đâu đầu tiên?
+2. Thông điệp chính có được hiểu trong 3-5 giây không?
+3. Visual hierarchy có tự nhiên không?
+4. Thành phần nào đang cạnh tranh sự chú ý không cần thiết?
+5. Thành phần nào chiếm diện tích lớn nhưng truyền tải ít thông tin?
+6. Có chi tiết nào khiến thiết kế trông giống một template AI phổ thông không?
+7. Có nội dung nào chỉ người biết repository mới hiểu không?
+8. Có typography nào quá nhỏ khi chia sẻ màn hình không?
+9. Diagram có thể rõ ràng và đẹp hơn mà không mất độ chính xác không?
+10. Có thể tạo chất lượng thị giác tốt hơn bằng một thay đổi đơn giản không?
+
+Phân biệt heuristic review của Agent với human user study.
+
+Không tạo findings giả hoặc đánh giá chủ quan như thể đó là bằng chứng thực nghiệm.
+
+## 7. Final Masterpiece Visual Craftsmanship
+
+Rà soát và tinh chỉnh mọi phương diện có ảnh hưởng thực tế đến chất lượng Slide.
+
+### Art Direction
+
+- Strong visual identity.
+- Distinctive brand expression.
+- Editorial sophistication.
+- Premium visual appearance.
+- Consistency without monotony.
+- Intentional visual rhythm.
+- Memorability.
+
+### Composition
+
+- Optical alignment.
+- Grid consistency.
+- Visual balance.
+- Proportion.
+- Hierarchy.
+- Intentional asymmetry.
+- Meaningful negative space.
+- Element relationships.
+- Content density.
+- Reading order.
+- Focal points.
+- Safe margins.
+
+### Typography
+
+- Typeface consistency.
+- Font size.
+- Font weight.
+- Display typography.
+- Supporting typography.
+- Technical typography.
+- Line height.
+- Letter spacing.
+- Optical alignment.
+- Text wrapping.
+- Contrast.
+- Readability.
+
+### Color and Surfaces
+
+- Brand color harmony.
+- Semantic color accuracy.
+- Contrast.
+- Surface hierarchy.
+- Accent balance.
+- Refined borders.
+- Appropriate shadows.
+- Tonal depth on Light Theme.
+
+### Graphics and Diagrams
+
+- Vector precision.
+- Icon consistency.
+- Stroke widths.
+- Connector geometry.
+- Arrowheads.
+- Diagram spacing.
+- Label alignment.
+- Screenshot framing.
+- Image cropping.
+- Meaningful annotations.
+- Visual semantics.
+
+### Micro-details
+
+- Inconsistent padding.
+- Awkward line breaks.
+- Uneven alignment.
+- Misplaced labels.
+- Inconsistent icon sizes.
+- Distracting badges.
+- Unnecessary borders.
+- Excessive whitespace.
+- Overly dense regions.
+- Optical imbalance.
+- Repeated decorative elements.
+- Inconsistent header and footer treatments.
+
+Không chỉ thay đổi CSS ngẫu nhiên.
+
+Mỗi thay đổi phải có mục đích thiết kế hoặc truyền đạt rõ ràng.
+
+Giữ lại những gì hiện tại đã tốt.
+
+## 8. Slide 1 - Perfect the Product Story
+
+Giữ lại:
+
+- Hero typography.
+- ClubFlow product identity.
+- Product purpose.
+- Real Applicant Portal screenshot.
+- User role distinctions.
+- Two Product Owner Decisions.
+- Six-stage recruitment lifecycle.
+- Consistent role colors.
+
+Tinh chỉnh composition để:
+
+- ClubFlow trở thành focal point rõ ràng.
+- Người xem hiểu ngay đây là hệ thống quản lý tuyển thành viên CLB.
+- Workflow có thể được hiểu nhanh bằng hình ảnh.
+- User roles liên kết tự nhiên với từng giai đoạn.
+- Product Owner Decisions dễ đọc hơn.
+- Screenshot có giá trị minh họa rõ ràng.
+- Khoảng trắng được sử dụng có chủ đích.
+
+Rà soát khoảng trống giữa PO Decisions và recruitment lifecycle.
+
+Có thể tận dụng diện tích còn dư để cải thiện font size, grouping, spacing hoặc vertical balance nếu mang lại kết quả tốt hơn.
+
+Không cố lấp đầy toàn bộ khoảng trắng.
+
+Không biến lifecycle trở lại thành card grid.
+
+### Content accuracy corrections
+
+Xác minh và xử lý:
+
+- "Date & offered windows freeze on first submission."
+
+Phải phản ánh chính xác điều kiện first valid application theo yêu cầu thực tế.
+
+- "5 prefilled profile fields; editable email & phone."
+
+Làm rõ email và phone có thể chỉnh sửa theo từng application.
+
+- Separate screening publication.
+
+Phải phân biệt chính xác per-application screening decisions với cơ chế công bố screening.
+
+- Written assessment only.
+
+Xác minh wording để không diễn đạt sai phạm vi assessment.
+
+- All 11 core features delivered end to end.
+
+Chỉ giữ claim nếu nguồn và verification evidence hỗ trợ.
+
+Đảm bảo toàn bộ hai Product Owner Decisions được giữ đủ ý nghĩa.
+
+Không bỏ nội dung bắt buộc.
+
+## 9. Slide 2 - Perfect the Engineering Blueprint
+
+Slide 2 là technical centerpiece của presentation.
+
+Giữ nguyên Light Theme và kiến trúc trực quan hiện tại nếu composition đã tốt.
+
+Mục tiêu là biến architecture diagram thành một sơ đồ kỹ thuật có chất lượng thiết kế cao, dễ đọc, dễ hiểu và chính xác.
+
+### Visual refinement
+
+Rà soát:
+
+- Browser and client group.
+- React frontend.
+- API boundary.
+- Same-origin communication.
+- Express API.
+- Authentication and authorization gate.
+- Business logic modules.
+- PostgreSQL.
+- Private CV storage.
+- sessionStorage.
+- Request and response connectors.
+- Trace controls.
+- Legend.
+- Takeaway.
+- Architectural layer labels.
+
+Tăng độ rõ của các inactive nodes, connector labels và return paths nếu chúng bị làm mờ quá mức.
+
+Đảm bảo người xem vẫn nhận biết được toàn bộ kiến trúc khi một trace mode đang hoạt động.
+
+Không đánh đổi diagram readability để tạo animation focus.
+
+Các mũi tên không được:
+
+- Chạy xuyên chữ.
+- Che nội dung.
+- Có hướng mơ hồ.
+- Chồng lên connector khác không cần thiết.
+- Mất tương phản trên nền sáng.
+
+Các node phải có alignment, kích thước, typography và surface treatment nhất quán.
+
+### Technical correctness
+
+Xác minh trực tiếp implementation và chính thức hóa wording:
+
+- React and Vite.
+- Same-origin API access.
+- Node.js and Express REST API.
+- PostgreSQL.
+- Private file storage.
+- scrypt password verification.
+- HS256 JWT signing and verification.
+- Token expiration.
+- sessionStorage.
+- Database-backed role, owner and assignee authorization.
+- Parameterized SQL.
+- Transaction boundaries.
+- PDF validation and private CV streaming.
+
+Sửa các vấn đề đã được external reviewer phát hiện:
+
+1. "No CORS" có thể gây hiểu nhầm.
+
+Sử dụng wording chính xác về same-origin và việc không bật permissive CORS.
+
+2. "JWT + Request" có thể khiến người xem hiểu rằng public requests cũng bắt buộc sử dụng JWT.
+
+Làm rõ JWT áp dụng cho protected requests.
+
+3. "23 Tables" và "27 Operations".
+
+Xác minh số lượng thực tế trước khi giữ.
+
+4. Đảm bảo mọi đường kết nối thể hiện đúng architectural responsibilities.
+
+Frontend không trực tiếp truy cập database hoặc private CV storage.
+
+Security middleware không phải một persistence service.
+
+### Interactive visualizations
+
+Bảo toàn và hoàn thiện:
+
+- API Request.
+- Login & JWT.
+- Private CV.
+
+Mỗi trace mode phải có:
+
+- Accurate execution flow.
+- Clear starting point.
+- Meaningful animated packet.
+- Correct security boundary.
+- Correct persistence interaction.
+- Clear response path.
+- Appropriate visual emphasis.
+- Smooth transitions.
+- Readable inactive context.
+
+Không biểu diễn tất cả requests đều đi qua private CV storage.
+
+Không tạo execution sequences không tồn tại trong source code.
+
+Kiểm tra từng mode ở trạng thái initial, mid-flight và completed.
+
+Slide 2 phải đẹp và đầy đủ thông tin kể cả khi không có animation.
+
+## 10. Slide 3 - Perfect the Honest Limitations Story
+
+Giữ cấu trúc phân biệt:
+
+- Direct Product Limitations.
+- Open Product Owner Decision.
+- Intentional Scope Boundaries.
+- Engineering Workflow Boundaries.
+
+Ưu tiên visual hierarchy cho hai giới hạn trực tiếp của sản phẩm.
+
+Giữ screenshot về unsaved schedule preview nếu nó vẫn phản ánh đúng product version.
+
+Rà soát và tinh chỉnh:
+
+- Limitation headline typography.
+- Supporting text.
+- Screenshot annotation.
+- Screenshot caption.
+- Section separation.
+- Vertical balance.
+- Scope boundary descriptions.
+- Footer takeaway.
+
+Không biến slide thành QA dashboard.
+
+Không làm các giới hạn có chủ đích trông như critical defects.
+
+### Content accuracy corrections
+
+1. Sửa:
+
+"duplicate intake still blocks repeat applications per role."
+
+Phải diễn đạt chính xác uniqueness theo campaign, applicant và position, không phải authenticated role.
+
+2. Làm rõ:
+
+- Applicant có thể xem published screening rejection status và optional reason.
+- Final Pass/Fail notifications đã được triển khai.
+- Separate CV screening rejection notification vẫn là open Product Owner decision nếu chưa có quyết định mới.
+
+Không để người xem hiểu rằng final result notifications chưa hoạt động.
+
+3. Xác minh chính xác unsaved schedule preview behavior.
+
+Phân biệt existing inline warning, Save/Discard controls và missing navigation confirmation.
+
+4. Xác minh applicant self-withdrawal thực sự nằm ngoài agreed scope.
+
+5. Xác minh engineering workflow boundaries hiện hành.
+
+6. Rà soát câu:
+
+"remaining items are low-risk, explicitly scoped, and documented."
+
+Không khẳng định tất cả limitations đều low-risk nếu không có evidence phù hợp.
+
+Ưu tiên cách diễn đạt trung tính, chính xác, tự tin và chuyên nghiệp.
+
+Không che giấu lỗi thực tế hoặc sử dụng misleading claims.
+
+## 11. Information Design & Readability
+
+Phiên bản hiện tại có khoảng 732 từ được trích xuất từ PDF.
+
+Đây vẫn là mật độ thông tin tương đối lớn đối với phần trình bày 30 giây.
+
+Không chạy theo việc giảm số từ một cách máy móc.
+
+Hãy phân biệt:
+
+- Main spoken narrative.
+- Essential rubric content.
+- Diagram labels.
+- Secondary reading material.
+- Repeated information.
+- Unnecessary implementation details.
+
+Loại bỏ nội dung lặp hoặc không có giá trị truyền đạt.
+
+Cô đọng các supporting descriptions nếu không làm mất ý nghĩa.
+
+Giữ đầy đủ nội dung rubric bắt buộc trên static PDF.
+
+Mục tiêu:
+
+- Primary message hiểu được trong khoảng 3-5 giây.
+- Main visual có thể theo dõi trong khoảng 10 giây.
+- Supporting information có thể đọc lại trong PDF.
+- Người xem không cần phóng to để đọc nội dung trọng yếu.
+
+Đặc biệt kiểm tra tại 1280x720.
+
+Ưu tiên supporting text có kích thước hiển thị đủ lớn, hướng tới khoảng 14-16 px trở lên cho nội dung quan trọng tại 720p nếu bố cục cho phép.
+
+Không xem 10 px là tiêu chuẩn readability đủ tốt cho mọi nội dung.
+
+Không giảm font size để giải quyết mọi vấn đề về bố cục.
+
+Hãy tận dụng composition, visual grouping, concise wording và khoảng trắng hiệu quả hơn.
+
+Nếu có trade-off giữa lượng thông tin bắt buộc và kích thước chữ, giải quyết bằng information hierarchy thay vì xóa nội dung bắt buộc.
+
+## 12. English Copywriting & Technical Communication
+
+Rà soát toàn bộ nội dung tiếng Anh.
+
+Yêu cầu:
+
+- Natural.
+- Concise.
+- Grammatically correct.
+- Technically accurate.
+- Consistent terminology.
+- Academic but understandable.
+- Professional.
+- Easy to scan.
+
+Không sử dụng những câu nghe giống AI-generated corporate copy.
+
+Không lặp lại các cụm từ dài không cần thiết.
+
+Không sử dụng unsupported superlatives.
+
+Không sử dụng jargon nội bộ nếu người xem không thể hiểu ngay.
+
+Thống nhất terminology về:
+
+- Applicant.
+- Executive.
+- Interviewer.
+- Visitor.
+- Campaign.
+- Application.
+- Screening.
+- Scheduling.
+- Interview.
+- Assessment.
+- Results.
+- Notifications.
+- Authorization.
+- Private CV storage.
+
+Đảm bảo headline, diagrams, captions, footer takeaways và speaker script không mâu thuẫn nhau.
+
+## 13. Motion Design Perfection
+
+Rà soát toàn bộ animations và transitions hiện tại.
+
+Không cần tăng số lượng animation.
+
+Mục tiêu là nâng cao chất lượng chuyển động.
+
+Đánh giá:
+
+- Motion choreography.
+- Timing.
+- Easing.
+- Smoothness.
+- Visual continuity.
+- Sequential emphasis.
+- Animation hierarchy.
+- Transition quality.
+- Animation replay.
+- Interaction feedback.
+- Performance.
+- Reduced-motion compatibility.
+
+Slide 1:
+
+Dẫn dắt ánh nhìn qua recruitment lifecycle một cách tự nhiên.
+
+Slide 2:
+
+Giúp người xem hiểu execution flow, security checks và persistence boundaries.
+
+Slide 3:
+
+Dẫn dắt sự chú ý tới các product limitations và scope boundaries theo thứ tự hợp lý.
+
+Giữ animation có mục đích.
+
+Không thêm hiệu ứng trang trí gây nhiễu.
+
+Không để nhiều thành phần chuyển động cùng lúc nếu làm giảm focus.
+
+Không yêu cầu người trình bày thực hiện nhiều clicks trong 30 giây.
+
+Không làm người xem phải chờ animation kết thúc mới tiếp nhận được thông điệp chính.
+
+Kiểm tra:
+
+- Initial frame.
+- Intermediate frames.
+- Completed frame.
+- Replay.
+- Navigation during animation.
+- Trace switching.
+- Reduced-motion mode.
+- Static mode.
+- PDF export.
+
+Mọi nội dung bắt buộc phải hiển thị đầy đủ trong static presentation.
+
+## 14. Final Speaker Experience
+
+Rà soát và hoàn thiện Presenter Console hiện tại.
+
+Giữ:
+
+- Current slide.
+- Speaker notes.
+- 30-second timer.
+- Navigation.
+- Existing useful keyboard shortcuts.
+- Existing audience/presenter synchronization nếu hoạt động tốt.
+
+Không thêm features không cần thiết.
+
+Đảm bảo người trình bày có thể tập trung vào lời nói, không phải điều khiển công cụ.
+
+Rà soát script 58 từ hiện tại.
+
+Tạo kịch bản tiếng Anh cuối cùng khoảng 55-60 từ nếu phù hợp.
+
+Yêu cầu:
+
+- Slide 1 truyền tải product purpose và đặc điểm nghiệp vụ có ý nghĩa.
+- Slide 2 giải thích architecture và backend authorization một cách dễ hiểu.
+- Slide 3 phân biệt product gaps và intentional boundaries.
+- Cách diễn đạt tự nhiên.
+- Dễ phát âm.
+- Dễ ghi nhớ.
+- Không đọc nguyên văn toàn bộ Slide.
+- Không quá vội.
+- Không có unsupported claims.
+
+Mục tiêu thời lượng luyện nói khoảng 25-29 giây, tạo khoảng đệm trước giới hạn 30 giây.
+
+Đồng bộ SPEAKER-NOTES.md với Presenter Console và nội dung Slide.
+
+Chỉ báo cáo thời lượng ước tính nếu chưa có human rehearsal thực tế.
+
+Không bịa bằng chứng người thật đã đọc thử.
+
+## 15. Final Technical Quality Gate
+
+Bảo toàn presentation infrastructure đang hoạt động tốt.
+
+Không migrate framework.
+
+Không thêm dependency nếu không có lợi ích rõ ràng.
+
+Không refactor chỉ để code trông khác.
+
+Kiểm tra các chức năng liên quan:
+
+- Production build.
+- Offline single-file HTML.
+- Embedded fonts.
+- Embedded images.
+- Local assets.
+- Navigation.
+- Fullscreen.
+- Keyboard shortcuts.
+- Presenter Console.
+- Timer.
+- Trace controls.
+- Animations.
+- Replay.
+- Reduced-motion mode.
+- Static mode.
+- Audience/presenter synchronization nếu hiện có.
+- PDF export.
+- Print layout.
+
+Xác minh:
+
+- Zero unexpected external requests.
+- Zero unexpected console errors.
+- Zero page errors.
+- Zero missing required assets.
+- Zero known clipping issues.
+- Zero known overlap issues.
+- Zero unintended scrollbars.
+- Consistent Light Theme.
+- Stable rendering.
+
+Kiểm tra system dark preference nhưng audience slides vẫn phải giữ Light Theme.
+
+Không tự tuyên bố tất cả browser và operating system đều được hỗ trợ nếu chưa kiểm thử.
+
+## 16. Final Visual Verification
+
+Sau khi hoàn thành các cải tiến, render trực tiếp toàn bộ Slide tại:
+
+- 1920x1080.
+- 1600x900.
+- 1440x810.
+- 1366x768.
+- 1280x720.
+
+Mở xem từng slide ở kích thước thực tế.
+
+Không chỉ kiểm tra qua contact sheet thu nhỏ.
+
+Đặc biệt kiểm tra:
+
+- Overall visual impact.
+- First impression.
+- Composition.
+- Typography.
+- Alignment.
+- Spacing.
+- Color harmony.
+- Focal point.
+- Information hierarchy.
+- Diagram readability.
+- Screenshot quality.
+- Annotation placement.
+- Optical consistency.
+- Visual storytelling.
+- Motion quality.
+- Audience comprehension.
+
+Có thể tận dụng independent sub-agents nếu môi trường hỗ trợ và thực sự mang lại lợi ích.
+
+Các reviewer độc lập có thể tập trung vào:
+
+- Creative quality.
+- Academic and technical accuracy.
+- English copywriting.
+- Motion and interaction.
+- PDF and offline verification.
+
+Chỉ sử dụng song song khi nhiệm vụ có ranh giới rõ ràng.
+
+Primary agent chịu trách nhiệm thống nhất creative direction và final implementation.
+
+Không để nhiều agents cùng chỉnh sửa shared files gây xung đột.
+
+Chỉ sửa findings có căn cứ.
+
+Không tiếp tục review vô hạn.
+
+## 17. Final PDF Production
+
+Rebuild và export lại:
+
+24127044-24127177-24127505_slides.pdf
+
+PDF bắt buộc:
+
+- Đúng 3 trang.
+- Đúng tỷ lệ 16:9.
+- 100% Light Theme.
+- Nội dung chính thức bằng tiếng Anh.
+- Đầy đủ rubric requirements.
+- Text có thể chọn được khi phù hợp.
+- Vector diagrams sắc nét.
+- High-quality screenshots.
+- Không browser headers hoặc footers.
+- Không presenter controls.
+- Không trace buttons.
+- Không scrollbars.
+- Không clipping.
+- Không overflow.
+- Không missing content do animation.
+- Không external dependencies.
+
+Render và trực tiếp mở xem cả 3 trang sau khi xuất.
+
+So sánh Web Slide và PDF về:
+
+- Content.
+- Typography.
+- Composition.
+- Theme.
+- Diagrams.
+- Screenshots.
+- Visual hierarchy.
+
+Mọi khác biệt phải có lý do hợp lý.
+
+Không tuyên bố PDF đạt yêu cầu chỉ vì file tồn tại hoặc page count đúng.
+
+## 18. Product Version Synchronization & Release Readiness
+
+Kiểm tra lại trạng thái PR #56, main và exact demo SHA.
+
+Nếu nhóm chưa chốt phiên bản demo:
+
+- Giữ nguyên trạng thái Candidate.
+- Không tự ý merge.
+- Không tự ý approve.
+- Không tự ý xác nhận official submission.
+- Không giả định redesign đã tích hợp vào main.
+- Giữ metadata chính xác.
+- Giữ presentation screenshots khớp reference product version.
+
+Nếu exact demo SHA đã được nhóm xác nhận rõ ràng và có bằng chứng CI phù hợp:
+
+- Xác minh version metadata.
+- Xác minh product screenshots.
+- Xác minh limitations.
+- Xác minh architecture.
+- Cập nhật presentation theo đúng phiên bản chính thức.
+- Export lại official PDF.
+
+Không tự quyết định product version thay nhóm.
+
+Không commit, push, merge hoặc submit nếu chưa có authorization tương ứng.
+
+Tổ chức metadata và screenshot replacement pipeline sao cho việc đồng bộ demo SHA sau này không yêu cầu redesign.
+
+Design freeze và submission freeze là hai trạng thái khác nhau.
+
+Có thể đóng băng thiết kế khi đạt yêu cầu dù exact demo SHA vẫn chưa được chốt.
+
+## 19. Workspace Organization & Final Cleanup
+
+Rà soát toàn bộ presentation workspace.
+
+Tổ chức hợp lý theo trách nhiệm:
+
+- Source.
+- Content.
+- Styles.
+- Components.
+- Diagrams.
+- Motion.
+- Assets.
+- Scripts.
+- Build outputs.
+- Offline presentation.
+- Exports.
+- Previews.
+- Speaker notes.
+- Essential documentation.
+- Relevant verification evidence.
+
+Không tạo thêm nhiều thư mục versions, backups hoặc experimental builds không cần thiết.
+
+Không tạo V3, V4, V5, final-final hoặc final-final-fixed một cách tùy tiện.
+
+Giữ lại baseline cần thiết để so sánh Before/After.
+
+Xóa temporary files, scratch artifacts, caches và obsolete generated outputs do nhiệm vụ tạo ra nếu đã xác minh an toàn.
+
+Không xóa historical presentation versions hoặc dữ liệu có sẵn của tôi ngoài phạm vi được phép.
+
+README phải chính xác, ngắn gọn và dễ sử dụng.
+
+Mở presentation, build và export PDF phải đơn giản.
+
+Ưu tiên một đường dẫn mở chính rõ ràng.
+
+Không để tôi phải tìm giữa nhiều file HTML hoặc PDF khác nhau mà không biết đâu là phiên bản hiện hành.
+
+## 20. Final Quality Assessment
+
+Đánh giá chất lượng cuối cùng trên các phương diện sau:
+
+1. Art Direction & Brand Identity.
+2. Visual Aesthetics.
+3. Typography.
+4. Composition & Layout.
+5. Color Harmony.
+6. Visual Hierarchy.
+7. Diagram Quality.
+8. Screenshot Quality.
+9. Visual Storytelling.
+10. Audience Comprehension.
+11. Google Meet Readability.
+12. Motion & Transitions.
+13. Interaction & Presenter Experience.
+14. Technical Accuracy.
+15. Content Accuracy.
+16. English Copywriting.
+17. Official Rubric Compliance.
+18. 30-second Presentation Suitability.
+19. Offline & PDF Reliability.
+20. Overall Presentation Craftsmanship.
+
+Mục tiêu là chất lượng xuất sắc ở mọi phương diện.
+
+Không tự chấm tất cả 10/10 để đáp ứng yêu cầu hình thức.
+
+Không che giấu limitations.
+
+Mọi nhận định quan trọng phải có evidence, actual observations hoặc reasoning rõ ràng.
+
+Phân biệt objective verification với subjective design assessment.
+
+Nếu phát hiện tiêu chí nào còn yếu đáng kể và có phương án cải thiện khả thi trong phạm vi, trực tiếp xử lý trước khi bàn giao.
+
+Không thay đổi thêm khi lợi ích chỉ mang tính chủ quan nhỏ hoặc có nguy cơ tạo regression.
+
+## 21. Definition of Done & Design Freeze
+
+Chỉ xem nhiệm vụ hoàn thành khi:
+
+- Cả 3 slide có chất lượng thiết kế xuất sắc và nhất quán.
+- Unified Light Theme được bảo toàn.
+- Creative direction rõ ràng.
+- Typography có phân cấp mạnh.
+- Composition cân đối và có chủ đích.
+- Không có visual clutter đáng kể.
+- Không có nội dung quan trọng quá nhỏ hoặc khó đọc.
+- Architecture diagram đẹp, trực quan và chính xác.
+- Product screenshots có giá trị minh họa.
+- Visual storytelling rõ ràng.
+- Người xem không cần biết repository trước đó để hiểu ClubFlow.
+- Motion mượt và có mục đích.
+- Nội dung tiếng Anh tự nhiên và chính xác.
+- Các content findings từ independent review đã được xử lý.
+- Official rubric được bảo toàn.
+- Presentation phù hợp thời lượng 30 giây.
+- Offline presentation hoạt động ổn định.
+- Presenter Console hoạt động đúng.
+- PDF đúng 3 trang 16:9.
+- Web, PDF, previews và speaker notes đồng bộ.
+- Không có unresolved critical hoặc high-impact findings đã biết trong phạm vi.
+- Không gây ảnh hưởng đến source code ClubFlow.
+- Không gây ảnh hưởng PR #56, main hoặc immutable tag final.
+- Workspace được tổ chức và dọn dẹp hợp lý.
+- Remaining limitations được báo cáo trung thực.
+
+Khi đạt các điều kiện trên, xác lập trạng thái DESIGN FROZEN.
+
+Không đề xuất thêm các vòng redesign, independent review hoặc hardening chung chung.
+
+Các việc còn lại chỉ nên là:
+
+- Human visual acceptance.
+- Human rehearsal.
+- Exact demo SHA synchronization nếu chưa chốt.
+- Official PDF submission.
+- Xử lý lỗi cụ thể nếu thực sự phát sinh.
+
+## 22. Final Deliverables
+
+Cung cấp phiên bản hiện hành của:
+
+1. ClubFlow-Presentation-Offline.html.
+2. Production web build.
+3. Presentation source code.
+4. 24127044-24127177-24127505_slides.pdf.
+5. Slide 01 PNG - 1920x1080.
+6. Slide 02 PNG - 1920x1080.
+7. Slide 03 PNG - 1920x1080.
+8. Final contact sheet.
+9. Meaningful Before/After comparison.
+10. SPEAKER-NOTES.md.
+11. README.md.
+12. Final verification summary.
+13. Một file ZIP tổng hợp các artifacts cần thiết.
+
+Các artifacts phải thực sự tồn tại, có thể mở được và đã được kiểm tra.
+
+Không chỉ cung cấp Markdown chứa đường dẫn absolute trên máy local.
+
+Không tạo nhiều ZIP trùng lặp.
+
+Phân biệt rõ candidate PDF với official submission PDF nếu exact demo SHA chưa được chốt.
+
+## 23. Final Report
+
+Chỉ cần một final report gọn gàng, có giá trị thực tế, gồm:
+
+### A. Final Verdict
+
+- Design freeze readiness.
+- Candidate or official submission status.
+- Remaining blockers.
+
+### B. Final Improvements
+
+- Những cải tiến thực tế.
+- Lý do thay đổi.
+- Những yếu tố tốt được giữ nguyên.
+- Những content inaccuracies đã sửa.
+
+### C. Before/After
+
+- Actual visual comparison.
+- Những cải thiện đáng kể về readability và composition.
+
+### D. Verification
+
+- Checks thực sự đã chạy.
+- Passed, failed hoặc skipped.
+- Các vấn đề đã xử lý.
+- Những gì chưa thể xác minh.
+
+### E. Presentation Readiness
+
+- Final speaker script.
+- Timing estimate.
+- Hướng dẫn mở presentation.
+- Hướng dẫn luyện nói.
+- Đường dẫn PDF và offline HTML.
+
+### F. Release State
+
+- Reference product version.
+- Exact demo SHA nếu đã được chốt.
+- PR status.
+- Các điều kiện còn lại để official submission.
+
+### G. Final Artifacts
+
+- Đường dẫn chính xác.
+- Current ZIP package.
+- File hashes khi cần thiết.
+
+Không tạo báo cáo dài hàng nghìn dòng hoặc nhiều tài liệu trùng lặp.
+
+## 24. Final Execution Instruction
+
+Bắt đầu thực hiện trực tiếp ngay.
+
+Không chỉ đưa ra kế hoạch, phân tích, nhận xét, mockups hoặc danh sách đề xuất.
+
+Hãy trực tiếp:
+
+Audit -> Critique -> Refine -> Implement -> Render -> Inspect -> Verify -> Correct -> Rebuild -> Export -> Package -> Freeze.
+
+Tận dụng tối đa một cách hợp lý các công cụ, tài nguyên, browser automation, design capabilities và independent reviewers khả dụng nếu thực sự nâng cao chất lượng.
+
+Không tiết kiệm tài nguyên quá mức khi có cơ hội cải thiện đáng kể.
+
+Không lãng phí tài nguyên vào những thay đổi không tạo giá trị.
+
+Tôi muốn bạn khó tính, kĩ tính, khắt khe và có tiêu chuẩn cao với chính sản phẩm mình tạo ra.
+
+Đừng bỏ qua một lỗi thực sự chỉ vì nó nhỏ.
+
+Đừng tạo thêm thay đổi chỉ để chứng minh rằng bạn đã làm nhiều việc.
+
+Không đánh đổi tính chính xác, khả năng đọc, chất lượng truyền đạt hoặc rubric compliance để lấy hiệu ứng hình thức.
+
+Chủ động đưa ra các quyết định thiết kế tốt nhất trong phạm vi cho phép.
+
+Giữ nguyên Light Theme trên toàn bộ official presentation.
+
+Mục tiêu cuối cùng không phải một presentation được Agent tự đánh giá 10/10, mà là một presentation có chất lượng thực tế đủ cao để không còn lý do hợp lý nào phải tiếp tục redesign.
+
+Hãy hoàn thiện ClubFlow Presentation như một tác phẩm trình chiếu cuối cùng, đẹp toàn diện, tinh tế, hiện đại, trực quan, chính xác, dễ hiểu và đáng để đưa vào portfolio.
+
+Sau khi đạt Definition of Done, đóng băng thiết kế, bàn giao đầy đủ artifacts và kết thúc nhiệm vụ.
+~~~~
+
+
+<a id="pa6-huy-presentation-publish-2026-12-18"></a>
+
+### 2026-12-18 — GitHub publication of frozen presentation on `feat/pa6-presentation` and local cleanup
+
+~~~~text
+# CLUBFLOW PA#6 - PRESENTATION GITHUB PUBLICATION & FINAL WORKSPACE CLEANUP
+
+## 1. Objective
+
+Tôi cho phép bạn thực hiện commit và push toàn bộ ClubFlow PA#6 Final Project Presentation đã đạt trạng thái DESIGN FROZEN lên repository GitHub chính thức:
+
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Mục tiêu:
+
+- Lưu trữ đầy đủ công sức thiết kế và phát triển presentation trên GitHub.
+- Bảo toàn toàn bộ source code cần thiết.
+- Có thể tái lập Web Presentation, Offline HTML và PDF từ một clean clone.
+- Tổ chức file/folder chuyên nghiệp, khoa học và dễ bảo trì.
+- Cho phép các thành viên nhóm dễ dàng xem, tải xuống và sử dụng presentation.
+- Không ảnh hưởng đến application source code, PR #56 hoặc quá trình tích hợp sản phẩm.
+
+Đây là nhiệm vụ publication, backup và workspace organization.
+
+Không thực hiện thêm redesign, visual polish, feature development hoặc hardening không cần thiết.
+
+## 2. Current State
+
+Presentation workspace:
+
+.pa6-validation/huy/clubflow-presentation/
+
+Presentation status:
+
+- DESIGN FROZEN.
+- Unified Light Theme.
+- 3 official English slides.
+- 16:9 widescreen.
+- 59-word speaker script.
+- Interactive Web Presentation.
+- Presenter Console.
+- Three architecture trace modes.
+- Offline single-file HTML.
+- Vector PDF.
+- Preview images.
+- Contact sheet.
+- Build and verification scripts.
+
+Reference product version gần nhất:
+
+- feat/ui-ux-redesign: 9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8.
+- PR #56: Draft, đang chờ cross-owner review.
+- main: a5204f55df578639bad95d007873e90370914979.
+- Immutable tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0.
+
+Đọc AGENTS.md và xác minh lại toàn bộ trạng thái thực tế của local repository và GitHub trước khi thao tác.
+
+Không mặc định thông tin trên vẫn còn đúng nếu repository đã thay đổi.
+
+## 3. Git Branch Strategy
+
+Tạo một nhánh riêng dành cho presentation:
+
+feat/pa6-presentation
+
+Ưu tiên sử dụng isolated Git worktree để không làm gián đoạn workspace và branch hiện tại.
+
+Lựa chọn branch base phù hợp với workflow và AGENTS.md.
+
+Ưu tiên origin/main làm base nếu presentation có thể hoạt động độc lập với nhánh UI redesign.
+
+Đóng gói đầy đủ những assets cần thiết để presentation không phụ thuộc vào files chỉ tồn tại trên feat/ui-ux-redesign.
+
+Ghi nhận rõ product reference SHA mà presentation đang sử dụng.
+
+Đảm bảo diff của nhánh presentation so với base chỉ chứa những thay đổi liên quan đến presentation và AI workflow documentation bắt buộc nếu có.
+
+Nếu nhánh feat/pa6-presentation đã tồn tại, kiểm tra lịch sử, ownership và trạng thái trước khi sử dụng.
+
+Không overwrite hoặc force push lên nhánh đang chứa công việc khác.
+
+Không thực hiện:
+
+- Push trực tiếp vào main.
+- Merge vào main.
+- Merge PR #56.
+- Thay đổi feat/ui-ux-redesign.
+- Thay đổi immutable tag final.
+- Rewrite Git history.
+- Force push.
+- Destructive Git cleanup.
+- Discard uncommitted changes.
+- Ghi nhận human approval không có thật.
+
+Không tự ý tạo hoặc merge Pull Request mới nếu chưa có phê duyệt riêng.
+
+## 4. Professional Presentation Directory Structure
+
+Đưa presentation vào một thư mục được Git quản lý, độc lập với application runtime.
+
+Ưu tiên cấu trúc:
+
+presentation/
+├── README.md
+├── SPEAKER-NOTES.md
+├── src/
+│   ├── assets/
+│   ├── content/
+│   ├── components/
+│   ├── diagrams/
+│   ├── slides/
+│   ├── styles/
+│   └── ...
+├── scripts/
+├── dist/
+├── offline/
+│   └── ClubFlow-Presentation-Offline.html
+├── exports/
+│   └── 24127044-24127177-24127505_slides.pdf
+├── previews/
+│   ├── slide-01-scope.png
+│   ├── slide-02-architecture.png
+│   ├── slide-03-limitations.png
+│   └── contact-sheet-3-slides.png
+└── ...
+
+Đây là cấu trúc tham khảo, không phải yêu cầu tạo đúng từng folder.
+
+Đối chiếu với cấu trúc implementation hiện tại và lựa chọn phương án đơn giản, hợp lý nhất.
+
+Không tạo folder rỗng hoặc tách files một cách máy móc.
+
+Không thay đổi architecture của presentation nếu cấu trúc hiện tại đã tốt.
+
+Áp dụng KISS, YAGNI, DRY, Separation of Concerns và Single Source of Truth phù hợp.
+
+Không force-add toàn bộ thư mục .pa6-validation/ vào Git.
+
+Chỉ đưa những presentation files đã được lựa chọn và xác minh an toàn vào thư mục tracked riêng.
+
+## 5. Required GitHub Deliverables
+
+Bắt buộc bảo toàn:
+
+### A. Presentation Source Code
+
+- HTML templates.
+- JavaScript modules.
+- CSS stylesheets.
+- Design tokens.
+- Slide content.
+- SVG diagrams.
+- Motion logic.
+- Presentation engine.
+- Presenter Console.
+- Navigation.
+- Trace modes.
+- Export configuration.
+- Necessary local assets.
+- Embedded fonts and applicable licenses.
+
+### B. Reproducibility
+
+- Build scripts.
+- Local server scripts.
+- PDF export scripts.
+- Asset preparation scripts.
+- Verification scripts.
+- Dependency manifests nếu thực sự cần thiết.
+- README hướng dẫn đầy đủ.
+
+Một developer khác phải có thể clone repository và tái lập presentation mà không cần truy cập absolute paths trên máy tính của tôi.
+
+### C. Ready-to-use Artifacts
+
+- Production Web Presentation.
+- ClubFlow-Presentation-Offline.html.
+- 24127044-24127177-24127505_slides.pdf.
+- SPEAKER-NOTES.md.
+- Three 1920x1080 slide previews.
+- Final contact sheet.
+
+Đối với Before/After comparisons và verification evidence, chỉ giữ các files có giá trị thực tế.
+
+Không đưa hàng loạt generated screenshots hoặc duplicate assets không cần thiết vào Git.
+
+Không cần commit ZIP tổng hợp nếu toàn bộ nội dung cần thiết đã có trong repository và ZIP chỉ tạo thêm bản sao.
+
+Có thể giữ ZIP ở local để thuận tiện bàn giao.
+
+## 6. Candidate Status & Design Freeze
+
+Bảo toàn trạng thái DESIGN FROZEN.
+
+Cả 3 slide phải tiếp tục sử dụng Unified Light Theme:
+
+Light -> Light -> Light.
+
+Không thay đổi:
+
+- Art direction.
+- Typography.
+- Composition.
+- Diagrams.
+- Animations.
+- Transitions.
+- Product screenshots.
+- Speaker script.
+- Presenter Console.
+- Nội dung đã được nghiệm thu.
+
+Trừ những thay đổi kỹ thuật bắt buộc để presentation có thể chạy độc lập sau khi chuyển thư mục.
+
+Nếu exact demo SHA chưa được nhóm xác nhận, tiếp tục giữ presentation và PDF ở trạng thái Candidate.
+
+Không tự ý gỡ nhãn Candidate.
+
+Không tuyên bố UI redesign đã merge vào main nếu chưa merge.
+
+Phân biệt rõ:
+
+- Presentation design version.
+- Product reference SHA.
+- Presentation branch commit SHA.
+- Official demo SHA.
+- Official submission status.
+
+Không nhầm commit của presentation với commit sản phẩm được demo PA#6.
+
+## 7. Portability & Reference Integrity
+
+Sau khi đưa presentation vào thư mục tracked mới, rà soát toàn bộ references:
+
+- JavaScript imports.
+- CSS imports.
+- Font references.
+- Image references.
+- Asset paths.
+- Build scripts.
+- Export scripts.
+- Local server configuration.
+- Markdown links.
+- README instructions.
+- Browser launch scripts.
+- File references.
+- Verification scripts.
+
+Loại bỏ dependency không cần thiết vào:
+
+- Absolute Windows paths.
+- .pa6-validation/ local workspace.
+- Agent scratch directories.
+- User-specific configuration.
+- Untracked external files.
+- Assets không được đóng gói.
+- Machine-specific Python or Node.js installations.
+
+Ưu tiên relative paths và portable configuration.
+
+Đảm bảo tương thích đường dẫn Windows và Linux khi phù hợp.
+
+Nếu một optional asset regeneration script cần truy cập repository product screenshots, cung cấp cách sử dụng rõ ràng và kiểm tra sự tồn tại của nguồn.
+
+Không để script đó trở thành dependency bắt buộc chỉ để mở presentation đã build.
+
+Không thay đổi application source code để giải quyết vấn đề presentation portability.
+
+## 8. Privacy & Security Review
+
+Repository ClubFlow là public.
+
+Trước khi commit và push, kiểm tra toàn bộ files và binary assets dự kiến công khai.
+
+Đặc biệt rà soát:
+
+- Credentials.
+- API keys.
+- JWT secrets.
+- Environment secrets.
+- Private database information.
+- Real applicant personal information.
+- Real CV files.
+- Personal filesystem paths.
+- Windows usernames.
+- Private directory names.
+- AI Agent scratch paths.
+- Debug information.
+- Embedded metadata.
+- PDF metadata.
+- Screenshot contents.
+- HTML embedded assets.
+
+Chỉ sử dụng synthetic demo data và thông tin được phép công khai.
+
+Không đưa private files, real CVs, local databases hoặc environment secrets lên GitHub.
+
+Tuân thủ yêu cầu AI workflow evidence trong AGENTS.md và rubric.
+
+Không bịa hoặc sửa lịch sử AI logs theo cách làm sai lệch quá trình thực hiện.
+
+Nếu yêu cầu ghi nguyên văn prompt xung đột với privacy requirements, xác minh quy định và báo cáo blocker thay vì công khai thông tin nhạy cảm.
+
+Không commit trước rồi mới kiểm tra secrets.
+
+## 9. README & Discoverability
+
+Tạo hoặc cập nhật presentation/README.md thành entry point chính của presentation.
+
+README phải ngắn gọn, chuyên nghiệp và dễ sử dụng.
+
+Bao gồm:
+
+- Presentation overview.
+- PA#6 requirements.
+- Current DESIGN FROZEN status.
+- Candidate or Official status.
+- Product reference branch and exact SHA.
+- Three-slide content overview.
+- Directory structure.
+- Quick-start instructions.
+- Offline launch instructions.
+- Local web server instructions.
+- Presenter Console instructions.
+- Keyboard shortcuts.
+- Build instructions.
+- PDF export instructions.
+- Verification instructions.
+- Links to PDF, Offline HTML and speaker notes.
+- Contact sheet hoặc preview phù hợp.
+- Hướng dẫn đồng bộ exact demo SHA sau này.
+- Remaining submission requirements.
+
+Người đọc repository phải có thể tìm và mở presentation dễ dàng mà không cần biết trước local workspace của tôi.
+
+Không biến README thành một bản sao của toàn bộ historical reports.
+
+Không sửa root README.md nếu việc đó không cần thiết hoặc gây xung đột với ownership rules.
+
+## 10. Clean Clone Verification
+
+Sau khi tổ chức lại presentation, xác minh trong isolated clean workspace hoặc Git worktree phù hợp.
+
+Thực hiện:
+
+- Source reference integrity.
+- Build script execution.
+- Production build.
+- Offline HTML generation.
+- Embedded font and image loading.
+- PDF export.
+- Preview generation.
+- Keyboard navigation.
+- Architecture trace modes.
+- Animation.
+- Presenter Console.
+- Reduced-motion mode.
+- Static mode.
+- Offline launch.
+- External request inspection.
+- Console and page error inspection.
+
+Xác minh:
+
+- Đúng 3 slide tiếng Anh.
+- 16:9 widescreen.
+- Unified Light Theme.
+- Không clipping hoặc overflow.
+- Không mất assets.
+- PDF đúng 3 trang.
+- Preview images đúng 1920x1080.
+- Presentation không phụ thuộc application backend để hoạt động.
+- Không có absolute local paths cần thiết cho runtime hoặc build.
+- Không có regression do chuyển thư mục.
+
+So sánh với phiên bản DESIGN FROZEN đã được nghiệm thu.
+
+Nếu output hashes thay đổi vì metadata hoặc quá trình rebuild, giải thích nguyên nhân và xác minh nội dung, hình thức vẫn tương đương.
+
+Không chỉ dựa vào hash equality để đánh giá visual equivalence.
+
+Trực tiếp mở xem cả 3 slide và 3 trang PDF sau khi rebuild.
+
+Không thực hiện thêm một vòng redesign.
+
+## 11. Commit & Push Authorization
+
+Tôi cho phép:
+
+- Tạo nhánh feat/pa6-presentation.
+- Tạo các commits cần thiết dành riêng cho presentation.
+- Push nhánh feat/pa6-presentation lên origin.
+
+Chỉ thực hiện push sau khi:
+
+- Privacy and security review PASS.
+- Reference integrity PASS.
+- Presentation build PASS.
+- Offline verification PASS.
+- PDF verification PASS.
+- Application source code không bị thay đổi ngoài phạm vi.
+- Diff scope đã được review.
+- Không có dữ liệu nhạy cảm.
+- Không có unrelated changes.
+
+Sử dụng commit messages rõ ràng, phù hợp repository conventions.
+
+Ví dụ:
+
+docs(pa6): add frozen ClubFlow web presentation
+
+Không tạo quá nhiều commits không cần thiết.
+
+Không commit caches, temporary artifacts hoặc duplicate files.
+
+Không bypass Git hooks hoặc CI requirements.
+
+Sau khi push, xác minh trực tiếp:
+
+- Remote branch tồn tại.
+- Remote HEAD khớp local committed HEAD.
+- Presentation directory xuất hiện đầy đủ trên GitHub.
+- Các files quan trọng có thể truy cập.
+- PDF và offline HTML đã được lưu đúng.
+- GitHub Actions status nếu workflow được kích hoạt.
+- main không bị thay đổi.
+- feat/ui-ux-redesign không bị thay đổi.
+- PR #56 không bị thay đổi.
+- Immutable tag final không bị thay đổi.
+
+Nếu GitHub Actions thất bại, phân tích nguyên nhân.
+
+Chỉ sửa các vấn đề thuộc phạm vi presentation branch.
+
+Không làm suy yếu CI hoặc official marking rules.
+
+Không tự ý merge bất kỳ branch nào.
+
+## 12. Local Workspace Cleanup
+
+Sau khi đã xác minh remote branch chứa đầy đủ presentation:
+
+- Dọn temporary files do nhiệm vụ này tạo ra.
+- Dọn scratch files.
+- Dọn obsolete experimental builds nếu đã xác minh không còn cần.
+- Gỡ isolated Git worktree tạm nếu an toàn.
+- Giữ lại workspace local đang sử dụng của tôi.
+- Giữ nguyên presentation DESIGN FROZEN hiện tại.
+- Giữ nguyên final ZIP bàn giao nếu hữu ích.
+- Giữ baseline evidence cần thiết.
+- Bảo toàn application runtime, databases và local configuration.
+- Không xóa historical presentation versions hoặc submission evidence ngoài phạm vi.
+
+Không xóa bản local chỉ vì đã push lên GitHub.
+
+Không chạy git clean -fdx, git reset --hard hoặc destructive cleanup tương đương.
+
+Khôi phục trạng thái làm việc ban đầu một cách an toàn.
+
+Đảm bảo không làm mất hoặc gián đoạn công việc chưa commit của tôi.
+
+## 13. Definition of Done
+
+Nhiệm vụ hoàn thành khi:
+
+- Presentation được tổ chức trong một tracked directory hợp lý.
+- Source code đã được lưu trên GitHub.
+- Offline HTML đã được lưu trên GitHub.
+- Candidate PDF đã được lưu trên GitHub.
+- Speaker notes đã được lưu trên GitHub.
+- Presentation assets và scripts cần thiết đã được lưu.
+- Repository có hướng dẫn sử dụng rõ ràng.
+- Presentation có khả năng tái lập từ clean workspace.
+- Không có missing references.
+- Không có dữ liệu nhạy cảm.
+- Không có unnecessary duplicate files đáng kể.
+- Remote presentation branch đã được xác minh.
+- DESIGN FROZEN được bảo toàn.
+- Unified Light Theme được bảo toàn.
+- Candidate status được giữ đúng.
+- Application source code không bị ảnh hưởng.
+- PR #56 không bị ảnh hưởng.
+- main không bị ảnh hưởng.
+- Immutable tag final không bị ảnh hưởng.
+- Workspace local được bảo toàn và dọn dẹp hợp lý.
+
+## 14. Final Report
+
+Cung cấp một báo cáo ngắn gọn gồm:
+
+1. GitHub publication verdict.
+2. Remote branch name.
+3. Exact presentation commit SHA.
+4. Product reference SHA.
+5. Candidate or Official status.
+6. Presentation directory structure.
+7. Danh sách deliverables đã push.
+8. Các files không push và lý do.
+9. Privacy and security review result.
+10. Clean-workspace verification result.
+11. Build, offline and PDF verification results.
+12. GitHub Actions results nếu có.
+13. Git status và các protected refs.
+14. Remaining submission blockers.
+
+Bắt buộc cung cấp các URL GitHub trực tiếp, đã xác minh, tới:
+
+- Presentation branch.
+- Presentation directory.
+- README.md.
+- Offline HTML.
+- Candidate PDF.
+- SPEAKER-NOTES.md.
+- Final contact sheet.
+- Presentation commit.
+- GitHub Actions run nếu có.
+
+Không chỉ cung cấp đường dẫn local trên máy tính của tôi.
+
+## 15. Execution
+
+Bắt đầu thực hiện trực tiếp ngay.
+
+Không chỉ cung cấp các câu lệnh Git để tôi tự chạy.
+
+Hãy trực tiếp:
+
+Inspect -> Organize -> Validate -> Build -> Verify -> Review -> Commit -> Push -> Verify Remote -> Cleanup -> Report.
+
+Tôi đã cấp quyền commit và push lên nhánh presentation riêng trong phạm vi đã xác định.
+
+Không cần hỏi lại tôi về authorization cho các thao tác đó.
+
+Nếu gặp blocker thực sự liên quan đến permissions, privacy, repository ownership hoặc data integrity, dừng thao tác có rủi ro và báo cáo rõ.
+
+Không thực hiện thêm redesign.
+
+Không tạo thêm features.
+
+Không tự ý merge.
+
+Mục tiêu là lưu trữ hoàn chỉnh, chuyên nghiệp và an toàn bộ ClubFlow Presentation đã DESIGN FROZEN lên GitHub, đồng thời bảo toàn toàn bộ công việc của nhóm và trạng thái sản phẩm hiện tại.
+~~~~
