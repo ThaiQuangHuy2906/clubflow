@@ -21,15 +21,15 @@ Shared React UI primitives live in `client/src/components/`:
 
 ## Color & Status Semantics
 
-Every foreground/background pair is verified at >= 4.5:1 text contrast (measured minimum `5.52:1` across all 12 routes) and control borders use `--control-border: #7c8ba1` (>= 3.4:1 on white, meeting WCAG 1.4.11). Status is never communicated by color alone.
+Every foreground/background pair is verified at >= 4.5:1 text contrast (measured minimum `5.36:1` across all 18 audited rendered states) and control borders use `--control-border: #7c8ba1` (>= 3.4:1 on white, meeting WCAG 1.4.11). Status is never communicated by color alone.
 
 | Domain Status | Tone | Text / Background / Border | Cue |
 | --- | --- | --- | --- |
 | `Open for applications`, `Shortlisted`, `Confirmed`, `Pass`, `Attended`, `Assessment recorded`, `Published` | `success` | `#115e38` / `#ecfdf3` / `#a6f4c5` | Check-circle icon or green dot + label |
 | `Proposed`, `Ready for assessment`, `Preview mode` | `info` | `#1d4ed8` / `#eff6ff` / `#bfdbfe` | Info icon + label |
-| `Unassigned`, `Needs review`, `Unsaved preview`, `Pending publication`, `Applicant windows frozen` | `warning` | `#8a3c0c` / `#fffbeb` / `#fde68a` | Warning triangle icon + label |
+| `Unassigned`, `Needs review`, `Unsaved preview`, `Pending publication` *(after screening)*, `Applicant windows frozen` | `warning` | `#8a3c0c` / `#fffbeb` / `#fde68a` | Warning triangle icon + label |
 | `Conflict`, `Rejected`, `Fail`, `Absent` | `danger` | `#991b1b` / `#fef2f2` / `#fecaca` | X-circle icon + label (+ left row accent in Schedule table) |
-| `Submitted`, `Scheduled`, `Intake closed`, `Pending`, `Assessment not open` | `neutral` | `#334155` / `#f1f5f9` / `#cbd5e1` | Clock icon or neutral dot + label |
+| `Submitted`, `Scheduled`, `Intake closed`, `Pending`, `Pending publication` *(unscreened)*, `Awaiting interviews`, `Assessment not open` | `neutral` | `#334155` / `#f1f5f9` / `#cbd5e1` | Clock icon or neutral dot + label |
 | `Schedule locked`, `Read-only` | `locked` | `#334155` / `#f1f5f9` / `#cbd5e1` | Lock icon + label |
 
 ## Typography
