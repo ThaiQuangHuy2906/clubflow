@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Callout } from '../../components/Callout.jsx';
+import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { Field } from './Field.jsx';
 import { choiceFields as names, describeIssue, slotLabel } from './scheduleText.js';
 
@@ -85,31 +87,60 @@ export function AssignmentEditor({ row, view, config, window: draftWindow, value
     check(values);
   }
 
-  const select = (name, label, options, placeholder) =>
+  const select = (name, label, options, placeholder) => (
     <Field id={idOf(name)} label={label} error={errors[name]}>
       <select value={values[name]} disabled={busy} onChange={e => change(name, e.target.value)}>
         <option value="">{placeholder}</option>
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
-    </Field>;
+    </Field>
+  );
 
-  return <form ref={form} className="assignment-editor" noValidate onSubmit={submit} aria-labelledby="editor-title">
-    <h3 id="editor-title" ref={heading} tabIndex="-1">
-      Interview slot for {row.applicationId} · {row.applicantName} · {row.positionName}
-    </h3>
-    {row.issues.length > 0 && <ul className="issue-list">{row.issues.map(issue =>
-      <li key={issue.code + issue.resourceId + issue.applicationIds.join()}>{describeIssue(issue, row, view, catalog)}</li>)}</ul>}
-    <div className="editor-fields">
-      {select('slotId', 'Time slot', slots, 'Choose a time slot')}
-      {select('interviewerId', 'Interviewer', interviewers, 'Choose an interviewer')}
-      {select('roomId', 'Room', rooms, 'Choose a room')}
-    </div>
-    <div className="actions">
-      <button type="submit" className="button primary" disabled={busy}>{checking ? 'Checking…' : 'Check and apply'}</button>
-      {row.slotId && <button type="button" className="button" disabled={busy}
-        onClick={() => check({ slotId: null, interviewerId: null, roomId: null })}>Clear assignment</button>}
-      <button type="button" className="button" disabled={busy} onClick={onCancel}>Cancel</button>
-    </div>
-    {failure && <p role="alert">{failure}</p>}
-  </form>;
+  const issueTone = row.status === 'Conflict' ? 'danger' : 'warning';
+
+  return (
+    <form ref={form} className="assignment-editor" noValidate onSubmit={submit} aria-labelledby="editor-title">
+      <div className="assignment-editor-head">
+        <h3 id="editor-title" ref={heading} tabIndex="-1">
+          Interview slot for <span className="mono">{row.applicationId}</span> · {row.applicantName} · {row.positionName}
+        </h3>
+        <StatusBadge tone={row.status === 'Conflict' ? 'danger' : row.status === 'Unassigned' ? 'warning' : 'info'}>
+          {row.status}
+        </StatusBadge>
+      </div>
+      {row.issues.length > 0 && (
+        <Callout tone={issueTone} title="Current issues on this row">
+          <ul className="issue-list">
+            {row.issues.map(issue => (
+              <li key={issue.code + issue.resourceId + issue.applicationIds.join()}>
+                {describeIssue(issue, row, view, catalog)}
+              </li>
+            ))}
+          </ul>
+        </Callout>
+      )}
+      <div className="editor-fields">
+        {select('slotId', 'Time slot', slots, 'Choose a time slot')}
+        {select('interviewerId', 'Interviewer', interviewers, 'Choose an interviewer')}
+        {select('roomId', 'Room', rooms, 'Choose a room')}
+      </div>
+      <div className="actions">
+        <button type="submit" className="button primary button--sm" disabled={busy}>
+          {checking ? 'Checking…' : 'Check and apply'}
+        </button>
+        {row.slotId && (
+          <button
+            type="button"
+            className="button button--sm button--danger"
+            disabled={busy}
+            onClick={() => check({ slotId: null, interviewerId: null, roomId: null })}
+          >
+            Clear assignment
+          </button>
+        )}
+        <button type="button" className="button button--sm" disabled={busy} onClick={onCancel}>Cancel</button>
+      </div>
+      {failure && <Callout tone="danger" role="alert"><p>{failure}</p></Callout>}
+    </form>
+  );
 }

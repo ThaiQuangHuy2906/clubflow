@@ -1,19 +1,84 @@
-.campaign-editor .editor-header { margin-bottom: 1.25rem; }
-.campaign-editor .editor-summary,
+/* Campaign Editor & Shared Form Architecture */
+.campaign-editor {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.campaign-editor .editor-header {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.campaign-editor .editor-header > * + * {
+  margin-top: 0;
+}
+
+.campaign-editor .editor-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.campaign-editor .editor-header-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.campaign-editor .editor-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.campaign-editor .editor-summary-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.campaign-editor .editor-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
 .campaign-editor .editor-preview-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-block: 1rem;
+  gap: var(--space-3);
+  padding: 1rem 1.25rem;
+  border-left: 3.5px solid var(--brand-600);
 }
-.campaign-editor .editor-summary {
-  border-inline-start: .25rem solid var(--primary);
-  padding-inline-start: 1rem;
+
+.campaign-editor .editor-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  font-size: var(--text-sm);
 }
-.campaign-editor fieldset { min-inline-size: 0; margin: 0; }
-.campaign-editor .editor-inputs { border: 0; padding: 0; }
+
+.campaign-editor fieldset {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.campaign-editor .editor-inputs {
+  border: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+
 .campaign-editor .editor-sr-only {
   position: absolute;
   inline-size: 1px;
@@ -21,38 +86,134 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-.campaign-editor .editor-section + .editor-section,
-.campaign-editor .editor-actions { margin-block-start: 1rem; }
+
+.campaign-editor .editor-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.campaign-editor .editor-section > * + * {
+  margin-top: 0;
+}
+
+.campaign-editor .editor-subsection {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.campaign-editor .editor-window-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: 0.25rem;
+}
+
 .campaign-editor .editor-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: .85rem;
+  gap: var(--space-4);
 }
-.campaign-editor .editor-field { display: grid; align-content: start; min-width: 0; gap: .3rem; }
-.campaign-editor label, .campaign-editor legend { font-weight: 650; }
-.campaign-editor input, .campaign-editor textarea {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--control-border);
-  border-radius: var(--radius-sm);
-  padding: .55rem .7rem;
-  width: 100%;
+
+.campaign-editor .editor-field {
+  display: grid;
+  align-content: start;
   min-width: 0;
-  min-height: var(--target-min);
+  gap: 0.35rem;
 }
-.campaign-editor textarea { min-height: 5rem; resize: vertical; }
-.campaign-editor textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.campaign-editor [aria-invalid="true"] { border-color: var(--danger); }
-.campaign-editor .editor-department, .campaign-editor .editor-position {
+
+.campaign-editor .editor-field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.campaign-editor .editor-add-wrap {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+/* Clean semantic fieldsets — legend styled inside the card, never slicing across border */
+.campaign-editor .editor-department {
+  border: 1px solid var(--border);
+  border-top: 2.5px solid var(--brand-600);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: clamp(0.95rem, 2.2vw, 1.35rem);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.campaign-editor .editor-department > legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 0.6rem;
+  margin-bottom: 0.2rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+}
+
+.campaign-editor .editor-position {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  margin-block: 1rem;
-  padding: clamp(.65rem, 2vw, 1.15rem);
+  background: var(--surface-subtle);
+  padding: clamp(0.85rem, 2vw, 1.15rem);
+  display: grid;
+  gap: 0.85rem;
 }
-.campaign-editor .editor-department { border-block-start: 3px solid var(--primary); }
-.campaign-editor .editor-position { background: var(--bg); }
-.campaign-editor :is(.editor-position, .editor-department) > :not(legend) + * { margin-top: .85rem; }
-.campaign-editor legend { padding-inline: .35rem; }
-.campaign-editor .remove-row { color: var(--danger); }
-.campaign-editor .editor-inputs:disabled :is(input, textarea) { background: var(--bg); }
+
+.campaign-editor .editor-position > legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 0.45rem;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+.campaign-editor .editor-row-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.campaign-editor .editor-dept-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.campaign-editor .editor-actions {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.campaign-editor .editor-actions > * + * {
+  margin-top: 0;
+}
+
+.campaign-editor .editor-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 40rem) {
+  .campaign-editor .editor-pair--position {
+    grid-template-columns: minmax(0, 3fr) minmax(7.5rem, 1fr);
+  }
+}

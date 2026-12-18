@@ -960,3 +960,48 @@ Kept: The 25 scores and the team total as the members decided; `W2.1` as a condi
 Changed: Checked `closingIssuesReferences` (empty) and merged PR #54 at the exact head `398859f` as `036c521`; `main` CI [run #110](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/49278580540) passed. Pointed out that the scores did not yet meet `PA6_Todo.md` Gate 1 item 3 (all three members, no assistant). After Huy reported the team's review, asked for the date, the participants and the branch, wrote the [`Tool: none` entry](#pa6-team-scores-tool-none-entry), and changed the `W2.1` cell to say that the submission SHA's run is named in the PDF because a commit cannot cite its own CI run.
 
 Rejected: Treating Huy's approval alone as the team's approval; writing the `Tool: none` entry before Huy confirmed that all three members took part with no assistant; citing the run of a SHA in the commit that creates it.
+
+
+<a id="pa6-huy-ui-redesign-entry"></a>
+
+### 2026-12-18 — Huy, comprehensive UI/UX redesign, presentation assets and repository organization (local branch `feat/ui-ux-redesign`, pending review)
+
+Tool: Antigravity, Git, Node 22.23.5, Vite 8.3.8, PostgreSQL 17.12 (portable), Python Playwright (Chrome), Pillow, `tools/contract-check.mjs`, `checks/pa4-foundation.mjs` and `checks/pa4-rules.mjs`.
+
+Asked for: Audit the running ClubFlow application across all four roles and 11 screens, redesign the React UI/UX with a coherent design system, rebuild `client/dist/`, prepare Before/After and presentation-ready screenshots, add a root `README.md`, and organize the repository safely without altering F1–F11, R1–R8, S1–S5, API contracts, database schema, historical evidence or immutable `git tag final`. [Actual request](brief.md#pa6-huy-ui-redesign-2026-12-18) · [Personal log](docs/ai-logs/huy.md#pa6-huy-ui-redesign-log)
+
+Kept: All backend code (`server/`), API contracts (`docs/api/`), mock (`mock/`), verification scripts (`checks/`), historical screenshots (`screenshots/`), PA2 static prototypes, PA2–PA6 root milestone records, `SELF_ASSESSMENT_REPORT.md` scores, other members' AI logs, `main`, `origin/main`, `feat/pa6-huy` (`a5204f5`) and immutable `git tag final` (`576fe5a6`). Zero new runtime dependencies and zero external network requests.
+
+Changed: Added self-hosted OFL 1.1 fonts (`Be Vietnam Pro`, `JetBrains Mono`), five modular design-system stylesheets (`client/src/styles/`), reusable UI components (`client/src/components/{Icons,StatusBadge,Callout}.jsx`), and redesigned shell, auth and all 11 screens across Visitor, Applicant, Executive and Interviewer workflows; fixed eight Round 1 visual/telemetry defects caught by direct screenshot inspection and Playwright audits; rebuilt `client/dist/`; created root [`README.md`](README.md), [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md), an additive section in `FRONTEND.md`, and 23 presentation assets in `docs/presentation-assets/`. Verified 99/99 responsive checks across 9 widths, 12/12 a11y/contrast audits (min `5.52:1`), keyboard navigation, 200% text resize, reduced motion, full 17-step E2E + 5/5 negative/permission checks, 14/14 client+mock tests, 72/72 server HTTP tests, 119/119 contract examples, 13/13 R1–R8/S1–S5 rules, Prettier, ESLint and 158/158 case-sensitive client imports on local Express + PostgreSQL 17.12.
+
+Rejected: Relocating or renaming PA2–PA6 root milestone files or PA2 prototypes (referenced across 7–26 tracked files and frozen in `PA6_Todo.md`); adding CDN fonts or new client packages; adding fake dashboard metrics or out-of-scope features; weakening or editing tests; pushing, opening a PR, merging to `main`, or recording human approval before Huy's review. Local Docker `checks/pa4-marking.sh` and GitHub Actions CI remain unexecuted on this unpushed branch; cross-owner review with Học and Phúc is noted before any merge into `main`.
+
+
+<a id="pa6-huy-ui-independent-review-entry"></a>
+
+### 2026-12-18 — Huy, independent UI/UX, code, repository and quality-gate review on `feat/ui-ux-redesign` (local branch, pending review)
+
+Tool: Antigravity (Gemini), Git, Node 22.23.5 (npm 10.9.9), Vite 8.3.8, PostgreSQL 17.12 (portable), Python Playwright (Chrome `--lang=en-GB`), Pillow, `tools/contract-check.mjs`, `checks/pa4-foundation.mjs` and `checks/pa4-rules.mjs`.
+
+Asked for: Conduct an independent design, frontend code, repository organization, Git integrity, and verification review of `feat/ui-ux-redesign` (`dee9ba3`) against baseline `a5204f55`, resolve the two legacy Playwright verification gaps via baseline-vs-HEAD isolation, fix verified in-scope defects, rebuild `client/dist/` and presentation assets, safely fast-forward local `main` if divergence-free, and present directly viewable screenshots without pushing, merging, or starting Final Project Slides. [Actual request](brief.md#pa6-huy-ui-independent-review-2026-12-18) · [Personal log](docs/ai-logs/huy.md#pa6-huy-ui-independent-review-log)
+
+Kept: All backend (`server/`), API contract (`docs/api/`), mock (`mock/`), check scripts (`checks/`), historical PA2–PA5 evidence, `PA6_Todo.md`, `SELF_ASSESSMENT_REPORT.md`, teammates' AI registers, `origin/main` (`a5204f55`), and immutable `git tag final` (`576fe5a6`). Zero new runtime dependencies, zero weakened tests, zero external runtime requests, and zero pushes or merges.
+
+Changed: Verified both legacy Playwright failures (`verify_role_navigation.py:59` and `verify_campaign_editor.py:107`) reproduce identically on isolated baseline `a5204f55` (obsolete pre-PR #7/#4 placeholder expectations) and passed all 4 unmasked `verify_role_navigation.py` checks plus `verify_interview_setup.py` and `verify_schedule_generation.py`. Safely fast-forwarded local `main` (`0db4695f -> a5204f55`, `0` ahead / `46` behind). Fixed 10 verified review findings in `016c5f2` (restoring S5 file-input behavior by removing `accept=".pdf,application/pdf"`, fixing invalid `<legend>` nesting in `ApplyPage.jsx`, adding dropzone error-clear/drag-over/disabled states, syncing Executive sidebar on cross-tab `409 LOCKED` and stopping redundant `/api/campaign/draft` refetches on filter edits, fixing 15 px schedule conflict table clipping at `1280/1440px` + mobile scroll hint, unifying `<StatusBadge>` across `MyApplications` & `ReviewPage` and fixing misleading warning tones, adding `Escape` close on `ReviewDetail`, aligning single-select `ResultsPage` Save buttons, fixing campaign/interview form spacing, and removing unused CSS/exports). Rebuilt byte-reproducible `client/dist/` (`e50e8a4`), synced `docs/DESIGN_SYSTEM.md` (`5.36:1` measured min contrast) and refreshed presentation assets in `--lang=en-GB` (`63fd4f5`). Verified fresh `179` locked packages, `14/14` client+mock, `72/72` server tests, `119/119` contract examples (`27/27` ops), `13/13` R1–R8/S1–S5 rules, Prettier/ESLint, `60/60` responsive checks, and `18/18` rendered a11y/contrast audits (`0` errors, `0` external requests).
+
+Rejected: Editing historical Playwright tests to force a pass; installing Docker Desktop locally when GitHub Actions runs full Linux Docker marking (`pa4-marking.sh`); keeping a 3-column review filter grid after visual inspection exposed truncated select text; pushing, opening a PR, merging to `main`, touching `final`, or starting Final Project Slides before explicit approval.
+
+
+<a id="pa6-huy-ui-prepush-draft-pr-entry"></a>
+
+### 2026-12-18 — Huy, pre-push privacy/security gate and Draft PR authorization (`feat/ui-ux-redesign`)
+
+Tool: Antigravity (Gemini), Git, Python 3, GitHub CLI (`gh`).
+
+Asked for: Run a full pre-push privacy/security audit across all 11 commits (`a5204f55..df46e6f`) and binary metadata, confirm final branch/build/asset integrity, record Huy's explicit push and Draft PR authorization, push `feat/ui-ux-redesign` to `origin` without force-pushing or touching `main`/`final`, open a Draft PR into `main` listing Học's and Phúc's modified frontend files with empty `closingIssuesReferences`, monitor GitHub Actions CI (`verify` + `marking`) on the pushed PR head, and stop for human/cross-owner review without merging or building Final Project Slides. [Actual request](brief.md#pa6-huy-ui-prepush-draft-pr-2026-12-18) · [Personal log](docs/ai-logs/huy.md#pa6-huy-ui-prepush-draft-pr-log)
+
+Kept: Zero changes to application source code, `client/dist/`, `docs/presentation-assets/`, backend, API contract, tests, historical evidence, `main` (`a5204f55`), `origin/main` (`a5204f55`), and immutable `git tag final` (`576fe5a6`). Preserved all PA2–PA6 prefixes byte-for-byte across `brief.md`, `AI-LOG.md`, `docs/ai-prompts/huy.md`, and `docs/ai-logs/huy.md`.
+
+Changed: Completed the pre-push commit-history and binary metadata audit (`11` commits, `133` unique blobs, `23` PNGs, `12` WOFF2 fonts: `0` secrets, `0` Windows usernames/scratch paths, `0` real personal data, `0` PNG metadata leaks; verified the single verbatim local workspace path in `df46e6f` (`brief.md:7964`, `docs/ai-prompts/huy.md:6746`) complies with `AGENTS.md` verbatim logging and already exists 34 times on `origin/main`). Recorded Huy's explicit authorization across the four AI workflow registers before pushing `feat/ui-ux-redesign` and opening the Draft PR into `main` so GitHub Actions `verify` + Linux Docker `marking` run on the exact pushed PR head.
+
+Rejected: Redundant local reruns of unchanged suites; rewriting Git history or altering verbatim prompt records; further UI/code edits; auto-closing issues; marking the PR Ready for Review or merging into `main`; claiming `W2.1` complete for the demo build from Draft PR CI; fabricating teammate approvals; or starting Final Project Slides.
