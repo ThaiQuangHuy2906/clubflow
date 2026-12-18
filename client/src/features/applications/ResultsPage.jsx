@@ -126,7 +126,7 @@ function ResultCase({ application, changes, published, busy, saving, failure, sa
         <form ref={form} className="result-edit-form" onSubmit={event => { event.preventDefault(); onSave(); }}>
           <fieldset className="result-edit-fields" disabled={busy}>
             <legend>Edit outcome for {id}</legend>
-            <div className="result-edit-row">
+            <div className={'result-edit-row' + (assessment ? ' result-edit-row--single' : '')}>
               <ResultField
                 id={id}
                 name="decision"
@@ -290,7 +290,7 @@ function ResultsWorkspace({ source }) {
           {publishedAt ? (
             <StatusBadge tone="success">Published · Locked</StatusBadge>
           ) : (
-            <StatusBadge tone={allCasesReady ? 'info' : 'warning'}>
+            <StatusBadge tone={!items.length ? 'neutral' : allCasesReady ? 'info' : 'warning'}>
               {items.length ? `${readyCount} of ${items.length} ready` : 'Awaiting interviews'}
             </StatusBadge>
           )}

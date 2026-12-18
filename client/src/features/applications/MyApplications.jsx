@@ -25,6 +25,12 @@ function InterviewSlot({ interview }) {
   );
 }
 
+function screeningTone(status) {
+  if (status === 'Shortlisted') return 'success';
+  if (status === 'Rejected') return 'danger';
+  return 'neutral';
+}
+
 function ApplicationProgress({ application, showPending = false }) {
   const { status, applicantReason, interview, result } = application;
   const rejected = status === 'Rejected';
@@ -34,7 +40,9 @@ function ApplicationProgress({ application, showPending = false }) {
       <div className="progress-cell">
         <dt>Screening status</dt>
         <dd>
-          <span className="status" data-screening={status}>{rejected ? 'Rejected at CV screening' : status}</span>
+          <StatusBadge tone={screeningTone(status)} data-screening={status}>
+            {rejected ? 'Rejected at CV screening' : status}
+          </StatusBadge>
           {rejected && applicantReason && <p className="application-reason">{applicantReason}</p>}
         </dd>
       </div>
@@ -127,11 +135,14 @@ export function MyApplicationsPage() {
                 <li key={application.id} className="application-card">
                   <div className="application-card-head">
                     <h2>
-                      <Link to={'/me/applications/' + encodeURIComponent(application.id)}>
-                        <span>{application.positionName} · {application.id}</span>
+                      <Link className="application-card-link" to={'/me/applications/' + encodeURIComponent(application.id)}>
+                        <span>{application.positionName} · <span className="mono">{application.id}</span></span>
+                        <span className="application-open-cue" aria-hidden="true">
+                          <span>View details</span>
+                          <IconArrowRight size={14} />
+                        </span>
                       </Link>
                     </h2>
-                    <span className="mono application-id-chip" aria-hidden="true">{application.id}</span>
                   </div>
                   <ApplicationProgress application={application} />
                 </li>
@@ -158,7 +169,7 @@ export function MyApplicationPage() {
         <section className="panel my-applications">
           <header className="panel-header">
             <div className="panel-header-copy">
-              <p className="overline">Application {application.id}</p>
+              <p className="overline">Applicant Portal</p>
               <h1>{title}</h1>
               <p className="muted">Application <span className="mono">{application.id}</span></p>
             </div>

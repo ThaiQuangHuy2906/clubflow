@@ -92,6 +92,7 @@ function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup, reloadC
     if (error.code === 'LOCKED') {
       reloadSchedule();
       reloadSetup();
+      reloadCampaign?.();
     }
   }
 
@@ -109,6 +110,7 @@ function ScheduleWorkspace({ saved, config, reloadSchedule, reloadSetup, reloadC
     setNotice('');
     reloadSchedule();
     reloadSetup();
+    reloadCampaign?.();
   }
 
   async function generate({ start, end, durationMinutes }) {

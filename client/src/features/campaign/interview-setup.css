@@ -70,6 +70,11 @@
   align-items: end;
 }
 
+.interview-setup .setup-interval .editor-pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.65rem;
+}
+
 .interview-setup .setup-interval-row > .button {
   justify-self: start;
 }

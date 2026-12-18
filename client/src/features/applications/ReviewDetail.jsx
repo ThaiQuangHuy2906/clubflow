@@ -64,7 +64,7 @@ function statusTone(status) {
   return 'neutral';
 }
 
-function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) {
+function ScreeningForm({ application, path, locked, onWritingChange, onSaved, onLocked }) {
   const [saved, setSaved] = useState(application);
   const [draft, setDraft] = useState(() => reviewDraft(application));
   const [pending, setPending] = useState('');
@@ -178,7 +178,10 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) 
       if (signal.aborted) return;
       if (!saving && error.code === 'STALE_REVISION') await refreshScreening(saved);
       else {
-        if (error.code === 'LOCKED') setServerLocked(true);
+        if (error.code === 'LOCKED') {
+          setServerLocked(true);
+          onLocked?.();
+        }
         setFailure({ message: error.message, fields: error.fields });
       }
     } finally {
@@ -204,7 +207,7 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) 
             {publication?.status ? (
               <StatusBadge tone={statusTone(publication.status)}>{publication.status}</StatusBadge>
             ) : (
-              <StatusBadge tone="warning">Pending publication</StatusBadge>
+              <StatusBadge tone={saved.status === 'Submitted' ? 'neutral' : 'warning'}>Pending publication</StatusBadge>
             )}
           </dd>
         </div>
@@ -313,11 +316,20 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) 
   );
 }
 
-export function ReviewDetail({ id, locked, writing, onWritingChange, onSaved, onClose }) {
+export function ReviewDetail({ id, locked, writing, onWritingChange, onSaved, onLocked, onClose }) {
   const path = '/api/applications/' + encodeURIComponent(id);
   const detail = useReviewResource(path);
   const heading = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => heading.current?.focus(), []);
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key === 'Escape' && !writing) closeRef.current();
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [writing]);
 
   return (
     <aside className="panel review-detail" id="selected-application" aria-labelledby="review-detail-title">
@@ -348,6 +360,7 @@ export function ReviewDetail({ id, locked, writing, onWritingChange, onSaved, on
             locked={locked}
             onWritingChange={onWritingChange}
             onSaved={onSaved}
+            onLocked={onLocked}
           />
         </>
       )}

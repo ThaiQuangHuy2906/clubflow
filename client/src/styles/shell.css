@@ -308,13 +308,6 @@ main,
   box-shadow: var(--shadow-sm);
 }
 
-.signin-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: var(--space-4);
-}
-
 .signin-head {
   display: grid;
   gap: 0.35rem;
@@ -378,6 +371,14 @@ main,
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.demo-chevron {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.demo[open] .demo-chevron {
+  transform: rotate(180deg);
 }
 
 .demo-clock {

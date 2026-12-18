@@ -81,7 +81,10 @@ function SetupEditor({ initial, draftClose, refreshCampaign }) {
     } catch (error) {
       if (controller.signal.aborted) return;
       if (error.status === 403) setDenied(true);
-      if (error.code === 'LOCKED') setSnapshot(current => ({ ...current, locked: true }));
+      if (error.code === 'LOCKED') {
+        setSnapshot(current => ({ ...current, locked: true }));
+        refreshCampaign();
+      }
       if (error.code === 'AVAILABILITY_LOCKED') setAvailabilityConflict(true);
       const mapped = setupFieldErrors(error.fields ?? {}, form);
       setErrors(mapped);

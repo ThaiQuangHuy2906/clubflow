@@ -48,7 +48,7 @@ function CampaignPositions({ departments, canApply }) {
                   <div className="position-main">
                     <div className="position-title-row">
                       <h4>{position.name || 'Unnamed position'}</h4>
-                      <span className="position-quota-pill">
+                      <span className="position-quota-pill" aria-hidden="true">
                         <IconUsers size={13} />
                         <span>Quota {position.quota || 'Not set'}</span>
                       </span>

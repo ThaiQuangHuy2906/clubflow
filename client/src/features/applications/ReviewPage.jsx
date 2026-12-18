@@ -2,10 +2,17 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
 import { apiRequest } from '../../api.js';
 import { IconArrowRight, IconDownload } from '../../components/Icons.jsx';
+import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { CampaignTime, EmptyState, ErrorState, LoadingState, PageTitle } from '../../ui.jsx';
 import { ReviewDetail } from './ReviewDetail.jsx';
 import { readReviewQuery, reviewPaths, searchText, sortOptions, statuses, trimReviewText, useReviewResource } from './review-data.js';
 import './review.css';
+
+const statusTones = {
+  Shortlisted: 'success',
+  Rejected: 'danger',
+  Submitted: 'neutral'
+};
 
 const statisticLabels = [
   ['applications', 'Applications', ''],
@@ -150,7 +157,9 @@ function ReviewRows({ data, selection, writing, open, updateQuery }) {
                   </p>
                 </div>
                 <div className="review-row-actions">
-                  <span className="status" data-screening={application.status}>{application.status}</span>
+                  <StatusBadge tone={statusTones[application.status] ?? 'neutral'} data-screening={application.status}>
+                    {application.status}
+                  </StatusBadge>
                   <button
                     type="button"
                     className={'button button--sm' + (selected ? ' primary' : '')}
@@ -300,6 +309,7 @@ export function ReviewPage() {
             writing={writing}
             onWritingChange={setWriting}
             onSaved={refreshAfterScreening}
+            onLocked={campaignDraft.reload}
             onClose={closeDetail}
           />
         )}

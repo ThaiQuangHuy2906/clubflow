@@ -211,3 +211,9 @@
   justify-content: space-between;
   gap: var(--space-3);
 }
+
+@media (min-width: 40rem) {
+  .campaign-editor .editor-pair--position {
+    grid-template-columns: minmax(0, 3fr) minmax(7.5rem, 1fr);
+  }
+}

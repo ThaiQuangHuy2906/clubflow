@@ -75,6 +75,7 @@ function ApplicationForm({ position, profile, windows }) {
   const [words, setWords] = useState(0);
   const [selectedCount, setSelectedCount] = useState(0);
   const [cvFile, setCvFile] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [pending, setPending] = useState(false);
   const [failure, setFailure] = useState(null);
   const formRef = useRef(null);
@@ -89,10 +90,21 @@ function ApplicationForm({ position, profile, windows }) {
     target?.focus();
   }, [failure, pending]);
 
+  function clearFieldError(name) {
+    setFailure(current => {
+      if (!current?.fields?.[name]) return current;
+      const nextFields = { ...current.fields };
+      delete nextFields[name];
+      if (!Object.keys(nextFields).length && current.message === 'Check the highlighted fields.') return null;
+      return { ...current, fields: nextFields };
+    });
+  }
+
   function updateSelectedWindows() {
     if (!formRef.current) return;
     const count = formRef.current.querySelectorAll('input[name="availabilityWindowIds"]:checked').length;
     setSelectedCount(count);
+    if (count >= MIN_WINDOWS) clearFieldError('availabilityWindowIds');
   }
 
   async function submit(event) {
@@ -190,6 +202,7 @@ function ApplicationForm({ position, profile, windows }) {
                 autoCapitalize="none"
                 defaultValue={profile.email}
                 required
+                onChange={() => clearFieldError('email')}
               />
               <FieldError name="email" errors={errors} />
             </div>
@@ -202,6 +215,7 @@ function ApplicationForm({ position, profile, windows }) {
                 autoComplete="tel"
                 defaultValue={profile.phone}
                 required
+                onChange={() => clearFieldError('phone')}
               />
               <FieldError name="phone" errors={errors} />
             </div>
@@ -214,11 +228,9 @@ function ApplicationForm({ position, profile, windows }) {
           data-invalid={errors.availabilityWindowIds ? '' : undefined}
           {...describedField('availabilityWindowIds', errors, 'apply-windows-hint')}
         >
-          <div className="apply-section-head apply-section-head--row">
-            <div>
-              <legend>2. Interview availability</legend>
-              <p className="field-help" id="apply-windows-hint">Choose at least three windows. All times are UTC+7.</p>
-            </div>
+          <legend>2. Interview availability</legend>
+          <div className="apply-windows-subhead">
+            <p className="field-help" id="apply-windows-hint">Choose at least three windows. All times are UTC+7.</p>
             <StatusBadge tone={selectedCount >= MIN_WINDOWS ? 'success' : 'neutral'} icon={IconCalendar}>
               {selectedCount} / {MIN_WINDOWS} min selected
             </StatusBadge>
@@ -256,7 +268,10 @@ function ApplicationForm({ position, profile, windows }) {
               rows={5}
               placeholder="Describe your relevant experience, interests, and what you hope to contribute to the club..."
               required
-              onChange={event => setWords(wordCount(trimText(event.target.value)))}
+              onChange={event => {
+                setWords(wordCount(trimText(event.target.value)));
+                clearFieldError('motivation');
+              }}
             />
             <p className="field-help tabular" id="apply-word-count">{words} / {MAX_WORDS} words</p>
             <FieldError name="motivation" errors={errors} />
@@ -264,15 +279,26 @@ function ApplicationForm({ position, profile, windows }) {
 
           <div className="apply-field">
             <label htmlFor={fieldId('cv')}>CV</label>
-            <div className={'apply-file-drop' + (errors.cv ? ' has-error' : cvFile ? ' has-file' : '')}>
+            <div
+              className={'apply-file-drop' + (isDragging ? ' is-dragging' : '') + (errors.cv ? ' has-error' : cvFile ? ' has-file' : '')}
+              onDragEnter={() => { if (!pending) setIsDragging(true); }}
+              onDragOver={() => { if (!pending) setIsDragging(true); }}
+              onDragLeave={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setIsDragging(false);
+              }}
+              onDrop={() => setIsDragging(false)}
+            >
               <input
                 {...fieldProps('cv', errors, 'apply-cv-hint')}
                 className="apply-file-native"
                 name="cv"
                 type="file"
-                accept=".pdf,application/pdf"
                 required
-                onChange={event => setCvFile(event.target.files?.[0] ?? null)}
+                onChange={event => {
+                  setCvFile(event.target.files?.[0] ?? null);
+                  setIsDragging(false);
+                  clearFieldError('cv');
+                }}
               />
               <div className="apply-file-visual" aria-hidden="true">
                 <span className="apply-file-icon">
@@ -287,7 +313,7 @@ function ApplicationForm({ position, profile, windows }) {
                   ) : (
                     <>
                       <strong className="apply-file-name">Choose a PDF CV</strong>
-                      <span className="field-help">Click to browse from your computer</span>
+                      <span className="field-help">Click or drop a PDF file here</span>
                     </>
                   )}
                 </div>
@@ -357,7 +383,7 @@ export function ApplyPage() {
         <section className="panel apply-page">
           <header className="apply-header">
             <div className="apply-header-copy">
-              {department && <p className="overline">{department.name} · {campaign.name}</p>}
+              {department && <p className="overline">{department.name}</p>}
               <h1>{title}</h1>
               {position && <p className="muted">{campaign.name}</p>}
             </div>

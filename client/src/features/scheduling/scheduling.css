@@ -80,6 +80,10 @@
 }
 
 /* Schedule Data Table */
+.scheduling .table-scroll-hint {
+  margin-bottom: -0.5rem;
+}
+
 .scheduling .table-scroll {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -89,13 +93,13 @@
 
 .scheduling .schedule-table {
   width: 100%;
-  min-width: 46rem;
+  min-width: 40rem;
   border-collapse: collapse;
 }
 
 .scheduling .schedule-table thead th {
   background: var(--surface-subtle);
-  padding: 0.7rem 0.85rem;
+  padding: 0.65rem 0.65rem;
   text-align: left;
   font-size: var(--text-xs);
   font-weight: 700;
@@ -107,12 +111,12 @@
 }
 
 .scheduling .schedule-table tbody :is(th, td) {
-  padding: 0.85rem;
+  padding: 0.75rem 0.65rem;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--border);
   font-size: var(--text-sm);
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
 }
 
 .scheduling .schedule-table tbody tr:last-child > * {
@@ -173,7 +177,7 @@
 }
 
 .scheduling .status-cell {
-  min-width: 14.5rem;
+  min-width: 12.5rem;
 }
 
 .scheduling .nowrap {
@@ -456,6 +460,12 @@
 
   .scheduling .interview-facts--detail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .scheduling .table-scroll-hint {
+    display: none;
   }
 }
 

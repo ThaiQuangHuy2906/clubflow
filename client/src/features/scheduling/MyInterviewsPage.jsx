@@ -50,7 +50,7 @@ export function MyInterviewsPage() {
                     <div className="interview-card-top">
                       <div>
                         <h2>{interview.applicantName} · {interview.positionName}</h2>
-                        <p className="field-help">Application <span className="mono">{interview.applicationId}</span></p>
+                        <p className="field-help">Interview <span className="mono">{interview.id}</span></p>
                       </div>
                       <StatusBadge tone={state.tone}>{state.label}</StatusBadge>
                     </div>

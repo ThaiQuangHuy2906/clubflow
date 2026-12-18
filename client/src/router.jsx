@@ -97,7 +97,7 @@ function DemoControls({ resource, refresh, draftPage }) {
           <span className="demo-clock">
             <IconClock size={13} /> <CampaignTime value={data.serverTime} />
           </span>
-          <IconChevronDown size={15} />
+          <IconChevronDown size={15} className="icon demo-chevron" />
         </span>
       </summary>
       <div className="demo-body">
@@ -135,7 +135,7 @@ function Shell() {
   const workspace = user && pages.find(p => p.role === user.role && matchPath(p.path, pathname));
   const executive = workspace && user.role === 'Executive';
   const focusedWorkspace = workspace && !executive;
-  const campaignDraft = useResource(executive ? '/api/campaign/draft' : null);
+  const campaignDraft = useResource(executive ? '/api/campaign/draft' : null, { scope: 'pathname' });
   const [generation, setGeneration] = useState(0);
   const signInPage = matchPath('/sign-in', pathname);
   const main = useRef(null);

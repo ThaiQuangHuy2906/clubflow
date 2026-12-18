@@ -45,8 +45,10 @@ export function ScheduleTable({ view, catalog, editable, actionsDisabled, editin
     );
   }
   return (
-    <div className="table-scroll" role="region" aria-labelledby={labelledBy} tabIndex="0">
-      <table className="schedule-table">
+    <>
+      <p className="table-scroll-hint field-help">Scroll table horizontally to view time, interviewer, room, and status.</p>
+      <div className="table-scroll" role="region" aria-labelledby={labelledBy} tabIndex="0">
+        <table className="schedule-table">
         <thead>
           <tr>
             <th scope="col">Application</th>
@@ -105,7 +107,8 @@ export function ScheduleTable({ view, catalog, editable, actionsDisabled, editin
             );
           })}
         </tbody>
-      </table>
-    </div>
+        </table>
+      </div>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { apiRequest } from './api.js';
 import { roleHomes, useAuth } from './auth.jsx';
-import { IconAlertTriangle, IconInfo, IconShield } from './components/Icons.jsx';
+import { IconInfo, IconShield } from './components/Icons.jsx';
 
 export function LoadingState({ label = 'Loading…' }) {
   return (
@@ -35,8 +35,9 @@ export function PageTitle({ title }) {
   return null;
 }
 
-export function useResource(path) {
+export function useResource(path, { scope = 'entry' } = {}) {
   const entry = useLocation();
+  const key = scope === 'pathname' ? entry.pathname : entry;
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const reload = useCallback(() => setAttempt(n => n + 1), []);
@@ -44,12 +45,12 @@ export function useResource(path) {
     if (!path) return;
     const controller = new AbortController();
     apiRequest(path, { signal: controller.signal }).then(
-      data => { if (!controller.signal.aborted) setResult({ path, entry, attempt, data }); },
-      error => { if (!controller.signal.aborted) setResult({ path, entry, attempt, error }); }
+      data => { if (!controller.signal.aborted) setResult({ path, key, attempt, data }); },
+      error => { if (!controller.signal.aborted) setResult({ path, key, attempt, error }); }
     );
     return () => controller.abort();
-  }, [path, entry, attempt]);
-  const current = result?.path === path && result?.entry === entry ? result : null;
+  }, [path, key, attempt]);
+  const current = result?.path === path && result?.key === key ? result : null;
   if (current?.attempt === attempt) return { data: current.data, error: current.error, refreshing: false, reload };
   return { data: current?.data, refreshing: true, reload };
 }
@@ -115,14 +116,4 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', {
 
 export function CampaignTime({ value }) {
   return <time dateTime={value}>{timeFormat.format(new Date(value))} (UTC+7)</time>;
-}
-
-export function FieldErrorAlert({ id, message }) {
-  if (!message) return null;
-  return (
-    <p className="field-error" id={id}>
-      <IconAlertTriangle size={14} />
-      <span>{message}</span>
-    </p>
-  );
 }
