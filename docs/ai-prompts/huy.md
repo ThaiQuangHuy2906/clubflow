@@ -7137,3 +7137,241 @@ Không bắt đầu làm Slide.
 
 Bắt đầu thực hiện trực tiếp, không chỉ lập kế hoạch.
 ~~~~
+
+
+<a id="pa6-huy-ui-prepush-draft-pr-2026-12-18"></a>
+
+### 2026-12-18 — Pre-push privacy/security gate, branch push, Draft PR, and CI monitoring on `feat/ui-ux-redesign`
+
+~~~~text
+# CLUBFLOW — PRE-PUSH QUALITY GATE & DRAFT PR
+
+## 1. Objective
+
+Tôi cho phép thực hiện pre-push verification, push nhánh feat/ui-ux-redesign lên GitHub và mở Draft Pull Request vào main sau khi các điều kiện an toàn bên dưới được đáp ứng.
+
+Mục tiêu là đưa phiên bản ClubFlow đã nâng cấp UI/UX và hoàn thành independent review vào quy trình tích hợp chính thức, chạy GitHub Actions CI và chuẩn bị cho cross-owner review.
+
+Đây không phải một đợt redesign hoặc hardening mới.
+
+Không tự ý merge vào main.
+
+## 2. Current Project State
+
+Repository:
+
+https://github.com/ThaiQuangHuy2906/clubflow
+
+Expected state:
+
+- Branch: feat/ui-ux-redesign
+- Review HEAD: df46e6f1f32ebccb81f0fab9d4e9bcda4c776fab
+- Baseline: a5204f55df578639bad95d007873e90370914979
+- Immutable tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
+- 11 commits trên baseline.
+- Working tree sạch.
+- Independent review đã xử lý 10/10 findings.
+
+Xác minh lại trạng thái thực tế trước khi thao tác.
+
+Đọc AGENTS.md và các quy định PA#6 hiện hành.
+
+## 3. Scope Control
+
+Không thực hiện thêm redesign, refactoring hoặc repository restructuring nếu không phát hiện blocker thực sự.
+
+Không thay đổi:
+
+- Business logic.
+- Backend.
+- Database schema.
+- API contract.
+- Test assertions.
+- Product Owner Decisions.
+- Historical evidence.
+- Immutable tag final.
+- Historical submission artifacts.
+
+Không tạo thêm tài liệu không cần thiết.
+
+## 4. Pre-push Privacy & Security Review
+
+Repository ClubFlow là public.
+
+Trước khi push, kiểm tra toàn bộ diff và các commit mới từ baseline đến HEAD, bao gồm nội dung đã xuất hiện trong lịch sử commit chứ không chỉ working tree hiện tại.
+
+Đặc biệt rà soát:
+
+- brief.md.
+- AI-LOG.md.
+- docs/ai-prompts/.
+- docs/ai-logs/.
+- README.md.
+- docs/presentation-assets/.
+- Generated artifacts.
+- Các file mới hoặc đã thay đổi.
+
+Kiểm tra việc vô tình đưa vào repository:
+
+- Credentials.
+- API keys.
+- JWT secrets.
+- Environment secrets.
+- Private database configuration.
+- Real personal data.
+- Windows usernames.
+- Absolute local filesystem paths.
+- Private directory names.
+- AI Agent scratch paths.
+- Unnecessary machine-specific information.
+
+Phân biệt thông tin thực sự nhạy cảm với synthetic demo data và thông tin được yêu cầu bởi rubric.
+
+Đối với prompt logs có chứa đường dẫn local, xác minh quy định chính thức về verbatim prompt logging trước khi đề xuất cách xử lý.
+
+Không bịa, xóa hoặc sửa historical AI workflow evidence theo cách làm sai lệch lịch sử.
+
+Không tự ý rewrite Git history.
+
+Nếu phát hiện dữ liệu không phù hợp để công khai và việc xử lý yêu cầu rewrite local commits hoặc thay đổi evidence, báo cáo blocker cùng phương án xử lý an toàn trước khi push.
+
+Không push dữ liệu nhạy cảm rồi mới xử lý sau.
+
+## 5. Final Pre-push Verification
+
+Xác minh:
+
+- Working tree sạch.
+- HEAD và baseline đúng.
+- Commit ancestry đúng.
+- origin/main hiện tại.
+- Local main hiện tại.
+- Immutable tag final tại local và remote.
+- Không có unrelated changes.
+- Production artifacts đồng bộ source code.
+- Không có regression chưa xử lý đã biết.
+- Hai legacy Playwright failures đã được phân loại và có verification thay thế phù hợp.
+- Presentation assets phản ánh đúng production build cuối cùng.
+
+Tận dụng các verification results vừa hoàn thành nếu chúng vẫn còn hợp lệ.
+
+Không chạy lại toàn bộ local verification chỉ để lặp lại công việc đã có bằng chứng.
+
+Nếu source code hoặc production artifacts thay đổi, chạy lại các checks bị ảnh hưởng.
+
+## 6. Push & Draft Pull Request
+
+Khi các pre-push gates được đáp ứng:
+
+- Ghi nhận authorization này theo quy định AI workflow hiện hành.
+- Push nhánh feat/ui-ux-redesign lên origin.
+- Không force push.
+- Không push trực tiếp vào main.
+- Không thay đổi hoặc push lại tag final.
+- Tạo Draft PR từ feat/ui-ux-redesign vào main.
+
+PR description phải chuyên nghiệp, ngắn gọn nhưng đủ thông tin để Học và Phúc review.
+
+Bao gồm:
+
+- Objective.
+- UI/UX improvements.
+- Repository organization improvements.
+- Independent review findings and remediations.
+- Verification results.
+- Before/After screenshots hoặc links phù hợp.
+- Known limitations.
+- PA#6 impact.
+- Cross-owner changes.
+- Remaining merge requirements.
+
+Nêu rõ các frontend files thuộc ownership của Học và Phúc đã được thay đổi.
+
+Không dùng các từ khóa auto-close GitHub issues.
+
+Kiểm tra closingIssuesReferences rỗng.
+
+Không tự ý đánh dấu Ready for Review hoặc merge.
+
+## 7. GitHub Actions CI
+
+Theo dõi GitHub Actions CI trên exact pushed PR head.
+
+Xác minh đầy đủ:
+
+- verify job.
+- marking job.
+- Linux Docker marking.
+- Actual run status.
+- Exact tested commit.
+- GitHub Actions run URL.
+
+Nếu CI thất bại:
+
+- Phân tích root cause.
+- Phân biệt infrastructure failure, pre-existing failure và redesign regression.
+- Sửa các regression thực sự nằm trong phạm vi và quyền hạn hiện tại.
+- Không sửa test expectations hoặc official marking scripts chỉ để CI pass.
+- Không làm suy yếu verification gates.
+- Xác minh lại trên exact new HEAD sau khi sửa.
+
+Nếu vấn đề yêu cầu quyết định ngoài phạm vi, báo cáo blocker.
+
+Không tuyên bố W2.1 đã hoàn tất cho phiên bản demo chỉ vì CI của Draft PR đã xanh.
+
+W2.1 phải được xác minh lại trên đúng commit main thực tế được sử dụng cho submission/demo.
+
+## 8. PA#6 Deliverable Readiness
+
+Chuẩn bị checklist để nhóm có thể đồng bộ các deliverables sau khi PR được review và merge:
+
+- Exact demo SHA.
+- Post-merge main CI.
+- SELF_ASSESSMENT_REPORT.pdf.
+- Main-flow video.
+- Final Project Slides.
+- Team Google Form.
+- Classroom submission.
+- Demo rehearsal.
+- Backup demo environment.
+
+Đặc biệt, main-flow video và presentation screenshots phải phản ánh đúng phiên bản UI mới nếu nhóm quyết định sử dụng redesign cho PA#6.
+
+Chưa thực hiện Final Project Slides trong nhiệm vụ này.
+
+Không tự ý upload hoặc submit Classroom/Google Form.
+
+Không ghi nhận sự đồng thuận của Học và Phúc nếu chưa có xác nhận thực tế.
+
+## 9. Final Report
+
+Báo cáo ngắn gọn, tập trung vào:
+
+1. Pre-push privacy and security review result.
+2. Final pushed branch and HEAD.
+3. Draft PR number and URL.
+4. GitHub Actions run URL.
+5. verify job result.
+6. marking job result.
+7. Remaining blockers.
+8. Cross-owner review requirements.
+9. PA#6 deliverables cần cập nhật.
+10. Xác nhận main và immutable tag final không bị thay đổi.
+11. Git status.
+12. Presentation asset paths.
+
+Nếu cần thiết, đính kèm trực tiếp hai ảnh:
+
+- before-after-overview.png.
+- visual-overview-contact-sheet.png.
+
+Không chỉ cung cấp Markdown trỏ tới absolute paths trên máy local.
+
+Kết thúc nhiệm vụ khi Draft PR và các CI results đã sẵn sàng cho human review.
+
+Không tự ý merge.
+
+Không thực hiện thêm các vòng redesign hoặc hardening không cần thiết.
+
+Bắt đầu thực hiện ngay.
+~~~~
