@@ -2,16 +2,32 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { apiRequest } from './api.js';
 import { roleHomes, useAuth } from './auth.jsx';
+import { IconAlertTriangle, IconInfo, IconShield } from './components/Icons.jsx';
 
-export function LoadingState() {
-  return <p role="status" className="state muted">Loading…</p>;
+export function LoadingState({ label = 'Loading…' }) {
+  return (
+    <div role="status" className="state-loading">
+      <span className="cf-spinner" aria-hidden="true" />
+      <span>{label}</span>
+    </div>
+  );
 }
+
 export function ErrorState({ message, onRetry, retryLabel = 'Retry' }) {
-  return <div className="state"><p role="alert">{message}</p>
-    <button type="button" className="button" onClick={onRetry}>{retryLabel}</button></div>;
+  return (
+    <div className="state-box state-box--error">
+      <p role="alert">{message}</p>
+      <button type="button" className="button button--sm" onClick={onRetry}>{retryLabel}</button>
+    </div>
+  );
 }
+
 export function EmptyState({ message }) {
-  return <p className="state muted">{message}</p>;
+  return (
+    <div className="state-box">
+      <p className="state">{message}</p>
+    </div>
+  );
 }
 
 export function PageTitle({ title }) {
@@ -40,8 +56,15 @@ export function useResource(path) {
 
 export function Denied() {
   const { user } = useAuth();
-  return <section className="panel"><PageTitle title="Access denied" /><h1>Access denied</h1><p>This account cannot open that page.</p>
-    <Link className="button" to={roleHomes[user?.role] ?? '/'}>Return to workspace</Link></section>;
+  return (
+    <section className="panel status-page">
+      <PageTitle title="Access denied" />
+      <div className="status-page-icon status-page-icon--danger"><IconShield size={22} /></div>
+      <h1>Access denied</h1>
+      <p className="muted">This account cannot open that page.</p>
+      <Link className="button" to={roleHomes[user?.role] ?? '/'}>Return to workspace</Link>
+    </section>
+  );
 }
 
 export function Resource({ title, resource, children }) {
@@ -52,21 +75,54 @@ export function Resource({ title, resource, children }) {
     return <Navigate replace to={roleHomes[user?.role] ?? '/'} />;
   }
   if (error?.status === 403) return <Denied />;
-  if (error?.status === 404) return <section className="panel"><PageTitle title="Record not found" /><h1>Record not found</h1><p>{error.message}</p>
-    <Link className="button" to={roleHomes[user?.role] ?? '/'}>Return to workspace</Link></section>;
-  return <><PageTitle title={title} />
-    {data !== undefined ? children(data) : <section className="panel"><h1>{title}</h1>
-      {error ? <ErrorState message={error.message} onRetry={reload} /> : <LoadingState />}</section>}</>;
+  if (error?.status === 404) {
+    return (
+      <section className="panel status-page">
+        <PageTitle title="Record not found" />
+        <div className="status-page-icon"><IconInfo size={22} /></div>
+        <h1>Record not found</h1>
+        <p className="muted">{error.message}</p>
+        <Link className="button" to={roleHomes[user?.role] ?? '/'}>Return to workspace</Link>
+      </section>
+    );
+  }
+  return (
+    <>
+      <PageTitle title={title} />
+      {data !== undefined ? children(data) : (
+        <section className="panel">
+          <h1>{title}</h1>
+          {error ? <ErrorState message={error.message} onRetry={reload} /> : <LoadingState />}
+        </section>
+      )}
+    </>
+  );
 }
 
 export function FeaturePage({ title, children, note }) {
-  return <section className="panel feature"><h1>{title}</h1>{children}
-    {note && <p className="stage-note">{note}</p>}</section>;
+  return (
+    <section className="panel feature">
+      <h1>{title}</h1>
+      {children}
+      {note && <p className="stage-note">{note}</p>}
+    </section>
+  );
 }
 
 const timeFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh'
 });
+
 export function CampaignTime({ value }) {
   return <time dateTime={value}>{timeFormat.format(new Date(value))} (UTC+7)</time>;
+}
+
+export function FieldErrorAlert({ id, message }) {
+  if (!message) return null;
+  return (
+    <p className="field-error" id={id}>
+      <IconAlertTriangle size={14} />
+      <span>{message}</span>
+    </p>
+  );
 }
