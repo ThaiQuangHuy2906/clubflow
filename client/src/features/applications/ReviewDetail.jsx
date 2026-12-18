@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../../api.js';
+import { Callout } from '../../components/Callout.jsx';
+import { IconDownload, IconLock } from '../../components/Icons.jsx';
+import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { CampaignTime, ErrorState, LoadingState } from '../../ui.jsx';
 import { trimReviewText, useReviewResource } from './review-data.js';
 
@@ -17,21 +20,34 @@ function ReviewCv({ path, application }) {
     };
   }, [cv.data]);
 
-  let content = <LoadingState />;
+  let content = <LoadingState label="Loading CV PDF…" />;
   if (cv.error) {
     content = <ErrorState message={cv.error.message} onRetry={cv.reload} />;
   } else if (cv.data && cv.data.type !== 'application/pdf') {
     content = <ErrorState message="The server did not return a PDF CV." onRetry={cv.reload} />;
   } else if (preview && preview.source === cv.data) {
-    content = <>
-      <a className="button" href={preview.downloadUrl} download={application.cvFileName || 'cv.pdf'}>Download CV PDF</a>
-      {preview.previewUrl && <iframe title={'CV preview for ' + application.id} src={preview.previewUrl + '#view=FitH&toolbar=0'} />}
-    </>;
+    content = (
+      <>
+        <div className="review-cv-actions">
+          <a className="button button--sm" href={preview.downloadUrl} download={application.cvFileName || 'cv.pdf'}>
+            <IconDownload size={14} />
+            <span>Download CV PDF</span>
+          </a>
+        </div>
+        {preview.previewUrl && (
+          <div className="review-cv-frame">
+            <iframe title={'CV preview for ' + application.id} src={preview.previewUrl + '#view=FitH&toolbar=0&navpanes=0'} />
+          </div>
+        )}
+      </>
+    );
   }
-  return <section className="review-cv" aria-label="CV">
-    <h3>CV</h3>
-    {content}
-  </section>;
+  return (
+    <section className="review-cv" aria-label="CV">
+      <h3>CV</h3>
+      {content}
+    </section>
+  );
 }
 
 function reviewDraft(application) {
@@ -40,6 +56,12 @@ function reviewDraft(application) {
     privateNote: application.privateNote ?? '',
     applicantReason: application.applicantReason ?? ''
   };
+}
+
+function statusTone(status) {
+  if (status === 'Shortlisted') return 'success';
+  if (status === 'Rejected') return 'danger';
+  return 'neutral';
 }
 
 function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) {
@@ -168,69 +190,127 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved }) 
     }
   }
 
-  return <section className="review-screening" aria-labelledby="review-screening-title">
-    <h3 id="review-screening-title">Screening</h3>
-    <dl className="review-screening-summary">
-      <div><dt>Saved status</dt><dd>{saved.status}</dd></div>
-      <div><dt>Published status</dt><dd>{publication?.status ?? 'Pending publication'}</dd></div>
-      {saved.applicantReason && <div><dt>Saved applicant reason</dt><dd>{saved.applicantReason}</dd></div>}
-      {publication?.applicantReason && <div><dt>Published applicant reason</dt><dd>{publication.applicantReason}</dd></div>}
-    </dl>
-    {(locked || saved.locked || serverLocked) && <p className="muted">The confirmed schedule locks screening edits.</p>}
-    <form ref={form} noValidate onSubmit={event => { event.preventDefault(); write('save'); }}>
-      <fieldset disabled={readOnly || !!pending}>
-        <legend>Edit screening</legend>
-        <div className="review-field">
-          <label htmlFor="review-status">Decision</label>
-          <select {...draftField('status')}>
-            {saved.status === 'Submitted' && <option>Submitted</option>}
-            <option>Shortlisted</option>
-            <option>Rejected</option>
-          </select>
-          {fieldError('status')}
+  return (
+    <section className="review-screening" aria-labelledby="review-screening-title">
+      <h3 id="review-screening-title">Screening</h3>
+      <dl className="review-screening-summary review-status-compare">
+        <div>
+          <dt>Saved status</dt>
+          <dd><StatusBadge tone={statusTone(saved.status)}>{saved.status}</StatusBadge></dd>
         </div>
-        <div className="review-field">
-          <label htmlFor="review-privateNote">Private Executive note</label>
-          <textarea {...draftField('privateNote')} rows={4}
-            aria-describedby={['review-note-hint', fields.privateNote && 'review-privateNote-error'].filter(Boolean).join(' ')} />
-          <p className="muted" id="review-note-hint">Visible to Executives only. Up to 2,000 characters.</p>
-          {fieldError('privateNote')}
+        <div>
+          <dt>Published status</dt>
+          <dd>
+            {publication?.status ? (
+              <StatusBadge tone={statusTone(publication.status)}>{publication.status}</StatusBadge>
+            ) : (
+              <StatusBadge tone="warning">Pending publication</StatusBadge>
+            )}
+          </dd>
         </div>
-        {draft.status === 'Rejected' && <div className="review-field">
-          <label htmlFor="review-applicantReason">Reason for the applicant (optional)</label>
-          <textarea {...draftField('applicantReason')} rows={3}
-            aria-describedby={['review-reason-hint', fields.applicantReason && 'review-applicantReason-error'].filter(Boolean).join(' ')} />
-          <p className="muted" id="review-reason-hint">Visible to the applicant after publication. Up to 2,000 characters.</p>
-          {fieldError('applicantReason')}
-        </div>}
-        <button type="submit" className="button primary" disabled={!changed}>
-          {pending === 'save' ? 'Saving…' : 'Save screening'}
+        {saved.applicantReason && (
+          <div className="summary-full"><dt>Saved applicant reason</dt><dd>{saved.applicantReason}</dd></div>
+        )}
+        {publication?.applicantReason && (
+          <div className="summary-full"><dt>Published applicant reason</dt><dd>{publication.applicantReason}</dd></div>
+        )}
+      </dl>
+
+      {(locked || saved.locked || serverLocked) && (
+        <Callout tone="neutral">
+          <p>The confirmed schedule locks screening edits.</p>
+        </Callout>
+      )}
+
+      <form ref={form} noValidate onSubmit={event => { event.preventDefault(); write('save'); }}>
+        <fieldset disabled={readOnly || !!pending}>
+          <legend>Edit screening</legend>
+          <div className="review-field">
+            <label htmlFor="review-status">Decision</label>
+            <select {...draftField('status')}>
+              {saved.status === 'Submitted' && <option>Submitted</option>}
+              <option>Shortlisted</option>
+              <option>Rejected</option>
+            </select>
+            {fieldError('status')}
+          </div>
+
+          <div className="review-field review-private-box">
+            <div className="review-private-label">
+              <label htmlFor="review-privateNote">Private Executive note</label>
+              <span className="review-private-pill"><IconLock size={11} /> Internal only</span>
+            </div>
+            <textarea
+              {...draftField('privateNote')}
+              rows={3}
+              aria-describedby={['review-note-hint', fields.privateNote && 'review-privateNote-error'].filter(Boolean).join(' ')}
+            />
+            <p className="field-help" id="review-note-hint">Visible to Executives only. Up to 2,000 characters.</p>
+            {fieldError('privateNote')}
+          </div>
+
+          {draft.status === 'Rejected' && (
+            <div className="review-field">
+              <label htmlFor="review-applicantReason">Reason for the applicant (optional)</label>
+              <textarea
+                {...draftField('applicantReason')}
+                rows={3}
+                aria-describedby={['review-reason-hint', fields.applicantReason && 'review-applicantReason-error'].filter(Boolean).join(' ')}
+              />
+              <p className="field-help" id="review-reason-hint">Visible to the applicant after publication. Up to 2,000 characters.</p>
+              {fieldError('applicantReason')}
+            </div>
+          )}
+
+          <button type="submit" className="button primary button--sm" disabled={!changed}>
+            {pending === 'save' ? 'Saving…' : 'Save screening'}
+          </button>
+        </fieldset>
+      </form>
+
+      <div className="review-publication">
+        <div className="review-publication-copy">
+          <strong>Applicant visibility</strong>
+          <p className="field-help">Publication sends the saved decision and applicant reason to this applicant.</p>
+        </div>
+        <button type="button" className="button button--sm" disabled={!!pending || !canPublish} onClick={() => write('publish')}>
+          {pending === 'publish' ? 'Publishing…' : 'Publish saved screening'}
         </button>
-      </fieldset>
-    </form>
-    <div className="review-publication">
-      <p className="muted">Publication sends the saved decision and applicant reason to this applicant.</p>
-      <button type="button" className="button" disabled={!!pending || !canPublish} onClick={() => write('publish')}>
-        {pending === 'publish' ? 'Publishing…' : 'Publish saved screening'}
-      </button>
-    </div>
-    {conflict && <div ref={conflictAlert} tabIndex={-1} role="alert">
-      {conflict.latest ? <>
-        <p>Screening changed in another tab. Review the current decision and reason before publishing.</p>
-        <ul>
-          <li>Status: {conflict.previous.status} → {conflict.latest.status}</li>
-          <li>Applicant reason: {conflict.previous.applicantReason ?? 'None'} → {conflict.latest.applicantReason ?? 'None'}</li>
-        </ul>
-      </> : <>
-        <p>Screening changed in another tab. Reload the current screening before publishing.</p>
-        <button type="button" className="button" disabled={!!pending} onClick={() => write('refresh')}>
-          {pending ? 'Reloading…' : 'Reload screening'}
-        </button>
-      </>}
-    </div>}
-    {failure && <p ref={alert} tabIndex={-1} role="alert">{failure.message}</p>}
-    {success && <p className="review-success" role="status">{success}</p>}
-  </section>;
+      </div>
+
+      {conflict && (
+        <Callout tone="warning" ref={conflictAlert} tabIndex={-1} role="alert" title="Concurrent screening update detected">
+          {conflict.latest ? (
+            <>
+              <p>Screening changed in another tab. Review the current decision and reason before publishing.</p>
+              <ul className="review-diff-list">
+                <li>Status: {conflict.previous.status} → {conflict.latest.status}</li>
+                <li>Applicant reason: {conflict.previous.applicantReason ?? 'None'} → {conflict.latest.applicantReason ?? 'None'}</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>Screening changed in another tab. Reload the current screening before publishing.</p>
+              <button type="button" className="button button--sm" disabled={!!pending} onClick={() => write('refresh')}>
+                {pending ? 'Reloading…' : 'Reload screening'}
+              </button>
+            </>
+          )}
+        </Callout>
+      )}
+
+      {failure && (
+        <Callout tone="danger" ref={alert} tabIndex={-1} role="alert">
+          <p>{failure.message}</p>
+        </Callout>
+      )}
+      {success && (
+        <Callout tone="success" role="status">
+          <p className="review-success">{success}</p>
+        </Callout>
+      )}
+    </section>
+  );
 }
 
 export function ReviewDetail({ id, locked, writing, onWritingChange, onSaved, onClose }) {
@@ -239,26 +319,38 @@ export function ReviewDetail({ id, locked, writing, onWritingChange, onSaved, on
   const heading = useRef(null);
   useEffect(() => heading.current?.focus(), []);
 
-  return <aside className="panel review-detail" id="selected-application" aria-labelledby="review-detail-title">
-    <header className="review-detail-header">
-      <h2 id="review-detail-title" tabIndex={-1} ref={heading}>Application {id}</h2>
-      <button type="button" className="button" onClick={onClose} disabled={writing}>Close details</button>
-    </header>
-    {detail.error && <ErrorState message={detail.error.message} onRetry={detail.reload} />}
-    {!detail.error && !detail.data && <LoadingState />}
-    {detail.data && <>
-      <dl className="review-screening-summary">
-        <div><dt>Applicant</dt><dd>{detail.data.studentName} · {detail.data.studentNumber}</dd></div>
-        <div><dt>Position</dt><dd>{detail.data.positionName}</dd></div>
-        <div><dt>Submitted</dt><dd><CampaignTime value={detail.data.submittedAt} /></dd></div>
-      </dl>
-      <section className="review-motivation">
-        <h3>Motivation</h3>
-        <p>{detail.data.motivation}</p>
-      </section>
-      <ReviewCv path={path} application={detail.data} />
-      <ScreeningForm application={detail.data} path={path} locked={locked}
-        onWritingChange={onWritingChange} onSaved={onSaved} />
-    </>}
-  </aside>;
+  return (
+    <aside className="panel review-detail" id="selected-application" aria-labelledby="review-detail-title">
+      <header className="review-detail-header">
+        <div className="review-detail-title-wrap">
+          <p className="overline">Application Inspector</p>
+          <h2 id="review-detail-title" tabIndex={-1} ref={heading}>Application {id}</h2>
+        </div>
+        <button type="button" className="button button--sm" onClick={onClose} disabled={writing}>Close details</button>
+      </header>
+      {detail.error && <ErrorState message={detail.error.message} onRetry={detail.reload} />}
+      {!detail.error && !detail.data && <LoadingState />}
+      {detail.data && (
+        <>
+          <dl className="review-screening-summary review-applicant-meta">
+            <div><dt>Applicant</dt><dd>{detail.data.studentName} · <span className="mono">{detail.data.studentNumber}</span></dd></div>
+            <div><dt>Position</dt><dd>{detail.data.positionName}</dd></div>
+            <div className="summary-full"><dt>Submitted</dt><dd><CampaignTime value={detail.data.submittedAt} /></dd></div>
+          </dl>
+          <section className="review-motivation">
+            <h3>Motivation</h3>
+            <p>{detail.data.motivation}</p>
+          </section>
+          <ReviewCv path={path} application={detail.data} />
+          <ScreeningForm
+            application={detail.data}
+            path={path}
+            locked={locked}
+            onWritingChange={onWritingChange}
+            onSaved={onSaved}
+          />
+        </>
+      )}
+    </aside>
+  );
 }
