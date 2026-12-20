@@ -1,6 +1,6 @@
 /* Verified ClubFlow Presentation Content & Metadata
- * Source candidate: feat/ui-ux-redesign @ 9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8 (Draft PR #56 open)
- * Reference main: a5204f55df578639bad95d007873e90370914979 | Immutable tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
+ * Official demo build: main @ f232c4e78b9a5bc071c39bb5ba11f7503b4eba15 (PR #56 merged, CI #50691206664 green)
+ * Immutable PA5 tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
  * Strictly English on all slides, zero Em Dashes (U+2014) and zero Middle Dots (U+00B7).
  */
 
@@ -9,12 +9,12 @@ export const DECK_META = {
   course: 'CSC13008 Web Application Development, HCMUS',
   teamIds: '24127044-24127177-24127505',
   pdfFilename: '24127044-24127177-24127505_slides.pdf',
-  releaseStatus: 'Candidate',
-  candidateBranch: 'feat/ui-ux-redesign',
-  candidateSha: '9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8',
-  candidateShortSha: '9b67b7a',
-  prStatus: 'Draft PR #56 open',
-  mainSha: 'a5204f55df578639bad95d007873e90370914979',
+  releaseStatus: 'Official',
+  demoBranch: 'main',
+  demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
+  demoShortSha: 'f232c4e',
+  ciStatus: 'PR #56 merged, CI green',
+  mainSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
   finalTagSha: '576fe5a61d5df8f41153e597cebecbce79ad5ce0',
   totalTargetSeconds: 30,
 };

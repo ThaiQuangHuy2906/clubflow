@@ -90,7 +90,7 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
     </main>
 
     <footer class="presenter-footer">
-      <span>Candidate build: ${DECK_META.candidateBranch} (${DECK_META.candidateShortSha}, ${DECK_META.prStatus})</span>
+      <span>Official build: ${DECK_META.demoBranch} (${DECK_META.demoShortSha}, ${DECK_META.ciStatus})</span>
       <span>Shortcuts: Left/Right/Space navigate, 1 to 3 jump, T timer, Shift+T reset</span>
     </footer>
   `;

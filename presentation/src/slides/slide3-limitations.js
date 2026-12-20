@@ -127,9 +127,9 @@ export function renderSlide3(slide, assets, _prefix = 's3') {
             </div>
           </div>
 
-          <!-- Quiet Honest Candidate Build Reference -->
+          <!-- Quiet Honest Official Demo Build Reference -->
           <p class="s3-candidate-meta mono">
-            Candidate: ${DECK_META.candidateBranch} (${DECK_META.candidateShortSha}, ${DECK_META.prStatus}; main ${DECK_META.mainSha.slice(0, 7)})
+            Official build: ${DECK_META.demoBranch} (${DECK_META.demoShortSha}, ${DECK_META.ciStatus}; tag final ${DECK_META.finalTagSha.slice(0, 7)})
           </p>
         </aside>
       </div>

@@ -3,8 +3,8 @@
 
   // === content/slides-data.js ===
 /* Verified ClubFlow Presentation Content & Metadata
- * Source candidate: feat/ui-ux-redesign @ 9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8 (Draft PR #56 open)
- * Reference main: a5204f55df578639bad95d007873e90370914979 | Immutable tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
+ * Official demo build: main @ f232c4e78b9a5bc071c39bb5ba11f7503b4eba15 (PR #56 merged, CI #50691206664 green)
+ * Immutable PA5 tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
  * Strictly English on all slides, zero Em Dashes (U+2014) and zero Middle Dots (U+00B7).
  */
 const DECK_META = {
@@ -12,12 +12,12 @@ const DECK_META = {
   course: 'CSC13008 Web Application Development, HCMUS',
   teamIds: '24127044-24127177-24127505',
   pdfFilename: '24127044-24127177-24127505_slides.pdf',
-  releaseStatus: 'Candidate',
-  candidateBranch: 'feat/ui-ux-redesign',
-  candidateSha: '9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8',
-  candidateShortSha: '9b67b7a',
-  prStatus: 'Draft PR #56 open',
-  mainSha: 'a5204f55df578639bad95d007873e90370914979',
+  releaseStatus: 'Official',
+  demoBranch: 'main',
+  demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
+  demoShortSha: 'f232c4e',
+  ciStatus: 'PR #56 merged, CI green',
+  mainSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
   finalTagSha: '576fe5a61d5df8f41153e597cebecbce79ad5ce0',
   totalTargetSeconds: 30,
 };
@@ -760,7 +760,7 @@ function renderSlide1(slide, assets, prefix = 's1') {
                   <span></span><span></span><span></span>
                 </div>
                 <span class="browser-route mono">/me/applications</span>
-                <span class="browser-tag browser-tag--blue">Live UI Candidate</span>
+                <span class="browser-tag browser-tag--blue">Live UI Build</span>
               </div>
               <div class="hero-shot-viewport">
                 <img src="${assets.applicantResults}" alt="ClubFlow Applicant Portal showing independent A01 Pass and A02 Fail applications, confirmed UTC+7 interview slots, and owner-only notifications" />
@@ -977,9 +977,9 @@ function renderSlide3(slide, assets, _prefix = 's3') {
             </div>
           </div>
 
-          <!-- Quiet Honest Candidate Build Reference -->
+          <!-- Quiet Honest Official Demo Build Reference -->
           <p class="s3-candidate-meta mono">
-            Candidate: ${DECK_META.candidateBranch} (${DECK_META.candidateShortSha}, ${DECK_META.prStatus}; main ${DECK_META.mainSha.slice(0, 7)})
+            Official build: ${DECK_META.demoBranch} (${DECK_META.demoShortSha}, ${DECK_META.ciStatus}; tag final ${DECK_META.finalTagSha.slice(0, 7)})
           </p>
         </aside>
       </div>
@@ -1381,7 +1381,7 @@ function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate, onTim
     </main>
 
     <footer class="presenter-footer">
-      <span>Candidate build: ${DECK_META.candidateBranch} (${DECK_META.candidateShortSha}, ${DECK_META.prStatus})</span>
+      <span>Official build: ${DECK_META.demoBranch} (${DECK_META.demoShortSha}, ${DECK_META.ciStatus})</span>
       <span>Shortcuts: Left/Right/Space navigate, 1 to 3 jump, T timer, Shift+T reset</span>
     </footer>
   `;

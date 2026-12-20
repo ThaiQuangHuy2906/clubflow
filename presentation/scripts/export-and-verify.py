@@ -116,7 +116,7 @@ def make_contact_sheet(slide_pngs: list[Path], out_path: Path) -> None:
     )
     draw.text(
         (48, 66),
-        "Team 24127044-24127177-24127505 | Candidate build: feat/ui-ux-redesign (9b67b7a, Draft PR #56 open) | 16:9 Widescreen",
+        "Team 24127044-24127177-24127505 | Official demo build: main (f232c4e, PR #56 merged, CI #50691206664 green) | 16:9 Widescreen",
         fill=(148, 163, 184),
         font=font_sub,
     )

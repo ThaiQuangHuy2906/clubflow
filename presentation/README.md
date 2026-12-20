@@ -1,11 +1,11 @@
 # ClubFlow PA#6 Final Project Presentation
 
 **Design Status:** `DESIGN FROZEN` (Porcelain Daylight Editorial & Precision Engineering Blueprint, 100% Unified Light Theme)  
-**Release Status:** `Candidate` (awaiting team confirmation of exact demo SHA on `main` before official submission)
+**Release Status:** `Official` (synchronized to merged PA#6 demo build `main@f232c4e78b9a5bc071c39bb5ba11f7503b4eba15`, GitHub Actions CI [`#50691206664`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/50691206664) green)
 
 Standalone, offline-capable 3-slide English Web Presentation and 16:9 vector PDF for **ClubFlow** (CSC13008 Web Application Development, HCMUS, Team `24127044-24127177-24127505`).
 
-> **Product Version Reference:** Built against UI redesign candidate branch `feat/ui-ux-redesign` at commit `9b67b7a8826d5ff78be806cd7b7b55a70edb8dc8` (Draft [PR #56](https://github.com/ThaiQuangHuy2906/clubflow/pull/56) open pending teammate cross-owner review). `main` remains at `a5204f55df578639bad95d007873e90370914979`, and immutable PA5 release tag `final` remains at `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. This presentation branch (`feat/pa6-presentation`) stores the presentation independently and is **not** the PA#6 demo product commit.
+> **Product Version Reference:** Synchronized to the official merged PA#6 demo build on `main` at commit `f232c4e78b9a5bc071c39bb5ba11f7503b4eba15` ([PR #56](https://github.com/ThaiQuangHuy2906/clubflow/pull/56) merged, post-merge `verify` + Ubuntu Docker `marking` CI [`#50691206664`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/50691206664) green). Immutable PA5 release tag `final` remains untouched at `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. This dedicated branch (`feat/pa6-presentation`) stores the presentation package independently without adding presentation source files to `main`.
 
 ![ClubFlow Final 3-Slide Contact Sheet](./previews/contact-sheet-3-slides.png)
 
@@ -13,7 +13,7 @@ Standalone, offline-capable 3-slide English Web Presentation and 16:9 vector PDF
 
 ## Quick Links
 
-- **Candidate 3-Page 16:9 Vector PDF:** [`exports/24127044-24127177-24127505_slides.pdf`](./exports/24127044-24127177-24127505_slides.pdf)
+- **Official 3-Page 16:9 Vector PDF:** [`exports/24127044-24127177-24127505_slides.pdf`](./exports/24127044-24127177-24127505_slides.pdf)
 - **Single-File Offline Presentation (HTML):** [`offline/ClubFlow-Presentation-Offline.html`](./offline/ClubFlow-Presentation-Offline.html)
 - **59-Word English Speaker Script & Rehearsal Guide:** [`SPEAKER-NOTES.md`](./SPEAKER-NOTES.md)
 - **1920×1080 Slide Previews:** [Slide 01](./previews/slide-01-scope.png) | [Slide 02](./previews/slide-02-architecture.png) | [Slide 03](./previews/slide-03-limitations.png) | [Contact Sheet](./previews/contact-sheet-3-slides.png)
@@ -54,7 +54,7 @@ presentation/
 │   └── prepare-assets.py                      # Optional asset refresh helper when syncing new product screenshots
 ├── dist/                                      # Ready-to-serve modular production web build
 ├── offline/                                   # Self-contained single-file HTML + Windows launcher + font licenses
-├── exports/                                   # Candidate 3-page vector PDF + portable QA verification JSON
+├── exports/                                   # Official 3-page vector PDF + portable QA verification JSON
 └── previews/                                  # Exact 1920x1080 PNGs + 3-slide contact sheet
 ```
 

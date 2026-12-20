@@ -96,7 +96,7 @@ export function renderSlide1(slide, assets, prefix = 's1') {
                   <span></span><span></span><span></span>
                 </div>
                 <span class="browser-route mono">/me/applications</span>
-                <span class="browser-tag browser-tag--blue">Live UI Candidate</span>
+                <span class="browser-tag browser-tag--blue">Live UI Build</span>
               </div>
               <div class="hero-shot-viewport">
                 <img src="${assets.applicantResults}" alt="ClubFlow Applicant Portal showing independent A01 Pass and A02 Fail applications, confirmed UTC+7 interview slots, and owner-only notifications" />

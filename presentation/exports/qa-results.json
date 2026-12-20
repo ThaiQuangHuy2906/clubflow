@@ -38,7 +38,7 @@
       },
       {
         "slide": 3,
-        "totalWords": 206,
+        "totalWords": 209,
         "textNodes": 34,
         "minRawFs": 15,
         "minEff720FullscreenFs": 10,
@@ -73,7 +73,7 @@
     "print_duplicate_ids": [],
     "pdf": {
       "path": "exports/24127044-24127177-24127505_slides.pdf",
-      "size_bytes": 1096303,
+      "size_bytes": 1095900,
       "page_count": 3,
       "metadata_title": "ClubFlow Final Project Presentation (CSC13008 PA6)",
       "pages": [
@@ -82,7 +82,7 @@
           "width_pt": 1440.0,
           "height_pt": 810.0,
           "aspect": 1.7778,
-          "extracted_chars": 1605,
+          "extracted_chars": 1601,
           "extracted_words": 225
         },
         {
@@ -98,8 +98,8 @@
           "width_pt": 1440.0,
           "height_pt": 810.0,
           "aspect": 1.7778,
-          "extracted_chars": 1458,
-          "extracted_words": 206
+          "extracted_chars": 1459,
+          "extracted_words": 209
         }
       ]
     },
