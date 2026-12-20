@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { apiRequest } from '../../api.js';
+import { IconDownload } from '../../components/Icons.jsx';
 import { saveBlob } from './download.js';
 import { useExclusiveRequest } from './useExclusiveRequest.js';
 
@@ -18,12 +19,24 @@ export function ExportButton({ unsaved }) {
     });
   }
 
-  return <div className="schedule-export">
-    <p className="field-help" id="export-help">{unsaved
-      ? 'Save or discard your changes before exporting: the file contains the saved schedule.'
-      : 'The export contains the saved schedule.'}</p>
-    <button type="button" className="button" onClick={download} disabled={unsaved || !!pending}
-      aria-describedby="export-help">{pending ? 'Exporting…' : 'Export CSV'}</button>
-    {failure && <p role="alert">{failure}</p>}
-  </div>;
+  return (
+    <div className="schedule-export">
+      <button
+        type="button"
+        className="button button--sm"
+        onClick={download}
+        disabled={unsaved || !!pending}
+        aria-describedby="export-help"
+      >
+        <IconDownload size={14} />
+        <span>{pending ? 'Exporting…' : 'Export CSV'}</span>
+      </button>
+      <p className="field-help" id="export-help">
+        {unsaved
+          ? 'Save or discard your changes before exporting: the file contains the saved schedule.'
+          : 'Exports the saved schedule.'}
+      </p>
+      {failure && <p className="field-error" role="alert">{failure}</p>}
+    </div>
+  );
 }

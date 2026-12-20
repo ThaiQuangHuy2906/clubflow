@@ -1,17 +1,25 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom';
 import { apiRequest } from '../../api.js';
+import { IconArrowRight, IconDownload } from '../../components/Icons.jsx';
+import { StatusBadge } from '../../components/StatusBadge.jsx';
 import { CampaignTime, EmptyState, ErrorState, LoadingState, PageTitle } from '../../ui.jsx';
 import { ReviewDetail } from './ReviewDetail.jsx';
 import { readReviewQuery, reviewPaths, searchText, sortOptions, statuses, trimReviewText, useReviewResource } from './review-data.js';
 import './review.css';
 
+const statusTones = {
+  Shortlisted: 'success',
+  Rejected: 'danger',
+  Submitted: 'neutral'
+};
+
 const statisticLabels = [
-  ['applications', 'Applications'],
-  ['applicants', 'Unique applicants'],
-  ['submitted', 'Submitted'],
-  ['shortlisted', 'Shortlisted'],
-  ['rejected', 'Rejected']
+  ['applications', 'Applications', ''],
+  ['applicants', 'Unique applicants', ''],
+  ['submitted', 'Submitted', ''],
+  ['shortlisted', 'Shortlisted', 'success'],
+  ['rejected', 'Rejected', 'danger']
 ];
 
 function DownloadCsv({ path, blocked }) {
@@ -45,12 +53,15 @@ function DownloadCsv({ path, blocked }) {
     }
   }
 
-  return <div>
-    <button className="button" type="button" disabled={pending || blocked} onClick={download}>
-      {pending ? 'Exporting…' : 'Export filtered CSV'}
-    </button>
-    {error && <p className="review-action-message" role="alert">{error}</p>}
-  </div>;
+  return (
+    <div className="review-export-wrap">
+      <button className="button button--sm" type="button" disabled={pending || blocked} onClick={download}>
+        <IconDownload size={14} />
+        <span>{pending ? 'Exporting…' : 'Export filtered CSV'}</span>
+      </button>
+      {error && <p className="field-error review-action-message" role="alert">{error}</p>}
+    </div>
+  );
 }
 
 function ReviewFilters({ query, search, setSearch, updateQuery, catalog }) {
@@ -59,82 +70,137 @@ function ReviewFilters({ query, search, setSearch, updateQuery, catalog }) {
   const pageSizes = [...new Set([10, 20, 50, 100, query.pageSize])].sort((a, b) => a - b);
   const filter = name => event => updateQuery({ [name]: event.target.value, page: null });
 
-  return <div className="review-filters">
-    <label className="review-field review-search">
-      Search applications
-      <input type="search" value={search} onChange={event => setSearch(searchText(event.target.value))}
-        placeholder="Name, student number, position or ID" />
-    </label>
-    <label className="review-field">
-      Screening status
-      <select value={query.status} onChange={filter('status')}>
-        <option value="">All statuses</option>
-        {statuses.map(status => <option key={status}>{status}</option>)}
-      </select>
-    </label>
-    <div className="review-field">
-      <label htmlFor="review-position">Position</label>
-      <select id="review-position" value={query.positionId} onChange={filter('positionId')}
-        disabled={catalog.refreshing && !catalog.data} aria-describedby={catalog.error ? 'review-position-error' : undefined}>
-        <option value="">All positions</option>
-        {selectedPositionUnavailable && <option value={query.positionId}>{query.positionId}</option>}
-        {positions.map(position => <option key={position.id} value={position.id}>{position.name}</option>)}
-      </select>
-      {catalog.error && <div id="review-position-error">
-        <ErrorState message="Positions could not be loaded." onRetry={catalog.reload} retryLabel="Retry positions" />
-      </div>}
+  return (
+    <div className="review-filters">
+      <label className="review-field review-search">
+        <span>Search applications</span>
+        <input
+          type="search"
+          value={search}
+          onChange={event => setSearch(searchText(event.target.value))}
+          placeholder="Name, student number, position or ID"
+        />
+      </label>
+      <div className="review-filter-grid">
+        <label className="review-field">
+          <span>Screening status</span>
+          <select value={query.status} onChange={filter('status')}>
+            <option value="">All statuses</option>
+            {statuses.map(status => <option key={status}>{status}</option>)}
+          </select>
+        </label>
+        <div className="review-field">
+          <label htmlFor="review-position">Position</label>
+          <select
+            id="review-position"
+            value={query.positionId}
+            onChange={filter('positionId')}
+            disabled={catalog.refreshing && !catalog.data}
+            aria-describedby={catalog.error ? 'review-position-error' : undefined}
+          >
+            <option value="">All positions</option>
+            {selectedPositionUnavailable && <option value={query.positionId}>{query.positionId}</option>}
+            {positions.map(position => <option key={position.id} value={position.id}>{position.name}</option>)}
+          </select>
+          {catalog.error && (
+            <div id="review-position-error">
+              <ErrorState message="Positions could not be loaded." onRetry={catalog.reload} retryLabel="Retry positions" />
+            </div>
+          )}
+        </div>
+        <label className="review-field">
+          <span>Sort by</span>
+          <select value={query.sort} onChange={filter('sort')}>
+            {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label className="review-field">
+          <span>Sort order</span>
+          <select value={query.order} onChange={filter('order')}>
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+        <label className="review-field">
+          <span>Results per page</span>
+          <select value={query.pageSize} onChange={filter('pageSize')}>
+            {pageSizes.map(size => <option key={size}>{size}</option>)}
+          </select>
+        </label>
+      </div>
     </div>
-    <label className="review-field">
-      Sort by
-      <select value={query.sort} onChange={filter('sort')}>
-        {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </select>
-    </label>
-    <label className="review-field">
-      Sort order
-      <select value={query.order} onChange={filter('order')}>
-        <option value="asc">Ascending</option>
-        <option value="desc">Descending</option>
-      </select>
-    </label>
-    <label className="review-field">
-      Results per page
-      <select value={query.pageSize} onChange={filter('pageSize')}>
-        {pageSizes.map(size => <option key={size}>{size}</option>)}
-      </select>
-    </label>
-  </div>;
+  );
 }
 
 function ReviewRows({ data, selection, writing, open, updateQuery }) {
   const { items, total, page, pageSize } = data;
   const pageCount = Math.ceil(total / pageSize);
-  return <>
-    <p className="muted" role="status">{total} matching {total === 1 ? 'application' : 'applications'}</p>
-    {items.length ? <ul className="review-records">
-      {items.map(application => <li key={application.id}>
-        <h3>{application.studentName}</h3>
-        <p>{application.positionName} · {application.id}</p>
-        <p className="muted">{application.studentNumber} · <CampaignTime value={application.submittedAt} /></p>
-        <div className="review-row-actions">
-          <span className="status" data-screening={application.status}>{application.status}</span>
-          <button type="button" className="button" disabled={writing}
-            aria-expanded={selection?.id === application.id}
-            aria-controls={selection?.id === application.id ? 'selected-application' : undefined}
-            onClick={event => open(application.id, event.currentTarget)}>
-            Review {application.id}
+  return (
+    <>
+      <p className="field-help tabular" role="status">
+        {total} matching {total === 1 ? 'application' : 'applications'}
+      </p>
+      {items.length ? (
+        <ul className="review-records">
+          {items.map(application => {
+            const selected = selection?.id === application.id;
+            return (
+              <li key={application.id} className={'review-row-card' + (selected ? ' is-selected' : '')}>
+                <div className="review-row-main">
+                  <div className="review-row-title">
+                    <h3>{application.studentName}</h3>
+                    <span className="mono review-id-pill">{application.id}</span>
+                  </div>
+                  <p className="review-row-pos">{application.positionName}</p>
+                  <p className="field-help">
+                    <span className="mono">{application.studentNumber}</span> · <CampaignTime value={application.submittedAt} />
+                  </p>
+                </div>
+                <div className="review-row-actions">
+                  <StatusBadge tone={statusTones[application.status] ?? 'neutral'} data-screening={application.status}>
+                    {application.status}
+                  </StatusBadge>
+                  <button
+                    type="button"
+                    className={'button button--sm' + (selected ? ' primary' : '')}
+                    disabled={writing}
+                    aria-expanded={selected}
+                    aria-controls={selected ? 'selected-application' : undefined}
+                    onClick={event => open(application.id, event.currentTarget)}
+                  >
+                    Review {application.id}
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <EmptyState message={total ? 'This page has no applications.' : 'No applications match the current filters.'} />
+      )}
+      {pageCount > 0 && (
+        <nav className="review-pagination" aria-label="Application results pages">
+          <button
+            type="button"
+            className="button button--sm"
+            disabled={page <= 1}
+            onClick={() => updateQuery({ page: Math.min(page - 1, pageCount) })}
+          >
+            Previous page
           </button>
-        </div>
-      </li>)}
-    </ul> : <EmptyState message={total ? 'This page has no applications.' : 'No applications match the current filters.'} />}
-    {pageCount > 0 && <nav className="actions" aria-label="Application results pages">
-      <button type="button" className="button" disabled={page <= 1}
-        onClick={() => updateQuery({ page: Math.min(page - 1, pageCount) })}>Previous page</button>
-      <span>Page {page} of {pageCount}</span>
-      <button type="button" className="button" disabled={page >= pageCount}
-        onClick={() => updateQuery({ page: page + 1 })}>Next page</button>
-    </nav>}
-  </>;
+          <span className="field-help tabular">Page {page} of {pageCount}</span>
+          <button
+            type="button"
+            className="button button--sm"
+            disabled={page >= pageCount}
+            onClick={() => updateQuery({ page: page + 1 })}
+          >
+            Next page
+          </button>
+        </nav>
+      )}
+    </>
+  );
 }
 
 export function ReviewPage() {
@@ -187,27 +253,67 @@ export function ReviewPage() {
     requestAnimationFrame(() => (trigger.isConnected ? trigger : resultsHeading.current)?.focus());
   }
 
-  return <div className="executive-review">
-    <PageTitle title="Application review" />
-    <section className="panel review-overview">
-      <h1>Application review</h1>
-      {statistics && <dl className="review-statistics" aria-label="Campaign totals">
-        {statisticLabels.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{statistics[key]}</dd></div>)}
-      </dl>}
-      {statistics?.shortlisted > 0 && <Link className="button" to="/executive/schedule">Continue to interview schedule</Link>}
-    </section>
-    <div className="review-workspace" data-detail-open={!!selection}>
-      <section className="panel review-list">
-        <h2 ref={resultsHeading} tabIndex={-1}>Applications</h2>
-        <ReviewFilters query={query} search={search} setSearch={setSearch} updateQuery={updateQuery} catalog={catalog} />
-        <DownloadCsv key={exportPath} path={exportPath} blocked={!list.data || searchPending || list.refreshing} />
-        {list.error && <ErrorState message={list.error.message} onRetry={list.reload} />}
-        {!list.error && (searchPending || list.refreshing || pageToRestore !== null) && <LoadingState />}
-        {list.data && pageToRestore === null && <ReviewRows data={list.data} selection={selection} writing={writing} updateQuery={updateQuery}
-          open={(id, trigger) => setSelection({ id, trigger })} />}
+  return (
+    <div className="executive-review">
+      <PageTitle title="Application review" />
+      <section className="panel review-overview">
+        <div className="review-overview-head">
+          <div className="panel-header-copy">
+            <p className="overline">Stage 3 · CV Screening</p>
+            <h1>Application review</h1>
+          </div>
+          {statistics?.shortlisted > 0 && (
+            <Link className="button primary button--sm" to="/executive/schedule">
+              <span>Continue to interview schedule</span>
+              <IconArrowRight size={14} />
+            </Link>
+          )}
+        </div>
+        {statistics && (
+          <dl className="kpi-grid review-statistics" aria-label="Campaign totals">
+            {statisticLabels.map(([key, label, tone]) => (
+              <div key={key} className={'kpi-tile' + (tone && statistics[key] > 0 ? ` kpi-tile--${tone}` : '')}>
+                <dt>{label}</dt>
+                <dd>{statistics[key]}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
-      {selection && <ReviewDetail key={selection.id} id={selection.id} locked={campaignResults?.locked}
-        writing={writing} onWritingChange={setWriting} onSaved={refreshAfterScreening} onClose={closeDetail} />}
+
+      <div className="review-workspace" data-detail-open={!!selection}>
+        <section className="panel review-list">
+          <div className="review-list-head">
+            <h2 ref={resultsHeading} tabIndex={-1}>Applications</h2>
+            <DownloadCsv key={exportPath} path={exportPath} blocked={!list.data || searchPending || list.refreshing} />
+          </div>
+          <ReviewFilters query={query} search={search} setSearch={setSearch} updateQuery={updateQuery} catalog={catalog} />
+          {list.error && <ErrorState message={list.error.message} onRetry={list.reload} />}
+          {!list.error && (searchPending || list.refreshing || pageToRestore !== null) && <LoadingState />}
+          {list.data && pageToRestore === null && (
+            <ReviewRows
+              data={list.data}
+              selection={selection}
+              writing={writing}
+              updateQuery={updateQuery}
+              open={(id, trigger) => setSelection({ id, trigger })}
+            />
+          )}
+        </section>
+
+        {selection && (
+          <ReviewDetail
+            key={selection.id}
+            id={selection.id}
+            locked={campaignResults?.locked}
+            writing={writing}
+            onWritingChange={setWriting}
+            onSaved={refreshAfterScreening}
+            onLocked={campaignDraft.reload}
+            onClose={closeDetail}
+          />
+        )}
+      </div>
     </div>
-  </div>;
+  );
 }

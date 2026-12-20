@@ -1,10 +1,14 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest, getSession, setSession, subscribeSession } from './api.js';
+import { Callout } from './components/Callout.jsx';
+import { IconArrowLeft, IconLock } from './components/Icons.jsx';
 
 const AuthContext = createContext(null);
 export const roleHomes = {
-  Executive: '/executive/campaign', Applicant: '/me/applications', Interviewer: '/interviewer/interviews'
+  Executive: '/executive/campaign',
+  Applicant: '/me/applications',
+  Interviewer: '/interviewer/interviews'
 };
 
 async function signIn(email, password, signal) {
@@ -30,9 +34,11 @@ export function AuthProvider({ children }) {
     setSession(null);
     navigate('/', { replace: true });
   }
-  return <AuthContext.Provider value={{ user: session?.user ?? null, token: session?.token ?? null, signIn, signOut }}>
-    {children}
-  </AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user: session?.user ?? null, token: session?.token ?? null, signIn, signOut }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {
@@ -87,21 +93,68 @@ export function SignInPage({ expired = false }) {
     if (fields[name]) setFields(current => ({ ...current, [name]: undefined }));
   }
 
-  return <section className="signin panel">
-    <h1>Sign in</h1>
-    <p className="muted">Use your ClubFlow account to open your workspace.</p>
-    {expired && <p role="status">Your session has expired. Please sign in again.</p>}
-    <form noValidate onSubmit={submit} onChange={clearEditedError} className="form-stack">
-      <label htmlFor="email">Email address</label>
-      <input id="email" name="email" type="email" autoComplete="username" autoCapitalize="none" required={!pending} readOnly={pending}
-        aria-invalid={!!fields.email} aria-describedby={fields.email ? 'email-error' : undefined} />
-      {fields.email && <p className="field-error" id="email-error">{fields.email}</p>}
-      <label htmlFor="password">Password</label>
-      <input id="password" name="password" type="password" autoComplete="current-password" required={!pending} readOnly={pending}
-        aria-invalid={!!fields.password} aria-describedby={fields.password ? 'password-error' : undefined} />
-      {fields.password && <p className="field-error" id="password-error">{fields.password}</p>}
-      {error && <p role="alert" className="field-error">{error}</p>}
-      <button className="button primary" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button>
-    </form>
-  </section>;
+  return (
+    <div className="signin-wrap">
+      <section className="signin panel">
+        <div className="signin-head">
+          <p className="overline">ClubFlow Workspace</p>
+          <h1>Sign in</h1>
+          <p className="muted">Use your ClubFlow account to open your workspace.</p>
+        </div>
+        {expired && (
+          <Callout tone="warning" role="status">
+            <p>Your session has expired. Please sign in again.</p>
+          </Callout>
+        )}
+        <form noValidate onSubmit={submit} onChange={clearEditedError} className="form-stack">
+          <div className="form-field">
+            <label htmlFor="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              autoCapitalize="none"
+              placeholder="name@clubflow.test"
+              required={!pending}
+              readOnly={pending}
+              aria-invalid={!!fields.email}
+              aria-describedby={fields.email ? 'email-error' : undefined}
+            />
+            {fields.email && <p className="field-error" id="email-error">{fields.email}</p>}
+          </div>
+          <div className="form-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              required={!pending}
+              readOnly={pending}
+              aria-invalid={!!fields.password}
+              aria-describedby={fields.password ? 'password-error' : undefined}
+            />
+            {fields.password && <p className="field-error" id="password-error">{fields.password}</p>}
+          </div>
+          {error && (
+            <Callout tone="danger" role="alert">
+              <p>{error}</p>
+            </Callout>
+          )}
+          <button className="button primary signin-submit" disabled={pending}>
+            <IconLock size={15} />
+            <span>{pending ? 'Signing in…' : 'Sign in'}</span>
+          </button>
+        </form>
+      </section>
+      <p className="signin-footer">
+        <Link to="/" className="button button--ghost button--sm">
+          <IconArrowLeft size={14} />
+          <span>Back to public campaign</span>
+        </Link>
+      </p>
+    </div>
+  );
 }
