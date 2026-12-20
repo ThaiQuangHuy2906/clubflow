@@ -6725,3 +6725,30 @@ Không tự ý merge.
 
 Mục tiêu là lưu trữ hoàn chỉnh, chuyên nghiệp và an toàn bộ ClubFlow Presentation đã DESIGN FROZEN lên GitHub, đồng thời bảo toàn toàn bộ công việc của nhóm và trạng thái sản phẩm hiện tại.
 ~~~~
+
+
+<a id="pa6-huy-presentation-official-sync-2026-12-21"></a>
+
+### 2026-12-21 — Synchronize 3-slide presentation on `feat/pa6-presentation` to merged official `main` demo SHA (`#49`)
+
+~~~~text
+Giờ tôi cần làm gì? Trạng thái repo hiện tại, các issue, các PR,....?
+~~~~
+
+~~~~text
+Không cần review từ Học và Phúc đâu, Học và Phúc đã đồng ý ở trên message rồi.
+~~~~
+
+~~~~text
+Tại repository `D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow`, Học và Phúc đã xác nhận đồng ý qua tin nhắn nhóm đối với toàn bộ thay đổi giao diện cross-owner trên PR #56 (`9 file` của Học trong `client/src/features/applications/` và `14 file` của Phúc trong `InterviewSetup*` + `client/src/features/scheduling/`). Tôi phê duyệt hoàn tất việc ghi log, chuyển PR #56 sang Ready for Review, merge exact-head vào `main`, xuất lại `SELF_ASSESSMENT_REPORT.pdf` và gỡ nhãn `Candidate` trên bộ slide 3 trang.
+
+Ràng buộc bắt buộc:
+- Tuyệt đối không dịch chuyển hay ghi đè `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), `.pa4-validation/`, `.pa5-validation/`, các tiền tố PA2–PA5 trong `AI-LOG.md` (dòng 1–611) và `brief.md` (dòng 1–3984), các phần PA3–PA5 trong `SELF_ASSESSMENT_REPORT.md`, hoặc file cá nhân của Học và Phúc (`docs/ai-{prompts,logs}/{hoc,phuc}.md`).
+- Đảm bảo `closingIssuesReferences` của PR #56 rỗng để không tự đóng Issue `#49`.
+
+Các bước cần thực hiện và kiểm chứng:
+1. Trên nhánh `feat/ui-ux-redesign`, ghi nhận trung thực việc Học và Phúc đã đồng thuận qua tin nhắn nhóm (ghi rõ dựa trên thông báo của Huy, không mạo nhận là GitHub PR review), prompt `"duyệt Ready và merge #55"` ngày 14/12/2026 (nếu chưa có trong `brief.md`) và prompt phê duyệt hiện tại vào `brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md` (một commit) và `AI-LOG.md` (một commit tách riêng theo `AGENTS.md`). Push lên `origin/feat/ui-ux-redesign` và đợi GitHub Actions CI (`verify` + Ubuntu Docker `marking`) trên PR #56 chạy `SUCCESS`.
+2. Cập nhật checklist mô tả PR #56 cho khớp thực tế (ghi nhận Học & Phúc đã đồng ý qua tin nhắn nhóm), chuyển PR #56 sang `Ready for Review`, kiểm tra lại `closingIssuesReferences` rỗng, rồi merge vào `main` bằng `--match-head-commit` đúng SHA vừa pass CI. Đồng bộ nhánh `main` ở local và theo dõi đến khi GitHub Actions run trên sự kiện `push` của `main` hoàn tất `SUCCESS` ở cả `verify` và `marking`.
+3. Từ `SELF_ASSESSMENT_REPORT.md` trên `main` mới, xuất lại `.pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf` (chỉ phần PA#6 tiếng Anh, kèm dòng metadata ở trang 1 nêu chính xác SHA mới của `main` và URL GitHub Actions run xanh trên `main` cho mục `W2.1`), kiểm tra bảng biểu không lỗi bố cục, không chứa thông tin cá nhân ngoài MSSV/họ tên nhóm và báo cáo SHA-256 của file PDF mới.
+4. Trong `.pa6-validation/huy/clubflow-presentation/` và trên nhánh độc lập `feat/pa6-presentation` (không merge vào `main`), cập nhật nhãn `Live UI Candidate` trên Slide 1 và dòng `Candidate: feat/ui-ux-redesign (9b67b7a, Draft PR #56 open; main a5204f5)` trên Slide 3 sang trạng thái bản chính thức gắn với SHA `main` mới, build lại bản web/offline HTML và xuất lại `24127044-24127177-24127505_slides.pdf` (3 trang 16:9), chạy `export-and-verify.py` đảm bảo 0 lỗi và 0 rò rỉ metadata, sau đó commit kèm AI log và push lên `origin/feat/pa6-presentation`, kiểm tra CI trên `feat/pa6-presentation` xanh và giữ workspace cuối cùng sạch ở nhánh `main`.
+~~~~

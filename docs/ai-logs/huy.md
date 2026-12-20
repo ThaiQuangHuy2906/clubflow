@@ -1707,3 +1707,18 @@ Changed:
 - Created isolated worktree on `feat/pa6-presentation` from `origin/main` (`a5204f55`), organized portable `presentation/` (`71` tracked files in commit `a6049d95`: `README.md`, `SPEAKER-NOTES.md`, `src/`, `scripts/`, `dist/`, `offline/`, `exports/`, `previews/`), updated `prepare-assets.py` and `export-and-verify.py` for cross-platform relative paths and zero absolute path leaks in `exports/qa-results.json`, and verified clean-worktree rebuild + `15/15` viewports + OS dark-mode immunity (`248.5/255` lum) + dual-window Presenter sync + `file://` offline launch + 3-page 16:9 vector PDF + `0` sensitive/PNG/PDF metadata leaks + `pa4-foundation.mjs` (`179` pkgs) + `14/14` root client/mock tests.
 
 Rejected: Pushing `.pa6-validation/`, `baseline/`, temporary QA captures, or duplicate review ZIPs to GitHub; leaking local Windows paths in `qa-results.json`; switching any slide to Dark Theme; removing Candidate status before team demo SHA confirmation; opening or merging a Pull Request without separate authorization; or altering `main`, `feat/ui-ux-redesign`, PR `#56`, or `final`.
+
+
+<a id="pa6-huy-presentation-official-sync-log"></a>
+
+### 2026-12-21 — Synchronize 3-slide presentation from Candidate to official merged `main@f232c4e7` demo build (`feat/pa6-presentation`)
+
+Tool: Antigravity (Gemini), Node.js 22, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git, GitHub CLI (`gh`).
+
+Asked for: After PR `#56` merged exact-head into `main` at `f232c4e78b9a5bc071c39bb5ba11f7503b4eba15` and passed post-merge `main` GitHub Actions CI (`#50691206664` `verify` + Ubuntu Docker `marking`), remove the `Candidate` / `Draft PR #56 open` labels on Slides 1 and 3 and Presenter/help metadata, bind the presentation metadata to `main@f232c4e7`, rebuild `dist/` and `offline/`, re-export `24127044-24127177-24127505_slides.pdf` and `previews/`, run `export-and-verify.py` (`0` errors, `0` metadata leaks), sync `.pa6-validation/huy/clubflow-presentation/`, push `feat/pa6-presentation` without merging into `main`, verify CI, and return workspace cleanly to `main`. [Actual requests](../ai-prompts/huy.md#pa6-huy-presentation-official-sync-2026-12-21)
+
+Kept: Frozen Porcelain Daylight Unified Light Theme visual design, 59-word English spoken script (`SPEAKER-NOTES.md`), application source/test/contract files, `main` (`f232c4e78b9a5bc071c39bb5ba11f7503b4eba15`), immutable `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and PA2–PA5 prefixes in `brief.md` (`lines 1–3984`) and `AI-LOG.md` (`lines 1–611`).
+
+Changed: Updated `DECK_META` in `presentation/src/content/slides-data.js` (`releaseStatus: 'Official'`, `demoBranch: 'main'`, `demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15'`), updated Slide 1 browser tag (`Live UI Build`), Slide 3 build caption (`Official build: main (f232c4e, PR #56 merged, CI green; tag final 576fe5a)`), Presenter Console footer, help overlay, contact sheet header, and `presentation/README.md`; rebuilt `presentation/dist/` and `presentation/offline/ClubFlow-Presentation-Offline.html`, re-exported `presentation/exports/24127044-24127177-24127505_slides.pdf` and `presentation/previews/`, passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` leaks), synchronized `.pa6-validation/huy/clubflow-presentation/`, and committed presentation artifacts separately from AI workflow logs on `feat/pa6-presentation`.
+
+Rejected: Merging `feat/pa6-presentation` into `main` (which would alter the verified `main@f232c4e7` demo SHA); modifying slide layouts, diagrams, or the 59-word script; or touching `git tag final`.
