@@ -142,15 +142,21 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved, on
     setPending(action);
     const { signal } = controller;
 
+    function applyDetail(replacement) {
+      const nextDraft = reviewDraft(replacement);
+      if (!saving) {
+        for (const field of Object.keys(changes)) nextDraft[field] = draft[field];
+      }
+      setSaved(replacement);
+      setDraft(nextDraft);
+    }
+
     async function refreshScreening(previous) {
       setConflict({ previous, latest: null });
       try {
         const latest = await apiRequest(path, { signal });
         signal.throwIfAborted();
-        const nextDraft = reviewDraft(latest);
-        for (const field of Object.keys(changes)) nextDraft[field] = draft[field];
-        setSaved(latest);
-        setDraft(nextDraft);
+        applyDetail(latest);
         setConflict({ previous, latest });
         onSaved();
       } catch (error) {
@@ -169,8 +175,7 @@ function ScreeningForm({ application, path, locked, onWritingChange, onSaved, on
         signal
       });
       signal.throwIfAborted();
-      setSaved(replacement);
-      if (saving || !changed) setDraft(reviewDraft(replacement));
+      applyDetail(replacement);
       if (saving) onSaved();
       setConflict(null);
       setSuccess(saving ? 'Screening saved.' : 'Screening published to this applicant.');
