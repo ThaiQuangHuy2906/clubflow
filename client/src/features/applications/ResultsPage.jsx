@@ -20,6 +20,13 @@ const caseTones = {
 };
 
 const caseHandled = status => status === 'Attended' || status === 'Absent';
+const hasOutcomeConflict = (application, changes) => !!application.assessment && changes.caseStatus === 'Absent';
+
+function pendingFields(application, draft) {
+  return Object.fromEntries(
+    Object.entries(draft ?? {}).filter(([field, value]) => value && value !== application[field])
+  );
+}
 
 function changesSinceReview(previous, latest) {
   const before = new Map(previous.items.map(item => [item.applicationId, item]));
@@ -70,6 +77,7 @@ function ResultCase({ application, changes, published, busy, saving, failure, sa
   const error = useRef(null);
   const handled = caseHandled(caseStatus);
   const fields = failure?.fields;
+  const outcomeConflict = hasOutcomeConflict(application, changes);
 
   useEffect(() => {
     if (!failure || busy) return;
@@ -154,11 +162,26 @@ function ResultCase({ application, changes, published, busy, saving, failure, sa
                 </ResultField>
               )}
               <div className="result-edit-submit">
-                <button className="button button--sm" type="submit" disabled={!Object.keys(changes).length}>
+                <button className="button button--sm" type="submit" disabled={outcomeConflict || !Object.keys(changes).length}>
                   {saving ? 'Saving…' : 'Save ' + id}
                 </button>
               </div>
             </div>
+            {outcomeConflict && (
+              <Callout tone="warning">
+                <p role="status">This interview now has an assessment. Discard the unsaved Absent outcome to continue.</p>
+                <button
+                  className="button button--sm result-discard-outcome"
+                  type="button"
+                  onClick={() => {
+                    form.current?.querySelector('select')?.focus();
+                    onChange('caseStatus', '');
+                  }}
+                >
+                  Discard Absent outcome
+                </button>
+              </Callout>
+            )}
           </fieldset>
         </form>
       )}
@@ -190,9 +213,7 @@ function ResultsWorkspace({ source }) {
   const publicationStatus = useRef(null);
   const summary = update?.source === source ? update.summary : source;
   const { items, total, revision, publishedAt } = summary;
-  const changesFor = application => Object.fromEntries(
-    Object.entries(drafts[application.applicationId] ?? {}).filter(([field, value]) => value && value !== application[field])
-  );
+  const changesFor = application => pendingFields(application, drafts[application.applicationId]);
   const hasEdits = items.some(application => Object.keys(changesFor(application)).length > 0);
   const readyCount = items.filter(application => caseHandled(application.caseStatus) && application.decision).length;
   const allCasesReady = items.length > 0 && readyCount === items.length;
@@ -211,7 +232,7 @@ function ResultsWorkspace({ source }) {
 
   function change(application, field, value) {
     const id = application.applicationId;
-    setDrafts(current => ({ ...current, [id]: { ...current[id], [field]: value } }));
+    setDrafts(current => ({ ...current, [id]: pendingFields(application, { ...current[id], [field]: value }) }));
     setSavedId(null);
   }
 
@@ -220,7 +241,8 @@ function ResultsWorkspace({ source }) {
     const id = application?.applicationId;
     const action = refreshOnly ? 'refresh' : id ?? 'publish';
     const changes = application ? changesFor(application) : null;
-    if (id && (refreshRequired || application.caseStatus === 'Scheduled' || !Object.keys(changes).length)) return;
+    if (id && (refreshRequired || application.caseStatus === 'Scheduled' || hasOutcomeConflict(application, changes) ||
+        !Object.keys(changes).length)) return;
     if (!id && !refreshOnly && !canPublish) return;
 
     const controller = new AbortController();
@@ -235,6 +257,8 @@ function ResultsWorkspace({ source }) {
       try {
         const latest = await apiRequest('/api/results', { signal });
         signal.throwIfAborted();
+        setDrafts(current => Object.fromEntries(latest.items.map(item =>
+          [item.applicationId, pendingFields(item, current[item.applicationId])])));
         setUpdate({ source, summary: latest });
         if (previous) setConflict({ previous, latest });
         setRefreshRequired(false);

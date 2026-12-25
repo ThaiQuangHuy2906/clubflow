@@ -656,3 +656,27 @@ Approval for #52 after the W1 commit, push and green CI:
 ```text
 Duyệt Ready và gửi SHA cho Huy khi CI xanh
 ```
+
+### Unmerged review fixes · 24 December 2026
+
+Claude Code. The first message opened the review in the `pa3/hoc-applications` checkout. The second authorized moving the fixes to `fix/hoc-applications-review`, created from `main@f232c4e`.
+
+```text
+Chào bạn, pull mới nhất từ repo này. Xem việc của Học còn sót gì không
+```
+
+```text
+Chuyển sửa lỗi sang
+```
+
+Approval to commit, push and open a Draft PR:
+
+```text
+Mở Draft PR
+```
+
+The fixes were first written with Codex on 26 November 2026, starting at `ecb1040838385de90c01818cef00abb1be536dae`, and were never committed. This is the request recorded in that working tree:
+
+```text
+okay thực hiện chỉnh sửa đi
+```

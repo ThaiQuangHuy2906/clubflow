@@ -859,3 +859,22 @@ Lê Nguyễn Quốc Học (24127044, @KoKoNutKing) · `feat/pa6-hoc` · [Actual 
 **Changed.** Posted review 6325042585 on #53 resolving both P2 findings. Recorded Huy’s confirmation 7684910085 and Phúc’s review 6320943022 on #52. Selected A for all five W1 rows and retained B and C as alternatives.
 
 **Rejected.** No claim of independently replaying Phúc’s session, no change to #53 status, and no claim of integration or final video completion. Ready and handoff depend on CI for the new head.
+
+### Unmerged review fixes · 24 December 2026
+
+**Tool.** Claude Code, Git, Vite, Node.js and Chrome through playwright-core. [Requests](../ai-prompts/hoc.md#unmerged-review-fixes--24-december-2026).
+
+**Asked for.** Find what remained of Học's work, then move the uncommitted 26 November fixes for C7 and C11 onto current `main`.
+
+**Kept.** The fixes had stayed uncommitted in the `pa3/hoc-applications` working tree when PR #4 merged at `ecb1040`. That tree is unchanged. No server, test, contract, mock, dependency or `client/dist/` changes. The redesigned layout from PR #56 stays in place.
+
+**Changed.** The `ReviewDetail.jsx` patch applied directly. `ReviewPage.jsx`, `ResultsPage.jsx` and `results.css` were adapted by hand to the redesign.
+
+- After a screening publication, only the fields edited in this tab stay in the draft. A private note saved by another Executive is no longer overwritten.
+- An assessment that arrives while Absent is selected but unsaved now shows **Discard Absent outcome**. Before, the outcome field disappeared and the leftover choice blocked publication.
+- A final decision changed and then changed back no longer returns as a pending edit after a stale release.
+- Pagination moves focus to the Applications heading. An invalid position filter marks its field and shows the server message there.
+
+**Rejected.** The November CSS and conflict markup were not copied, because the redesign has its own Callout component and button sizes. The first browser run failed in the Absent scenario on both builds. The script had signed in the wrong Interviewer for A02 and got 403. The script was corrected and every scenario rerun.
+
+**Checks.** Five Chrome scenarios ran on builds of `f232c4e` and of this change, each against a fresh mock. All five defects appeared on `f232c4e` and none on this change. The Absent scenario continued through publication and gave Student A one notice each for A01 and A02. That page had no horizontal overflow at 360, 768 and 1280 px. The Vite build, 14 of 14 client and mock tests and `checks/pa4-foundation.mjs` passed. Server tests, the contract checker and Express with PostgreSQL were not run. No automated regression test was added. Huy still needs to rebuild `client/dist/`.

@@ -64,11 +64,13 @@ function DownloadCsv({ path, blocked }) {
   );
 }
 
-function ReviewFilters({ query, search, setSearch, updateQuery, catalog }) {
+function ReviewFilters({ query, search, setSearch, updateQuery, catalog, positionError }) {
   const positions = catalog.data?.campaign?.departments.flatMap(department => department.positions) ?? [];
   const selectedPositionUnavailable = query.positionId && !positions.some(position => position.id === query.positionId);
   const pageSizes = [...new Set([10, 20, 50, 100, query.pageSize])].sort((a, b) => a - b);
   const filter = name => event => updateQuery({ [name]: event.target.value, page: null });
+  const positionDescriptions = [positionError && 'review-position-validation', catalog.error && 'review-position-error']
+    .filter(Boolean).join(' ');
 
   return (
     <div className="review-filters">
@@ -96,12 +98,16 @@ function ReviewFilters({ query, search, setSearch, updateQuery, catalog }) {
             value={query.positionId}
             onChange={filter('positionId')}
             disabled={catalog.refreshing && !catalog.data}
-            aria-describedby={catalog.error ? 'review-position-error' : undefined}
+            aria-invalid={positionError ? true : undefined}
+            aria-describedby={positionDescriptions || undefined}
           >
             <option value="">All positions</option>
             {selectedPositionUnavailable && <option value={query.positionId}>{query.positionId}</option>}
             {positions.map(position => <option key={position.id} value={position.id}>{position.name}</option>)}
           </select>
+          {positionError && (
+            <p className="field-error" id="review-position-validation" role="alert">{positionError}</p>
+          )}
           {catalog.error && (
             <div id="review-position-error">
               <ErrorState message="Positions could not be loaded." onRetry={catalog.reload} retryLabel="Retry positions" />
@@ -132,7 +138,7 @@ function ReviewFilters({ query, search, setSearch, updateQuery, catalog }) {
   );
 }
 
-function ReviewRows({ data, selection, writing, open, updateQuery }) {
+function ReviewRows({ data, selection, writing, open, changePage }) {
   const { items, total, page, pageSize } = data;
   const pageCount = Math.ceil(total / pageSize);
   return (
@@ -184,7 +190,7 @@ function ReviewRows({ data, selection, writing, open, updateQuery }) {
             type="button"
             className="button button--sm"
             disabled={page <= 1}
-            onClick={() => updateQuery({ page: Math.min(page - 1, pageCount) })}
+            onClick={() => changePage(Math.min(page - 1, pageCount))}
           >
             Previous page
           </button>
@@ -193,7 +199,7 @@ function ReviewRows({ data, selection, writing, open, updateQuery }) {
             type="button"
             className="button button--sm"
             disabled={page >= pageCount}
-            onClick={() => updateQuery({ page: page + 1 })}
+            onClick={() => changePage(page + 1)}
           >
             Next page
           </button>
@@ -233,6 +239,7 @@ export function ReviewPage() {
   const { listPath, exportPath } = reviewPaths(query);
   const catalog = useReviewResource('/api/campaign');
   const list = useReviewResource(searchPending ? null : listPath);
+  const positionError = list.error?.fields?.positionId;
   const campaignResults = list.data ?? list.previousData;
   const statistics = campaignResults?.statistics;
   const lastPage = list.data && Math.max(1, Math.ceil(list.data.total / list.data.pageSize));
@@ -241,6 +248,11 @@ export function ReviewPage() {
   useEffect(() => {
     if (pageToRestore !== null) updateQuery({ page: pageToRestore }, { replace: true });
   }, [pageToRestore, updateQuery]);
+
+  function changePage(page) {
+    resultsHeading.current?.focus();
+    updateQuery({ page });
+  }
 
   function refreshAfterScreening() {
     list.reload();
@@ -287,15 +299,22 @@ export function ReviewPage() {
             <h2 ref={resultsHeading} tabIndex={-1}>Applications</h2>
             <DownloadCsv key={exportPath} path={exportPath} blocked={!list.data || searchPending || list.refreshing} />
           </div>
-          <ReviewFilters query={query} search={search} setSearch={setSearch} updateQuery={updateQuery} catalog={catalog} />
-          {list.error && <ErrorState message={list.error.message} onRetry={list.reload} />}
+          <ReviewFilters
+            query={query}
+            search={search}
+            setSearch={setSearch}
+            updateQuery={updateQuery}
+            catalog={catalog}
+            positionError={positionError}
+          />
+          {list.error && !positionError && <ErrorState message={list.error.message} onRetry={list.reload} />}
           {!list.error && (searchPending || list.refreshing || pageToRestore !== null) && <LoadingState />}
           {list.data && pageToRestore === null && (
             <ReviewRows
               data={list.data}
               selection={selection}
               writing={writing}
-              updateQuery={updateQuery}
+              changePage={changePage}
               open={(id, trigger) => setSelection({ id, trigger })}
             />
           )}

@@ -170,6 +170,11 @@
   align-items: flex-end;
 }
 
+.executive-results .result-discard-outcome {
+  justify-self: start;
+  margin-top: var(--space-2);
+}
+
 .executive-results .result-success {
   color: var(--success);
   font-weight: 600;
