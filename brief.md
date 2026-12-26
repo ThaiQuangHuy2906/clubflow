@@ -8719,3 +8719,67 @@ Các bước cần thực hiện và kiểm chứng:
 ~~~~
 
 </details>
+
+
+<a id="pa6-huy-final-audit-remediation-2026-12-26"></a>
+<details>
+<summary>26 December 2026 · Huy’s submission link verification, strict deliverable audit, and authorization for final E2E, SELF_ASSESSMENT_REPORT.md / PA6_Todo.md sync, and stale-PDF cleanup (#49)</summary>
+
+The first message below was pasted by Huy from the assistant's prepared pre-submission link-check prompt:
+
+~~~~text
+Kiểm tra read-only các liên kết nộp bài PA#6 của dự án ClubFlow trước khi bấm nộp chính thức để đảm bảo mọi tài liệu mở được ẩn danh không cần đăng nhập và khớp đúng tệp đã khóa.
+
+Bối cảnh đã xác minh:
+- Thư mục repository: D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow
+- Nhánh main đã khóa tại SHA: f2622a4dbdade504c2735b9952d0b71b0cd91440
+- GitHub Actions CI chính thức (W2.1): https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/51950447891
+- SHA-256 chuẩn của SELF_ASSESSMENT_REPORT.pdf (.pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf): 477b3486025c2d11b42298da1463e9916ae389b7bbdeed676a3321006668f93b
+- SHA-256 chuẩn của 24127044-24127177-24127505_slides.pdf (.pa6-validation/huy/clubflow-presentation/exports/24127044-24127177-24127505_slides.pdf): f4dd5d0c86270cd0608e9ae325f32e6996b2a9cd9a306bb25948b077417ecdb5
+- SHA-256 chuẩn của video luồng chính 24127044-24127177-24127505_main-flow.mp4: 883fd913934386b6be7ea10163d0c1e79d7e4d113e05984d83e084a5e6dc2a71
+
+Các liên kết cần kiểm tra (điền trước khi chạy):
+- Link Google Drive SELF_ASSESSMENT_REPORT.pdf: <DAN_LINK_DRIVE_PDF_MOI>
+- Link video nộp (Google Drive hoặc YouTube Unlisted): <DAN_LINK_VIDEO_NOP>
+
+Yêu cầu và ràng buộc:
+- Chỉ chạy kiểm tra đọc (read-only), tuyệt đối không sửa file, không tạo commit mới, không push và không thay đổi nhánh hay tag trong repository.
+- Xác nhận repository vẫn sạch trên main tại f2622a4dbdade504c2735b9952d0b71b0cd91440 và tag final vẫn tại 576fe5a61d5df8f41153e597cebecbce79ad5ce0.
+- Tải ẩn danh (không dùng cookie/token đăng nhập) từng link Google Drive vào thư mục tạm, đối chiếu SHA-256 với bảng chuẩn ở trên rồi xóa ngay tệp tạm; nếu có link YouTube Unlisted, kiểm tra khả năng truy cập công khai và thời lượng xấp xỉ 03:00.
+- Báo cáo gọn bảng đạt/không đạt cho từng liên kết và nêu rõ điểm cần sửa nếu có.
+~~~~
+
+~~~~text
+Bạn cập nhật cho tôi đi
+~~~~
+
+~~~~text
+@[SELF_ASSESSMENT_REPORT.pdf](https://drive.google.com/file/d/1tCJoQUM9q2OxBC68EJ2rmxLDxjungWKn/view?usp=drivesdk)
+~~~~
+
+~~~~text
+Cập nhật mới nhất các file cần thiết chưa? Rà soát kĩ càng, khắc khe, kĩ tính, khó tính vào nhé.
+~~~~
+
+The final authorization message below was drafted by the assistant in its strict-audit reply and pasted by Huy unchanged:
+
+~~~~text
+Tại repository D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow (hiện main ở f2622a4dbdade504c2735b9952d0b71b0cd91440), tôi phê duyệt thực hiện 1 đợt hoàn thiện cuối duy nhất trước khi nộp bài PA#6 để xử lý toàn bộ 4 phát hiện rà soát khắt khe.
+
+Ràng buộc bắt buộc:
+- Giữ nguyên tuyệt đối git tag final (576fe5a61d5df8f41153e597cebecbce79ad5ce0), .pa4-validation/, .pa5-validation/, tiền tố PA2–PA5 trong AI-LOG.md (dòng 1–611) và brief.md (dòng 1–3984), các phần PA3–PA5 trong SELF_ASSESSMENT_REPORT.md, toàn bộ server/, client/src/, client/dist/, docs/api/, mock/, checks/pa4-*, và file cá nhân của Học/Phúc (docs/ai-{prompts,logs}/{hoc,phuc}.md).
+- Giữ nguyên điểm tự đánh giá 100 / 100 và tỷ lệ chia 33.33 / 33.34 / 33.33 do 3 thành viên đã thống nhất (chỉ cập nhật phần văn bản bằng chứng, trạng thái và liên kết).
+- PR cuối dùng Refs #49 và bắt buộc closingIssuesReferences: [] để không tự đóng Issue #49.
+
+Các bước cần thực hiện và kiểm chứng:
+1. Chạy kiểm thử trình duyệt thật (Playwright/Chrome) trên bản build thực tế hiện tại (server Express :3001 + PostgreSQL 17 sạch + client/dist/ qua vite preview :4173) đi trọn luồng chính C1–C11 và xác nhận trực tiếp 5 điểm sửa của PR #57 trên ReviewPage/ReviewDetail/ResultsPage không phát sinh lỗi console/page error, rồi dọn sạch database/thư mục tạm sau khi ghi nhận kết quả.
+2. Trên nhánh feat/pa6-huy từ main@f2622a4d, cập nhật phần PA#6 của SELF_ASSESSMENT_REPORT.md và PA6_Todo.md (và checks/pa6-huy-campaign-and-workflow.md nếu ghi thêm mục smoke E2E trên f2622a4d):
+   - Gỡ chữ "Pending" ở tiêu đề cột bảng F1–F11; cập nhật Mục 1 và bảng F1–F11 phản ánh trung thực PR #56 (UI redesign), PR #57 (5 bản sửa C7/C11 của Học), PR #58 (rebuild client/dist/) và lượt kiểm thử trình duyệt thật vừa chạy (thay cho câu cũ "product code identical to a8185ed").
+   - Cập nhật dòng W2.1 bỏ dẫn chiếu cũ 036c521 (ghi mốc CI xanh gần nhất trước commit hiện tại là f2622a4d / run 51950447891 và giữ nguyên nguyên tắc P16: SHA nộp bài cuối + URL CI xanh của nó được chèn ở trang 1 PDF sau khi push).
+   - Sửa Mục 4 (What does not work yet) bỏ các câu cũ "PA6 integrated verification (#49) in progress ... remain before finalizing any claimed points" và danh sách "Pending #46–#49" đã hoàn thành, chỉ giữ lại đúng các giới hạn sản phẩm/kỹ thuật còn tồn tại và duy nhất hoạt động chưa diễn ra là tổng duyệt Meet / vấn đáp trước 29/12.
+   - Đổi 7 liên kết ghim SHA cũ be291947 tới checks/pa6-phuc-demo-and-ci.md sang đường dẫn tương đối để khi xuất PDF toàn bộ 82 liên kết đều thống nhất SHA cuối.
+3. Tạo các commit tách biệt đúng AGENTS.md (commit tài liệu/bằng chứng; commit prompt/log vào brief.md, docs/ai-prompts/huy.md, docs/ai-logs/huy.md; commit tách riêng AI-LOG.md), push feat/pa6-huy, mở PR vào main (Refs #49, closingIssuesReferences: []), đợi CI (verify + marking) xanh, merge exact-head vào main, đồng bộ local main và đợi CI push trên main xanh (W2.1).
+4. Xuất lại .pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf (và sao chép vào .pa6-validation/final/) khớp SHA main mới + URL CI mới; đồng bộ dòng SHA trên Slide 3 trong .pa6-validation/huy/clubflow-presentation/ và nhánh độc lập feat/pa6-presentation (không merge vào main), chạy export-and-verify.py (0 lỗi, 0 rò rỉ), push feat/pa6-presentation chờ CI xanh, sao chép bản 24127044-24127177-24127505_slides.pdf chuẩn vào .pa6-validation/final/ và xóa 2 bản slide PDF cũ gây nhầm lẫn (.pa6-validation/huy/24127044-24127177-24127505_slides.pdf và .pa6-validation/huy/presentation/24127044-24127177-24127505_slides.pdf). Trả workspace sạch về main và báo cáo SHA cuối, URL CI mới và SHA-256 của 2 tệp PDF cuối.
+~~~~
+
+</details>
