@@ -1005,3 +1005,18 @@ Kept: Frozen Porcelain Daylight Unified Light Theme design, 59-word English scri
 Changed: Updated `DECK_META` (`f2622a4`, `PR #58 merged, CI green`), help overlay, contact sheet subtitle (`CI #51950447891 green`), and `presentation/README.md`; rebuilt `dist/` and `offline/`, re-exported 3-page PDF & `previews/`, verified `15/15` viewports and `0` errors/`0` metadata leaks via `export-and-verify.py`, synced `.pa6-validation/huy/clubflow-presentation/`, and created separated presentation and AI log commits on `feat/pa6-presentation`.
 
 Rejected: Merging `feat/pa6-presentation` into `main`; altering slide layouts or spoken script; or touching `git tag final`.
+
+
+<a id="pa6-presentation-final-sync-f647ccd-entry"></a>
+
+### 2026-12-26 — Huy, resynchronize official 3-slide presentation to final main@f647ccd submission build (#49)
+
+Tool: Antigravity (Gemini), Node.js, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git.
+
+Asked for: Resynchronize the 3-slide PA#6 presentation on independent branch `feat/pa6-presentation` and `.pa6-validation/huy/clubflow-presentation/` to locked `main@f647ccdce022ec47012e785c648fa6427903a1bf` (after PR `#59` and green `main` CI `#130` `51956712600`), rebuild & pass `export-and-verify.py`, push `feat/pa6-presentation`, and stage the final slide PDF in `.pa6-validation/final/`. [Actual request](brief.md#pa6-presentation-final-sync-f647ccd-2026-12-26) · [Personal log](docs/ai-logs/huy.md#pa6-presentation-final-sync-f647ccd-log)
+
+Kept: Zero changes to application code, `main`, slide layouts/screenshots/script, PA2–PA5 prefixes in `brief.md` and `AI-LOG.md`, and immutable `git tag final` (`576fe5a6`).
+
+Changed: Updated `presentation/` metadata to `main@f647ccdce022ec47012e785c648fa6427903a1bf` (`PR #59`, CI `51956712600`), rebuilt `dist/` + `offline/ClubFlow-Presentation-Offline.html`, re-exported `24127044-24127177-24127505_slides.pdf` (`3` pages 16:9, `1,095,834` B), passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` warnings, `0` leaks) in `6dc57b7`, and recorded separated register and `AI-LOG.md` commits on `feat/pa6-presentation`.
+
+Rejected: Merging `feat/pa6-presentation` into `main` or touching `git tag final`.
