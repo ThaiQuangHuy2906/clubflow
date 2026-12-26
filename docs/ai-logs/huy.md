@@ -1737,3 +1737,18 @@ Kept: Frozen Porcelain Daylight Unified Light Theme visual design, 59-word Engli
 Changed: Updated `DECK_META` in `presentation/src/content/slides-data.js` (`demoSha: 'f2622a4dbdade504c2735b9952d0b71b0cd91440'`, `demoShortSha: 'f2622a4'`, `ciStatus: 'PR #58 merged, CI green'`), help overlay in `presentation/src/template.html`, contact sheet header in `presentation/scripts/export-and-verify.py`, and `presentation/README.md`; rebuilt `dist/` and `offline/`, re-exported 3-page PDF & `previews/`, passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` leaks), synchronized `.pa6-validation/huy/clubflow-presentation/`, and committed presentation artifacts separately from AI logs on `feat/pa6-presentation`.
 
 Rejected: Merging `feat/pa6-presentation` into `main`; altering slide layouts or spoken script; or touching `git tag final`.
+
+
+<a id="pa6-presentation-final-sync-f647ccd-log"></a>
+
+### 2026-12-26 — Resynchronize official 3-slide presentation to final main@f647ccd submission build (#49)
+
+Tool: Antigravity (Gemini), Node.js, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git.
+
+Asked for: After merging PR `#59` (`main@f647ccdce022ec47012e785c648fa6427903a1bf`, `main` CI run `#130` `51956712600` green), resynchronize Slide 3 SHA metadata across `.pa6-validation/huy/clubflow-presentation/` and independent branch `feat/pa6-presentation`, rebuild `dist/` + offline HTML, re-export `24127044-24127177-24127505_slides.pdf`, pass `export-and-verify.py` (`0` errors, `0` metadata leaks), push `feat/pa6-presentation` with green CI, and copy the final slide PDF to `.pa6-validation/final/`. [Actual request](../ai-prompts/huy.md#pa6-presentation-final-sync-f647ccd-2026-12-26)
+
+Kept: Zero changes to application source code, `main` (`f647ccdce022ec47012e785c648fa6427903a1bf`), slide layouts, screenshots, or spoken script (`59` words), and immutable `git tag final` (`576fe5a6`).
+
+Changed: Updated `presentation/src/content/slides-data.js`, `presentation/src/template.html`, `presentation/scripts/export-and-verify.py`, and `presentation/README.md` to reference locked submission `main@f647ccdce022ec47012e785c648fa6427903a1bf` (`PR #59`, CI `#130` `51956712600`). Rebuilt `dist/` and `offline/ClubFlow-Presentation-Offline.html` (`0 Em Dashes, 0 Middle Dots, 0 External URLs`) and passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` warnings, `0` nodes `< 10px` at `720p`, `3` pages 16:9 `1440×810 pt`, `723` words, `1,095,834` B) in `6dc57b7`, copied the official PDF into `.pa6-validation/final/`, and created separated register and `AI-LOG.md` commits before pushing `feat/pa6-presentation`.
+
+Rejected: Merging `feat/pa6-presentation` into `main`; altering slide content/layouts beyond the `main` SHA reference; or touching `git tag final`.
