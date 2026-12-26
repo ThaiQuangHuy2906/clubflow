@@ -1020,3 +1020,33 @@ Kept: Zero changes to application code (`server/`, `client/`), built `client/dis
 Changed: Inspected live repository and GitHub state (`main` at `a5204f55`, Issue `#49` open with Gates 1–3 pending, Draft PR `#56` at `9b67b7a8` green on CI `#50230330123`/`#50230419313`, and `Candidate` labels on Slides 1 and 3 of `24127044-24127177-24127505_slides.pdf`). Appended Huy's recovered `14 December 2026` PR `#55` approval (`"duyệt Ready và merge #55"`, corroborated by GitHub PR `#55` merge event at `2026-12-14T11:53:58Z`) and Huy's three `21 December 2026` messages verbatim to `brief.md` and `docs/ai-prompts/huy.md` (attributing Học's and Phúc's cross-owner agreement strictly to Huy's report of their group-message confirmation, not GitHub PR reviews), updated `docs/ai-logs/huy.md` in a separate register commit, and appended this standalone `AI-LOG.md` entry prior to pushing `feat/ui-ux-redesign`, verifying PR `#56` CI, marking Ready, and merging exact-head into `main`.
 
 Rejected: Misrepresenting Học's and Phúc's group-message agreement as formal GitHub PR reviews; editing teammates' personal AI registers; inserting recovered prompts mid-file in `brief.md`; citing post-merge `main` SHAs or CI URLs circularly inside the commit before they exist; auto-closing Issue `#49`; or touching `git tag final`.
+
+
+<a id="pa6-hoc-pr57-review-fixes-entry"></a>
+
+### 2026-12-24 to 2026-12-25 — Hoc, recover five C7/C11 review and results draft fixes onto redesigned UI (PR #57, #49)
+
+Tool: Claude Code, Git, Vite, Node.js and Chrome through playwright-core (consolidated by Huy from `docs/ai-logs/hoc.md` after PR `#57` merged at `a69a9a6b`).
+
+Asked for: Recover five uncommitted 26 November C7/C11 fixes from Học's `pa3/hoc-applications` checkout and adapt them onto redesigned `main@f232c4e` in `fix/hoc-applications-review` (PR `#57`). [Actual requests](brief.md#pa6-hoc-pr57-review-fixes-2026-12-24) · [Personal log](docs/ai-logs/hoc.md#unmerged-review-fixes--24-december-2026)
+
+Kept: Zero changes to `server/`, `docs/api/`, `mock/`, tests, dependencies, `client/dist/`, or redesigned PR `#56` layout; original `pa3/hoc-applications` checkout untouched.
+
+Changed: Committed `290700ac` across `ReviewDetail.jsx`, `ReviewPage.jsx`, `ResultsPage.jsx`, and `results.css` (preserve only tab-edited fields after screening publish/refresh; add `Discard Absent outcome` callout when an assessment arrives while `Absent` is unsaved; drop draft selections matching saved server values via `pendingFields()`; focus `Applications` heading on pagination; show `positionId` validation error directly on the Position select) and `5a4915e0` (`docs/ai-{prompts,logs}/hoc.md`). Verified five Chrome scenarios against mock (`f232c4e` vs fix), `360/768/1280px` overflow-free, Vite build, `14/14` client/mock tests, and `checks/pa4-foundation.mjs`. Approved by Huy (`#6506913875`) and merged into `main` at `a69a9a6b` (GitHub Actions CI Run `#123` `51775520751` green).
+
+Rejected: Copying November CSS/conflict markup instead of using the redesigned `Callout` component and button sizes; counting an initial broken browser script run (wrong Interviewer account causing `403`); editing Huy-owned `client/dist/` inside Học's PR.
+
+
+<a id="pa6-huy-pr57-dist-rebuild-entry"></a>
+
+### 2026-12-26 — Huy, rebuild official client/dist/ after PR #57, verify final main-flow video, and consolidate PR #57 logs (#49)
+
+Tool: Antigravity (Gemini), Git, GitHub CLI (`gh`), Node.js v22.23.5 (npm 10.9.9), Vite 8.3.8, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`).
+
+Asked for: Inspect Học's PR `#57` merge (`main@a69a9a6b`), verify Học's `24127044-24127177-24127505_main-flow.mp4` recording (`1Bl3zRX8iZfF4Ku_dFGmJ7rlqMbPYAfsl`), rebuild official tracked `client/dist/`, consolidate Học's PR `#57` prompts and logs into root `brief.md` and `AI-LOG.md` in separated commits on `feat/pa6-huy`, open and merge a `Refs #49` PR into `main`, verify post-merge `main` CI (`W2.1`), re-export `.pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf`, and resynchronize `feat/pa6-presentation` (`24127044-24127177-24127505_slides.pdf`). [Actual requests](brief.md#pa6-huy-pr57-dist-rebuild-2026-12-26) · [Personal log](docs/ai-logs/huy.md#pa6-huy-pr57-dist-rebuild-log)
+
+Kept: Zero changes to `server/`, `client/src/`, `docs/api/`, `mock/`, `checks/`, `PA6_Todo.md`, `SELF_ASSESSMENT_REPORT.md`, teammates' personal registers (`docs/ai-{prompts,logs}/{hoc,phuc}.md`), PA4/PA5 archives, PA2–PA5 prefixes in `brief.md` (`lines 1–3984`) and `AI-LOG.md` (`lines 1–611`), and immutable `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`).
+
+Changed: Verified Học's `24127044-24127177-24127505_main-flow.mp4` (`03:00.14`, `22.81 MiB`, SHA-256 `883fd913...a71`, anonymous `HTTP 200` on Google Drive, full mandatory main flow on redesigned PR `#56` UI with English narration/subtitles and zero personal data leaks). Rebuilt `client/dist/` twice with byte-for-byte parity across `13/13` files (`index-BCylBRsk.js`, `index-BjQkk0Xy.css`, `index.html`, confirming PR `#57` strings compiled into the bundle), verified `179` locked server packages, `14/14` client/mock tests, and `server/` Prettier + ESLint (`0` warnings), consolidated PR `#57` into `brief.md` and `AI-LOG.md`, and created three separated commits (`client/dist/`, registers, `AI-LOG.md`) on `feat/pa6-huy` prior to opening the `Refs #49` PR into `main`.
+
+Rejected: Committing the raw `.mp4` recording to Git; editing Học's personal registers; citing post-merge `main` SHAs or CI URLs circularly inside this commit; auto-closing Issue `#49`; or touching `git tag final`.
