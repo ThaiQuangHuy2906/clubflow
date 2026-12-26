@@ -990,3 +990,18 @@ Kept: Frozen Porcelain Daylight Unified Light Theme design, 59-word English scri
 Changed: Updated `DECK_META` (`releaseStatus: 'Official'`, `demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15'`), Slide 1 tag (`Live UI Build`), Slide 3 caption (`Official build: main (f232c4e, PR #56 merged, CI green; tag final 576fe5a)`), Presenter footer, help overlay, contact sheet subtitle, and `presentation/README.md`; rebuilt `dist/` and `offline/`, re-exported 3-page PDF and `previews/`, verified `15/15` viewports and `0` errors/`0` metadata leaks via `export-and-verify.py`, synced `.pa6-validation/huy/clubflow-presentation/`, and recorded separated presentation and AI log commits on `feat/pa6-presentation`.
 
 Rejected: Merging `feat/pa6-presentation` into `main`; altering slide layouts or spoken script; or touching `git tag final`.
+
+
+<a id="pa6-huy-presentation-pr58-sync-entry"></a>
+
+### 2026-12-26 — Huy, resynchronize 3-slide presentation to final `main@f2622a4d` after PR #57/#58 (`feat/pa6-presentation`)
+
+Tool: Antigravity (Gemini), Node.js 22, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git, GitHub CLI (`gh`).
+
+Asked for: Resynchronize the official 3-slide PA#6 presentation on `feat/pa6-presentation` and `.pa6-validation/huy/clubflow-presentation/` to the final merged `main@f2622a4dbdade504c2735b9952d0b71b0cd91440` build (post-merge CI `#51950447891` green), rebuild web/offline HTML and 3-page 16:9 vector PDF `24127044-24127177-24127505_slides.pdf`, run `export-and-verify.py`, push `feat/pa6-presentation` without altering `main` or `final`, and return cleanly to `main`. [Actual request](brief.md#pa6-huy-presentation-pr58-sync-2026-12-26) · [Personal log](docs/ai-logs/huy.md#pa6-huy-presentation-pr58-sync-log)
+
+Kept: Frozen Porcelain Daylight Unified Light Theme design, 59-word English script, all application/test/contract files, `main` (`f2622a4dbdade504c2735b9952d0b71b0cd91440`), immutable `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and PA2–PA5 prefixes in `brief.md` (`lines 1–3984`) and `AI-LOG.md` (`lines 1–611`).
+
+Changed: Updated `DECK_META` (`f2622a4`, `PR #58 merged, CI green`), help overlay, contact sheet subtitle (`CI #51950447891 green`), and `presentation/README.md`; rebuilt `dist/` and `offline/`, re-exported 3-page PDF & `previews/`, verified `15/15` viewports and `0` errors/`0` metadata leaks via `export-and-verify.py`, synced `.pa6-validation/huy/clubflow-presentation/`, and created separated presentation and AI log commits on `feat/pa6-presentation`.
+
+Rejected: Merging `feat/pa6-presentation` into `main`; altering slide layouts or spoken script; or touching `git tag final`.
