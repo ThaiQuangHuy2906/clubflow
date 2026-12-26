@@ -8643,3 +8643,79 @@ Các bước cần thực hiện và kiểm chứng:
 ~~~~
 
 </details>
+
+
+<a id="pa6-hoc-pr57-review-fixes-2026-12-24"></a>
+<details>
+<summary>24 December 2026 · Học’s prompts for recovering five C7/C11 client fixes onto main in PR #57 (consolidated from docs/ai-prompts/hoc.md, #49)</summary>
+
+Consolidated verbatim from [docs/ai-prompts/hoc.md](docs/ai-prompts/hoc.md#unmerged-review-fixes--24-december-2026) (`fix/hoc-applications-review`, PR `#57` merged into `main` at `a69a9a6b` on 25 December 2026).
+
+Claude Code. The first message opened the review in the `pa3/hoc-applications` checkout. The second authorized moving the fixes to `fix/hoc-applications-review`, created from `main@f232c4e`:
+
+~~~~text
+Chào bạn, pull mới nhất từ repo này. Xem việc của Học còn sót gì không
+~~~~
+
+~~~~text
+Chuyển sửa lỗi sang
+~~~~
+
+Approval to commit, push and open a Draft PR:
+
+~~~~text
+Mở Draft PR
+~~~~
+
+The fixes were first written with Codex on 26 November 2026, starting at `ecb1040838385de90c01818cef00abb1be536dae`, and were never committed. Request recorded in that working tree:
+
+~~~~text
+okay thực hiện chỉnh sửa đi
+~~~~
+
+</details>
+
+
+<a id="pa6-huy-pr57-dist-rebuild-2026-12-26"></a>
+<details>
+<summary>26 December 2026 · Huy’s repo status & video checks and authorization to rebuild client/dist/, consolidate PR #57 logs, merge to main, and re-export both PA#6 PDFs (#49)</summary>
+
+~~~~text
+Cập nhật lại trạng thái trên repo đi. Học mới push lên gì ấy. Bạn xem thử đi.
+~~~~
+
+~~~~text
+Ủa Học bảo tôi có link video trong đó rồi mà? Bạn xem lại thử đi.
+~~~~
+
+~~~~text
+Ủa Học bảo có push video gì ấy
+~~~~
+
+~~~~text
+Ủa mà bạn cập nhật bản main mới nhất cho tôi chưa
+~~~~
+
+~~~~text
+https://drive.google.com/file/d/1Bl3zRX8iZfF4Ku_dFGmJ7rlqMbPYAfsl/view?fbclid=IwY2xjawWclItleHRuA2FlbQIxMABwZG9mBWJyaWQRMUxhQ2EyMzJub25IU2NXY2NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf24cSJyjjLaoA_RkK5O-0HyfGPqYxrBLAaIeLRz9pc1iep_jXzacscTzzFuQ_aem_KY0ylzKRnq_klrr9ahcKcg
+
+Nè, link video nè
+~~~~
+
+The final authorization message below was drafted by the assistant in its previous reply and pasted by Huy unchanged:
+
+~~~~text
+Tại repository `D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow` (hiện `main` và `origin/main` ở `a69a9a6b245d16cc87a12fb028b76d1d9a7a21fe` sau PR #57 của Học; video chính thức `24127044-24127177-24127505_main-flow.mp4` dài 03:00 trên giao diện mới đã hoàn tất tại `https://drive.google.com/file/d/1Bl3zRX8iZfF4Ku_dFGmJ7rlqMbPYAfsl/view`, SHA-256 `883fd913934386b6be7ea10163d0c1e79d7e4d113e05984d83e084a5e6dc2a71`), tôi phê duyệt hoàn tất đợt rebuild `client/dist/`, tổng hợp log PR #57 vào `main` và đồng bộ lại 2 file PDF nộp bài PA#6.
+
+Ràng buộc bắt buộc:
+- Giữ nguyên tuyệt đối `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), `.pa4-validation/`, `.pa5-validation/`, tiền tố PA2–PA5 trong `AI-LOG.md` (dòng 1–611) và `brief.md` (dòng 1–3984), các phần PA3–PA5 trong `SELF_ASSESSMENT_REPORT.md`, toàn bộ `server/`, `docs/api/`, `mock/`, `checks/`, và file cá nhân của Học/Phúc (`docs/ai-{prompts,logs}/{hoc,phuc}.md`).
+- PR mới dùng `Refs #49` và bắt buộc `closingIssuesReferences: []` để không tự đóng Issue `#49`.
+
+Các bước cần thực hiện và kiểm chứng:
+1. Chạy `git fetch origin --prune` xác nhận không có push mới nào ngoài `a69a9a6b`; từ `main@a69a9a6b`, tạo hoặc fast-forward nhánh `feat/pa6-huy`, chạy `(cd client && npm run build)` 2 lần xác nhận `client/dist/` tái lập byte-for-byte và đã chứa 5 bản sửa PR #57, rồi chạy `node checks/pa4-foundation.mjs`, `node --test "client/src/features/**/*.test.js" mock/publication-revision.test.mjs`, `(cd server && npm run format:check && npm run lint)`.
+2. Tạo các commit tách biệt đúng quy ước `AGENTS.md`: (a) commit rebuild `client/dist/`; (b) commit tổng hợp mục PR #57 của Học (từ `docs/ai-{prompts,logs}/hoc.md`) và các prompt/log hiện tại của Huy vào `brief.md`, `docs/ai-prompts/huy.md`, `docs/ai-logs/huy.md`; (c) commit tách riêng cho `AI-LOG.md`.
+3. Push lên `origin`, mở PR vào `main` (`Refs #49`, `closingIssuesReferences: []`), đợi GitHub Actions CI (`verify` + Ubuntu Docker `marking`) xanh, merge exact-head (`--match-head-commit`) vào `main`, đồng bộ local `main` và đợi CI `push` trên `main` xanh (`W2.1`).
+4. Xuất lại `.pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf` với SHA `main` mới và URL CI xanh mới ở trang 1; cập nhật nhánh độc lập `feat/pa6-presentation` (không merge vào `main`) và `.pa6-validation/huy/clubflow-presentation/exports/24127044-24127177-24127505_slides.pdf` theo SHA `main` mới, chạy `export-and-verify.py` (`0` lỗi, `0` rò rỉ metadata), push `feat/pa6-presentation` chờ CI xanh, trả workspace sạch về `main`, và báo cáo SHA-256 của cả hai file PDF mới.
+~~~~
+
+</details>
