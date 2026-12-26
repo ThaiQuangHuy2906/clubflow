@@ -1,11 +1,11 @@
 # ClubFlow PA#6 Final Project Presentation
 
 **Design Status:** `DESIGN FROZEN` (Porcelain Daylight Editorial & Precision Engineering Blueprint, 100% Unified Light Theme)  
-**Release Status:** `Official` (synchronized to merged PA#6 demo build `main@f232c4e78b9a5bc071c39bb5ba11f7503b4eba15`, GitHub Actions CI [`#50691206664`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/50691206664) green)
+**Release Status:** `Official` (synchronized to merged PA#6 demo build `main@f2622a4dbdade504c2735b9952d0b71b0cd91440`, GitHub Actions CI [`#51950447891`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/51950447891) green)
 
 Standalone, offline-capable 3-slide English Web Presentation and 16:9 vector PDF for **ClubFlow** (CSC13008 Web Application Development, HCMUS, Team `24127044-24127177-24127505`).
 
-> **Product Version Reference:** Synchronized to the official merged PA#6 demo build on `main` at commit `f232c4e78b9a5bc071c39bb5ba11f7503b4eba15` ([PR #56](https://github.com/ThaiQuangHuy2906/clubflow/pull/56) merged, post-merge `verify` + Ubuntu Docker `marking` CI [`#50691206664`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/50691206664) green). Immutable PA5 release tag `final` remains untouched at `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. This dedicated branch (`feat/pa6-presentation`) stores the presentation package independently without adding presentation source files to `main`.
+> **Product Version Reference:** Synchronized to the official merged PA#6 demo build on `main` at commit `f2622a4dbdade504c2735b9952d0b71b0cd91440` ([PR #56](https://github.com/ThaiQuangHuy2906/clubflow/pull/56) UI redesign, [PR #57](https://github.com/ThaiQuangHuy2906/clubflow/pull/57) C7/C11 fixes, and [PR #58](https://github.com/ThaiQuangHuy2906/clubflow/pull/58) `client/dist/` rebuild merged; post-merge `verify` + Ubuntu Docker `marking` CI [`#51950447891`](https://github.com/ThaiQuangHuy2906/clubflow/actions/runs/51950447891) green). Immutable PA5 release tag `final` remains untouched at `576fe5a61d5df8f41153e597cebecbce79ad5ce0`. This dedicated branch (`feat/pa6-presentation`) stores the presentation package independently without adding presentation source files to `main`.
 
 ![ClubFlow Final 3-Slide Contact Sheet](./previews/contact-sheet-3-slides.png)
 

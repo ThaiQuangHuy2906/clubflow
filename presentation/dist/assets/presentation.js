@@ -3,7 +3,7 @@
 
   // === content/slides-data.js ===
 /* Verified ClubFlow Presentation Content & Metadata
- * Official demo build: main @ f232c4e78b9a5bc071c39bb5ba11f7503b4eba15 (PR #56 merged, CI #50691206664 green)
+ * Official demo build: main @ f2622a4dbdade504c2735b9952d0b71b0cd91440 (PR #58 merged, CI #51950447891 green)
  * Immutable PA5 tag final: 576fe5a61d5df8f41153e597cebecbce79ad5ce0
  * Strictly English on all slides, zero Em Dashes (U+2014) and zero Middle Dots (U+00B7).
  */
@@ -14,10 +14,10 @@ const DECK_META = {
   pdfFilename: '24127044-24127177-24127505_slides.pdf',
   releaseStatus: 'Official',
   demoBranch: 'main',
-  demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
-  demoShortSha: 'f232c4e',
-  ciStatus: 'PR #56 merged, CI green',
-  mainSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15',
+  demoSha: 'f2622a4dbdade504c2735b9952d0b71b0cd91440',
+  demoShortSha: 'f2622a4',
+  ciStatus: 'PR #58 merged, CI green',
+  mainSha: 'f2622a4dbdade504c2735b9952d0b71b0cd91440',
   finalTagSha: '576fe5a61d5df8f41153e597cebecbce79ad5ce0',
   totalTargetSeconds: 30,
 };
