@@ -1722,3 +1722,18 @@ Kept: Frozen Porcelain Daylight Unified Light Theme visual design, 59-word Engli
 Changed: Updated `DECK_META` in `presentation/src/content/slides-data.js` (`releaseStatus: 'Official'`, `demoBranch: 'main'`, `demoSha: 'f232c4e78b9a5bc071c39bb5ba11f7503b4eba15'`), updated Slide 1 browser tag (`Live UI Build`), Slide 3 build caption (`Official build: main (f232c4e, PR #56 merged, CI green; tag final 576fe5a)`), Presenter Console footer, help overlay, contact sheet header, and `presentation/README.md`; rebuilt `presentation/dist/` and `presentation/offline/ClubFlow-Presentation-Offline.html`, re-exported `presentation/exports/24127044-24127177-24127505_slides.pdf` and `presentation/previews/`, passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` leaks), synchronized `.pa6-validation/huy/clubflow-presentation/`, and committed presentation artifacts separately from AI workflow logs on `feat/pa6-presentation`.
 
 Rejected: Merging `feat/pa6-presentation` into `main` (which would alter the verified `main@f232c4e7` demo SHA); modifying slide layouts, diagrams, or the 59-word script; or touching `git tag final`.
+
+
+<a id="pa6-huy-presentation-pr58-sync-log"></a>
+
+### 2026-12-26 — Resynchronize 3-slide presentation to final `main@f2622a4d` after PR #57/#58 (`feat/pa6-presentation`)
+
+Tool: Antigravity (Gemini), Node.js 22, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git, GitHub CLI (`gh`).
+
+Asked for: After PR `#57` (Học's C7/C11 fixes) and PR `#58` (`client/dist/` rebuild + PA#6 log consolidation) merged into `main` at `f2622a4dbdade504c2735b9952d0b71b0cd91440` with green post-merge `main` GitHub Actions CI (`#51950447891`), update the 3-slide presentation metadata on `feat/pa6-presentation` and `.pa6-validation/huy/clubflow-presentation/` from `f232c4e` to `f2622a4`, rebuild `dist/` and `offline/`, re-export `24127044-24127177-24127505_slides.pdf` and `previews/`, pass `export-and-verify.py` (`0` errors, `0` metadata leaks), push `feat/pa6-presentation`, verify CI, and return workspace cleanly to `main`. [Actual request](../ai-prompts/huy.md#pa6-huy-presentation-pr58-sync-2026-12-26)
+
+Kept: Frozen Porcelain Daylight Unified Light Theme visual design, 59-word English script, application source/test/contract files, `main` (`f2622a4dbdade504c2735b9952d0b71b0cd91440`), immutable `git tag final` (`576fe5a61d5df8f41153e597cebecbce79ad5ce0`), and PA2–PA5 prefixes in `brief.md` (`lines 1–3984`) and `AI-LOG.md` (`lines 1–611`).
+
+Changed: Updated `DECK_META` in `presentation/src/content/slides-data.js` (`demoSha: 'f2622a4dbdade504c2735b9952d0b71b0cd91440'`, `demoShortSha: 'f2622a4'`, `ciStatus: 'PR #58 merged, CI green'`), help overlay in `presentation/src/template.html`, contact sheet header in `presentation/scripts/export-and-verify.py`, and `presentation/README.md`; rebuilt `dist/` and `offline/`, re-exported 3-page PDF & `previews/`, passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` leaks), synchronized `.pa6-validation/huy/clubflow-presentation/`, and committed presentation artifacts separately from AI logs on `feat/pa6-presentation`.
+
+Rejected: Merging `feat/pa6-presentation` into `main`; altering slide layouts or spoken script; or touching `git tag final`.
