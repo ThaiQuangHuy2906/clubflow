@@ -11,39 +11,49 @@
     ],
     "slide1_packet_animated": true,
     "slide2_packet_animated": true,
+    "slide4_packet_animated": true,
     "slide2_trace_modes_verified": {
       "api": true,
       "auth": true,
       "cv": true
     },
-    "viewport_audit_passed": 15,
+    "viewport_audit_passed": 20,
     "readability_1280x720": [
       {
         "slide": 1,
-        "totalWords": 279,
-        "textNodes": 94,
-        "minRawFs": 15,
-        "minEff720FullscreenFs": 10,
-        "medianEff720FullscreenFs": 11,
-        "nodesUnder10pxAt720Fullscreen": 0
+        "totalWords": 256,
+        "textNodes": 79,
+        "minRawFs": 18,
+        "minEff720FullscreenFs": 12,
+        "medianEff720FullscreenFs": 12.3,
+        "nodesUnder12pxAt720Fullscreen": 0
       },
       {
         "slide": 2,
-        "totalWords": 293,
-        "textNodes": 82,
-        "minRawFs": 15,
-        "minEff720FullscreenFs": 10,
-        "medianEff720FullscreenFs": 11,
-        "nodesUnder10pxAt720Fullscreen": 0
+        "totalWords": 256,
+        "textNodes": 85,
+        "minRawFs": 18,
+        "minEff720FullscreenFs": 12,
+        "medianEff720FullscreenFs": 12.3,
+        "nodesUnder12pxAt720Fullscreen": 0
       },
       {
         "slide": 3,
-        "totalWords": 198,
-        "textNodes": 29,
-        "minRawFs": 15,
-        "minEff720FullscreenFs": 10,
-        "medianEff720FullscreenFs": 12.3,
-        "nodesUnder10pxAt720Fullscreen": 0
+        "totalWords": 160,
+        "textNodes": 18,
+        "minRawFs": 18,
+        "minEff720FullscreenFs": 12,
+        "medianEff720FullscreenFs": 13.7,
+        "nodesUnder12pxAt720Fullscreen": 0
+      },
+      {
+        "slide": 4,
+        "totalWords": 169,
+        "textNodes": 37,
+        "minRawFs": 18,
+        "minEff720FullscreenFs": 12,
+        "medianEff720FullscreenFs": 13,
+        "nodesUnder12pxAt720Fullscreen": 0
       }
     ],
     "dist_console_errors": [],
@@ -53,15 +63,17 @@
     "preview_dimensions": {
       "slide-01-scope.png": "1920x1080 (light lum=249)",
       "slide-02-architecture.png": "1920x1080 (light lum=249)",
-      "slide-03-limitations.png": "1920x1080 (light lum=249)"
+      "slide-03-limitations.png": "1920x1080 (light lum=249)",
+      "slide-04-workflow.png": "1920x1080 (light lum=249)"
     },
     "os_dark_mode_immunity_lum": {
       "slide_1": 248.5,
       "slide_2": 248.5,
-      "slide_3": 248.5
+      "slide_3": 248.5,
+      "slide_4": 248.5
     },
     "presenter_console": {
-      "timer_after_1s": "00:01 / 00:30",
+      "timer_after_1s": "00:01 / 00:40",
       "dual_window_sync_ok": true,
       "errors": []
     },
@@ -73,8 +85,8 @@
     "print_duplicate_ids": [],
     "pdf": {
       "path": "exports/24127044-24127177-24127505_slides.pdf",
-      "size_bytes": 1100681,
-      "page_count": 3,
+      "size_bytes": 752029,
+      "page_count": 4,
       "metadata_title": "ClubFlow Final Project Presentation (CSC13008 PA6)",
       "pages": [
         {
@@ -82,28 +94,36 @@
           "width_pt": 1440.0,
           "height_pt": 810.0,
           "aspect": 1.7778,
-          "extracted_chars": 1911,
-          "extracted_words": 279
+          "extracted_chars": 1720,
+          "extracted_words": 255
         },
         {
           "page": 2,
           "width_pt": 1440.0,
           "height_pt": 810.0,
           "aspect": 1.7778,
-          "extracted_chars": 1830,
-          "extracted_words": 284
+          "extracted_chars": 1528,
+          "extracted_words": 252
         },
         {
           "page": 3,
           "width_pt": 1440.0,
           "height_pt": 810.0,
           "aspect": 1.7778,
-          "extracted_chars": 1384,
-          "extracted_words": 198
+          "extracted_chars": 1104,
+          "extracted_words": 160
+        },
+        {
+          "page": 4,
+          "width_pt": 1440.0,
+          "height_pt": 810.0,
+          "aspect": 1.7778,
+          "extracted_chars": 1166,
+          "extracted_words": 169
         }
       ]
     },
-    "contact_sheet": "previews/contact-sheet-3-slides.png"
+    "contact_sheet": "previews/contact-sheet-4-slides.png"
   },
   "errors": [],
   "warnings": []

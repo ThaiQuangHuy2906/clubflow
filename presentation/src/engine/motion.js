@@ -74,9 +74,9 @@ export function createMotionController() {
       el.style.opacity = '';
       el.style.transform = '';
     });
-    root.querySelectorAll('.lc-node-halo').forEach((el) => el.setAttribute('opacity', '0'));
-    root.querySelectorAll('.lc-wire-path').forEach((el) => el.setAttribute('opacity', '0'));
-    root.querySelectorAll('.lc-packet, .arch-packet').forEach((el) => el.setAttribute('opacity', '0'));
+    root.querySelectorAll('.lc-node-halo, .wf-node-halo').forEach((el) => el.setAttribute('opacity', '0'));
+    root.querySelectorAll('.lc-wire-path, .wf-wire-path').forEach((el) => el.setAttribute('opacity', '0'));
+    root.querySelectorAll('.lc-packet, .wf-packet, .arch-packet').forEach((el) => el.setAttribute('opacity', '0'));
     root.querySelectorAll('.arch-node, .arch-conn-group').forEach((el) => {
       el.style.opacity = '';
       el.style.filter = '';
@@ -268,6 +268,66 @@ export function createMotionController() {
     }
   }
 
+  function playSlide4(root, instant) {
+    settleAll(root);
+    if (instant || !root) return;
+
+    const fadeItems = Array.from(root.querySelectorAll('[data-anim="fade-up"]'));
+    fadeItems.forEach((el) => {
+      trackAnim(
+        el.animate(
+          [
+            { opacity: 0.45, transform: 'translateY(10px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        )
+      );
+    });
+
+    const pillars = Array.from(root.querySelectorAll('[data-anim="wf-pillar"]'));
+    pillars.forEach((el, idx) => {
+      trackAnim(
+        el.animate(
+          [
+            { opacity: 0.4, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 380, delay: 120 + idx * 95, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        )
+      );
+    });
+
+    const nodes = Array.from(root.querySelectorAll('.wf-stage-node'));
+    const wires = Array.from(root.querySelectorAll('.wf-wire-path'));
+    const packet = root.querySelector('.wf-packet');
+
+    nodes.forEach((node, idx) => {
+      const halo = node.querySelector('.wf-node-halo');
+      const delay = 180 + idx * 320;
+      if (halo) {
+        trackAnim(
+          halo.animate(
+            [{ opacity: 0 }, { opacity: 0.9, offset: 0.35 }, { opacity: 0 }],
+            { duration: 640, delay, easing: 'ease-out', fill: 'none' }
+          )
+        );
+      }
+      if (idx < wires.length) {
+        const wire = wires[idx];
+        trackAnim(
+          wire.animate(
+            [{ opacity: 0 }, { opacity: 0.96, offset: 0.42 }, { opacity: 0 }],
+            { duration: 480, delay: delay + 125, easing: 'ease-in-out', fill: 'none' }
+          )
+        );
+        if (packet) {
+          animatePacketAlongPath(wire, packet, 280, delay + 115);
+        }
+      }
+    });
+  }
+
   function playSlideTransition(layerEl, direction, instant) {
     if (instant || !layerEl) return;
     const dx = direction === 'backward' ? -20 : 20;
@@ -288,6 +348,7 @@ export function createMotionController() {
     playSlide1,
     playSlide2,
     playSlide3,
+    playSlide4,
     playSlideTransition,
   };
 }

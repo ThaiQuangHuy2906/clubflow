@@ -8,18 +8,16 @@ import { SLIDES_DATA, DECK_META } from '../content/slides-data.js';
 import { renderSlide1 } from '../slides/slide1-scope.js';
 import { renderSlide2 } from '../slides/slide2-architecture.js';
 import { renderSlide3 } from '../slides/slide3-limitations.js';
+import { renderSlide4 } from '../slides/slide4-workflow.js';
 import { createMotionController } from './motion.js';
 import { mountPresenterConsole } from './presenter.js';
 
-const STORAGE_KEY = 'clubflow.pa6.presentation.v3.state';
-const CHANNEL_NAME = 'clubflow-pa6-presentation-v3-sync';
+const STORAGE_KEY = 'clubflow.pa6.presentation.v4.state';
+const CHANNEL_NAME = 'clubflow-pa6-presentation-v4-sync';
 
-const ASSETS = {
-  applicantResults: '__ASSET_APPLICANT_RESULTS__',
-  scheduleUnsaved: '__ASSET_SCHEDULE_UNSAVED__',
-};
+const ASSETS = {};
 
-const RENDERERS = [renderSlide1, renderSlide2, renderSlide3];
+const RENDERERS = [renderSlide1, renderSlide2, renderSlide3, renderSlide4];
 
 function renderSlideByIndex(idx, prefix = `live-${idx}`) {
   const safeIdx = Math.max(0, Math.min(SLIDES_DATA.length - 1, idx));
@@ -224,7 +222,7 @@ function initDeck() {
       } else if (e.key === 'End') {
         e.preventDefault();
         goTo(SLIDES_DATA.length - 1);
-      } else if (e.key >= '1' && e.key <= '3') {
+      } else if (e.key >= '1' && e.key <= String(SLIDES_DATA.length)) {
         goTo(Number(e.key) - 1);
       } else if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
@@ -270,6 +268,7 @@ function initDeck() {
     if (state.slideIndex === 0) motion.playSlide1(slideLayer, shouldBeInstant);
     else if (state.slideIndex === 1) motion.playSlide2(slideLayer, shouldBeInstant, state.archFlow);
     else if (state.slideIndex === 2) motion.playSlide3(slideLayer, shouldBeInstant);
+    else if (state.slideIndex === 3) motion.playSlide4(slideLayer, shouldBeInstant);
   }
 
   function updateChrome() {
@@ -455,7 +454,7 @@ function initDeck() {
     } else if (e.key === 'End') {
       e.preventDefault();
       goToSlide(SLIDES_DATA.length - 1);
-    } else if (e.key >= '1' && e.key <= '3') {
+    } else if (e.key >= '1' && e.key <= String(SLIDES_DATA.length)) {
       goToSlide(Number(e.key) - 1);
     } else if (e.key === 'r' || e.key === 'R') {
       e.preventDefault();

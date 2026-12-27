@@ -46,18 +46,17 @@ const JS_ORDER = [
   'content/slides-data.js',
   'diagrams/lifecycle-diagram.js',
   'diagrams/architecture-diagram.js',
+  'diagrams/workflow-diagram.js',
   'slides/slide1-scope.js',
   'slides/slide2-architecture.js',
   'slides/slide3-limitations.js',
+  'slides/slide4-workflow.js',
   'engine/motion.js',
   'engine/presenter.js',
   'engine/deck.js',
 ];
 
-const SCREENSHOTS = [
-  { token: '__ASSET_APPLICANT_RESULTS__', file: 'applicant-results-crop.png' },
-  { token: '__ASSET_SCHEDULE_UNSAVED__', file: 'schedule-unsaved-preview-crop.png' },
-];
+const SCREENSHOTS = [];
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -161,9 +160,11 @@ function main() {
     'content/slides-data.js',
     'diagrams/lifecycle-diagram.js',
     'diagrams/architecture-diagram.js',
+    'diagrams/workflow-diagram.js',
     'slides/slide1-scope.js',
     'slides/slide2-architecture.js',
     'slides/slide3-limitations.js',
+    'slides/slide4-workflow.js',
   ]);
 
   const template = readUtf8(path.join(SRC, 'template.html'));

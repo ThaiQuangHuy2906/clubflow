@@ -99,7 +99,7 @@ def rel_posix(path: Path) -> str:
 
 
 def make_contact_sheet(slide_pngs: list[Path], out_path: Path) -> None:
-    """Create a crisp 3-slide editorial contact sheet (2160x1380) with labels."""
+    """Create a crisp 4-slide 2x2 editorial contact sheet (2160x1380) with labels."""
     bg = Image.new("RGB", (2160, 1380), (230, 237, 246))
     draw = ImageDraw.Draw(bg)
 
@@ -110,28 +110,30 @@ def make_contact_sheet(slide_pngs: list[Path], out_path: Path) -> None:
 
     draw.text(
         (48, 22),
-        "ClubFlow Final Project Presentation (CSC13008 PA6) - Final 3-Slide Contact Sheet",
+        "ClubFlow Final Project Presentation (CSC13008 PA6) - Final 4-Slide Contact Sheet",
         fill=(255, 255, 255),
         font=font_title,
     )
     draw.text(
         (48, 66),
-        "Team 24127044-24127177-24127505 | Official demo build: main (f647ccd, PR #59 merged, CI #51956712600 green) | 16:9 Widescreen",
+        "Team 24127044-24127177-24127505 | Solutions Architect Blueprint Edition (>= 12px at 720p) | 16:9 Widescreen",
         fill=(148, 163, 184),
         font=font_sub,
     )
 
     labels = [
-        "Slide 01: Scope & Product-Owner Decisions",
-        "Slide 02: System Architecture & Security Boundaries",
+        "Slide 01: Scope (F1-F11) & Product Decisions",
+        "Slide 02: System Architecture",
         "Slide 03: What Does Not Work Yet",
+        "Slide 04: Our LLM Workflow",
     ]
 
     thumb_w, thumb_h = 1008, 567  # exact 16:9
     positions = [
         (48, 150),
         (1104, 150),
-        (576, 768),
+        (48, 768),
+        (1104, 768),
     ]
 
     for idx, (png_path, (px, py)) in enumerate(zip(slide_pngs, positions)):
@@ -239,16 +241,34 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             assert page.get_attribute('[data-arch-flow="auth"]', "aria-pressed") == "true"
             page.click('[data-arch-flow="api"]')
 
-            # Test Space -> Slide 3, ArrowLeft -> Slide 2, Home -> Slide 1, End -> Slide 3, 1/2/3 jumps
+            # Test Space -> Slide 3 -> Slide 4, ArrowLeft -> Slide 3, Home -> Slide 1, End -> Slide 4, 1/2/3/4 jumps
             page.keyboard.press("Space")
             time.sleep(0.15)
             assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 2
+            page.keyboard.press("Space")
+            time.sleep(0.2)
+            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 3
+            s4_packet_seen = False
+            for _ in range(20):
+                op = page.evaluate("""() => {
+                    const p = document.querySelector('#slide-layer .wf-packet');
+                    return p ? parseFloat(p.getAttribute('opacity') || '0') : 0;
+                }""")
+                if op > 0.1:
+                    s4_packet_seen = True
+                    break
+                time.sleep(0.08)
+            results["checks"]["slide4_packet_animated"] = s4_packet_seen
+            assert s4_packet_seen, "Slide 4 workflow packet did not animate!"
+
             page.keyboard.press("ArrowLeft")
-            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 1
+            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 2
             page.keyboard.press("Home")
             assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 0
             page.keyboard.press("End")
-            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 2
+            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 3
+            page.keyboard.press("4")
+            assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 3
             page.keyboard.press("1")
             assert page.evaluate("() => window.__CLUBFLOW_DECK__.getState().slideIndex") == 0
 
@@ -275,7 +295,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
                 page.set_viewport_size({"width": vw, "height": vh})
                 page.evaluate("() => { window.dispatchEvent(new Event('resize')); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }")
                 time.sleep(0.08)
-                for idx in range(3):
+                for idx in range(4):
                     page.evaluate(f"() => window.__CLUBFLOW_DECK__.goTo({idx}, true)")
                     time.sleep(0.06)
                     metrics = page.evaluate("""() => {
@@ -336,9 +356,10 @@ def run_qa_and_export(qa_dir: Path) -> dict:
                                 minRawFs: rawSizes[0] || 0,
                                 minEff720FullscreenFs: effFs[0] || 0,
                                 medianEff720FullscreenFs: effFs[Math.floor(effFs.length/2)] || 0,
-                                nodesUnder10pxAt720Fullscreen: texts.filter(t => t.effFullscreen < 10).length,
+                                nodesUnder12pxAt720Fullscreen: texts.filter(t => t.effFullscreen < 12).length,
                             };
                         }""")
+                        assert rd["nodesUnder12pxAt720Fullscreen"] == 0, f"Slide {idx+1} has text under 12px at 720p: {rd}"
                         readability_1280.append({"slide": idx + 1, **rd})
                         page.evaluate("() => { document.querySelector('.hud-zone').style.display = ''; }")
 
@@ -385,7 +406,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             cap_page.evaluate("() => { document.querySelector('.hud-zone').style.display = 'none'; }")
             time.sleep(0.2)
 
-            slide_png_names = ["slide-01-scope.png", "slide-02-architecture.png", "slide-03-limitations.png"]
+            slide_png_names = ["slide-01-scope.png", "slide-02-architecture.png", "slide-03-limitations.png", "slide-04-workflow.png"]
             slide_png_paths: list[Path] = []
             preview_dims = {}
             for idx, fname in enumerate(slide_png_names):
@@ -424,7 +445,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             dark_page.evaluate("() => document.fonts.ready")
             dark_page.evaluate("() => { document.querySelector('.hud-zone').style.display = 'none'; }")
             dark_lums = {}
-            for idx in range(3):
+            for idx in range(4):
                 dark_page.evaluate(f"() => window.__CLUBFLOW_DECK__.goTo({idx}, true)")
                 time.sleep(0.08)
                 shot_path = qa_dir / f"os-dark-immunity-s{idx+1}.png"
@@ -453,7 +474,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             p_page.click("#p-timer-toggle")
             time.sleep(1.1)
             timer_txt = p_page.inner_text("#p-elapsed-text")
-            assert timer_txt != "00:00 / 00:30", f"Presenter timer did not advance: {timer_txt}"
+            assert timer_txt != "00:00 / 00:40", f"Presenter timer did not advance: {timer_txt}"
             p_page.screenshot(path=str(qa_dir / "presenter-console.png"))
             p_page.click("#p-next")
             time.sleep(0.25)
@@ -486,7 +507,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             off_page.evaluate("() => document.fonts.ready")
             time.sleep(0.25)
             off_imgs_ok = True
-            for idx in range(3):
+            for idx in range(4):
                 off_page.evaluate(f"() => window.__CLUBFLOW_DECK__.goTo({idx}, true)")
                 time.sleep(0.08)
                 imgs = off_page.evaluate("""() => Array.from(document.querySelectorAll('#slide-layer img')).map(i => i.complete && i.naturalWidth > 0)""")
@@ -540,7 +561,7 @@ def run_qa_and_export(qa_dir: Path) -> dict:
         # ----------------------------------------------------------------------
         doc = fitz.open(str(pdf_path))
         page_count = len(doc)
-        assert page_count == 3, f"Expected strictly 3 PDF pages, got {page_count}"
+        assert page_count == 4, f"Expected strictly 4 PDF pages, got {page_count}"
 
         pdf_pages_info = []
         for idx in range(page_count):
@@ -575,9 +596,12 @@ def run_qa_and_export(qa_dir: Path) -> dict:
             "pages": pdf_pages_info,
         }
 
-        # 6. Build Curated 3-Slide Contact Sheet in previews/
-        contact_path = PREVIEWS_DIR / "contact-sheet-3-slides.png"
+        # 6. Build Curated 4-Slide Contact Sheet in previews/
+        contact_path = PREVIEWS_DIR / "contact-sheet-4-slides.png"
         make_contact_sheet(slide_png_paths, contact_path)
+        old_contact = PREVIEWS_DIR / "contact-sheet-3-slides.png"
+        if old_contact.exists():
+            old_contact.unlink()
         results["checks"]["contact_sheet"] = rel_posix(contact_path)
 
     finally:

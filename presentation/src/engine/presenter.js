@@ -20,15 +20,15 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
     <header class="presenter-topbar">
       <div class="presenter-brand">
         <span class="presenter-pill">ClubFlow Presenter</span>
-        <span class="presenter-slide-label" id="p-slide-label">Slide 01 / 03</span>
+        <span class="presenter-slide-label" id="p-slide-label">Slide 01 / 04</span>
       </div>
 
       <div class="presenter-clocks">
-        <div class="clock-box" id="p-elapsed-box" title="Elapsed time against 30-second official budget">
-          <span>30s Rehearsal:</span>
-          <span id="p-elapsed-text">00:00 / 00:30</span>
+        <div class="clock-box" id="p-elapsed-box" title="Elapsed time against 40-second rehearsal budget">
+          <span>40s Rehearsal:</span>
+          <span id="p-elapsed-text">00:00 / 00:40</span>
         </div>
-        <button type="button" class="p-btn p-btn--primary" id="p-timer-toggle">Start 30s Timer (T)</button>
+        <button type="button" class="p-btn p-btn--primary" id="p-timer-toggle">Start 40s Timer (T)</button>
         <button type="button" class="p-btn" id="p-timer-reset">Reset</button>
         <button type="button" class="p-btn" id="p-prev">Prev</button>
         <button type="button" class="p-btn p-btn--primary" id="p-next">Next</button>
@@ -54,11 +54,12 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
 
           <div class="presenter-jump-box">
             <div>
-              <span class="preview-label">30-Second Pacing (10s per slide)</span>
+              <span class="preview-label">40-Second Pacing (10s per slide)</span>
               <div class="rehearsal-bar-track" style="margin-top:10px;">
                 <div class="rehearsal-seg"><div class="rehearsal-seg-fill" id="p-seg-0"></div></div>
                 <div class="rehearsal-seg"><div class="rehearsal-seg-fill" id="p-seg-1"></div></div>
                 <div class="rehearsal-seg"><div class="rehearsal-seg-fill" id="p-seg-2"></div></div>
+                <div class="rehearsal-seg"><div class="rehearsal-seg-fill" id="p-seg-3"></div></div>
               </div>
               <p id="p-pacing-hint" style="margin:8px 0 0 0;font-size:13px;color:#cbd5e1;">
                 Target budget: 00:00 to 00:10 on Slide 01.
@@ -91,7 +92,7 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
 
     <footer class="presenter-footer">
       <span>Official build: ${DECK_META.demoBranch} (${DECK_META.demoShortSha}, ${DECK_META.ciStatus})</span>
-      <span>Shortcuts: Left/Right/Space navigate, 1 to 3 jump, T timer, Shift+T reset</span>
+      <span>Shortcuts: Left/Right/Space navigate, 1 to 4 jump, T timer, Shift+T reset</span>
     </footer>
   `;
 
@@ -139,7 +140,7 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
       nextLabelEl.textContent = `Next: Slide ${SLIDES_DATA[nextIdx].index} (${SLIDES_DATA[nextIdx].shortLabel})`;
       nextHost.innerHTML = renderSlideByIndex(nextIdx, 'p-next');
     } else {
-      nextLabelEl.textContent = 'End of 3-Slide Deck (Proceed to Live Demo)';
+      nextLabelEl.textContent = 'End of 4-Slide Deck (Proceed to Live Demo)';
       nextHost.innerHTML = `<div style="width:1920px;height:1080px;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#94a3b8;font-size:48px;font-weight:700;">End of Slides: Switch to Live Demo</div>`;
     }
 
@@ -158,32 +159,36 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
 
   function updateClock() {
     const state = getState();
+    const totalSec = DECK_META.totalTargetSeconds || 40;
     const elapsedMs = state.timerElapsedMs + (state.timerRunning && state.timerStartedAt ? Date.now() - state.timerStartedAt : 0);
     const sec = elapsedMs / 1000;
-    elapsedText.textContent = `${formatClock(sec)} / 00:30`;
-    timerToggle.textContent = state.timerRunning ? 'Pause Timer (T)' : sec > 0 ? 'Resume Timer (T)' : 'Start 30s Timer (T)';
+    elapsedText.textContent = `${formatClock(sec)} / ${formatClock(totalSec)}`;
+    timerToggle.textContent = state.timerRunning ? 'Pause Timer (T)' : sec > 0 ? 'Resume Timer (T)' : 'Start 40s Timer (T)';
 
-    elapsedBox.classList.toggle('is-warn', sec >= 24 && sec <= 30);
-    elapsedBox.classList.toggle('is-over', sec > 30);
+    elapsedBox.classList.toggle('is-warn', sec >= totalSec - 6 && sec <= totalSec);
+    elapsedBox.classList.toggle('is-over', sec > totalSec);
 
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < SLIDES_DATA.length; i++) {
       const segEl = shell.querySelector(`#p-seg-${i}`);
+      if (!segEl) continue;
       const segStart = i * 10;
       const pct = Math.max(0, Math.min(100, ((sec - segStart) / 10) * 100));
       segEl.style.width = `${pct.toFixed(1)}%`;
-      segEl.style.background = sec > 30 ? '#f43f5e' : i === state.slideIndex ? '#3b82f6' : '#10b981';
+      segEl.style.background = sec > totalSec ? '#f43f5e' : i === state.slideIndex ? '#3b82f6' : '#10b981';
     }
 
     if (sec === 0) {
-      pacingHint.textContent = 'Press T or Start 30s Timer to rehearse (~10 seconds per slide).';
+      pacingHint.textContent = 'Press T or Start 40s Timer to rehearse (~10 seconds per slide).';
     } else if (sec <= 10) {
-      pacingHint.textContent = 'Window 00:00 to 00:10 -> Slide 01 (Scope & PO Decisions).';
+      pacingHint.textContent = 'Window 00:00 to 00:10 -> Slide 01 (Scope F1-F11 & PO Decisions).';
     } else if (sec <= 20) {
       pacingHint.textContent = 'Window 00:10 to 00:20 -> Slide 02 (System Architecture).';
     } else if (sec <= 30) {
       pacingHint.textContent = 'Window 00:20 to 00:30 -> Slide 03 (What Does Not Work Yet).';
+    } else if (sec <= 40) {
+      pacingHint.textContent = 'Window 00:30 to 00:40 -> Slide 04 (LLM Workflow W1-W4).';
     } else {
-      pacingHint.textContent = `Over 30-second budget by ${Math.ceil(sec - 30)}s. Tighten phrasing for live demo.`;
+      pacingHint.textContent = `Over 40-second budget by ${Math.ceil(sec - totalSec)}s. Tighten phrasing for live demo.`;
     }
   }
 
@@ -196,7 +201,7 @@ export function mountPresenterConsole({ renderSlideByIndex, getState, onNavigate
   });
 
   window.addEventListener('resize', updateScales);
-  const timerPoll = window.setInterval(updateClock, 200);
+  const timerPoll = window.setInterval(updateClock, 100);
   syncView();
 
   return {
