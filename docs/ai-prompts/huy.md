@@ -6797,3 +6797,36 @@ Các bước cần thực hiện và kiểm chứng:
 3. Tạo các commit tách biệt đúng AGENTS.md (commit tài liệu/bằng chứng; commit prompt/log vào brief.md, docs/ai-prompts/huy.md, docs/ai-logs/huy.md; commit tách riêng AI-LOG.md), push feat/pa6-huy, mở PR vào main (Refs #49, closingIssuesReferences: []), đợi CI (verify + marking) xanh, merge exact-head vào main, đồng bộ local main và đợi CI push trên main xanh (W2.1).
 4. Xuất lại .pa6-validation/huy/SELF_ASSESSMENT_REPORT.pdf (và sao chép vào .pa6-validation/final/) khớp SHA main mới + URL CI mới; đồng bộ dòng SHA trên Slide 3 trong .pa6-validation/huy/clubflow-presentation/ và nhánh độc lập feat/pa6-presentation (không merge vào main), chạy export-and-verify.py (0 lỗi, 0 rò rỉ), push feat/pa6-presentation chờ CI xanh, sao chép bản 24127044-24127177-24127505_slides.pdf chuẩn vào .pa6-validation/final/ và xóa 2 bản slide PDF cũ gây nhầm lẫn (.pa6-validation/huy/24127044-24127177-24127505_slides.pdf và .pa6-validation/huy/presentation/24127044-24127177-24127505_slides.pdf). Trả workspace sạch về main và báo cáo SHA cuối, URL CI mới và SHA-256 của 2 tệp PDF cuối.
 ~~~~
+
+
+<a id="pa6-presentation-scope-svg-polish-2026-12-27"></a>
+
+### 2026-12-27 — Slide 1 Scope F1–F11, Slide 2 inline SVG tech-stack logos, and header/tag cleanup (#49)
+
+~~~~text
+nay tôi họp, bạn mở mấy file cần thiết, (slide, video,...) lên cho tôi xem đi
+~~~~
+
+~~~~text
+Bạn thấy cái slide 1, bạn bỏ cái PO Decision được ko, rồi nhét cái Scope vào ấy, kiểu FR gì đó, rồi kiểu cái Slide 2, bạn để mấy cái logo, icon của từng thành phần vào cho rõ cái Tech Stack, với cả là cái góc phải trên cùng, bỏ cái ClubFlow, kiểu bỏ cái khoản nội dung ở góc trên bên phải đó cho tôi. Bạn thấy sao?
+~~~~
+
+~~~~text
+Với cả là Slide 1 có cần bỏ cái Live UI Build ko?
+~~~~
+
+*(Pasted verbatim by Huy from the assistant's proposed approval prompt:)*
+
+~~~~text
+Cập nhật bộ slide 3 trang PA#6 của ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow\.pa6-validation\huy\clubflow-presentation\ và đồng bộ lên nhánh độc lập feat/pa6-presentation (tuyệt đối không sửa main@f647ccd, SELF_ASSESSMENT_REPORT.pdf hay git tag final 576fe5a6).
+
+Các chỉnh sửa giao diện cần áp dụng:
+1. Slide 1: Đưa phạm vi xây dựng Scope F1–F11 (bám đúng mã F1–F11 của rubric PA#6) làm trọng tâm trực quan rõ ràng, đồng thời giữ lại PO Decision 1 & PO Decision 2 dạng tóm tắt nén gọn để vẫn đáp ứng yêu cầu bắt buộc trên Slide 1 của rubric PA#6; gỡ nhãn "Live UI Build" ở góc phải thanh tiêu đề khung ảnh trình duyệt /me/applications.
+2. Slide 2: Thêm bộ logo/icon inline SVG chuẩn (100% offline, 0 URL ngoài) cho từng thành phần tech stack: React 19 + Vite 8, Node.js 22 + Express 5, PostgreSQL 17, JWT/scrypt và Private PDF Storage.
+3. Slide 2 & Slide 3: Gỡ cụm thương hiệu và nhãn phụ ở góc trên bên phải header trên cả Slide 2 và Slide 3 (giữ branding ở góc trên bên trái Slide 1); gỡ luôn nhãn "Live UI Evidence" trên thanh tiêu đề khung ảnh /executive/schedule ở Slide 3 để đồng bộ với Slide 1.
+
+Kiểm chứng và bàn giao:
+- Chạy node scripts/build.mjs và python -X utf8 scripts/export-and-verify.py đảm bảo 15/15 viewport đạt, 0 lỗi, 0 cảnh báo, 0 URL ngoài, 0 rò rỉ metadata và đúng 3 trang 16:9.
+- Kiểm tra trực quan cả 3 ảnh previews/slide-01..03.png để bảo đảm bố cục sạch, không tràn chữ hay chồng chéo.
+- Sao chép exports/24127044-24127177-24127505_slides.pdf mới vào .pa6-validation/final/24127044-24127177-24127505_slides.pdf, commit tách biệt (presentation, registers, AI-LOG.md) lên feat/pa6-presentation, push chờ CI xanh, trả workspace sạch về main@f647ccd và báo cáo SHA-256 mới của tệp slides PDF.
+~~~~
