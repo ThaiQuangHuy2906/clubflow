@@ -8064,3 +8064,51 @@ Kiểm chứng và bàn giao:
 ~~~~
 
 </details>
+
+
+<a id="pa6-presentation-sa-blueprint-4slides-2026-12-27"></a>
+<details>
+<summary>27 December 2026 · Huy’s requests and final approval for adding Slide 4 (Workflow) and redesigning the 4-slide deck in Solutions Architect Blueprint style on feat/pa6-presentation (#49)</summary>
+
+*(Private course announcement pasted earlier in chat omitted per `AGENTS.md` never-list. Verbatim user-visible presentation prompts chronologically:)*
+
+~~~~text
+Tôi cần Slide 4 về workflow.
+~~~~
+
+~~~~text
+Bạn thấy cái Slide, nó không đảm bảo về mặt thị giác không =))). Người già mà xem Slide đó, thì có mà mù mắt, bạn rà soát kĩ càng, khắc khe, kĩ tính lại Slide đi. Với cả Slide thường là bản trình bày cho 1 người không biết gì về sản phẩm, nên là phải làm dễ hiểu, dễ nhìn, thuận mắt, đẹp mắt, bạn đóng vai là 1 giảng viên, mới nhìn vào Slide, thì bạn nghĩ là bạn có hiểu hết toàn bộ mọi thứ đó không? Và nó có làm rối mắt, đau mắt, quá nhiều chữ, không trình bày rõ ràng, cấu trúc Slide không logic,..... Dù Slide bị giới hạn ở 4 trang, nhưng nó phải trình bày rõ về sản phẩm, và thỏa mãn rubric của đề, vì vậy, bạn phải xem kĩ lại Slide. À mà tôi nghĩ cũng không nên để lẫn context repo vào Slide, vì người xem không biết gì về repo cả.
+~~~~
+
+*(Pasted verbatim by Huy from the assistant's intermediate redesign proposal:)*
+
+~~~~text
+Tái thiết kế toàn bộ bộ slide 4 trang PA#6 của ClubFlow tại D:\TAI_LIEU_HCMUS_K24\Năm 3 - Kì 1\Phát triển ứng dụng web\TeamWork\PA2-PA6\clubflow\.pa6-validation\huy\clubflow-presentation\ theo phong cách trực quan cao, cực dễ đọc cho giảng viên xem lần đầu qua Google Meet (không commit/push cho đến khi tôi duyệt bản xem trước).
+
+Yêu cầu thiết kế bắt buộc:
+- Giảm mật độ chữ xuống khoảng 65–95 từ mỗi slide, giữ >= 35% khoảng trắng thoáng mắt, ngôn ngữ tiếng Anh phổ thông dễ hiểu với người chưa biết gì về sản phẩm hay repository.
+- Xóa toàn bộ ngữ cảnh repo nội bộ khỏi cả 4 slide: không mã commit hex, không số PR, không tag final, không tên/số dòng file log nội bộ, không A01/A02, không điểm PTS của rubric.
+- Nâng cỡ chữ tối thiểu toàn bộ slide lên >= 19px gốc (ưu tiên 22–32px cho nội dung & tiêu đề mục; nâng ngưỡng QA trong export-and-verify.py lên không có nút chữ nào dưới 12.5px hiệu dụng ở 1280x720).
+- Bỏ ảnh chụp màn hình chữ li ti trên Slide 1 và Slide 3 để ưu tiên bố cục thoáng và dễ đọc; giữ nguyên tông sáng Porcelain Daylight, 0 Em Dash, 0 Middle Dot, 0 URL ngoài, không để cụm thương hiệu góc trên bên phải ở Slide 2, 3, 4.
+- Nội dung 4 slide bám đúng đề PA#6:
+  1. Slide 1: Định nghĩa ngắn gọn sản phẩm ClubFlow, 4 vai trò (Visitor, Executive, Applicant, Interviewer), phạm vi F1–F11 gom gọn 4 chặng rõ ràng (không lặp thông tin) và 2 Product Owner Decisions trình bày ngắn gọn, cỡ chữ lớn.
+  2. Slide 2: Một sơ đồ kiến trúc tối giản, thoáng mắt, giữ bộ logo inline SVG offline chuẩn (React 19 + Vite 8, Node.js 22 + Express 5, PostgreSQL 17, JWT/scrypt, Private PDF Storage), mỗi khối tối đa 2 dòng ngắn, giữ 3 chế độ trace tương tác.
+  3. Slide 3: Bố cục 2 cột lớn phân biệt rõ 2 Product Gaps (chưa có hộp thoại xác nhận rời trang khi sửa lịch chưa lưu; chưa có thông báo riêng cho từ chối vòng CV) và 2 Intentional Boundaries (không có tự rút đơn; lint/format tập trung ở backend và duyệt merge thủ công).
+  4. Slide 4: Quy trình làm việc với LLM cho người ngoài dễ hiểu gồm dải 5 bước (Scoped Brief -> Clean Base Diff -> Automated Gates -> Human Review -> Audit Log) và 3 trụ lớn (Checks That Catch AI Mistakes, Living Project Rules, Human-Owned Decisions kể cả Tool: none).
+
+Kiểm chứng bắt buộc:
+- Chạy node scripts/build.mjs và python -X utf8 scripts/export-and-verify.py đảm bảo 20/20 viewport đạt, 0 lỗi, 0 cảnh báo, 0 rò rỉ metadata và đúng 4 trang 16:9.
+- Kiểm tra trực quan lại toàn bộ 4 ảnh previews/slide-01..04.png để bảo đảm thoáng mắt, dễ đọc ở khoảng cách xa, không tràn chữ hay chồng nét; cập nhật bản PDF 4 trang vào .pa6-validation/final/24127044-24127177-24127505_slides.pdf và báo cáo số từ, cỡ chữ nhỏ nhất và SHA-256 mới (chưa commit/push Git).
+~~~~
+
+~~~~text
+Bạn thấy Slide 1 và Slide 2 nó không còn rõ ràng, chi tiết, rõ ràng, dễ hiểu như bản Slide trước ko? Tôi thấy nó rút gọn hơi quá rồi, với cả cũng không nhất thiết phải làm Style Slide kiểu này, Bạn có thể tham khảo các kiểu làm Slide System Architecture của các Solution Architecture chuyên nghiệp, các Designer làm Slide, các Architecture người ta làm Slide kiểu khác, bạn xem lại thử đi. quên hết context nhiễu nãy giờ, bạn chỉ tập trung vào cái Slide thôi.
+~~~~
+
+*(Interactive multiple-choice selections by Huy: Style `A. Solutions Architect Blueprint (kiểu AWS / ByteByteGo / C4 — nền sáng, vùng Trust Zone, đánh số luồng 1-2-3-4)` and Slide 2 flow `Trái sang Phải (Client -> Trust Boundary -> Express Server -> PostgreSQL & Private PDF Vault)`.)*
+
+~~~~text
+Tôi nghĩ là OK rồi
+~~~~
+
+</details>
