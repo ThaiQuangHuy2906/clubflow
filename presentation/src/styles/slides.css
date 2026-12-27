@@ -52,6 +52,11 @@
   color: var(--ink-700);
 }
 
+.browser-chrome-spacer {
+  width: 39px;
+  flex: 0 0 auto;
+}
+
 .browser-tag {
   font-family: var(--font-mono);
   font-size: 15px;
@@ -79,15 +84,15 @@
 .s1-layout {
   display: grid;
   grid-template-rows: 1fr auto;
-  row-gap: 18px;
+  row-gap: 14px;
   height: 100%;
   min-height: 0;
 }
 
 .s1-upper-grid {
   display: grid;
-  grid-template-columns: 1.34fr 0.94fr;
-  column-gap: 44px;
+  grid-template-columns: 1.38fr 0.9fr;
+  column-gap: 38px;
   align-items: center;
   min-height: 0;
 }
@@ -95,7 +100,7 @@
 .s1-hero-left {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -109,15 +114,15 @@
 .s1-headline-block {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
 }
 
 .s1-hero-title {
   margin: 0;
-  font-size: 56px;
+  font-size: 46px;
   font-weight: 800;
-  line-height: 1.07;
-  letter-spacing: -0.035em;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
   color: var(--ink-950);
 }
 
@@ -130,11 +135,11 @@
 
 .s1-hero-sub {
   margin: 0;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 500;
-  line-height: 1.36;
+  line-height: 1.32;
   color: var(--ink-600);
-  max-width: 900px;
+  max-width: 100%;
 }
 
 /* Public Visitor vs 3 Authenticated Roles */
@@ -142,8 +147,8 @@
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 14px;
-  padding: 13px 0;
+  gap: 12px;
+  padding: 9px 0;
   border-top: 1px solid var(--rule-hairline);
   border-bottom: 1px solid var(--rule-hairline);
 }
@@ -151,7 +156,7 @@
 .actor-group {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
 }
 
 .actor-group-label {
@@ -166,7 +171,7 @@
 
 .actor-sep {
   width: 1.5px;
-  height: 24px;
+  height: 22px;
   background: var(--border-strong);
   flex: 0 0 auto;
 }
@@ -175,9 +180,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -218,88 +223,176 @@
 .role-dot--emerald { background: var(--emerald-600); }
 .role-dot--violet { background: var(--violet-600); }
 
-/* Open Editorial PO Decision Columns (No Cards) */
-.s1-po-section {
+/* Prominent Built Scope F1-F11 Matrix */
+.s1-scope-section {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 8px;
 }
 
-.s1-po-columns {
+.s1-scope-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.s1-scope-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-700);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  padding: 2px 11px;
+  border-radius: var(--radius-pill);
+}
+
+.s1-scope-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 28px;
+  column-gap: 20px;
+  row-gap: 7px;
+  align-items: center;
+}
+
+.scope-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 10px 4px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+}
+
+.scope-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-size: 15.5px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.scope-code--slate {
+  background: var(--surface-muted);
+  border: 1px solid var(--slate-border);
+  color: var(--ink-700);
+}
+
+.scope-code--blue {
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  color: var(--brand-700);
+}
+
+.scope-code--emerald {
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-700);
+}
+
+.scope-code--violet {
+  background: var(--violet-bg);
+  border: 1px solid var(--violet-border);
+  color: var(--violet-700);
+}
+
+.scope-text {
+  font-size: 16.5px;
+  line-height: 1.24;
+  color: var(--ink-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope-text strong {
+  color: var(--ink-950);
+  font-weight: 700;
+}
+
+.scope-summary-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-border);
+}
+
+.scope-check-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--emerald-600);
+  flex: 0 0 auto;
+}
+
+.scope-summary-text {
+  font-size: 16.5px;
+  line-height: 1.24;
+  color: var(--emerald-700);
+  white-space: nowrap;
+}
+
+.scope-summary-text strong {
+  font-weight: 800;
+}
+
+/* Compact Product Owner Decisions Summary Band */
+.s1-po-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.s1-po-compact-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 22px;
   align-items: start;
 }
 
-.po-open-col {
+.po-compact-item {
   position: relative;
-  padding-left: 19px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding-left: 14px;
 }
 
-.po-open-col::before {
+.po-compact-item::before {
   content: '';
   position: absolute;
   left: 0;
   top: 2px;
   bottom: 2px;
-  width: 4.5px;
+  width: 4px;
   border-radius: 4px;
-  transform-origin: top center;
 }
 
-.po-open-col--blue::before {
+.po-compact-item--blue::before {
   background: linear-gradient(180deg, var(--brand-600), #60a5fa);
 }
 
-.po-open-col--emerald::before {
+.po-compact-item--emerald::before {
   background: linear-gradient(180deg, var(--emerald-600), #34d399);
 }
 
-.po-open-title {
+.po-compact-item p {
   margin: 0;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--ink-950);
-}
-
-.po-open-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.po-open-list li {
-  position: relative;
-  padding-left: 15px;
-  font-size: 17.5px;
-  line-height: 1.38;
+  font-size: 16px;
+  line-height: 1.34;
   color: var(--ink-700);
 }
 
-.po-open-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 9px;
-  width: 5.5px;
-  height: 5.5px;
-  border-radius: 50%;
-  background: var(--brand-500);
-}
-
-.po-open-col--emerald .po-open-list li::before {
-  background: var(--emerald-600);
-}
-
-.po-open-list strong {
+.po-compact-item strong {
   color: var(--ink-950);
   font-weight: 700;
 }
@@ -395,7 +488,7 @@
 
 .s1-journey-svg-wrap {
   width: 100%;
-  height: 234px;
+  height: 222px;
 }
 
 .lifecycle-svg {

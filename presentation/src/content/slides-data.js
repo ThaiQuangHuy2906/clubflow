@@ -23,19 +23,19 @@ export const SLIDES_DATA = [
   {
     id: 'slide-1',
     index: '01',
-    shortLabel: 'Scope & PO Decisions',
-    eyebrow: 'SCOPE AND PRODUCT-OWNER DECISIONS',
+    shortLabel: 'Scope F1-F11 & PO',
+    eyebrow: 'SCOPE F1-F11 AND PRODUCT-OWNER DECISIONS',
     title: 'ClubFlow connects every stage of student club recruitment.',
-    subtitle: 'One club, one active campaign, one interview day, from public discovery to owner-only final notices.',
-    takeaway: 'All six stages run live on the Express API and PostgreSQL database across public and role-scoped views.',
+    subtitle: 'One club, one active campaign, one interview day, from public discovery to owner-only notices.',
+    takeaway: 'All 11 features (F1-F11) run live on the Express API and PostgreSQL database across public and role-scoped views.',
     targetSeconds: 10,
     speakerScript:
       'ClubFlow runs student club recruitment from publishing to final results across public visitors, three roles, and two Product Owner decisions.',
-    keyMessage: 'Complete six-stage recruitment lifecycle, clear Public Visitor vs 3-role model, and both verified Product Owner decisions.',
+    keyMessage: 'Complete F1-F11 recruitment scope across six lifecycle stages, clear Public Visitor vs 3-role model, and compact Product Owner Decisions 1 and 2.',
     cues: [
-      'Open with the hero headline while the six-stage recruitment journey traces cleanly left to right.',
+      'Open with the hero headline and Scope F1-F11 matrix while the six-stage recruitment journey traces cleanly left to right.',
       'Point to the real Applicant Portal screenshot showing independent A01 Pass and A02 Fail tracking.',
-      'Reference Product Owner Decisions 1 and 2 on the left, then advance cleanly near 00:10.',
+      'Briefly cite Product Owner Decisions 1 and 2 below the F1-F11 grid, then advance cleanly near 00:10.',
     ],
   },
   {

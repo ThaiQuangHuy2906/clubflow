@@ -21,14 +21,6 @@ export function renderSlide3(slide, assets, _prefix = 's3') {
           </div>
           <p class="slide-subtitle">${slide.subtitle}</p>
         </div>
-        <div class="slide-header-right">
-          <div class="brand-lockup">
-            <span class="brand-mark" aria-hidden="true">CF</span>
-            <span class="brand-name">ClubFlow</span>
-            <span class="brand-course">CSC13008 PA6</span>
-          </div>
-          <p class="slide-eyebrow">${slide.eyebrow}</p>
-        </div>
       </header>
 
       <div class="slide-body s3-layout">
@@ -90,13 +82,13 @@ export function renderSlide3(slide, assets, _prefix = 's3') {
         <!-- RIGHT COLUMN: Large Annotated Visual Evidence of Unsaved Preview -->
         <aside class="s3-evidence-col" data-anim="fade-up">
           <figure class="s3-evidence-frame">
-            <div class="browser-chrome">
-              <div class="browser-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="browser-route mono">/executive/schedule</span>
+                <span class="browser-chrome-spacer" aria-hidden="true"></span>
               </div>
-              <span class="browser-route mono">/executive/schedule</span>
-              <span class="browser-tag browser-tag--amber">Live UI Evidence</span>
-            </div>
 
             <div class="s3-shot-stage">
               <img src="${assets.scheduleUnsaved}" alt="ClubFlow executive schedule page displaying an unsaved preview inline amber warning banner with Save Changes and Discard changes buttons" />

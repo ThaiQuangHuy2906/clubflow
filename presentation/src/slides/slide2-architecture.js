@@ -19,14 +19,6 @@ export function renderSlide2(slide, _assets, prefix = 's2') {
           </div>
           <p class="slide-subtitle">${slide.subtitle}</p>
         </div>
-        <div class="slide-header-right">
-          <div class="brand-lockup">
-            <span class="brand-mark" aria-hidden="true">CF</span>
-            <span class="brand-name">ClubFlow</span>
-            <span class="brand-course">CSC13008 PA6</span>
-          </div>
-          <p class="slide-eyebrow">${slide.eyebrow}</p>
-        </div>
       </header>
 
       <div class="slide-body s2-layout">

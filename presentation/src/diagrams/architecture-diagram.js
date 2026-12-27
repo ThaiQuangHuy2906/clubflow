@@ -54,6 +54,16 @@ export function renderArchitectureDiagram(prefix = 's2') {
           <stop offset="100%" stop-color="#fffdf4" />
         </linearGradient>
 
+        <!-- Tech-Stack Logo Gradients (100% inline offline, unique per prefix) -->
+        <linearGradient id="${prefix}-vite-v" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="100%" stop-color="#7c3aed" />
+        </linearGradient>
+        <linearGradient id="${prefix}-vite-bolt" x1="0" y1="0" x2="0.4" y2="1">
+          <stop offset="0%" stop-color="#fde047" />
+          <stop offset="100%" stop-color="#f59e0b" />
+        </linearGradient>
+
         <!-- Refined Daylight Elevation Shadows -->
         <filter id="${prefix}-shadow-core" x="-8%" y="-8%" width="116%" height="122%">
           <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1e4fd6" flood-opacity="0.11" />
@@ -131,15 +141,24 @@ export function renderArchitectureDiagram(prefix = 's2') {
         <rect x="24" y="224" width="340" height="252" rx="18" fill="#ffffff" stroke="#93c5fd" stroke-width="2" filter="url(#${prefix}-shadow-node)" />
         <path d="M 42 224 H 346 A 18 18 0 0 1 364 242 V 230 H 24 V 242 A 18 18 0 0 1 42 224 Z" fill="url(#${prefix}-spa-top)" />
 
-        <!-- Browser icon -->
-        <g transform="translate(44, 253)">
-          <rect x="0" y="0" width="36" height="30" rx="7" fill="#eef4ff" stroke="#1e4fd6" stroke-width="1.8" />
-          <line x1="0" y1="10" x2="36" y2="10" stroke="#1e4fd6" stroke-width="1.5" />
-          <circle cx="8" cy="5" r="1.8" fill="#1e4fd6" />
-          <circle cx="14" cy="5" r="1.8" fill="#60a5fa" />
+        <!-- React 19 Atom Emblem -->
+        <g transform="translate(40, 248)" aria-hidden="true">
+          <rect x="0" y="0" width="38" height="38" rx="9" fill="#eef9ff" stroke="#38bdf8" stroke-width="1.5" />
+          <g transform="translate(19, 19)">
+            <ellipse rx="13" ry="5.1" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <ellipse rx="13" ry="5.1" fill="none" stroke="#0284c7" stroke-width="1.8" transform="rotate(60)" />
+            <ellipse rx="13" ry="5.1" fill="none" stroke="#0284c7" stroke-width="1.8" transform="rotate(-60)" />
+            <circle r="2.7" fill="#0ea5e9" />
+          </g>
         </g>
-        <text x="92" y="272" font-family="Be Vietnam Pro, sans-serif" font-size="23" font-weight="800" fill="#101828">React Frontend</text>
-        <text x="92" y="296" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="#183eb0">React 19 + Vite SPA</text>
+        <text x="88" y="269" font-family="Be Vietnam Pro, sans-serif" font-size="22.5" font-weight="800" fill="#101828">React Frontend</text>
+        <text x="88" y="294" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="#183eb0">React 19 + Vite 8 SPA</text>
+        <!-- Vite 8 Shield & Lightning Bolt Emblem -->
+        <g transform="translate(310, 249)" aria-hidden="true">
+          <rect x="0" y="0" width="36" height="36" rx="9" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <path d="M 30 7.5 L 18.6 29.2 C 18.3 29.8 17.4 29.8 17.1 29.2 L 6 7.5 C 5.7 6.9 6.2 6.2 6.9 6.3 L 18 8.3 L 29.1 6.3 C 29.8 6.2 30.3 6.9 30 7.5 Z" fill="url(#${prefix}-vite-v)" />
+          <path d="M 22.4 5.5 L 14.3 7.1 L 13.7 15.8 L 17.1 15 L 15.9 22.8 L 24 12.1 L 20.1 12.9 L 22.4 5.5 Z" fill="url(#${prefix}-vite-bolt)" stroke="#b45309" stroke-width="0.7" stroke-linejoin="round" />
+        </g>
 
         <line x1="42" y1="314" x2="346" y2="314" stroke="#e2e8f0" stroke-width="1.2" />
 
@@ -166,13 +185,24 @@ export function renderArchitectureDiagram(prefix = 's2') {
       <!-- Browser Session State -->
       <g class="arch-node" data-node="session">
         <rect x="24" y="534" width="340" height="178" rx="18" fill="#ffffff" stroke="#c4b5fd" stroke-width="2" filter="url(#${prefix}-shadow-node)" />
-        <g transform="translate(44, 559)">
-          <rect x="0" y="0" width="36" height="36" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6" />
-          <circle cx="14.5" cy="18" r="4.8" fill="none" stroke="#6d28d9" stroke-width="2.1" />
-          <path d="M19.3 18H28.5M25 18V22.5" fill="none" stroke="#6d28d9" stroke-width="2.1" stroke-linecap="round" />
+        <!-- JWT Geometric Starburst Emblem -->
+        <g transform="translate(42, 557)" aria-hidden="true">
+          <rect x="0" y="0" width="38" height="38" rx="9" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5" />
+          <g transform="translate(19, 19)" stroke-width="2.6" stroke-linecap="round">
+            <line x1="0" y1="-12" x2="0" y2="-4.2" stroke="#ec4899" />
+            <line x1="0" y1="4.2" x2="0" y2="12" stroke="#ec4899" />
+            <line x1="7.1" y1="-9.7" x2="2.5" y2="-3.4" stroke="#0ea5e9" />
+            <line x1="-2.5" y1="3.4" x2="-7.1" y2="9.7" stroke="#0ea5e9" />
+            <line x1="11.4" y1="-3.7" x2="4" y2="-1.3" stroke="#8b5cf6" />
+            <line x1="-4" y1="1.3" x2="-11.4" y2="3.7" stroke="#8b5cf6" />
+            <line x1="11.4" y1="3.7" x2="4" y2="1.3" stroke="#2563eb" />
+            <line x1="-4" y1="-1.3" x2="-11.4" y2="-3.7" stroke="#2563eb" />
+            <line x1="7.1" y1="9.7" x2="2.5" y2="3.4" stroke="#14b8a6" />
+            <line x1="-2.5" y1="-3.4" x2="-7.1" y2="-9.7" stroke="#14b8a6" />
+          </g>
         </g>
         <text x="92" y="578" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="800" fill="#101828">sessionStorage</text>
-        <text x="92" y="601" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="#6d28d9">Tab-scoped browser state</text>
+        <text x="92" y="601" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="#6d28d9">Tab-scoped HS256 JWT</text>
 
         <text x="44" y="642" font-family="Be Vietnam Pro, sans-serif" font-size="17.5" font-weight="500" fill="#1e2d44">Stores HS256 JWT &amp; user info</text>
         <text x="44" y="676" font-family="Be Vietnam Pro, sans-serif" font-size="17.5" font-weight="500" fill="#33455e">Cleared on sign-out or 401</text>
@@ -213,10 +243,21 @@ export function renderArchitectureDiagram(prefix = 's2') {
       <rect x="548" y="96" width="676" height="616" rx="22" fill="#ffffff" stroke="#1e4fd6" stroke-width="2.4" filter="url(#${prefix}-shadow-core)" />
       <path d="M 570 96 H 1202 A 22 22 0 0 1 1224 118 V 104 H 548 V 118 A 22 22 0 0 1 570 96 Z" fill="url(#${prefix}-api-top)" />
 
-      <!-- Express Core Header -->
-      <text x="574" y="139" font-family="Be Vietnam Pro, sans-serif" font-size="24.5" font-weight="800" fill="#101828">Node.js + Express 5 REST API</text>
-      <rect x="1022" y="112" width="176" height="36" rx="18" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.5" />
-      <text x="1110" y="135.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#183eb0">27 Operations</text>
+      <!-- Express Core Header with Node.js 22 & Express 5 Logos -->
+      <g transform="translate(568, 111)" aria-hidden="true">
+        <rect x="0" y="0" width="38" height="38" rx="9" fill="#ecfdf5" stroke="#4ade80" stroke-width="1.5" />
+        <polygon points="19,5 31.2,12 31.2,26 19,33 6.8,26 6.8,12" fill="#22c55e" stroke="#15803d" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M 13.5 23.5 V 14.5 L 24.5 23.5 V 14.5" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g transform="translate(613, 111)" aria-hidden="true">
+        <rect x="0" y="0" width="38" height="38" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+        <!-- Crisp Express 'ex' vector monogram (pure paths, zero <text>) -->
+        <path d="M 17.2 22.8 C 16 24.3 14.2 25 12.1 25 C 8.8 25 6.8 22.5 6.8 19.2 C 6.8 15.8 9 13.4 12.2 13.4 C 15.4 13.4 17.5 15.6 17.5 18.8 H 7.1" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 21.4 13.8 L 30.8 24.6 M 30.8 13.8 L 21.4 24.6" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+      </g>
+      <text x="660" y="138" font-family="Be Vietnam Pro, sans-serif" font-size="21" font-weight="800" fill="#101828">Node.js 22 + Express 5 REST API</text>
+      <rect x="1040" y="112" width="160" height="36" rx="18" fill="#eef4ff" stroke="#93c5fd" stroke-width="1.5" />
+      <text x="1120" y="135.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#183eb0">27 Operations</text>
 
       <!-- TIER A: AUTH & AUTHORIZATION GATE (delicate tonal Violet surface) -->
       <g class="arch-node" data-node="auth">
@@ -227,13 +268,34 @@ export function renderArchitectureDiagram(prefix = 's2') {
         <line x1="592" y1="210" x2="1180" y2="210" stroke="#ddd6fe" stroke-width="1.3" />
         <line x1="882" y1="221" x2="882" y2="314" stroke="#ddd6fe" stroke-width="1.5" />
 
-        <!-- Left: Sign-In -->
-        <text x="592" y="242" font-family="Be Vietnam Pro, sans-serif" font-size="19.5" font-weight="800" fill="#101828">Sign-In (scrypt)</text>
+        <!-- Left: Sign-In (scrypt) + Crypto Hash-Shield Emblem -->
+        <g transform="translate(592, 221)" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" rx="7" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.4" />
+          <path d="M 14 4.5 L 22 7.5 V 13.8 C 22 18.6 18.6 22 14 23.6 C 9.4 22 6 18.6 6 13.8 V 7.5 Z" fill="#ffffff" stroke="#5b21b6" stroke-width="1.7" stroke-linejoin="round" />
+          <circle cx="14" cy="13.2" r="2.2" fill="#6d28d9" />
+          <path d="M 14 15.4 V 18.4" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+        <text x="629" y="242" font-family="Be Vietnam Pro, sans-serif" font-size="19.5" font-weight="800" fill="#101828">Sign-In (scrypt)</text>
         <text x="592" y="272" font-family="Be Vietnam Pro, sans-serif" font-size="16.5" font-weight="500" fill="#1e2d44">Salted scrypt password verify</text>
         <text x="592" y="301" font-family="Be Vietnam Pro, sans-serif" font-size="16.5" font-weight="500" fill="#33455e">Signs HS256 JWT (&lt;= 24h)</text>
 
-        <!-- Right: Request Guard -->
-        <text x="900" y="242" font-family="Be Vietnam Pro, sans-serif" font-size="19.5" font-weight="800" fill="#101828">Request Guard (JWT + DB)</text>
+        <!-- Right: Request Guard (JWT + DB) + Mini JWT Starburst Emblem -->
+        <g transform="translate(898, 221)" aria-hidden="true">
+          <rect x="0" y="0" width="28" height="28" rx="7" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.4" />
+          <g transform="translate(14, 14)" stroke-width="2.1" stroke-linecap="round">
+            <line x1="0" y1="-8.5" x2="0" y2="-3" stroke="#ec4899" />
+            <line x1="0" y1="3" x2="0" y2="8.5" stroke="#ec4899" />
+            <line x1="5" y1="-6.9" x2="1.8" y2="-2.4" stroke="#0ea5e9" />
+            <line x1="-1.8" y1="2.4" x2="-5" y2="6.9" stroke="#0ea5e9" />
+            <line x1="8.1" y1="-2.6" x2="2.8" y2="-0.9" stroke="#7c3aed" />
+            <line x1="-2.8" y1="0.9" x2="-8.1" y2="2.6" stroke="#7c3aed" />
+            <line x1="8.1" y1="2.6" x2="2.8" y2="0.9" stroke="#2563eb" />
+            <line x1="-2.8" y1="-0.9" x2="-8.1" y2="-2.6" stroke="#2563eb" />
+            <line x1="5" y1="6.9" x2="1.8" y2="2.4" stroke="#14b8a6" />
+            <line x1="-1.8" y1="-2.4" x2="-5" y2="-6.9" stroke="#14b8a6" />
+          </g>
+        </g>
+        <text x="934" y="242" font-family="Be Vietnam Pro, sans-serif" font-size="19" font-weight="800" fill="#101828">Request Guard (JWT + DB)</text>
         <text x="900" y="272" font-family="Be Vietnam Pro, sans-serif" font-size="16.5" font-weight="500" fill="#1e2d44">Verifies HS256 signature &amp; exp</text>
         <text x="900" y="301" font-family="Be Vietnam Pro, sans-serif" font-size="16.5" font-weight="500" fill="#33455e">Live DB role, owner &amp; assignee</text>
       </g>
@@ -319,17 +381,23 @@ export function renderArchitectureDiagram(prefix = 's2') {
         <rect x="1404" y="96" width="348" height="370" rx="18" fill="#ffffff" stroke="#10b981" stroke-width="2.1" filter="url(#${prefix}-shadow-node)" />
         <path d="M 1422 96 H 1734 A 18 18 0 0 1 1752 114 V 170 H 1404 V 114 A 18 18 0 0 1 1422 96 Z" fill="url(#${prefix}-pg-head)" />
 
-        <!-- Database Cylinder Icon -->
-        <g transform="translate(1424, 118)">
-          <ellipse cx="16" cy="7" rx="14" ry="5.5" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
-          <path d="M 2 7 V 27 C 2 30 30 30 30 27 V 7" fill="none" stroke="#059669" stroke-width="1.8" />
-          <path d="M 2 17 C 2 20 30 20 30 17" fill="none" stroke="#059669" stroke-width="1.5" />
+        <!-- PostgreSQL 17 Slonik Elephant Emblem -->
+        <g transform="translate(1420, 114)" aria-hidden="true">
+          <rect x="0" y="0" width="38" height="38" rx="9" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+          <!-- Stylized PostgreSQL Elephant Head Silhouette (classic #336791 blue) -->
+          <path d="M 19.2 7.5 C 15.2 7.5 11.4 9.2 9.2 12.3 C 7.4 14.8 7.5 18.8 9.2 21.8 C 10.6 24.3 13 25.1 14.9 23.6 C 15.4 25.4 16 27.6 17.5 29.4 C 19.2 31.3 22.3 31.3 23.4 29.6 C 24 28.7 23.6 27.3 22.5 27.3 C 21.3 27.3 21.1 28.5 20.1 28.4 C 19.1 28.2 18.7 26.2 18.9 23.8 C 20.8 24.6 23.8 24.3 26.1 22.6 C 29.1 20.5 30.8 16.4 29.4 12.8 C 28 9.2 23.8 7.5 19.2 7.5 Z" fill="#336791" />
+          <!-- Left ear contour & right ear fold -->
+          <path d="M 14.2 12.6 C 11.7 13.6 10.8 17.3 12.4 20.3 C 13.4 22.2 15.3 21.8 15.6 19.7" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M 24.2 12.2 C 26.9 13.2 27.9 16.7 26.1 19.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+          <!-- Eye & curved tusk -->
+          <circle cx="21.4" cy="14.6" r="1.35" fill="#ffffff" />
+          <path d="M 19.6 21.6 C 21.4 22.2 23.2 21.5 24 20" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
         </g>
 
-        <text x="1464" y="142" font-family="Be Vietnam Pro, sans-serif" font-size="22.5" font-weight="800" fill="#101828">PostgreSQL 17</text>
+        <text x="1464" y="141" font-family="Be Vietnam Pro, sans-serif" font-size="20.5" font-weight="800" fill="#101828">PostgreSQL 17</text>
 
-        <rect x="1636" y="117" width="102" height="32" rx="16" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.4" />
-        <text x="1687" y="138.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#046c4e">23 Tables</text>
+        <rect x="1638" y="117" width="102" height="32" rx="16" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.4" />
+        <text x="1689" y="138.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#046c4e">23 Tables</text>
 
         <line x1="1404" y1="170" x2="1752" y2="170" stroke="#a7f3d0" stroke-width="1.3" />
 
@@ -356,14 +424,23 @@ export function renderArchitectureDiagram(prefix = 's2') {
         <rect x="1404" y="492" width="348" height="220" rx="18" fill="#ffffff" stroke="#f59e0b" stroke-width="2.1" filter="url(#${prefix}-shadow-node)" />
         <path d="M 1422 492 H 1734 A 18 18 0 0 1 1752 510 V 584 H 1404 V 510 A 18 18 0 0 1 1422 492 Z" fill="url(#${prefix}-cv-head)" />
 
-        <!-- Lock Vault Icon -->
-        <g transform="translate(1426, 514)">
-          <rect x="3" y="13" width="24" height="19" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
-          <path d="M 8 13 V 9 A 7 7 0 0 1 22 9 V 13" fill="none" stroke="#d97706" stroke-width="1.8" />
-          <circle cx="15" cy="22.5" r="2.2" fill="#9a3412" />
+        <!-- Private PDF Document + Padlock Emblem (pure vector, zero <text>) -->
+        <g transform="translate(1420, 510)" aria-hidden="true">
+          <rect x="0" y="0" width="38" height="38" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5" />
+          <!-- Folded PDF sheet -->
+          <path d="M 6.5 4.5 H 19 L 25.5 11 V 30.5 H 6.5 Z" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M 19 4.5 V 11 H 25.5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" stroke-linejoin="round" />
+          <!-- Iconic red PDF ribbon stripe + crisp vector letterforms -->
+          <rect x="4" y="14.5" width="18.5" height="7.8" rx="2.2" fill="#dc2626" />
+          <path d="M 7.1 20.1 V 16.6 H 8.8 C 9.8 16.6 9.8 18.4 8.8 18.4 H 7.1 M 11.7 20.1 V 16.6 H 13.1 C 14.6 16.6 14.6 20.1 13.1 20.1 Z M 16.6 20.1 V 16.6 H 19.3 M 16.6 18.4 H 18.7" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Private Vault Padlock overlay with crisp white knockout halo -->
+          <circle cx="28.2" cy="27.2" r="8.2" fill="#fff7ed" />
+          <path d="M 25.2 25.2 V 23.1 A 3 3 0 0 1 31.2 23.1 V 25.2" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" />
+          <rect x="22.8" y="25" width="10.8" height="8.6" rx="2.2" fill="#f59e0b" stroke="#b45309" stroke-width="1.1" />
+          <circle cx="28.2" cy="29.3" r="1.2" fill="#ffffff" />
         </g>
 
-        <text x="1466" y="538" font-family="Be Vietnam Pro, sans-serif" font-size="22.5" font-weight="800" fill="#101828">Private CV Storage</text>
+        <text x="1468" y="537" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="800" fill="#101828">Private PDF Storage</text>
         <text x="1426" y="568" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#9a3412">Outside served web roots</text>
 
         <line x1="1404" y1="584" x2="1752" y2="584" stroke="#fde68a" stroke-width="1.3" />

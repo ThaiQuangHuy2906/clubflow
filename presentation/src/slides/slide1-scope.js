@@ -1,20 +1,44 @@
-/* Slide 01: Scope & Product-Owner Decisions
+/* Slide 01: Scope (F1-F11) & Compact Product-Owner Decisions
  * Editorial Product-Launch Composition:
  *  - Upper asymmetric split: Hero ClubFlow value statement + Visitor/3-role key +
- *    two open-column Product Owner Decisions (left) paired with ONE commanding,
- *    720p-legible real Applicant Portal screenshot (right).
- *  - Lower full-width band: Bespoke 6-stage connected recruitment journey SVG.
+ *    prominent Scope F1-F11 rubric grid + compact PO Decision 1 & 2 summary (left)
+ *    paired with ONE commanding, 720p-legible real Applicant Portal screenshot (right).
+ *  - Lower full-width band: Bespoke 6-stage connected recruitment journey SVG
+ *    mapped directly to F1-F11.
  * Strictly English, zero Em Dashes (U+2014), zero Middle Dots (U+00B7).
  */
 
 import { DECK_META } from '../content/slides-data.js';
 import { renderLifecycleDiagram } from '../diagrams/lifecycle-diagram.js';
 
+const SCOPE_FEATURES = [
+  { code: 'F1', tone: 'slate', title: 'Published campaign', detail: 'public UTC+7 info' },
+  { code: 'F2', tone: 'blue', title: 'Sign-in & roles', detail: 'scrypt, JWT, RBAC' },
+  { code: 'F3', tone: 'blue', title: 'Create & publish', detail: 'atomic UTC+7 publish' },
+  { code: 'F4', tone: 'blue', title: 'Interview setup', detail: 'rooms, slots, freeze' },
+  { code: 'F5', tone: 'emerald', title: 'Apply', detail: '5 MiB PDF CV, 3+ slots' },
+  { code: 'F6', tone: 'emerald', title: 'My applications', detail: 'owner status & slots' },
+  { code: 'F7', tone: 'blue', title: 'Application review', detail: 'screening, notes, CSV' },
+  { code: 'F8', tone: 'blue', title: 'Draft schedule', detail: 'first-fit & overlaps' },
+  { code: 'F9', tone: 'blue', title: 'Confirm schedule', detail: '4-gate check & lock' },
+  { code: 'F10', tone: 'violet', title: 'Interviews & feedback', detail: 'assigned CVs' },
+  { code: 'F11', tone: 'emerald', title: 'Results', detail: 'Pass/Fail & notices' },
+];
+
 export function renderSlide1(slide, assets, prefix = 's1') {
+  const scopeRows = SCOPE_FEATURES.map(
+    (item) => `
+      <div class="scope-item">
+        <span class="scope-code scope-code--${item.tone} mono">${item.code}</span>
+        <span class="scope-text"><strong>${item.title}</strong> (${item.detail})</span>
+      </div>
+    `,
+  ).join('');
+
   return `
-    <section class="slide-frame slide-frame--hero" data-slide-id="${slide.id}" aria-label="Slide 01: Scope and Product-Owner Decisions">
+    <section class="slide-frame slide-frame--hero" data-slide-id="${slide.id}" aria-label="Slide 01: Scope F1 to F11 and Product-Owner Decisions">
       <div class="slide-body s1-layout">
-        <!-- Upper Asymmetric Product Hero & PO Decisions + Large Live UI Showcase -->
+        <!-- Upper Asymmetric Product Hero, Scope F1-F11 & Compact PO Decisions + Real UI Showcase -->
         <div class="s1-upper-grid">
           <div class="s1-hero-left">
             <div class="s1-eyebrow-bar" data-anim="fade-up">
@@ -58,31 +82,31 @@ export function renderSlide1(slide, assets, prefix = 's1') {
               </div>
             </div>
 
-            <!-- Two Verified Product Owner Decisions (Open Editorial Columns, Zero Card Clutter) -->
-            <div class="s1-po-section" data-anim="fade-up">
-              <div class="s1-po-eyebrow-row">
-                <span class="section-kicker">VERIFIED PRODUCT OWNER DECISIONS</span>
+            <!-- Built Scope F1-F11 Matrix (Focal Content) -->
+            <div class="s1-scope-section" data-anim="fade-up">
+              <div class="s1-scope-head">
+                <span class="section-kicker">BUILT SCOPE: F1-F11</span>
+                <span class="s1-scope-count mono">11 PA6 Rubric Features</span>
               </div>
-              <div class="s1-po-columns">
-                <article class="po-open-col po-open-col--blue">
-                  <h2 class="po-open-title">PO Decision 1: Deadlines &amp; Scheduling</h2>
-                  <ul class="po-open-list">
-                    <li><strong>UTC+7 deadlines</strong> govern intake &amp; interview day.</li>
-                    <li><strong>First-fit scheduling</strong> by submission time, then ID.</li>
-                    <li><strong>Date &amp; windows freeze</strong> on first valid application.</li>
-                    <li><strong>Written assessment only</strong> (one per ended interview).</li>
-                  </ul>
-                </article>
+              <div class="s1-scope-grid">
+                ${scopeRows}
+                <div class="scope-summary-cell">
+                  <span class="scope-check-dot" aria-hidden="true"></span>
+                  <span class="scope-summary-text"><strong>All F1-F11 verified live</strong> end to end</span>
+                </div>
+              </div>
+            </div>
 
-                <article class="po-open-col po-open-col--emerald">
-                  <h2 class="po-open-title">PO Decision 2: Intake &amp; Release</h2>
-                  <ul class="po-open-list">
-                    <li><strong>5 prefilled fields</strong>; editable email &amp; phone per&nbsp;application.</li>
-                    <li><strong>3+ distinct windows</strong> from club-offered slots.</li>
-                    <li><strong>Per-application screening</strong> published separately; Attended/Absent.</li>
-                    <li><strong>Campaign-wide Pass/Fail</strong> release &amp; owner notices.</li>
-                  </ul>
-                </article>
+            <!-- Compact Verified Product Owner Decisions (Rubric Mandatory Summary) -->
+            <div class="s1-po-compact" data-anim="fade-up">
+              <span class="section-kicker section-kicker--slate">PRODUCT OWNER DECISIONS</span>
+              <div class="s1-po-compact-cols">
+                <div class="po-compact-item po-compact-item--blue">
+                  <p><strong>PO Decision 1 (Deadlines &amp; Scheduling):</strong> UTC+7 dates, first-fit order (time, ID), window freeze on 1st application, written assessment only.</p>
+                </div>
+                <div class="po-compact-item po-compact-item--emerald">
+                  <p><strong>PO Decision 2 (Intake &amp; Release):</strong> 5 prefilled fields, 3+ club windows, separate screening &amp; Attended/Absent, campaign Pass/Fail notices.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -96,7 +120,7 @@ export function renderSlide1(slide, assets, prefix = 's1') {
                   <span></span><span></span><span></span>
                 </div>
                 <span class="browser-route mono">/me/applications</span>
-                <span class="browser-tag browser-tag--blue">Live UI Build</span>
+                <span class="browser-chrome-spacer" aria-hidden="true"></span>
               </div>
               <div class="hero-shot-viewport">
                 <img src="${assets.applicantResults}" alt="ClubFlow Applicant Portal showing independent A01 Pass and A02 Fail applications, confirmed UTC+7 interview slots, and owner-only notifications" />
@@ -112,7 +136,7 @@ export function renderSlide1(slide, assets, prefix = 's1') {
         <div class="s1-journey-band" data-anim="fade-up">
           <div class="s1-journey-head">
             <span class="section-kicker">SIX-STAGE RECRUITMENT LIFECYCLE</span>
-            <span class="s1-journey-scope">11 core recruitment features verified live</span>
+            <span class="s1-journey-scope">Scope F1-F11 across 6 connected stages</span>
           </div>
           <div class="s1-journey-svg-wrap">
             ${renderLifecycleDiagram(prefix)}

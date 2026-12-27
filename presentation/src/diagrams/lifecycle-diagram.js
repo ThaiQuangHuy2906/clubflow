@@ -7,7 +7,7 @@
 
 const STAGES = [
   {
-    num: '01',
+    code: 'F1-F4',
     title: 'Campaign & Setup',
     line1: 'Atomic UTC+7 publish,',
     line2: 'rooms & 15/20/30m slots',
@@ -19,7 +19,7 @@ const STAGES = [
     icon: '<path d="M-9 5V-5L5 -10V10L-9 5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M5 -4C8.5 -3 8.5 3 5 4M-5 6.5L-3 11" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
   },
   {
-    num: '02',
+    code: 'F5-F6',
     title: 'Application',
     line1: 'PDF CV, 3+ windows,',
     line2: 'one per position',
@@ -31,7 +31,7 @@ const STAGES = [
     icon: '<path d="M-7 -10H2L8 -4V10H-7V-10Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M2 -10V-4H8M-3 1H4M-3 5.5H2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
   },
   {
-    num: '03',
+    code: 'F7',
     title: 'CV Screening',
     line1: 'Private notes, CSV,',
     line2: 'separate publish',
@@ -43,7 +43,7 @@ const STAGES = [
     icon: '<circle cx="-2" cy="-2" r="7.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3.5 3.5L9.5 9.5M-5 -2L-2.5 0.5L2 -4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
   },
   {
-    num: '04',
+    code: 'F8-F9',
     title: 'Scheduling',
     line1: 'First-fit draft, overlap',
     line2: 'checks & 4-gate lock',
@@ -55,7 +55,7 @@ const STAGES = [
     icon: '<rect x="-10" y="-8" width="20" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M-10 -2H10M-5 -11V-6M5 -11V-6M-4 3.5L-1 6L5 0.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
   },
   {
-    num: '05',
+    code: 'F10',
     title: 'Interview',
     line1: 'Assigned slots & CVs,',
     line2: 'written assessment',
@@ -67,7 +67,7 @@ const STAGES = [
     icon: '<path d="M-10 -8H10V4H1L-5 9V4H-10V-8Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M-5 -2H5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
   },
   {
-    num: '06',
+    code: 'F11',
     title: 'Final Results',
     line1: 'Campaign Pass/Fail',
     line2: '& owner notices',
@@ -108,6 +108,9 @@ export function renderLifecycleDiagram(prefix = 's1') {
     const cx = startX + idx * stepX;
     const pillW = st.role.length > 16 ? 204 : st.role.length > 10 ? 142 : 128;
     const pillX = cx - pillW / 2;
+    const codeW = st.code.length >= 5 ? 72 : st.code.length === 3 ? 54 : 44;
+    const codeCenterX = cx + 38;
+    const codeCenterY = railY - 25;
 
     return `
       <g class="lc-stage-node" data-stage="${idx}">
@@ -120,9 +123,9 @@ export function renderLifecycleDiagram(prefix = 's1') {
           ${st.icon}
         </g>
 
-        <!-- Crisp numbered index dot (>= 15px raw for 720p clarity) -->
-        <circle cx="${cx + 25}" cy="${railY - 23}" r="15.5" fill="${st.accent}" stroke="#ffffff" stroke-width="2.5" />
-        <text x="${cx + 25}" y="${railY - 18}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#ffffff">${st.num}</text>
+        <!-- Crisp PA6 rubric feature-code pill (>= 15.5px raw for 720p clarity) -->
+        <rect x="${codeCenterX - codeW / 2}" y="${codeCenterY - 14}" width="${codeW}" height="28" rx="14" fill="${st.accent}" stroke="#ffffff" stroke-width="2.4" />
+        <text x="${codeCenterX}" y="${codeCenterY + 5.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#ffffff">${st.code}</text>
 
         <!-- Open editorial stage title & concise description directly on stage -->
         <text x="${cx}" y="116" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22.5" font-weight="800" fill="#0b1526" letter-spacing="-0.02em">${st.title}</text>
