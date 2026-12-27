@@ -1020,3 +1020,18 @@ Kept: Zero changes to application code, `main`, slide layouts/screenshots/script
 Changed: Updated `presentation/` metadata to `main@f647ccdce022ec47012e785c648fa6427903a1bf` (`PR #59`, CI `51956712600`), rebuilt `dist/` + `offline/ClubFlow-Presentation-Offline.html`, re-exported `24127044-24127177-24127505_slides.pdf` (`3` pages 16:9, `1,095,834` B), passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` warnings, `0` leaks) in `6dc57b7`, and recorded separated register and `AI-LOG.md` commits on `feat/pa6-presentation`.
 
 Rejected: Merging `feat/pa6-presentation` into `main` or touching `git tag final`.
+
+
+<a id="pa6-presentation-scope-svg-polish-entry"></a>
+
+### 2026-12-27 — Huy, highlight Scope F1–F11 on Slide 1, add offline SVG tech logos on Slide 2, and clean headers/tags (`feat/pa6-presentation`, #49)
+
+Tool: Antigravity (Gemini), Node.js, Python 3 (`Playwright`, `PyMuPDF`, `Pillow`), Git, GitHub CLI (`gh`).
+
+Asked for: Update the 3-slide PA#6 presentation on independent branch `feat/pa6-presentation` and `.pa6-validation/huy/clubflow-presentation/` (leaving `main@f647ccd`, `SELF_ASSESSMENT_REPORT.pdf`, and `git tag final` untouched): bring Scope `F1–F11` (PA#6 rubric codes) into visual focus on Slide 1 while keeping compact PO Decision 1 & 2 summaries, add 100% offline inline SVG tech-stack logos on Slide 2 (`React 19 + Vite 8`, `Node.js 22 + Express 5`, `PostgreSQL 17`, `JWT/scrypt`, `Private PDF Storage`), remove top-right header branding/eyebrows on Slides 2–3 and browser tags (`Live UI Build` / `Live UI Evidence`) on Slides 1 & 3, pass full QA + visual check, stage the final PDF in `.pa6-validation/final/`, push with green CI, and return cleanly to `main@f647ccd`. [Actual request](brief.md#pa6-presentation-scope-svg-polish-2026-12-27) · [Personal log](docs/ai-logs/huy.md#pa6-presentation-scope-svg-polish-log)
+
+Kept: Locked `main@f647ccdce022ec47012e785c648fa6427903a1bf`, `.pa6-validation/final/SELF_ASSESSMENT_REPORT.pdf` (`3fbcda86...2bee`), immutable `git tag final` (`576fe5a6`), 59-word English script, Porcelain Daylight light theme, corridor-routed SVG animation paths, and PA2–PA5 prefixes in `brief.md` (`lines 1–3984`) and `AI-LOG.md` (`lines 1–611`).
+
+Changed: Updated `presentation/src/` (Slide 1 Scope `F1–F11` grid + lifecycle `F1-F4`..`F11` pills + compact PO Decisions; Slide 2 inline pure-vector SVG emblems for React 19, Vite 8, Node.js 22, Express 5, `scrypt`, JWT, PostgreSQL 17, and Private PDF Storage; removed `.slide-header-right` on Slides 2–3 and browser tags on Slides 1 & 3) in `1510b54`. Rebuilt `dist/` + `offline/ClubFlow-Presentation-Offline.html` (`0 Em Dashes, 0 Middle Dots, 0 External URLs`), passed `export-and-verify.py` (`15/15` viewports, `0` errors, `0` warnings, `0` nodes `< 10px` at `720p`, `0` metadata leaks, `3` pages 16:9 `1,100,681` B, SHA-256 `34dffa898c1576e9fd0d567a13b0ee7d586eb59a3b3fae1fc941a2601aa2a11c`), visually verified `previews/slide-01..03.png`, copied the final PDF to `.pa6-validation/final/`, and pushed separated commits on `feat/pa6-presentation`.
+
+Rejected: Dropping Product Owner Decisions 1 & 2 from Slide 1; using external icon URLs or sub-15px `<text>` labels inside SVG icons; merging `feat/pa6-presentation` into `main`; or touching `git tag final`.
